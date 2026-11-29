@@ -4,7 +4,7 @@ import re, sys, pathlib, json
 root = pathlib.Path(__file__).resolve().parent.parent
 out = pathlib.Path(sys.argv[1])
 s = (root / 'www/index.html').read_text(encoding='utf-8')
-mcq = (root / 'www/mcq.js').read_text(encoding='utf-8')
+mcq = (root / 'www/dec.js').read_text(encoding='utf-8') + '\n</script>\n<script>\n' + (root / 'www/mcq.js').read_text(encoding='utf-8')
 
 today_note = "অনুশীলনী 2.1 (নমুনা)"
 MOCK = r"""

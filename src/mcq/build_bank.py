@@ -151,5 +151,6 @@ for f, (c, ch) in _late:
         cur.append(x)
 print('syllabus hidden (ext):', hide_mcq(bank))
 bn_arith(bank)
-(root / 'www/mcq.js').write_text('// সহগ গণিত একাডেমি — MCQ প্রশ্নব্যাংক (src/mcq/build_bank.py থেকে তৈরি)\nwindow.SOHOG_MCQ = ' + json.dumps(bank, ensure_ascii=False) + ';\n', encoding='utf-8')
+import sys as _s; _s.path.insert(0, str(root / 'src')); import encjs
+encjs.write(root / 'www/mcq.js', {'SOHOG_MCQ': bank}, 'সহগ গণিত একাডেমি — MCQ প্রশ্নব্যাংক (src/mcq/build_bank.py থেকে তৈরি)')
 print({k: len(v) for k, v in bank['c10'].items()}); print('c10h', {k: len(v) for k, v in bank['c10h'].items()}); print('h11', {k: len(v) for k, v in bank['h11'].items()}); print('h12', {k: len(v) for k, v in bank['h12'].items()})

@@ -95,6 +95,7 @@ img{max-width:100%}
 <script src="config.js"></script>
 <script src="build.js"></script>
 <script src="db.js"></script>
+<script src="dec.js"></script>
 <script src="mcq.js"></script>
 <script src="sq.js"></script>
 <script src="notes.js"></script>
