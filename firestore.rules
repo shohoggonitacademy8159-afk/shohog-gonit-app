@@ -48,6 +48,13 @@ service cloud.firestore {
         && request.resource.data.name is string && request.resource.data.name.size() <= 60
         && request.resource.data.amount is int && request.resource.data.amount > 0 && request.resource.data.amount <= 10000;
     }
+    // কাস্টম প্রশ্নের ফ্রী ব্যালেন্স: এক ফোনে একবার। ডকুমেন্টের নাম ফোনের আইডির হ্যাশ; শুধু তৈরি করা যায়, বদলানো/মোছা যায় না
+    match /freebal/{id} {
+      allow get: if true;
+      allow create: if request.auth != null && request.resource.data.keys().hasOnly(['uid','at'])
+        && request.resource.data.uid == request.auth.uid && request.resource.data.at is string && id.size() <= 64;
+      allow list, update, delete: if isAdmin();
+    }
     // শিক্ষার্থীর অ্যাকাউন্ট: নিজের ডকুমেন্ট শুধু নিজে পড়বে/লিখবে (ফলাফল, প্যাকেজ, অগ্রগতি ও কোন ফোনে লগইন আছে); অ্যাডমিন দেখতে পারবেন
     match /users/{uid} {
       allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());

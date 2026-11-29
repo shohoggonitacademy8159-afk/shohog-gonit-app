@@ -21,7 +21,7 @@ MOCK = r"""
   const aerr=c=>{ const e=new Error('auth'); e.code=c; return Promise.reject(e); };
   window.SohogDB={ init(){return true;}, onAuth(cb){ authCb=cb; setTimeout(()=>cb(null),20); },
     collection(n){ return { orderBy(){return this;}, onSnapshot(next){ subs[n].push(next); setTimeout(()=>emit(n),30); return ()=>{ subs[n]=subs[n].filter(f=>f!==next); }; },
-      doc(id){ return { get:async()=>store[n][id]?JSON.parse(JSON.stringify(store[n][id])):null, set:async v=>{ store[n][id]=JSON.parse(JSON.stringify(v)); emit(n); }, delete:async()=>{ delete store[n][id]; emit(n); } }; } }; },
+      doc(id){ store[n]=store[n]||{}; subs[n]=subs[n]||[]; return { get:async()=>store[n][id]?JSON.parse(JSON.stringify(store[n][id])):null, set:async v=>{ store[n][id]=JSON.parse(JSON.stringify(v)); emit(n); }, delete:async()=>{ delete store[n][id]; emit(n); } }; } }; },
     signIn(email,pw){ email=String(email||'').toLowerCase(); const a=accounts[email];
       if(a&&a.pw!==pw) return aerr('auth/invalid-credential');
       if(!a&&email.endsWith('@phone.sohog.app')) return aerr('auth/invalid-credential');

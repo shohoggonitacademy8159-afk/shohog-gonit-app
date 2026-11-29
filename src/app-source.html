@@ -1332,6 +1332,7 @@ const S = {
   enrolled: saved.enrolled||{},
   qorders: saved.qorders||{},
   qwlog: saved.qwlog||{},
+  qwmeta: saved.qwmeta||{},
   qmPref: saved.qmPref||{}, qmLogo: typeof saved.qmLogo==='string'&&saved.qmLogo.startsWith('data:image/')?saved.qmLogo:'',
   results: saved.results||{},     // quizId -> {best,total,last}
   done: saved.done||{},           // "courseId:idx" -> true
@@ -1354,7 +1355,7 @@ const S = {
   view: saved.user ? 'home' : 'login',
   pendingId:'', course:null, quiz:null
 };
-function persist(){ cloudSoon(); scheduleExamNotifs(); try{ localStorage.setItem(KEY, JSON.stringify({uid:S.uid,acct:S.acct,lastUid:S.lastUid,adminEmail:S.adminEmail,ntfOff:S.ntfOff,theme:S.theme,noticeSeen:S.noticeSeen,student:S.student,dev:S.dev,exams:S.exams,retakes:S.retakes,fav:S.fav,favx:S.favx,reports:S.reports,pays:S.pays,qorders:S.qorders,qwlog:S.qwlog,qmPref:S.qmPref,qmLogo:S.qmLogo,examRun:S.examRun,enrolled:S.enrolled,joined:S.joined,user:S.user,results:S.results,done:S.done})); }catch(e){} }
+function persist(){ cloudSoon(); scheduleExamNotifs(); try{ localStorage.setItem(KEY, JSON.stringify({uid:S.uid,acct:S.acct,lastUid:S.lastUid,adminEmail:S.adminEmail,ntfOff:S.ntfOff,theme:S.theme,noticeSeen:S.noticeSeen,student:S.student,dev:S.dev,exams:S.exams,retakes:S.retakes,fav:S.fav,favx:S.favx,reports:S.reports,pays:S.pays,qorders:S.qorders,qwlog:S.qwlog,qwmeta:S.qwmeta,qmPref:S.qmPref,qmLogo:S.qmLogo,examRun:S.examRun,enrolled:S.enrolled,joined:S.joined,user:S.user,results:S.results,done:S.done})); }catch(e){} }
 
 const app=document.getElementById('app'), tabbar=document.getElementById('tabbar'), tabs=document.getElementById('tabs'), toastEl=document.getElementById('toast');
 let toastT;
@@ -1969,7 +1970,7 @@ function watchPays(){
   if(payUnsub||!DB) return;
   try{ payUnsub=DB.collection('payments').onSnapshot(snap=>{ const m={}; snap.docs.forEach(d=>{ m[d.id]=Object.assign({id:d.id},d.data()); }); PAY=m; PAY_OK=true; adminNotify('pay',m); softRender(); },()=>{ PAY_OK=false; payUnsub=null; softRender(); }); }catch(e){ PAY_OK=false; }
 }
-function pcInit(){ if(!S.pc){ const c=payCfg(), q=qmCfg(); const qs=qsCfg(); S.pc=Object.assign({},c,{qmFree:String(qwFree()/100),qmP1:String(qs.pr[1]),qmP3:String(qs.pr[3]),qmP6:String(qs.pr[6]),qmP12:String(qs.pr[12]),qmCap:String(qs.cap),qmM:String(q.m/100),qmS:String(q.s/100),qmC:String(q.c/100),qmDisc:String(q.disc),qmMin:String(q.min),busy:false,err:''}); } return S.pc; }
+function pcInit(){ if(!S.pc){ const c=payCfg(), q=qmCfg(); const qs=qsCfg(); S.pc=Object.assign({},c,{qmFree:String(qwFreeAmt()/100),qmP1:String(qs.pr[1]),qmP3:String(qs.pr[3]),qmP6:String(qs.pr[6]),qmP12:String(qs.pr[12]),qmCap:String(qs.cap),qmM:String(q.m/100),qmS:String(q.s/100),qmC:String(q.c/100),qmDisc:String(q.disc),qmMin:String(q.min),busy:false,err:''}); } return S.pc; }
 function payPanel(){
   watchPays();
   const pc=pcInit(), list=Object.values(PAY).sort((a,b)=>String(b.at).localeCompare(String(a.at))), f=S.payF||'pending';
@@ -1989,7 +1990,7 @@ function payPanel(){
       <div class="nb-row">${[['qmM','প্রতি MCQ'],['qmS','প্রতি সংক্ষিপ্ত'],['qmC','প্রতি সৃজনশীল']].map(([k,l])=>`<div class="field" style="flex:1"><label>${l}</label><input class="input" data-pcf="${k}" inputmode="decimal" maxlength="6" value="${esc(String(pc[k]))}"></div>`).join('')}</div>
       <div class="nb-row"><div class="field" style="flex:1"><label>প্যাকেজধারীদের ছাড় (%)</label><input class="input" data-pcf="qmDisc" inputmode="numeric" maxlength="2" value="${esc(String(pc.qmDisc))}"></div>
         <div class="field" style="flex:1"><label>সর্বনিম্ন পেমেন্ট (টাকা, ০ = নেই)</label><input class="input" data-pcf="qmMin" inputmode="numeric" maxlength="3" value="${esc(String(pc.qmMin))}"></div></div>
-      <div class="field"><label>নতুন অ্যাকাউন্টে ফ্রী ব্যালেন্স (টাকা)</label><input class="input" data-pcf="qmFree" inputmode="numeric" maxlength="4" value="${esc(String(pc.qmFree))}"></div>
+      <div class="field"><label>নতুন অ্যাকাউন্টে ফ্রী ব্যালেন্স (টাকা, এক ফোনে একবার)</label><input class="input" data-pcf="qmFree" inputmode="numeric" maxlength="4" value="${esc(String(pc.qmFree))}"></div>
       <h4 style="margin:10px 0 0">⭐ কাস্টম প্রশ্নের সাবস্ক্রিপশন (টাকা)</h4>
       <div class="nb-row">${QS_M.map(n=>`<div class="field" style="flex:1"><label>${qsName(n)}</label><input class="input" data-pcf="qmP${n}" inputmode="numeric" maxlength="5" value="${esc(String(pc['qmP'+n]))}"></div>`).join('')}</div>
       <div class="field"><label>৩০ দিনে সর্বোচ্চ প্রশ্নপত্র (ন্যায্য ব্যবহারের সীমা)</label><input class="input" data-pcf="qmCap" inputmode="numeric" maxlength="4" value="${esc(String(pc.qmCap))}"></div>
@@ -2033,7 +2034,7 @@ async function savePayCfg(){
   const pc=pcInit(), clean=v=>en(String(v||'')).replace(/[^\d]/g,'');
   const qsv=(v,d)=>{ const x=Math.round(+en(String(v))); return isFinite(x)&&x>0&&x<=10000?x:d; };
   const fr=Math.round(+en(String(pc.qmFree)));
-  const r={type:'paycfg',qmFree:isFinite(fr)&&fr>=0&&fr<=1000?fr:20,qmP1:qsv(pc.qmP1,199),qmP3:qsv(pc.qmP3,549),qmP6:qsv(pc.qmP6,999),qmP12:qsv(pc.qmP12,1799),qmCap:qsv(pc.qmCap,100),bkash:clean(pc.bkash),nagad:clean(pc.nagad),rocket:clean(pc.rocket),note:String(pc.note||'').slice(0,300),enforce:!!pc.enforce,days:Math.min(366,Math.max(1,Math.round(+en(String(pc.days))||30))),qmM:Math.max(0,+en(String(pc.qmM))||0),qmS:Math.max(0,+en(String(pc.qmS))||0),qmC:Math.max(0,+en(String(pc.qmC))||0),qmDisc:Math.min(90,Math.max(0,Math.round(+en(String(pc.qmDisc))||0))),qmMin:Math.max(0,Math.round(+en(String(pc.qmMin))||0)),publishAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  const r={type:'paycfg',qmFree:isFinite(fr)&&fr>=0&&fr<=1000?fr:15,qmP1:qsv(pc.qmP1,199),qmP3:qsv(pc.qmP3,549),qmP6:qsv(pc.qmP6,999),qmP12:qsv(pc.qmP12,1799),qmCap:qsv(pc.qmCap,100),bkash:clean(pc.bkash),nagad:clean(pc.nagad),rocket:clean(pc.rocket),note:String(pc.note||'').slice(0,300),enforce:!!pc.enforce,days:Math.min(366,Math.max(1,Math.round(+en(String(pc.days))||30))),qmM:Math.max(0,+en(String(pc.qmM))||0),qmS:Math.max(0,+en(String(pc.qmS))||0),qmC:Math.max(0,+en(String(pc.qmC))||0),qmDisc:Math.min(90,Math.max(0,Math.round(+en(String(pc.qmDisc))||0))),qmMin:Math.max(0,Math.round(+en(String(pc.qmMin))||0)),publishAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
   if(['bkash','nagad','rocket'].some(k=>r[k]&&!/^01[3-9]\d{8}$/.test(r[k]))){ pc.err='প্রতিটি নম্বর ১১ অঙ্কের হতে হবে (01 দিয়ে শুরু)।'; render(); return; }
   if(!r.bkash&&!r.nagad&&!r.rocket){ pc.err='কমপক্ষে একটি নম্বর দিন।'; render(); return; }
   pc.busy=true; pc.err=''; render();
@@ -2870,7 +2871,7 @@ const PHONE_DOMAIN='phone.sohog.app';
 let AUTHBUSY=false, ACCT_UNSUB=null, CLOUD_T=null, AUTH_KNOWN=false;
 const normPhone=v=>{ const d=en(String(v||'')).replace(/[\s-]/g,'').replace(/^\+?88/,''); return /^01[3-9]\d{8}$/.test(d)?d:''; };
 const isEmail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(v||'').trim());
-const ACCT_KEYS=['exams','retakes','fav','favx','results','done','enrolled','pays','qorders','qwlog'];
+const ACCT_KEYS=['exams','retakes','fav','favx','results','done','enrolled','pays','qorders','qwlog','qwmeta'];
 function acctBlob(){ const o={}; ACCT_KEYS.forEach(k=>o[k]=S[k]||{}); o.joined=!!S.joined; o.reports=(S.reports||[]).slice(-50); return JSON.stringify(o); }
 function applyBlob(str,merge){
   PAYV_OK=false; PAYV={}; setTimeout(()=>verifyPays(true),50);
@@ -2879,7 +2880,7 @@ function applyBlob(str,merge){
   S.joined=!!d.joined||(merge&&!!S.joined);
   const r=Array.isArray(d.reports)?d.reports:[]; const rk=x=>x?String(x.at||'')+'|'+String(x.text||'').slice(0,40):''; S.reports=merge?r.concat((S.reports||[]).filter(x=>!r.some(y=>rk(y)===rk(x)))):r;
 }
-const clearPersonal=()=>(PAYV={},PAYV_OK=false,Object.assign(S,{student:null,exams:{},retakes:{},fav:{},favx:{},enrolled:{},pays:{},qorders:{},qwlog:{},results:{},done:{},examRun:null,reports:[],joined:false}),S.qm=null);
+const clearPersonal=()=>(PAYV={},PAYV_OK=false,Object.assign(S,{student:null,exams:{},retakes:{},fav:{},favx:{},enrolled:{},pays:{},qorders:{},qwlog:{},qwmeta:{},results:{},done:{},examRun:null,reports:[],joined:false}),S.qm=null);
 function cloudSoon(){ if(!S.uid||!DB||!DB.docSet||AUTHBUSY) return; clearTimeout(CLOUD_T); CLOUD_T=setTimeout(cloudSave,1500); }
 function cloudSave(){ if(!S.uid||!DB||AUTHBUSY) return;
   const st=S.student||{};
@@ -2999,11 +3000,37 @@ const qsPending=()=>Object.values(S.pays||{}).some(p=>p.course==='qms'&&p.status
 const qsUsed=()=>Object.values(S.qorders||{}).filter(o=>o.sub&&Date.now()-new Date(o.at).getTime()<30*DAYMS).length;
 const qsDays=n=>{ const d=payCfg().days; return n>=12?Math.max(365,d*12):d*n; };
 /* অ্যাকাউন্ট ব্যালেন্স (কাস্টম প্রশ্নের জন্য, হিসাব পয়সায়):
-   ব্যালেন্স = ফ্রী ব্যালেন্স (প্রতি অ্যাকাউন্টে একবার, অ্যাডমিন সেটিং qmFree, ডিফল্ট ২০ টাকা)
+   ব্যালেন্স = ফ্রী ব্যালেন্স (এক ফোনে একবার, অ্যাডমিন সেটিং qmFree, ডিফল্ট ১৫ টাকা)
              + অনুমোদিত রিচার্জ (payments, course = "qmw"; সার্ভারে যাচাই করা)
              − খরচের খাতা (S.qwlog — অ্যাকাউন্টে সংরক্ষিত; প্রশ্নপত্র মুছলেও খরচ ফেরত আসে না)
    ব্যালেন্সে পুরো বিল হলে সাথে সাথে প্রশ্নপত্র তৈরি; সর্বনিম্ন পেমেন্টের নিয়ম ব্যালেন্সে খাটে না (ঠিক যত পয়সা, তত কাটা)। */
-const qwFree=()=>{ const v=Math.round(+((SYL.paycfg||{}).qmFree)); return (isFinite(v)&&v>=0&&v<=1000?v:20)*100; };
+const qwFreeAmt=()=>{ const v=Math.round(+((SYL.paycfg||{}).qmFree)); return (isFinite(v)&&v>=0&&v<=1000?v:15)*100; };
+/* ফ্রী ব্যালেন্স এক ফোনে একবার: freebal/{ফোনের আইডির SHA-256} ডকুমেন্টে যে অ্যাকাউন্ট আগে নাম লেখায়, শুধু সে পায়।
+   ফোনের আইডি: অ্যান্ড্রয়েডের নিজস্ব আইডি (@capacitor/device, অ্যাপ আবার ইনস্টল করলেও বদলায় না); ওয়েবে বা পুরোনো APK-তে S.dev।
+   Rules-এ ডকুমেন্টটি শুধু তৈরি করা যায়, বদলানো বা মোছা যায় না (অ্যাডমিন ছাড়া)। অ্যাকাউন্ট যে ফোনে দাবি করেছে তা qwmeta.dev এ থাকে,
+   তাই একই অ্যাকাউন্ট অন্য ফোনে লগইন করলেও ফ্রী ব্যালেন্স থাকে এবং সেই ফোনের দাবি খরচ হয় না। */
+let QW_OK=null, QW_UID=null, QW_BUSY=false;
+async function qwDevKey(){
+  let id=''; try{ const D=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Device; if(D&&D.getId){ const r=await D.getId(); id=r&&(r.identifier||r.uuid)||''; } }catch(e){}
+  const raw=id?'a:'+id:'w:'+S.dev;
+  try{ const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ongkobari|'+raw)); return 'f'+[...new Uint8Array(h)].slice(0,16).map(b=>b.toString(16).padStart(2,'0')).join(''); }
+  catch(e){ return 'f'+raw.replace(/[^A-Za-z0-9]/g,'').slice(0,40); }
+}
+async function qwCheck(){
+  if(!DB||!S.uid||QW_BUSY||(QW_UID===S.uid&&QW_OK!==null)) return; QW_BUSY=true; const uid=S.uid, before=QW_OK;
+  const cache=(S.qwmeta=S.qwmeta||{});
+  try{
+    let ok=false;
+    if(cache.dev){ const d=await DB.collection('freebal').doc(cache.dev).get(); ok=!!(d&&d.uid===uid); }
+    if(!ok){ const key=await qwDevKey(), d=await DB.collection('freebal').doc(key).get();
+      if(!d){ await DB.collection('freebal').doc(key).set({uid,at:new Date().toISOString()}); ok=true; }
+      else ok=d.uid===uid;
+      if(ok&&cache.dev!==key){ cache.dev=key; persist(); } }
+    if(S.uid===uid){ QW_OK=ok; QW_UID=uid; cache.ok=ok; cache.uid=uid; persist(); }
+  }catch(e){ if(e&&e.code==='permission_denied'&&S.uid===uid){ QW_OK=true; QW_UID=uid; } else { setTimeout(()=>{ QW_BUSY=false; qwCheck(); },30000); return; } }   // Rules-এ freebal যোগ হওয়ার আগে: আগের মতো সবাই পায়
+  QW_BUSY=false; if(QW_OK!==before) softRender();
+}
+const qwFree=()=>{ if(!S.uid&&!S.student) return 0; if(S.uid&&QW_UID!==S.uid){ setTimeout(qwCheck,0); const c=S.qwmeta||{}; return c.uid===S.uid&&c.ok?qwFreeAmt():0; } return QW_OK===false?0:qwFreeAmt(); };
 const qwTop=()=>{ const ok=PAYV_OK?Object.values(PAYV).filter(v=>v.course==='qmw'):Object.values(S.pays||{}).filter(p=>p.course==='qmw'&&p.status==='approved');
   return ok.reduce((t,v)=>t+(+v.amount||0)*100,0); };
 const qwSpent=()=>Object.values(S.qwlog||{}).reduce((t,x)=>t+(+x.amt||0),0);
@@ -3256,7 +3283,7 @@ function vQmWallet(){
   const m=qmInit(), ms=payMethods(), cfg=payCfg();
   const f=m.pay=m.pay&&m.pay.id==='wallet'?m.pay:{id:'wallet',amt:100,m:(ms[0]||[''])[0],sender:'',trx:'',name:S.student?S.student.name:'',err:'',busy:false};
   const amt=Math.max(0,Math.round(+en(String(f.amt))||0));
-  const log=[{at:'',t:'স্বাগতম ফ্রী ব্যালেন্স',v:qwFree()}]
+  const fr=qwFree(), log=[{at:'',t:fr?'স্বাগতম ফ্রী ব্যালেন্স':'স্বাগতম ফ্রী ব্যালেন্স (এই ফোনে আগে অন্য অ্যাকাউন্ট নিয়েছে)',v:fr}]
     .concat(Object.entries(S.pays||{}).filter(([,p])=>p.course==='qmw').map(([,p])=>({at:p.at,t:'রিচার্জ · '+payName(p.method)+(p.status==='approved'?'':p.status==='pending'?' (যাচাই হচ্ছে)':' (বাতিল)'),v:p.status==='approved'?(+p.amount||0)*100:0,raw:(+p.amount||0)*100,st:p.status})))
     .concat(Object.values(S.qwlog||{}).map(x=>({at:x.at,t:'প্রশ্নপত্র: '+(x.t||''),v:-(+x.amt||0)})))
     .sort((a,b)=>String(b.at).localeCompare(String(a.at)));
