@@ -847,6 +847,11 @@ button.pdf-row{width:100%;font:inherit;text-align:left;cursor:pointer}
 .syl-label{font-size:14px;font-weight:600}
 .syl-list{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
 .link.del{align-self:flex-start;color:var(--bad);padding:4px 0;min-height:36px}
+.qm-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.qm-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;padding:8px 2px 7px;min-height:78px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
+.qm-tile-ic{font-size:20px;line-height:1.2}.qm-tile b{font-size:11.5px;line-height:1.25;font-weight:700}.qm-tile small{font-size:10.5px;line-height:1.25;color:var(--muted)}.qm-tile small.ok{color:#15803d;font-weight:700}
+.qm-tile.on,.qm-tile[aria-expanded="true"]{border-color:var(--accent);background:rgba(37,99,235,.07)}
+.qm-auto-ch{display:flex;flex-direction:column;gap:4px}.qm-auto-ch .qm-auto-ex{margin-left:28px;width:auto;max-width:calc(100% - 28px);padding:6px 10px;font-size:13px}
 .qs-admnote{margin:0;padding:8px 12px;border-radius:12px;background:#eef2ff;color:#3730a3;font-size:13px}
 .qw-card{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1.5px solid #86efac;border-radius:16px;background:linear-gradient(135deg,#ecfdf3,#f7fffa);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
 .qw-card>span:first-child{font-size:24px}.qw-card small{display:block;color:var(--muted);font-size:12.5px}.qw-card b{display:block;font-size:20px;font-weight:800;color:#15803d}
@@ -3199,14 +3204,18 @@ function qmLoadLogo(f){
 }
 /* ===== স্বয়ংক্রিয় প্রশ্নপত্র: অধ্যায়, সংখ্যা ও কঠিনতা বললে অ্যাপ প্রশ্ন বেছে দেয় ===== */
 const QM_ALV={all:['সব মিশিয়ে',null],em:['সহজ ও মধ্যম',['সহজ','মধ্যম']],mh:['মধ্যম ও কঠিন',['মধ্যম','কঠিন']],e:['শুধু সহজ',['সহজ']],m:['শুধু মধ্যম',['মধ্যম']],h:['শুধু কঠিন',['কঠিন']]};
-const qmAuto=m=>m.auto||(m.auto={open:false,chs:{},n:{m:'20',s:'0',c:'5'},lv:'all',err:''});
+const qmAuto=m=>{ const a=m.auto||(m.auto={open:false,chs:{},n:{m:'20',s:'0',c:'5'},lv:'all',err:''}); a.exs=a.exs||{}; return a; };
 function qmAutoPool(m,t){ const A=qmAuto(m), ok=QM_ALV[A.lv]&&QM_ALV[A.lv][1];
-  return Object.keys(A.chs).filter(c=>A.chs[c]).map(ch=>qmPool(m.cid,ch,t).filter(x=>!ok||!x.lv||ok.includes(x.lv)).map(x=>qmKey(t,m.cid,ch,x.n)).filter(k=>!m.sel[k])); }
+  return Object.keys(A.chs).filter(c=>A.chs[c]).map(ch=>{ const e=A.exs[ch]||''; return qmPool(m.cid,ch,t).filter(x=>(!ok||!x.lv||ok.includes(x.lv))&&(!e||x.ex===e)).map(x=>qmKey(t,m.cid,ch,x.n)).filter(k=>!m.sel[k]); }); }
+/* অধ্যায়ের অনুশীলনী তালিকা (পাঠ্যবই অনুযায়ী + সমন্বিত/বোর্ড যদি প্রশ্ন থাকে) */
+function qmChExs(cid,ch){ const c=COURSES[cid]||{}, b=((c.exs||{})[ch]||[]).slice(), all=['m','s','c'].flatMap(t=>qmPool(cid,ch,t));
+  ['সমন্বিত','বোর্ড'].forEach(k=>{ if(all.some(x=>x.ex===k)) b.push(k); }); return b; }
 function qmAutoPanel(m,chs){
   const A=qmAuto(m), all=chs.length&&chs.every((_,j)=>A.chs[j+1]), av={}; ['m','s','c'].forEach(t=>av[t]=qmAutoPool(m,t).reduce((a,l)=>a+l.length,0));
   return `<section class="qm-auto"><h4>⚡ স্বয়ংক্রিয় প্রশ্নপত্র</h4>
     <div class="qm-auto-h"><span class="qm-lab" style="margin:0">অধ্যায় বাছাই করুন</span><button type="button" class="link" data-qmautoall>${all?'সব বাদ দিন':'সব অধ্যায়'}</button></div>
-    <div class="qm-auto-chs">${chs.map((n,j)=>`<label class="qm-chk"><input type="checkbox" data-qmautoch="${j+1}" ${A.chs[j+1]?'checked':''}><span>${bn(j+1)}. ${esc(n)}</span></label>`).join('')}</div>
+    <div class="qm-auto-chs">${chs.map((n,j)=>{ const ch=j+1, ex=A.chs[ch]?qmChExs(m.cid,ch):[];
+      return `<div class="qm-auto-ch${A.chs[ch]?' on':''}"><label class="qm-chk"><input type="checkbox" data-qmautoch="${ch}" ${A.chs[ch]?'checked':''}><span>${bn(ch)}. ${esc(n)}</span></label>${ex.length?`<select class="input qm-sel qm-auto-ex" data-qmautoex="${ch}" aria-label="অধ্যায় ${bn(ch)} এর অনুশীলনী"><option value="">সব অনুশীলনী</option>${ex.map(x=>`<option value="${esc(x)}" ${A.exs[ch]===x?'selected':''}>${x==='সমন্বিত'||x==='বোর্ড'?x:'অনুশীলনী '+bn(exName(x))}</option>`).join('')}</select>`:''}</div>`; }).join('')}</div>
     <div class="qm-lab">কয়টি প্রশ্ন লাগবে</div>
     <div class="qm-auto-n">${['m','s','c'].map(t=>`<label><span>${QM_T[t][1]}</span><input class="input" inputmode="numeric" maxlength="3" data-qman="${t}" value="${esc(A.n[t])}"><small>পাওয়া যাবে ${bn(av[t])}টি</small></label>`).join('')}</div>
     <label class="qm-dl"><span class="qm-lab">কঠিনতা</span><select class="input qm-sel" data-qmautolv>${Object.entries(QM_ALV).map(([k,[l]])=>`<option value="${k}" ${A.lv===k?'selected':''}>${l}</option>`).join('')}</select></label>
@@ -3260,11 +3269,10 @@ function vQm(){
   return `<div class="screen qm">
     ${backTop('কাস্টম প্রশ্ন তৈরি','home')}
     <div class="qm-steps"><span class="on">১ বাছাই</span><span>২ প্রশ্নপত্র</span><span>৩ পেমেন্ট</span><span>৪ PDF</span></div>
-    <button class="btn ghost" data-qmstep="orders" style="width:100%">📁 আমার তৈরি প্রশ্ন${qmOrders().length?` (${bn(qmOrders().length)})`:''}</button>
-    ${CAN_EDIT?`<p class="qs-admnote">👁 অ্যাডমিন হিসেবে আপনার প্রশ্নপত্র সবসময় ফ্রী। নিচের ব্যালেন্স ও সাবস্ক্রিপশন কার্ড শিক্ষার্থী/শিক্ষকেরা এভাবেই দেখেন:</p>`:''}${qwCard()+qsCard()}
-    <button class="qm-auto-btn" data-qmautotog aria-expanded="${!!qmAuto(m).open}"><span aria-hidden="true">⚡</span><span><b>স্বয়ংক্রিয় প্রশ্নপত্র</b><small>অধ্যায় ও প্রশ্নের সংখ্যা বলুন, প্রশ্ন বেছে দেবে অ্যাপ</small></span><i aria-hidden="true">${qmAuto(m).open?'▲':'▼'}</i></button>
+    ${CAN_EDIT?`<p class="qs-admnote">👁 অ্যাডমিন: আপনার প্রশ্নপত্র সবসময় ফ্রী; ব্যালেন্স ও সাবস্ক্রিপশন শিক্ষার্থীরা এভাবেই দেখেন</p>`:''}
+    ${qmTiles(m)}
     ${qmAuto(m).open?qmAutoPanel(m,chs):''}
-    ${qmLecture(m,chs)}
+    ${m.lecOpen?qmLecture(m,chs):''}
     <div class="qm-filters">
       <div class="qm-row3">${qmLevelSel(m.cid)}
       <div class="field"><label for="qmCh">অধ্যায়</label><select class="input" id="qmCh" data-qmf="ch">${chs.map((n,j)=>`<option value="${j+1}" ${String(j+1)===String(m.ch)?'selected':''}>${bn(j+1)}. ${esc(n)}</option>`).join('')}</select></div></div>
@@ -3292,6 +3300,19 @@ function qmCart(calc,next){
       <small>${['m','s','c'].filter(t=>calc.c[t]).map(t=>`${QM_T[t][1]} ${bn(calc.c[t])}`).join(' · ')||'প্রশ্নে টিক দিয়ে বাছাই করুন'}</small></div>
     ${calc.n?`<button class="link danger" data-qmclear>খালি</button>`:''}
     <button class="btn" data-qmstep="${next}" ${calc.n?'':'disabled'}>পরবর্তী →</button>
+  </div>`;
+}
+/* কাস্টম প্রশ্নের প্রথম পাতার ছোট বোতামের সারি: আমার প্রশ্ন · ব্যালেন্স · সাবস্ক্রিপশন · লেকচার শীট · স্বয়ংক্রিয় */
+function qmTiles(m){
+  const L=LECTURES[m.cid]||LECTURES[{c9:'c10',c9h:'c10h'}[m.cid]]||{}, lecN=Object.values(L).reduce((a,x)=>a+x.length,0), A=qmAuto(m);
+  const sub=qsOn()?(()=>{ const l=qsLeft(); return `<small class="ok">চালু · MCQ ${bn(l.m)} · সৃজ. ${bn(l.c)}</small>`; })():qsPending()?'<small>যাচাই হচ্ছে</small>':`<small>৳${bn(qsCfg().pr[1])}/মাস থেকে</small>`;
+  const t=(ic,lab,sm,attr,on)=>`<button class="qm-tile${on?' on':''}" ${attr}><span class="qm-tile-ic" aria-hidden="true">${ic}</span><b>${lab}</b>${sm}</button>`;
+  return `<div class="qm-tiles">
+    ${t('📁','আমার প্রশ্ন',`<small>${bn(qmOrders().length)}টি</small>`,'data-qmstep="orders"')}
+    ${t('💰','ব্যালেন্স',`<small class="ok">৳${tk(qwBal())}</small>`,'data-qmstep="wallet"')}
+    ${t('⭐','সাবস্ক্রিপশন',sub,'data-qmstep="sub"',qsOn())}
+    ${t('📚','লেকচার শীট',`<small>${bn(lecN)}টি</small>`,`data-qmlectog aria-expanded="${!!m.lecOpen}"`,m.lecOpen)}
+    ${t('⚡','স্বয়ংক্রিয়',`<small>প্রশ্নপত্র</small>`,`data-qmautotog aria-expanded="${!!A.open}"`,A.open)}
   </div>`;
 }
 function qsCard(){
@@ -4835,6 +4856,7 @@ app.addEventListener('click',e=>{
     L.forEach(x=>{ const k=qmKey(m.t,m.cid,m.ch,x.n); if(!m.sel[k]){ m.sel[k]=1; m.order.push(k); } }); return render(); }
   if(t.hasAttribute('data-qmcreate')){ qmCreateOrder(); return; }
   if(t.dataset.qwamt){ const m=qmInit(); if(m.pay) m.pay.amt=+t.dataset.qwamt; render(); return; }
+  if(t.hasAttribute&&t.hasAttribute('data-qmlectog')){ const m=qmInit(); m.lecOpen=!m.lecOpen; if(m.lecOpen) qmAuto(m).open=false; render(); return; }
   if(t.dataset.qsplan){ const m=qmInit(); if(m.pay) m.pay.plan=+t.dataset.qsplan; render(); return; }
   if(t.dataset.qmpm){ const m=qmInit(); if(m.pay){ m.pay.m=t.dataset.qmpm; render(); } return; }
   if(t.hasAttribute('data-qmpaysend')){ qmSendPay(); return; }
@@ -5100,6 +5122,7 @@ app.addEventListener('change',e=>{
   if(t.dataset.qmf==='ans'){ qmInit().ans=t.checked; return; }
   if(t.dataset.qmautoch){ const A=qmAuto(qmInit()); A.chs[t.dataset.qmautoch]=t.checked; A.err=''; return render(); }
   if(t.hasAttribute('data-qmautolv')){ qmAuto(qmInit()).lv=t.value; return render(); }
+  if(t.dataset.qmautoex){ qmAuto(qmInit()).exs[t.dataset.qmautoex]=t.value; return render(); }
   if(t.hasAttribute('data-qmlogo')){ const f=t.files&&t.files[0]; t.value=''; if(f) qmLoadLogo(f); return; }
   if(t.dataset.qmpick!==undefined){ const m=qmInit(), k=qmKey(m.t,m.cid,m.ch,t.dataset.qmpick); if(t.checked){ if(!m.sel[k]){ m.sel[k]=1; m.order.push(k); } } else { delete m.sel[k]; m.order=m.order.filter(x=>x!==k); } return render(); }
   if(t.dataset.pcf==='enforce'){ pcInit().enforce=t.checked; return; }
