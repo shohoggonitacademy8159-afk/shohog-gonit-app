@@ -880,6 +880,7 @@ button.pdf-row{width:100%;font:inherit;text-align:left;cursor:pointer}
 .syl-label{font-size:14px;font-weight:600}
 .syl-list{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
 .link.del{align-self:flex-start;color:var(--bad);padding:4px 0;min-height:36px}
+.qs-admnote{margin:0;padding:8px 12px;border-radius:12px;background:#eef2ff;color:#3730a3;font-size:13px}
 .qw-card{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1.5px solid #86efac;border-radius:16px;background:linear-gradient(135deg,#ecfdf3,#f7fffa);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
 .qw-card>span:first-child{font-size:24px}.qw-card small{display:block;color:var(--muted);font-size:12.5px}.qw-card b{display:block;font-size:20px;font-weight:800;color:#15803d}
 .qw-btn{margin-left:auto;background:#16a34a;color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:7px 14px}
@@ -3301,7 +3302,7 @@ function vQm(){
     ${backTop('কাস্টম প্রশ্ন তৈরি','home')}
     <div class="qm-steps"><span class="on">১ বাছাই</span><span>২ প্রশ্নপত্র</span><span>৩ পেমেন্ট</span><span>৪ PDF</span></div>
     <button class="btn ghost" data-qmstep="orders" style="width:100%">📁 আমার তৈরি প্রশ্ন${qmOrders().length?` (${bn(qmOrders().length)})`:''}</button>
-    ${CAN_EDIT?'':qwCard()+qsCard()}
+    ${CAN_EDIT?`<p class="qs-admnote">👁 অ্যাডমিন হিসেবে আপনার প্রশ্নপত্র সবসময় ফ্রী। নিচের ব্যালেন্স ও সাবস্ক্রিপশন কার্ড শিক্ষার্থী/শিক্ষকেরা এভাবেই দেখেন:</p>`:''}${qwCard()+qsCard()}
     <button class="qm-auto-btn" data-qmautotog aria-expanded="${!!qmAuto(m).open}"><span aria-hidden="true">⚡</span><span><b>স্বয়ংক্রিয় প্রশ্নপত্র</b><small>অধ্যায় ও প্রশ্নের সংখ্যা বলুন, প্রশ্ন বেছে দেবে অ্যাপ</small></span><i aria-hidden="true">${qmAuto(m).open?'▲':'▼'}</i></button>
     ${qmAuto(m).open?qmAutoPanel(m,chs):''}
     ${qmLecture(m,chs)}
@@ -3352,7 +3353,7 @@ function vQmWallet(){
     .concat(Object.entries(S.pays||{}).filter(([,p])=>p.course==='qmw').map(([,p])=>({at:p.at,t:'রিচার্জ · '+payName(p.method)+(p.status==='approved'?'':p.status==='pending'?' (যাচাই হচ্ছে)':' (বাতিল)'),v:p.status==='approved'?(+p.amount||0)*100:0,raw:(+p.amount||0)*100,st:p.status})))
     .concat(Object.values(S.qwlog||{}).map(x=>({at:x.at,t:'প্রশ্নপত্র: '+(x.t||''),v:-(+x.amt||0)})))
     .sort((a,b)=>String(b.at).localeCompare(String(a.at)));
-  return `<div class="screen pay qm">${backTop('আমার ব্যালেন্স','qm')}
+  return `<div class="screen pay qm">${backTop('আমার ব্যালেন্স','qm')}${CAN_EDIT?'<p class="qs-admnote">👁 অ্যাডমিন প্রিভিউ: শিক্ষার্থী/শিক্ষকেরা এই পাতা এভাবেই দেখেন।</p>':''}
     <section class="qw-hero"><small>বর্তমান ব্যালেন্স</small><b>৳${tk(qwBal())}</b><span>প্রশ্নপত্র তৈরির বিল ব্যালেন্সে হলে সাথে সাথে কাটা হবে, আলাদা পেমেন্ট লাগবে না</span></section>
     ${!ms.length?`<div class="empty">পেমেন্ট নম্বর এখনো যোগ করা হয়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।</div>`:`
     <h3 class="pay-h"><span>১</span> কত টাকা রিচার্জ করবেন?</h3>
@@ -3380,7 +3381,7 @@ function vQmSub(){
   const m=qmInit(), cf=qsCfg(), ms=payMethods(), cfg=payCfg();
   const f=m.pay=m.pay&&m.pay.id==='sub'?m.pay:{id:'sub',plan:3,m:(ms[0]||[''])[0],sender:'',trx:'',name:S.student?S.student.name:'',err:'',busy:false};
   const amt=cf.pr[f.plan], num_=cfg[f.m]||'', base=cf.pr[1];
-  return `<div class="screen pay qm">${backTop('সাবস্ক্রিপশন','qm')}
+  return `<div class="screen pay qm">${backTop('সাবস্ক্রিপশন','qm')}${CAN_EDIT?'<p class="qs-admnote">👁 অ্যাডমিন প্রিভিউ: শিক্ষার্থী/শিক্ষকেরা এই পাতা এভাবেই দেখেন। দাম বদলাতে: অ্যাডমিন → পেমেন্ট → ⚙️ পেমেন্ট নম্বর ও সেটিং</p>':''}
     <section class="pay-sum"><div><b>কাস্টম প্রশ্ন তৈরি · সাবস্ক্রিপশন</b><span class="muted">মেয়াদে MCQ, সংক্ষিপ্ত ও সৃজনশীল প্রশ্নপত্র এবং উত্তরপত্র তৈরিতে আলাদা টাকা লাগবে না (৩০ দিনে সর্বোচ্চ ${bn(cf.cap)}টি প্রশ্নপত্র)</span></div>
       ${qsOn()?`<span class="chip" style="color:var(--good)">চালু · ${bnD(new Date(qsUntil())).split(',')[0]} পর্যন্ত</span>`:''}</section>
     <h3 class="pay-h"><span>১</span> মেয়াদ বেছে নিন</h3>
