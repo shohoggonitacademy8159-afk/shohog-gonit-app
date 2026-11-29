@@ -1363,6 +1363,24 @@ let toastT;
 function toast(m){ toastEl.textContent=m; toastEl.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>toastEl.hidden=true,2200); }
 
 function go(view, extra){ Object.assign(S, extra||{}); S.view=view; render(); window.scrollTo(0,0); }
+/* ফোনের ব্যাক বোতাম (অ্যান্ড্রয়েড, @capacitor/app): অ্যাপ থেকে বের না হয়ে অ্যাপের ভেতরে আগের পাতায় যায়।
+   ক্রম: খোলা নিশ্চিতকরণ বাতিল → পাতার উপরের ← বোতাম (সেটাই পাতার নিজস্ব "ফিরে যাও" নিয়ম মানে, যেমন পরীক্ষা ছাড়ার আগে জিজ্ঞাসা)
+   → নিচের ট্যাবের কোনো পাতায় থাকলে হোমে → হোমে থাকলে ২ সেকেন্ডের মধ্যে আবার চাপলে বের হওয়া। অন্য পাতায় ← না থাকলে কিছুই হয় না
+   (যেমন চলমান পরীক্ষা ভুলে বন্ধ না হয়)। */
+(function(){
+  const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App; if(!A||!A.addListener) return;
+  const vis=el=>!!(el&&el.offsetParent!==null&&!el.disabled);
+  let last=0;
+  A.addListener('backButton',()=>{
+    try{
+      const c=[...document.querySelectorAll('[data-qcancel],[data-clcancel],[data-nfcancel],[data-qmeditcancel]')].find(vis); if(c){ c.click(); return; }
+      const b=[...document.querySelectorAll('.topbar .iconbtn[data-go]')].find(vis); if(b){ b.click(); return; }
+      const tabs=TABS.map(t=>t[0]);
+      if(S.view!=='home'&&tabs.includes(S.view)){ go('home'); return; }
+      if(S.view==='home'||S.view==='login'||!S.view){ if(Date.now()-last<2000){ A.exitApp(); return; } last=Date.now(); toast('অ্যাপ থেকে বের হতে আবার চাপুন'); }
+    }catch(e){}
+  });
+})();
 
 /* ---------- স্ক্রিন ---------- */
 function vLogin(){
