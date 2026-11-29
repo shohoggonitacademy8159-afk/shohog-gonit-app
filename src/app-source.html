@@ -4795,7 +4795,7 @@ app.addEventListener('click',e=>{
   if(t.hasAttribute('data-aushow')){ const au=S.au||(S.au={}); ['auName','auId','auRec','auRoll'].forEach(k=>{ const x=document.getElementById(k); if(x) au[{auName:'name',auId:'id',auRec:'rec',auRoll:'roll'}[k]]=x.value; });
     const vals={}; ['auPw','auPw2'].forEach(k=>{ const x=document.getElementById(k); if(x) vals[k]=x.value; }); au.show=!au.show; render(); Object.keys(vals).forEach(k=>{ const x=document.getElementById(k); if(x) x.value=vals[k]; }); return; }
   if(t.dataset.qmorders) qmInit().step='orders';
-  if(t.dataset.go==='qm'&&S.view==='qm'){ const m=qmInit(); m.step=m.step==='pay'?'paper':m.step==='paper'||m.step==='orders'?'pick':m.step; if(!t.dataset.qmorders){ if(m.step==='pick'&&S.qmBackHome){ S.qmBackHome=false; return go('home'); } return render(); } }
+  if(t.dataset.go==='qm'&&S.view==='qm'){ const m=qmInit(); m.step=m.step==='pay'?(m.pay&&(m.pay.id==='sub'||m.pay.id==='wallet')?'pick':'paper'):m.step==='paper'||m.step==='orders'||m.step==='sub'||m.step==='wallet'?'pick':m.step; if(m.pay&&(m.pay.id==='sub'||m.pay.id==='wallet')) m.pay=null; if(!t.dataset.qmorders){ if(m.step==='pick'&&S.qmBackHome){ S.qmBackHome=false; return go('home'); } return render(); } }
   if(t.dataset.go){ if(t.dataset.rtc) S.rtc=t.dataset.rtc; return go(t.dataset.go); }
   /* কাস্টম প্রশ্ন তৈরি */
   if(t.dataset.qmstep){ const m=qmInit(); m.err=''; m.step=t.dataset.qmstep; window.scrollTo(0,0); return render(); }
