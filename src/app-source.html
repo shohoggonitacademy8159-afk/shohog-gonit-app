@@ -853,6 +853,9 @@ button.pdf-row{width:100%;font:inherit;text-align:left;cursor:pointer}
 .lec-page img{display:block;width:100%;height:auto;aspect-ratio:210/297;-webkit-touch-callout:none;-webkit-user-drag:none;pointer-events:auto;cursor:zoom-in;background:#f3f4f6}
 .lec-page span{position:absolute;right:8px;bottom:6px;font-size:11px;color:#6b7280;background:rgba(255,255,255,.85);border-radius:8px;padding:1px 6px}
 .lec-view.zoom .lec-pages{overflow-x:auto}.lec-view.zoom .lec-page{width:200%}.lec-view.zoom .lec-page img{cursor:zoom-out}
+.qs-bal{display:flex;flex-direction:column;gap:10px;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface)}
+.qs-bal.ok{border-color:#86efac;background:linear-gradient(135deg,#ecfdf3,#f7fffa)}.qs-bal small{color:var(--muted);font-size:12.5px;display:block}.qs-bal b{font-size:22px;font-weight:800;color:#15803d}
+.qs-bal-need{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#b45309;font-weight:700;font-size:14px}
 .qm-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .qm-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;padding:8px 2px 7px;min-height:78px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
 .qm-tile-ic{font-size:20px;line-height:1.2}.qm-tile b{font-size:11.5px;line-height:1.25;font-weight:700}.qm-tile small{font-size:10.5px;line-height:1.25;color:var(--muted)}.qm-tile small.ok{color:#15803d;font-weight:700}
@@ -3039,7 +3042,16 @@ const qsName=n=>n===12?'১ বছর':bn(n)+' মাস';
 const qsCfg=()=>{ const r=SYL.paycfg||{}, pr={}; QS_M.forEach(n=>{ const v=Math.round(+r['qmP'+n]); pr[n]=isFinite(v)&&v>0&&v<=10000?v:QS_DEF[n]; });
   const n=(v,d)=>{ const x=Math.round(+v); return isFinite(x)&&x>0&&x<=100000?x:d; };
   return {pr,capM:n(r.qmCapM,450),capC:n(r.qmCapC,100)}; };
-const qsUntil=()=>pkgUntil('qms'), qsOn=()=>qsUntil()>Date.now();
+/* সাবস্ক্রিপশনের মেয়াদ = সার্ভারে অনুমোদিত পেমেন্টের মেয়াদ (pkgUntil) অথবা ব্যালেন্স থেকে কেনা মেয়াদ (S.qwlog এ k:'sub', from/to) — যেটা পরে শেষ হয় */
+const qsWalletTo=()=>Object.values(S.qwlog||{}).filter(x=>x.k==='sub').reduce((a,x)=>Math.max(a,+x.to||0),0);
+const qsUntil=()=>Math.max(pkgUntil('qms'),qsWalletTo()), qsOn=()=>qsUntil()>Date.now();
+function qsBuyBal(){
+  const m=qmInit(), f=m.pay; if(!f||f.id!=='sub'||CAN_EDIT) return;
+  const pr=qsCfg().pr[f.plan]*100; if(qwBal()<pr){ f.err='ব্যালেন্স যথেষ্ট নয়। আগে রিচার্জ করুন।'; return render(); }
+  const now=Date.now(), from=Math.max(now,qsUntil()), to=from+qsDays(f.plan)*DAYMS, id='s'+now.toString(36);
+  S.qwlog=S.qwlog||{}; S.qwlog[id]={at:new Date(now).toISOString(),amt:pr,k:'sub',months:f.plan,from,to,t:qsName(f.plan)};
+  persist(); m.pay=null; m.step='pick'; render(); toast(`⭐ সাবস্ক্রিপশন চালু · ${bnD(new Date(to)).split(',')[0]} পর্যন্ত`);
+}
 const qsPending=()=>Object.values(S.pays||{}).some(p=>p.course==='qms'&&p.status==='pending');
 /* সাবস্ক্রিপশনের ব্যবহার: প্রতি ৩০ দিনে MCQ+সংক্ষিপ্ত capM টি ও সৃজনশীল capC টি। হিসাব খরচের খাতায় (S.qwlog, um/uc) — প্রশ্নপত্র মুছলেও ব্যবহার কমে না */
 const qsUse=()=>Object.values(S.qwlog||{}).filter(x=>(x.um||x.uc)&&Date.now()-new Date(x.at).getTime()<30*DAYMS).reduce((t,x)=>({m:t.m+(+x.um||0),c:t.c+(+x.uc||0)}),{m:0,c:0});
@@ -3350,7 +3362,7 @@ function vQmWallet(){
   const amt=Math.max(0,Math.round(+en(String(f.amt))||0));
   const fr=qwFree(), log=[{at:'',t:fr?'স্বাগতম ফ্রী ব্যালেন্স':'স্বাগতম ফ্রী ব্যালেন্স (এই ফোনে আগে অন্য অ্যাকাউন্ট নিয়েছে)',v:fr}]
     .concat(Object.entries(S.pays||{}).filter(([,p])=>p.course==='qmw').map(([,p])=>({at:p.at,t:'রিচার্জ · '+payName(p.method)+(p.status==='approved'?'':p.status==='pending'?' (যাচাই হচ্ছে)':' (বাতিল)'),v:p.status==='approved'?(+p.amount||0)*100:0,raw:(+p.amount||0)*100,st:p.status})))
-    .concat(Object.values(S.qwlog||{}).filter(x=>+x.amt>0).map(x=>({at:x.at,t:'প্রশ্নপত্র: '+(x.t||''),v:-(+x.amt||0)})))
+    .concat(Object.values(S.qwlog||{}).filter(x=>+x.amt>0).map(x=>({at:x.at,t:(x.k==='sub'?'⭐ সাবস্ক্রিপশন: ':'প্রশ্নপত্র: ')+(x.t||''),v:-(+x.amt||0)})))
     .sort((a,b)=>String(b.at).localeCompare(String(a.at)));
   return `<div class="screen pay qm">${backTop('আমার ব্যালেন্স','qm')}${CAN_EDIT?'<p class="qs-admnote">👁 অ্যাডমিন প্রিভিউ: শিক্ষার্থী/শিক্ষকেরা এই পাতা এভাবেই দেখেন।</p>':''}
     <section class="qw-hero"><small>বর্তমান ব্যালেন্স</small><b>৳${tk(qwBal())}</b><span>প্রশ্নপত্র তৈরির বিল ব্যালেন্সে হলে সাথে সাথে কাটা হবে, আলাদা পেমেন্ট লাগবে না</span></section>
@@ -3387,15 +3399,21 @@ function vQmSub(){
     <div class="pay-plans">${QS_M.map(n=>{ const pr=cf.pr[n], off=Math.round((base*n-pr)*100/(base*n));
       return `<button class="pay-plan" aria-pressed="${f.plan===n}" data-qsplan="${n}"><b>${qsName(n)}</b><span class="pp-pr">৳${bn(pr)}</span><small>${n>1?`মাসে ≈ ৳${bn(Math.round(pr/n))}`:'প্রতি মাস'}</small>${off>0?`<i>${bn(off)}% সাশ্রয়</i>`:''}${n===12?'<em>সবচেয়ে লাভজনক</em>':''}</button>`; }).join('')}</div>
     <p class="muted" style="margin:0;font-size:12.5px">মেয়াদ ${bn(qsDays(f.plan))} দিন। এখনকার সাবস্ক্রিপশন চালু থাকলে নতুন মেয়াদ তার শেষ থেকে যোগ হবে।</p>
+    ${CAN_EDIT?'':(()=>{ const b=qwBal(), need=amt*100;
+      return `<h3 class="pay-h"><span>২</span> ব্যালেন্স থেকে এক চাপে</h3>
+      <section class="qs-bal${b>=need?' ok':''}"><div><small>আপনার ব্যালেন্স</small><b>৳${tk(b)}</b></div>
+        ${b>=need?`<button class="btn" data-qsbal>💰 ব্যালেন্স থেকে কিনুন · ৳${bn(amt)}</button>`
+        :`<div class="qs-bal-need"><span>আরও ৳${tk(need-b)} লাগবে</span><button class="btn ghost" data-qsrecharge="${Math.max(20,Math.ceil((need-b)/100))}">রিচার্জ করুন</button></div>`}</section>
+      ${b>=need?`<div class="error" role="alert">${esc(f.err||'')}</div><p class="muted" style="margin:0;font-size:12.5px">চাপলেই সাথে সাথে চালু হবে, কোনো অনুমোদনের অপেক্ষা নেই।</p>`:''}`; })()}
     ${!ms.length?`<div class="empty">পেমেন্ট নম্বর এখনো যোগ করা হয়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।</div>`:`
-    <h3 class="pay-h"><span>২</span> টাকা পাঠান</h3>
+    <h3 class="pay-h"><span>${CAN_EDIT?'২':'৩'}</span> ${CAN_EDIT?'':'অথবা '}সরাসরি টাকা পাঠান</h3>
     <div class="pay-ms">${ms.map(([k,l,col])=>`<button class="pay-m" style="--pc:${col}" aria-pressed="${f.m===k}" data-qmpm="${k}"><b>${l}</b><small>Send Money</small></button>`).join('')}</div>
     <section class="pay-box" style="--pc:${(PAYM.find(x=>x[0]===f.m)||PAYM[0])[2]}">
       <div class="pay-num"><div><small>${payName(f.m)} পার্সোনাল নম্বর</small><b>${esc(num_)}</b></div><button class="btn ghost" data-paycopy="${esc(num_)}">কপি</button></div>
       <div class="pay-amt"><small>পাঠাতে হবে</small><b>৳${bn(amt)}</b></div>
       ${cfg.note?`<p class="muted" style="margin:0;font-size:13.5px;white-space:pre-line">${esc(cfg.note)}</p>`:''}
     </section>
-    <h3 class="pay-h"><span>৩</span> তথ্য জমা দিন</h3>
+    <h3 class="pay-h"><span>${CAN_EDIT?'৩':'৪'}</span> তথ্য জমা দিন</h3>
     <div class="field"><label for="qsN">আপনার নাম</label><input class="input" id="qsN" data-qmp="name" maxlength="60" value="${esc(f.name)}"></div>
     <div class="field"><label for="qsS">যে নম্বর থেকে টাকা পাঠিয়েছেন</label><input class="input" id="qsS" data-qmp="sender" inputmode="tel" maxlength="14" value="${esc(f.sender)}" placeholder="01XXXXXXXXX"></div>
     <div class="field"><label for="qsT">Transaction ID (TrxID)</label><input class="input" id="qsT" data-qmp="trx" maxlength="20" autocapitalize="characters" value="${esc(f.trx)}" placeholder="যেমন: 9KD4ABC12X"></div>
@@ -4875,6 +4893,8 @@ app.addEventListener('click',e=>{
     else { L=L.filter(x=>!m.sel[qmKey(m.t,m.cid,m.ch,x.n)]).map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,+t.dataset.qmrand).map(x=>x[1]); }
     L.forEach(x=>{ const k=qmKey(m.t,m.cid,m.ch,x.n); if(!m.sel[k]){ m.sel[k]=1; m.order.push(k); } }); return render(); }
   if(t.hasAttribute('data-qmcreate')){ qmCreateOrder(); return; }
+  if(t.hasAttribute&&t.hasAttribute('data-qsbal')){ qsBuyBal(); return; }
+  if(t.dataset.qsrecharge){ const m=qmInit(); m.pay=null; m.step='wallet'; render(); const mm=qmInit(); if(mm.pay) mm.pay.amt=+t.dataset.qsrecharge; render(); return; }
   if(t.dataset.qwamt){ const m=qmInit(); if(m.pay) m.pay.amt=+t.dataset.qwamt; render(); return; }
   if(t.hasAttribute&&t.hasAttribute('data-qmlectog')){ const m=qmInit(); m.lecOpen=!m.lecOpen; if(m.lecOpen) qmAuto(m).open=false; render(); return; }
   if(t.dataset.qsplan){ const m=qmInit(); if(m.pay) m.pay.plan=+t.dataset.qsplan; render(); return; }
