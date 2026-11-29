@@ -847,6 +847,13 @@ button.pdf-row{width:100%;font:inherit;text-align:left;cursor:pointer}
 .syl-label{font-size:14px;font-weight:600}
 .syl-list{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
 .link.del{align-self:flex-start;color:var(--bad);padding:4px 0;min-height:36px}
+.qw-card{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1.5px solid #86efac;border-radius:16px;background:linear-gradient(135deg,#ecfdf3,#f7fffa);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.qw-card>span:first-child{font-size:24px}.qw-card small{display:block;color:var(--muted);font-size:12.5px}.qw-card b{display:block;font-size:20px;font-weight:800;color:#15803d}
+.qw-btn{margin-left:auto;background:#16a34a;color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:7px 14px}
+.qw-hero{display:flex;flex-direction:column;align-items:center;gap:2px;padding:18px;border-radius:18px;background:linear-gradient(135deg,#16a34a,#0f766e);color:#fff;text-align:center}
+.qw-hero small{opacity:.9}.qw-hero b{font-size:34px;font-weight:800}.qw-hero span{font-size:12.5px;opacity:.9}
+.qw-amts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qw-log b{white-space:nowrap}.qw-log .neg{color:#dc2626}.qw-log .pos{color:#15803d}
 .qs-card{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:1.5px solid #f5c542;border-radius:16px;background:linear-gradient(135deg,#fff8e1,#fffdf5);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
 .qs-card>span:first-child{font-size:22px}.qs-card b{display:block;font-size:15px}.qs-card small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
 .qs-card.on{border-color:var(--good,#16a34a);background:linear-gradient(135deg,#ecfdf3,#f8fffb)}.qs-card .arrow{margin-left:auto;font-size:22px;color:var(--muted)}
@@ -1324,6 +1331,7 @@ const S = {
   joined: !!saved.joined,
   enrolled: saved.enrolled||{},
   qorders: saved.qorders||{},
+  qwlog: saved.qwlog||{},
   qmPref: saved.qmPref||{}, qmLogo: typeof saved.qmLogo==='string'&&saved.qmLogo.startsWith('data:image/')?saved.qmLogo:'',
   results: saved.results||{},     // quizId -> {best,total,last}
   done: saved.done||{},           // "courseId:idx" -> true
@@ -1346,7 +1354,7 @@ const S = {
   view: saved.user ? 'home' : 'login',
   pendingId:'', course:null, quiz:null
 };
-function persist(){ cloudSoon(); scheduleExamNotifs(); try{ localStorage.setItem(KEY, JSON.stringify({uid:S.uid,acct:S.acct,lastUid:S.lastUid,adminEmail:S.adminEmail,ntfOff:S.ntfOff,theme:S.theme,noticeSeen:S.noticeSeen,student:S.student,dev:S.dev,exams:S.exams,retakes:S.retakes,fav:S.fav,favx:S.favx,reports:S.reports,pays:S.pays,qorders:S.qorders,qmPref:S.qmPref,qmLogo:S.qmLogo,examRun:S.examRun,enrolled:S.enrolled,joined:S.joined,user:S.user,results:S.results,done:S.done})); }catch(e){} }
+function persist(){ cloudSoon(); scheduleExamNotifs(); try{ localStorage.setItem(KEY, JSON.stringify({uid:S.uid,acct:S.acct,lastUid:S.lastUid,adminEmail:S.adminEmail,ntfOff:S.ntfOff,theme:S.theme,noticeSeen:S.noticeSeen,student:S.student,dev:S.dev,exams:S.exams,retakes:S.retakes,fav:S.fav,favx:S.favx,reports:S.reports,pays:S.pays,qorders:S.qorders,qwlog:S.qwlog,qmPref:S.qmPref,qmLogo:S.qmLogo,examRun:S.examRun,enrolled:S.enrolled,joined:S.joined,user:S.user,results:S.results,done:S.done})); }catch(e){} }
 
 const app=document.getElementById('app'), tabbar=document.getElementById('tabbar'), tabs=document.getElementById('tabs'), toastEl=document.getElementById('toast');
 let toastT;
@@ -1861,7 +1869,8 @@ async function verifyPays(force){
   if(!DB||!S.uid||PAYV_BUSY) return; if(PAYV_OK&&PAYV_UID===S.uid&&!force) return;
   const ids=Object.keys(S.pays||{}); PAYV_BUSY=true; const v={}; let ok=true;
   for(const id of ids){ try{ const d=await DB.collection('payments').doc(id).get();
-      if(d&&d.status==='approved'&&+d.until&&d.course&&(!d.uid||d.uid===S.uid)) v[id]={course:d.course,until:+d.until}; }catch(e){ ok=false; } }
+      if(d&&d.status==='approved'&&+d.until&&d.course&&(!d.uid||d.uid===S.uid)) v[id]={course:d.course,until:+d.until};
+      else if(d&&d.status==='approved'&&d.course==='qmw'&&(!d.uid||d.uid===S.uid)) v[id]={course:'qmw',until:0,amount:+d.amount||0}; }catch(e){ ok=false; } }
   PAYV_BUSY=false; if(!ok) return;
   const before=JSON.stringify(PAYV)+PAYV_OK; PAYV=v; PAYV_OK=true; PAYV_UID=S.uid;
   if(before!==JSON.stringify(PAYV)+PAYV_OK) softRender(); }
@@ -1947,7 +1956,7 @@ async function refreshPays(){
   for(const id of ids){
     try{ const d=await DB.collection('payments').doc(id).get(); if(!d) continue;
       const p=S.pays[id]; if(d.status!==p.status||d.until!==p.until){ Object.assign(p,{status:d.status,until:d.until||0,note:d.note||''}); changed=true; }
-      if(d.status==='approved'&&String(p.course).startsWith('qm:')){ p.synced=true; changed=true; continue; }
+      if(d.status==='approved'&&(String(p.course).startsWith('qm:')||p.course==='qmw')){ p.synced=true; changed=true; continue; }
       if(d.status==='approved'&&d.until){ const cur=S.enrolled[p.course]; if(!cur||!cur.until||+cur.until<+d.until) S.enrolled[p.course]={at:Date.now(),until:+d.until,pay:id}; p.synced=true; changed=true; }
     }catch(e){}
   }
@@ -1960,7 +1969,7 @@ function watchPays(){
   if(payUnsub||!DB) return;
   try{ payUnsub=DB.collection('payments').onSnapshot(snap=>{ const m={}; snap.docs.forEach(d=>{ m[d.id]=Object.assign({id:d.id},d.data()); }); PAY=m; PAY_OK=true; adminNotify('pay',m); softRender(); },()=>{ PAY_OK=false; payUnsub=null; softRender(); }); }catch(e){ PAY_OK=false; }
 }
-function pcInit(){ if(!S.pc){ const c=payCfg(), q=qmCfg(); const qs=qsCfg(); S.pc=Object.assign({},c,{qmP1:String(qs.pr[1]),qmP3:String(qs.pr[3]),qmP6:String(qs.pr[6]),qmP12:String(qs.pr[12]),qmCap:String(qs.cap),qmM:String(q.m/100),qmS:String(q.s/100),qmC:String(q.c/100),qmDisc:String(q.disc),qmMin:String(q.min),busy:false,err:''}); } return S.pc; }
+function pcInit(){ if(!S.pc){ const c=payCfg(), q=qmCfg(); const qs=qsCfg(); S.pc=Object.assign({},c,{qmFree:String(qwFree()/100),qmP1:String(qs.pr[1]),qmP3:String(qs.pr[3]),qmP6:String(qs.pr[6]),qmP12:String(qs.pr[12]),qmCap:String(qs.cap),qmM:String(q.m/100),qmS:String(q.s/100),qmC:String(q.c/100),qmDisc:String(q.disc),qmMin:String(q.min),busy:false,err:''}); } return S.pc; }
 function payPanel(){
   watchPays();
   const pc=pcInit(), list=Object.values(PAY).sort((a,b)=>String(b.at).localeCompare(String(a.at))), f=S.payF||'pending';
@@ -1980,6 +1989,7 @@ function payPanel(){
       <div class="nb-row">${[['qmM','প্রতি MCQ'],['qmS','প্রতি সংক্ষিপ্ত'],['qmC','প্রতি সৃজনশীল']].map(([k,l])=>`<div class="field" style="flex:1"><label>${l}</label><input class="input" data-pcf="${k}" inputmode="decimal" maxlength="6" value="${esc(String(pc[k]))}"></div>`).join('')}</div>
       <div class="nb-row"><div class="field" style="flex:1"><label>প্যাকেজধারীদের ছাড় (%)</label><input class="input" data-pcf="qmDisc" inputmode="numeric" maxlength="2" value="${esc(String(pc.qmDisc))}"></div>
         <div class="field" style="flex:1"><label>সর্বনিম্ন পেমেন্ট (টাকা, ০ = নেই)</label><input class="input" data-pcf="qmMin" inputmode="numeric" maxlength="3" value="${esc(String(pc.qmMin))}"></div></div>
+      <div class="field"><label>নতুন অ্যাকাউন্টে ফ্রী ব্যালেন্স (টাকা)</label><input class="input" data-pcf="qmFree" inputmode="numeric" maxlength="4" value="${esc(String(pc.qmFree))}"></div>
       <h4 style="margin:10px 0 0">⭐ কাস্টম প্রশ্নের সাবস্ক্রিপশন (টাকা)</h4>
       <div class="nb-row">${QS_M.map(n=>`<div class="field" style="flex:1"><label>${qsName(n)}</label><input class="input" data-pcf="qmP${n}" inputmode="numeric" maxlength="5" value="${esc(String(pc['qmP'+n]))}"></div>`).join('')}</div>
       <div class="field"><label>৩০ দিনে সর্বোচ্চ প্রশ্নপত্র (ন্যায্য ব্যবহারের সীমা)</label><input class="input" data-pcf="qmCap" inputmode="numeric" maxlength="4" value="${esc(String(pc.qmCap))}"></div>
@@ -1992,7 +2002,7 @@ function payPanel(){
       return `<article class="xa-card"><div class="xa-top"><span class="xa-date">${fmtT(p.at)}</span><span class="xa-pill ${p.status==='approved'?'st-done':p.status==='rejected'?'st-miss':'st-sched'}">${p.status==='approved'?'অনুমোদিত':p.status==='rejected'?'বাতিল':'যাচাই বাকি'}</span></div>
         <h3 class="xa-title" style="font-size:17px">${esc(p.name||'')}${p.roll?' · রোল '+esc(p.roll):''}</h3>
         <div class="pay-rows">
-          <span>কোর্স</span><b>${c?esc(c.name+' '+(c.subj||'')):p.course==='qms'?'⭐ কাস্টম প্রশ্ন সাবস্ক্রিপশন ('+qsName(+p.months||1)+')':String(p.course).startsWith('qm:')?'📝 কাস্টম প্রশ্নপত্র (অর্ডার '+esc(p.course.slice(3))+')':esc(p.course)}</b>
+          <span>কোর্স</span><b>${c?esc(c.name+' '+(c.subj||'')):p.course==='qmw'?'💰 ব্যালেন্স রিচার্জ':p.course==='qms'?'⭐ কাস্টম প্রশ্ন সাবস্ক্রিপশন ('+qsName(+p.months||1)+')':String(p.course).startsWith('qm:')?'📝 কাস্টম প্রশ্নপত্র (অর্ডার '+esc(p.course.slice(3))+')':esc(p.course)}</b>
           <span>মাধ্যম</span><b>${payName(p.method)} · ${bn(p.months||1)} মাস</b>
           <span>টাকা</span><b>৳${bn(p.amount)}</b>
           <span>পাঠানো নম্বর</span><b><a href="tel:${esc(p.sender)}">${esc(p.sender)}</a></b>
@@ -2010,7 +2020,7 @@ async function decidePay(id,status){
   const p=PAY[id]; if(!p||!DB) return;
   const r=Object.assign({},p); delete r.id;
   r.status=status; r.decidedAt=new Date().toISOString();
-  if(status==='approved'&&String(p.course).startsWith('qm:')){ delete r.until; }
+  if(status==='approved'&&(String(p.course).startsWith('qm:')||p.course==='qmw')){ delete r.until; }
   else if(status==='approved'){
     const prev=Object.values(PAY).filter(x=>x.id!==id&&x.status==='approved'&&x.course===p.course&&(p.uid?x.uid===p.uid:x.device===p.device)&&x.until).reduce((m,x)=>Math.max(m,+x.until),0);
     const start=Math.max(Date.now(),prev); r.until=start+(p.course==='qms'?qsDays(+p.months||1):payCfg().days*(+p.months||1))*DAYMS;
@@ -2022,7 +2032,8 @@ async function decidePay(id,status){
 async function savePayCfg(){
   const pc=pcInit(), clean=v=>en(String(v||'')).replace(/[^\d]/g,'');
   const qsv=(v,d)=>{ const x=Math.round(+en(String(v))); return isFinite(x)&&x>0&&x<=10000?x:d; };
-  const r={type:'paycfg',qmP1:qsv(pc.qmP1,199),qmP3:qsv(pc.qmP3,549),qmP6:qsv(pc.qmP6,999),qmP12:qsv(pc.qmP12,1799),qmCap:qsv(pc.qmCap,100),bkash:clean(pc.bkash),nagad:clean(pc.nagad),rocket:clean(pc.rocket),note:String(pc.note||'').slice(0,300),enforce:!!pc.enforce,days:Math.min(366,Math.max(1,Math.round(+en(String(pc.days))||30))),qmM:Math.max(0,+en(String(pc.qmM))||0),qmS:Math.max(0,+en(String(pc.qmS))||0),qmC:Math.max(0,+en(String(pc.qmC))||0),qmDisc:Math.min(90,Math.max(0,Math.round(+en(String(pc.qmDisc))||0))),qmMin:Math.max(0,Math.round(+en(String(pc.qmMin))||0)),publishAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  const fr=Math.round(+en(String(pc.qmFree)));
+  const r={type:'paycfg',qmFree:isFinite(fr)&&fr>=0&&fr<=1000?fr:20,qmP1:qsv(pc.qmP1,199),qmP3:qsv(pc.qmP3,549),qmP6:qsv(pc.qmP6,999),qmP12:qsv(pc.qmP12,1799),qmCap:qsv(pc.qmCap,100),bkash:clean(pc.bkash),nagad:clean(pc.nagad),rocket:clean(pc.rocket),note:String(pc.note||'').slice(0,300),enforce:!!pc.enforce,days:Math.min(366,Math.max(1,Math.round(+en(String(pc.days))||30))),qmM:Math.max(0,+en(String(pc.qmM))||0),qmS:Math.max(0,+en(String(pc.qmS))||0),qmC:Math.max(0,+en(String(pc.qmC))||0),qmDisc:Math.min(90,Math.max(0,Math.round(+en(String(pc.qmDisc))||0))),qmMin:Math.max(0,Math.round(+en(String(pc.qmMin))||0)),publishAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
   if(['bkash','nagad','rocket'].some(k=>r[k]&&!/^01[3-9]\d{8}$/.test(r[k]))){ pc.err='প্রতিটি নম্বর ১১ অঙ্কের হতে হবে (01 দিয়ে শুরু)।'; render(); return; }
   if(!r.bkash&&!r.nagad&&!r.rocket){ pc.err='কমপক্ষে একটি নম্বর দিন।'; render(); return; }
   pc.busy=true; pc.err=''; render();
@@ -2039,7 +2050,7 @@ function vPay(){
     ${act.map(k=>{ const on=pkgActive(k); return `<section class="pay-sum"><div><b>${esc(ptitle(COURSES[k]))}</b><span class="muted">${on?`প্যাকেজ চালু · ${bnD(new Date(pkgUntil(k))).split(',')[0]} পর্যন্ত`:`মেয়াদ শেষ হয়েছে ${bnD(new Date(pkgUntil(k))).split(',')[0]}`}</span></div><button class="btn ${on?'outline':''}" data-buy="${k}">${on?'আগাম নবায়ন':'নবায়ন করো'}</button></section>`; }).join('')}
     ${pays.length?`<h3 class="m-sec">পেমেন্টের তালিকা</h3>`+pays.map(p=>{ const c=COURSES[p.course];
       return `<article class="xa-card"><div class="xa-top"><span class="xa-date">${p.at?bnD(new Date(p.at)):''}</span><span class="xa-pill ${p.status==='approved'?'st-done':p.status==='rejected'?'st-miss':'st-sched'}">${p.status==='approved'?'অনুমোদিত':p.status==='rejected'?'বাতিল':'যাচাই হচ্ছে'}</span></div>
-        <h3 class="xa-title">${c?esc(ptitle(c)):p.course==='qms'?'⭐ কাস্টম প্রশ্ন সাবস্ক্রিপশন':String(p.course).startsWith('qm:')?'📝 কাস্টম প্রশ্নপত্র':esc(p.course)}</h3>
+        <h3 class="xa-title">${c?esc(ptitle(c)):p.course==='qmw'?'💰 ব্যালেন্স রিচার্জ':p.course==='qms'?'⭐ কাস্টম প্রশ্ন সাবস্ক্রিপশন':String(p.course).startsWith('qm:')?'📝 কাস্টম প্রশ্নপত্র':esc(p.course)}</h3>
         <div class="pay-rows"><span>টাকা</span><b>৳${bn(p.amount)} · ${bn(p.months||1)} মাস</b><span>মাধ্যম</span><b>${payName(p.method)} · ${esc(p.sender)}</b><span>TrxID</span><b class="trx">${esc(p.trx)}</b>${p.until&&p.status==='approved'?`<span>চালু থাকবে</span><b>${bnD(new Date(p.until)).split(',')[0]} পর্যন্ত</b>`:''}</div>
         ${p.status==='pending'?`<p class="muted" style="margin:0;font-size:13.5px">শিক্ষক TrxID মিলিয়ে দেখছেন। অনুমোদন হলে প্যাকেজ নিজে থেকে চালু হবে।</p><button class="btn outline" data-paycheck>অবস্থা আবার দেখো</button>`
           :p.status==='rejected'?`<p class="muted" style="margin:0;font-size:13.5px">TrxID মেলেনি। ঠিক TrxID দিয়ে আবার জমা দাও বা "সমস্যা জানাও" থেকে যোগাযোগ করো।</p><button class="btn" data-buy="${esc(p.course)}">আবার জমা দাও</button>`:''}
@@ -2859,7 +2870,7 @@ const PHONE_DOMAIN='phone.sohog.app';
 let AUTHBUSY=false, ACCT_UNSUB=null, CLOUD_T=null, AUTH_KNOWN=false;
 const normPhone=v=>{ const d=en(String(v||'')).replace(/[\s-]/g,'').replace(/^\+?88/,''); return /^01[3-9]\d{8}$/.test(d)?d:''; };
 const isEmail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(v||'').trim());
-const ACCT_KEYS=['exams','retakes','fav','favx','results','done','enrolled','pays','qorders'];
+const ACCT_KEYS=['exams','retakes','fav','favx','results','done','enrolled','pays','qorders','qwlog'];
 function acctBlob(){ const o={}; ACCT_KEYS.forEach(k=>o[k]=S[k]||{}); o.joined=!!S.joined; o.reports=(S.reports||[]).slice(-50); return JSON.stringify(o); }
 function applyBlob(str,merge){
   PAYV_OK=false; PAYV={}; setTimeout(()=>verifyPays(true),50);
@@ -2868,7 +2879,7 @@ function applyBlob(str,merge){
   S.joined=!!d.joined||(merge&&!!S.joined);
   const r=Array.isArray(d.reports)?d.reports:[]; const rk=x=>x?String(x.at||'')+'|'+String(x.text||'').slice(0,40):''; S.reports=merge?r.concat((S.reports||[]).filter(x=>!r.some(y=>rk(y)===rk(x)))):r;
 }
-const clearPersonal=()=>(PAYV={},PAYV_OK=false,Object.assign(S,{student:null,exams:{},retakes:{},fav:{},favx:{},enrolled:{},pays:{},qorders:{},results:{},done:{},examRun:null,reports:[],joined:false}),S.qm=null);
+const clearPersonal=()=>(PAYV={},PAYV_OK=false,Object.assign(S,{student:null,exams:{},retakes:{},fav:{},favx:{},enrolled:{},pays:{},qorders:{},qwlog:{},results:{},done:{},examRun:null,reports:[],joined:false}),S.qm=null);
 function cloudSoon(){ if(!S.uid||!DB||!DB.docSet||AUTHBUSY) return; clearTimeout(CLOUD_T); CLOUD_T=setTimeout(cloudSave,1500); }
 function cloudSave(){ if(!S.uid||!DB||AUTHBUSY) return;
   const st=S.student||{};
@@ -2987,6 +2998,18 @@ const qsUntil=()=>pkgUntil('qms'), qsOn=()=>qsUntil()>Date.now();
 const qsPending=()=>Object.values(S.pays||{}).some(p=>p.course==='qms'&&p.status==='pending');
 const qsUsed=()=>Object.values(S.qorders||{}).filter(o=>o.sub&&Date.now()-new Date(o.at).getTime()<30*DAYMS).length;
 const qsDays=n=>{ const d=payCfg().days; return n>=12?Math.max(365,d*12):d*n; };
+/* অ্যাকাউন্ট ব্যালেন্স (কাস্টম প্রশ্নের জন্য, হিসাব পয়সায়):
+   ব্যালেন্স = ফ্রী ব্যালেন্স (প্রতি অ্যাকাউন্টে একবার, অ্যাডমিন সেটিং qmFree, ডিফল্ট ২০ টাকা)
+             + অনুমোদিত রিচার্জ (payments, course = "qmw"; সার্ভারে যাচাই করা)
+             − খরচের খাতা (S.qwlog — অ্যাকাউন্টে সংরক্ষিত; প্রশ্নপত্র মুছলেও খরচ ফেরত আসে না)
+   ব্যালেন্সে পুরো বিল হলে সাথে সাথে প্রশ্নপত্র তৈরি; সর্বনিম্ন পেমেন্টের নিয়ম ব্যালেন্সে খাটে না (ঠিক যত পয়সা, তত কাটা)। */
+const qwFree=()=>{ const v=Math.round(+((SYL.paycfg||{}).qmFree)); return (isFinite(v)&&v>=0&&v<=1000?v:20)*100; };
+const qwTop=()=>{ const ok=PAYV_OK?Object.values(PAYV).filter(v=>v.course==='qmw'):Object.values(S.pays||{}).filter(p=>p.course==='qmw'&&p.status==='approved');
+  return ok.reduce((t,v)=>t+(+v.amount||0)*100,0); };
+const qwSpent=()=>Object.values(S.qwlog||{}).reduce((t,x)=>t+(+x.amt||0),0);
+const qwBal=()=>S.uid||S.student?Math.max(0,qwFree()+qwTop()-qwSpent()):0;
+const qwPending=()=>Object.values(S.pays||{}).filter(p=>p.course==='qmw'&&p.status==='pending').reduce((t,p)=>t+(+p.amount||0),0);
+const QW_AMT=[50,100,200,500];
 const tk=p=>{ const s=(p/100).toFixed(2); return bn(s.endsWith('.00')?s.slice(0,-3):s); };   // পয়সা → "১৩.৫০"
 const qmKey=(t,cid,ch,n)=>`${t}|${cid}|${ch}|${n}`;
 /* কাস্টম প্রশ্নে শ্রেণি সাজানো: এসএসসি ও এইচএসসি গ্রুপ; নবম-দশম একই প্রশ্নব্যাংক, তাই দশম আলাদা দেখানো হয় না */
@@ -3036,8 +3059,9 @@ function qmCalc(keys){
   const cfg=qmCfg(), c={m:0,s:0,c:0}; keys.forEach(k=>{ c[k[0]]=(c[k[0]]||0)+1; });
   const sub=c.m*cfg.m+c.s*cfg.s+c.c*cfg.c, hasPkg=PKG_IDS().some(pkgActive), disc=hasPkg&&cfg.disc?Math.round(sub*cfg.disc/100):0;
   const subOn=!CAN_EDIT&&qsOn()&&qsUsed()<qsCfg().cap&&keys.length>0;
-  const net=subOn?0:sub-disc, pay=subOn?0:net>0?Math.max(cfg.min,Math.ceil(net/100)):0;
-  return {subOn,c,sub,disc:subOn?0:disc,net,pay,cfg,marks:c.m*QM_MARK.m+c.s*QM_MARK.s+c.c*QM_MARK.c,n:keys.length};
+  const net0=subOn?0:sub-disc, bal=CAN_EDIT?0:qwBal(), useBal=!subOn&&net0>0&&bal>=net0;
+  const net=net0, pay=subOn||useBal?0:net>0?Math.max(cfg.min,Math.ceil(net/100)):0;
+  return {useBal,bal,subOn,c,sub,disc:subOn?0:disc,net,pay,cfg,marks:c.m*QM_MARK.m+c.s*QM_MARK.s+c.c*QM_MARK.c,n:keys.length};
 }
 const qmOrders=()=>Object.values(S.qorders||{}).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
 const qmPaid=o=>o&&(o.status==='paid'||o.free);
@@ -3166,7 +3190,7 @@ function qmLecture(m,chs){
     ${others.length?`<div class="qm-lec-more">অন্য অধ্যায়ে আছে: ${others.map(k=>`<button class="chip" data-qmlecch="${k}">অধ্যায় ${bn(k)}${chs[k-1]?` · ${esc(chs[k-1])}`:''}</button>`).join('')}</div>`:''}</div>`;
 }
 function vQm(){
-  const m=qmInit(); if(m.step==='paper') return vQmPaper(); if(m.step==='pay') return vQmPay(); if(m.step==='sub') return vQmSub(); if(m.step==='orders') return vQmOrders();
+  const m=qmInit(); if(m.step==='paper') return vQmPaper(); if(m.step==='pay') return vQmPay(); if(m.step==='sub') return vQmSub(); if(m.step==='wallet') return vQmWallet(); if(m.step==='orders') return vQmOrders();
   const ids=OFFER_IDS(), c=COURSES[m.cid]||COURSES[ids[0]], chs=c.chapters||[];
   const qmP0=qmPool(m.cid,m.ch,m.t), exs=((c.exs||{})[m.ch]||[]).concat(['সমন্বিত','বোর্ড'].filter(k=>qmP0.some(x=>x.ex===k))); if(m.ex&&!exs.includes(m.ex)) m.ex='';
   const byEx=a=>m.ex?a.filter(x=>x.ex===m.ex):a, ownDoc=SYL[`${m.t==='s'?'sq':'cq'}_${m.cid}_${m.ch}`];
@@ -3185,7 +3209,7 @@ function vQm(){
     ${backTop('কাস্টম প্রশ্ন তৈরি','home')}
     <div class="qm-steps"><span class="on">১ বাছাই</span><span>২ প্রশ্নপত্র</span><span>৩ পেমেন্ট</span><span>৪ PDF</span></div>
     <button class="btn ghost" data-qmstep="orders" style="width:100%">📁 আমার তৈরি প্রশ্ন${qmOrders().length?` (${bn(qmOrders().length)})`:''}</button>
-    ${CAN_EDIT?'':qsCard()}
+    ${CAN_EDIT?'':qwCard()+qsCard()}
     <button class="qm-auto-btn" data-qmautotog aria-expanded="${!!qmAuto(m).open}"><span aria-hidden="true">⚡</span><span><b>স্বয়ংক্রিয় প্রশ্নপত্র</b><small>অধ্যায় ও প্রশ্নের সংখ্যা বলুন, প্রশ্ন বেছে দেবে অ্যাপ</small></span><i aria-hidden="true">${qmAuto(m).open?'▲':'▼'}</i></button>
     ${qmAuto(m).open?qmAutoPanel(m,chs):''}
     ${qmLecture(m,chs)}
@@ -3224,6 +3248,42 @@ function qsCard(){
   if(qsPending()) return `<div class="qs-card"><span aria-hidden="true">⏳</span><span><b>সাবস্ক্রিপশনের পেমেন্ট যাচাই হচ্ছে</b><small>অনুমোদন হলেই প্রশ্নপত্র তৈরি ফ্রী হয়ে যাবে</small></span></div>`;
   return `<button class="qs-card" data-qmstep="sub"><span aria-hidden="true">⭐</span><span><b>সাবস্ক্রিপশন নিন: প্রশ্নপত্রে আলাদা টাকা নয়</b><small>মাসিক ৳${bn(cf.pr[1])} · ৩ মাস ৳${bn(cf.pr[3])} · ৬ মাস ৳${bn(cf.pr[6])} · ১ বছর ৳${bn(cf.pr[12])}</small></span><span class="arrow" aria-hidden="true">›</span></button>`;
 }
+function qwCard(){
+  const pend=qwPending();
+  return `<button class="qw-card" data-qmstep="wallet"><span aria-hidden="true">💰</span><span><small>আমার ব্যালেন্স</small><b>৳${tk(qwBal())}</b>${pend?`<small>রিচার্জ ৳${bn(pend)} যাচাই হচ্ছে</small>`:''}</span><span class="qw-btn">রিচার্জ</span></button>`;
+}
+function vQmWallet(){
+  const m=qmInit(), ms=payMethods(), cfg=payCfg();
+  const f=m.pay=m.pay&&m.pay.id==='wallet'?m.pay:{id:'wallet',amt:100,m:(ms[0]||[''])[0],sender:'',trx:'',name:S.student?S.student.name:'',err:'',busy:false};
+  const amt=Math.max(0,Math.round(+en(String(f.amt))||0));
+  const log=[{at:'',t:'স্বাগতম ফ্রী ব্যালেন্স',v:qwFree()}]
+    .concat(Object.entries(S.pays||{}).filter(([,p])=>p.course==='qmw').map(([,p])=>({at:p.at,t:'রিচার্জ · '+payName(p.method)+(p.status==='approved'?'':p.status==='pending'?' (যাচাই হচ্ছে)':' (বাতিল)'),v:p.status==='approved'?(+p.amount||0)*100:0,raw:(+p.amount||0)*100,st:p.status})))
+    .concat(Object.values(S.qwlog||{}).map(x=>({at:x.at,t:'প্রশ্নপত্র: '+(x.t||''),v:-(+x.amt||0)})))
+    .sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  return `<div class="screen pay qm">${backTop('আমার ব্যালেন্স','qm')}
+    <section class="qw-hero"><small>বর্তমান ব্যালেন্স</small><b>৳${tk(qwBal())}</b><span>প্রশ্নপত্র তৈরির বিল ব্যালেন্সে হলে সাথে সাথে কাটা হবে, আলাদা পেমেন্ট লাগবে না</span></section>
+    ${!ms.length?`<div class="empty">পেমেন্ট নম্বর এখনো যোগ করা হয়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।</div>`:`
+    <h3 class="pay-h"><span>১</span> কত টাকা রিচার্জ করবেন?</h3>
+    <div class="qw-amts">${QW_AMT.map(a=>`<button class="pay-m" aria-pressed="${amt===a}" data-qwamt="${a}"><b>৳${bn(a)}</b></button>`).join('')}</div>
+    <div class="field"><label for="qwA">অথবা অন্য পরিমাণ (সর্বনিম্ন ৳২০)</label><input class="input" id="qwA" data-qmp="amt" inputmode="numeric" maxlength="4" value="${esc(String(f.amt))}"></div>
+    <h3 class="pay-h"><span>২</span> টাকা পাঠান</h3>
+    <div class="pay-ms">${ms.map(([k,l,col])=>`<button class="pay-m" style="--pc:${col}" aria-pressed="${f.m===k}" data-qmpm="${k}"><b>${l}</b><small>Send Money</small></button>`).join('')}</div>
+    <section class="pay-box" style="--pc:${(PAYM.find(x=>x[0]===f.m)||PAYM[0])[2]}">
+      <div class="pay-num"><div><small>${payName(f.m)} পার্সোনাল নম্বর</small><b>${esc(cfg[f.m]||'')}</b></div><button class="btn ghost" data-paycopy="${esc(cfg[f.m]||'')}">কপি</button></div>
+      <div class="pay-amt"><small>পাঠাতে হবে</small><b>৳${bn(amt)}</b></div>
+      ${cfg.note?`<p class="muted" style="margin:0;font-size:13.5px;white-space:pre-line">${esc(cfg.note)}</p>`:''}
+    </section>
+    <h3 class="pay-h"><span>৩</span> তথ্য জমা দিন</h3>
+    <div class="field"><label for="qwN">আপনার নাম</label><input class="input" id="qwN" data-qmp="name" maxlength="60" value="${esc(f.name)}"></div>
+    <div class="field"><label for="qwS">যে নম্বর থেকে টাকা পাঠিয়েছেন</label><input class="input" id="qwS" data-qmp="sender" inputmode="tel" maxlength="14" value="${esc(f.sender)}" placeholder="01XXXXXXXXX"></div>
+    <div class="field"><label for="qwT">Transaction ID (TrxID)</label><input class="input" id="qwT" data-qmp="trx" maxlength="20" autocapitalize="characters" value="${esc(f.trx)}" placeholder="যেমন: 9KD4ABC12X"></div>
+    <div class="error" role="alert">${esc(f.err||'')}</div>
+    <button class="btn" data-qmpaysend style="width:100%" ${f.busy?'disabled':''}>${f.busy?'জমা হচ্ছে…':`রিচার্জের জন্য জমা দিন · ৳${bn(amt)}`}</button>
+    <p class="muted" style="margin:0;font-size:13px;text-align:center">শিক্ষক TrxID মিলিয়ে অনুমোদন দিলেই টাকা ব্যালেন্সে যোগ হবে।</p>`}
+    <h3 class="m-sec">লেনদেনের হিসাব</h3>
+    <div class="pay-rows qw-log">${log.map(x=>`<span>${esc(x.t)}${x.at?`<small class="muted"> · ${bnD(new Date(x.at)).split(',')[0]}</small>`:''}</span><b class="${x.v<0?'neg':x.v>0?'pos':''}">${x.v<0?'− ':x.v>0?'+ ':''}৳${tk(Math.abs(x.v||x.raw||0))}</b>`).join('')}</div>
+  </div>`;
+}
 function vQmSub(){
   const m=qmInit(), cf=qsCfg(), ms=payMethods(), cfg=payCfg();
   const f=m.pay=m.pay&&m.pay.id==='sub'?m.pay:{id:'sub',plan:3,m:(ms[0]||[''])[0],sender:'',trx:'',name:S.student?S.student.name:'',err:'',busy:false};
@@ -3258,7 +3318,8 @@ function qmBreak(calc){
     ${calc.disc?`<span>প্যাকেজধারী ছাড় (${bn(calc.cfg.disc)}%)</span><b>− ৳${tk(calc.disc)}</b>`:''}
     ${calc.subOn?`<span>সাবস্ক্রিপশন চালু (${bnD(new Date(qsUntil())).split(',')[0]} পর্যন্ত)</span><b>− ৳${tk(calc.sub)}</b>`:''}
     <span><b>মোট</b></span><b>৳${tk(calc.net)}</b>
-    ${!CAN_EDIT&&calc.pay*100!==calc.net?`<span>পরিশোধযোগ্য</span><b>৳${bn(calc.pay)} <small class="muted">(${calc.cfg.min&&calc.pay===calc.cfg.min&&calc.net<calc.cfg.min*100?'সর্বনিম্ন পেমেন্ট':'পূর্ণ টাকায়'})</small></b>`:''}</div>`;
+    ${calc.useBal?`<span>💰 ব্যালেন্স থেকে কাটা হবে</span><b>৳${tk(calc.net)} <small class="muted">(বাকি থাকবে ৳${tk(calc.bal-calc.net)})</small></b>`:!CAN_EDIT&&!calc.subOn&&calc.net>0?`<span>💰 আপনার ব্যালেন্স</span><b>৳${tk(calc.bal)} <small class="muted">(বিলের জন্য যথেষ্ট নয়)</small></b>`:''}
+    ${!CAN_EDIT&&!calc.useBal&&calc.pay*100!==calc.net?`<span>পরিশোধযোগ্য</span><b>৳${bn(calc.pay)} <small class="muted">(${calc.cfg.min&&calc.pay===calc.cfg.min&&calc.net<calc.cfg.min*100?'সর্বনিম্ন পেমেন্ট':'পূর্ণ টাকায়'})</small></b>`:''}</div>`;
 }
 /* ---------- প্রশ্নপত্রের তথ্য ---------- */
 /* ---------- প্রশ্নপত্রের ডিজাইন: ফন্ট, লেখার সাইজ, কলাম, ওয়াটারমার্ক, প্রতিষ্ঠানের নাম ---------- */
@@ -3344,7 +3405,7 @@ function vQmPaper(){
     ${qmDesignForm(qmD(''),'')}
     <h3 class="m-sec">বিল</h3>${qmBreak(calc)}
     <div class="error" role="alert">${esc(m.err||'')}</div>
-    <button class="btn" data-qmcreate style="width:100%" ${calc.n?'':'disabled'}>${CAN_EDIT?'প্রশ্নপত্র তৈরি করুন (অ্যাডমিন — ফ্রী)':calc.pay?`পেমেন্ট করুন ও প্রশ্ন তৈরি করুন · ৳${bn(calc.pay)}`:'প্রশ্নপত্র তৈরি করুন'}</button>
+    <button class="btn" data-qmcreate style="width:100%" ${calc.n?'':'disabled'}>${calc.useBal?`💰 ব্যালেন্স থেকে ৳${tk(calc.net)} দিয়ে প্রশ্ন তৈরি করুন`:CAN_EDIT?'প্রশ্নপত্র তৈরি করুন (অ্যাডমিন — ফ্রী)':calc.pay?`পেমেন্ট করুন ও প্রশ্ন তৈরি করুন · ৳${bn(calc.pay)}`:'প্রশ্নপত্র তৈরি করুন'}</button>
     <button class="btn ghost" data-qmstep="pick" style="width:100%">← প্রশ্ন বাছাইয়ে ফিরুন</button>
   </div>`;
 }
@@ -3353,7 +3414,8 @@ function qmCreateOrder(){
   const id='q'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), c=COURSES[m.cid]||{};
   const o={id,at:new Date().toISOString(),title:qmTitleOf(m),cid:m.cid,...qmLbl(m.cid),...(String(m.cls||'').trim()?{cls:String(m.cls).trim().slice(0,40)}:{}),
     time:Math.round(+en(String(m.time))||Math.max(10,calc.c.m+calc.c.s*3+calc.c.c*25)),marks:Math.round(+en(String(m.marks))||calc.marks),ans:!!m.ans,
-    items:m.order.slice(0,300),d:Object.assign({},qmD('')),count:calc.c,net:calc.net,amount:calc.pay,...(calc.subOn?{sub:true}:{}),free:CAN_EDIT||calc.pay===0,status:CAN_EDIT||calc.pay===0?'paid':'draft'};
+    items:m.order.slice(0,300),d:Object.assign({},qmD('')),count:calc.c,net:calc.net,amount:calc.pay,...(calc.subOn?{sub:true}:{}),...(calc.useBal?{bal:calc.net}:{}),free:CAN_EDIT||calc.pay===0,status:CAN_EDIT||calc.pay===0?'paid':'draft'};
+  if(calc.useBal){ S.qwlog=S.qwlog||{}; S.qwlog['w'+id]={at:o.at,amt:calc.net,oid:id,t:o.title}; }
   S.qorders=S.qorders||{}; S.qorders[id]=o; persist();
   m.sel={}; m.order=[]; m.title=''; m.cls=''; m.time=''; m.marks=''; m.cur=id;
   if(o.free){ m.step='orders'; toast('প্রশ্নপত্র তৈরি হয়েছে — এখন PDF ডাউনলোড করুন'); }
@@ -3386,7 +3448,9 @@ function vQmPay(){
   </div>`;
 }
 async function qmSendPay(){
-  const m=qmInit(), f=m.pay, isSub=f&&f.id==='sub', o=isSub?{id:'sub',amount:qsCfg().pr[f.plan]}:f&&(S.qorders||{})[f.id]; if(!o) return;
+  const m=qmInit(), f=m.pay, isSub=f&&f.id==='sub', isW=f&&f.id==='wallet', wAmt=isW?Math.round(+en(String(f.amt))||0):0;
+  const o=isSub?{id:'sub',amount:qsCfg().pr[f.plan]}:isW?{id:'wallet',amount:wAmt}:f&&(S.qorders||{})[f.id]; if(!o) return;
+  if(isW&&(wAmt<20||wAmt>5000)){ f.err='রিচার্জের পরিমাণ ৳২০ থেকে ৳৫০০০ এর মধ্যে লিখুন।'; render(); return; }
   const fail=x=>{ f.err=x; f.busy=false; render(); };
   const name=String(f.name||'').trim().replace(/\s+/g,' '), sender=en(String(f.sender||'')).replace(/[^\d]/g,''), trx=String(f.trx||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(name.length<2) return fail('নাম লিখুন।');
@@ -3396,12 +3460,12 @@ async function qmSendPay(){
   if(!DB) return fail('ইন্টারনেট সংযোগ নেই।');
   f.busy=true; f.err=''; render();
   const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-  const r={course:isSub?'qms':'qm:'+o.id,method:f.m,amount:Math.max(1,Math.round(o.amount)),months:isSub?f.plan:1,sender,trx,name:name.slice(0,60),roll:S.student&&S.student.roll?String(S.student.roll).slice(0,20):'',device:S.dev,at:new Date().toISOString(),status:'pending'};
+  const r={course:isSub?'qms':isW?'qmw':'qm:'+o.id,method:f.m,amount:Math.max(1,Math.round(o.amount)),months:isSub?f.plan:1,sender,trx,name:name.slice(0,60),roll:S.student&&S.student.roll?String(S.student.roll).slice(0,20):'',device:S.dev,at:new Date().toISOString(),status:'pending'};
   try{
     try{ await DB.collection('payments').doc(id).set(S.uid?Object.assign({uid:S.uid},r):r); }
     catch(e1){ if(!S.uid||!(e1&&e1.code==='permission_denied')) throw e1; await DB.collection('payments').doc(id).set(r); }
     S.pays=S.pays||{}; S.pays[id]=Object.assign({},r);
-    if(isSub){ persist(); m.pay=null; m.step='pick'; toast('জমা হয়েছে · অনুমোদনের পর সাবস্ক্রিপশন চালু হবে'); render(); return; }
+    if(isSub||isW){ persist(); m.pay=null; m.step=isW?'wallet':'pick'; toast(isW?'জমা হয়েছে · অনুমোদনের পর ব্যালেন্সে যোগ হবে':'জমা হয়েছে · অনুমোদনের পর সাবস্ক্রিপশন চালু হবে'); render(); return; }
     o.payId=id; o.status='pending'; persist();
     m.pay=null; m.step='orders'; toast('জমা হয়েছে · অনুমোদনের পর PDF ডাউনলোড করা যাবে'); render();
   }catch(e){ fail('জমা দেওয়া যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।'); }
@@ -3428,7 +3492,7 @@ function vQmOrders(){
     ${list.length?list.map(o=>{ const [cl,lb]=st(o); return `<article class="xa-card${o.id===m.cur?' qm-new':''}"><div class="xa-top"><span class="xa-date">${bnD(new Date(o.at)).split(',')[0]}</span><span class="xa-pill ${cl}">${lb}</span></div>
       <h3 class="xa-title" style="font-size:17px">${esc(o.title)}</h3>
       <div class="pay-rows"><span>শ্রেণি</span><b>${esc(o.cls)} ${esc(o.subj)}</b><span>প্রশ্ন</span><b>${['m','s','c'].filter(t=>o.count[t]).map(t=>`${QM_T[t][1]} ${bn(o.count[t])}`).join(' · ')}</b>
-        <span>সময় · পূর্ণমান</span><b>${bn(o.time)} মিনিট · ${bn(o.marks)}</b><span>মূল্য</span><b>${o.free?'ফ্রী':'৳'+bn(o.amount)}</b></div>
+        <span>সময় · পূর্ণমান</span><b>${bn(o.time)} মিনিট · ${bn(o.marks)}</b><span>মূল্য</span><b>${o.bal?'৳'+tk(o.bal)+' (ব্যালেন্স থেকে)':o.sub?'সাবস্ক্রিপশন':o.free?'ফ্রী':'৳'+bn(o.amount)}</b></div>
       <div class="xa-act">${qmPaid(o)
         ?`<button class="btn" data-qmpdf="${o.id}">📄 প্রশ্নপত্র PDF</button>${o.ans?`<button class="btn outline" data-qmpdfa="${o.id}">✅ উত্তরপত্র PDF</button>`:''}${o.items.some(k=>k[0]==='m')?`<button class="btn outline" data-qmomr="${o.id}">🟢 OMR শিট PDF</button>`:''}<button class="btn ghost" data-qmdz="${o.id}" aria-expanded="${S.qmDzOpen===o.id}">🎨 ডিজাইন</button>`
         :o.status==='pending'?`<button class="btn outline" data-qmcheck="${o.id}">অবস্থা দেখুন</button>`
@@ -4717,6 +4781,7 @@ app.addEventListener('click',e=>{
     else { L=L.filter(x=>!m.sel[qmKey(m.t,m.cid,m.ch,x.n)]).map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,+t.dataset.qmrand).map(x=>x[1]); }
     L.forEach(x=>{ const k=qmKey(m.t,m.cid,m.ch,x.n); if(!m.sel[k]){ m.sel[k]=1; m.order.push(k); } }); return render(); }
   if(t.hasAttribute('data-qmcreate')){ qmCreateOrder(); return; }
+  if(t.dataset.qwamt){ const m=qmInit(); if(m.pay) m.pay.amt=+t.dataset.qwamt; render(); return; }
   if(t.dataset.qsplan){ const m=qmInit(); if(m.pay) m.pay.plan=+t.dataset.qsplan; render(); return; }
   if(t.dataset.qmpm){ const m=qmInit(); if(m.pay){ m.pay.m=t.dataset.qmpm; render(); } return; }
   if(t.hasAttribute('data-qmpaysend')){ qmSendPay(); return; }
@@ -4973,6 +5038,7 @@ app.addEventListener('input',e=>{
   if(t.dataset.xq){ S.xq=t.value; S.xpage=1; const el=document.getElementById('xaList'); if(el&&!routineStateMsg()) el.innerHTML=xaListHTML(); }
 });
 app.addEventListener('change',e=>{
+  if(e.target&&e.target.dataset&&e.target.dataset.qmp==='amt'){ const m=qmInit(); if(m.pay) m.pay.amt=e.target.value; render(); return; }
   const t=e.target;
   if((t.dataset.qmf==='lvl'||t.dataset.qmf==='cid')&&S.qm&&S.qm.auto) S.qm.auto.chs={};
   if(t.dataset.qmf==='lvl'){ const m=qmInit(), v=t.value, g=QM_GRP.find(([n])=>QM_GKEY[n]===v); m.cid=g?(g[1].find(([k])=>qmAvail(k))||g[1][0])[0]:v; m.ch='1'; m.ex=''; m.page=0; m.q=''; return render(); }
