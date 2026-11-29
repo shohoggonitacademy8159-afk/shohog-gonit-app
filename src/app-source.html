@@ -847,6 +847,12 @@ button.pdf-row{width:100%;font:inherit;text-align:left;cursor:pointer}
 .syl-label{font-size:14px;font-weight:600}
 .syl-list{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
 .link.del{align-self:flex-start;color:var(--bad);padding:4px 0;min-height:36px}
+.lec-head{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:#fff8e1;border:1px solid #f5d98a}.lec-head small{color:var(--muted);font-size:12.5px}
+.lec-pages{display:flex;flex-direction:column;gap:10px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.lec-page{position:relative;background:#fff;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.12);overflow:hidden}
+.lec-page img{display:block;width:100%;height:auto;aspect-ratio:210/297;-webkit-touch-callout:none;-webkit-user-drag:none;pointer-events:auto;cursor:zoom-in;background:#f3f4f6}
+.lec-page span{position:absolute;right:8px;bottom:6px;font-size:11px;color:#6b7280;background:rgba(255,255,255,.85);border-radius:8px;padding:1px 6px}
+.lec-view.zoom .lec-pages{overflow-x:auto}.lec-view.zoom .lec-page{width:200%}.lec-view.zoom .lec-page img{cursor:zoom-out}
 .qm-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .qm-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;padding:8px 2px 7px;min-height:78px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
 .qm-tile-ic{font-size:20px;line-height:1.2}.qm-tile b{font-size:11.5px;line-height:1.25;font-weight:700}.qm-tile small{font-size:10.5px;line-height:1.25;color:var(--muted)}.qm-tile small.ok{color:#15803d;font-weight:700}
@@ -2332,6 +2338,19 @@ async function studyOpen(f,name,save){
   }catch(e){ toast(String((e&&e.message)||'').indexOf('noviewer')>=0?'ফোনে PDF খোলার কোনো অ্যাপ নেই':save?'ডাউনলোড করা যায়নি':'PDF খোলা যায়নি'); }
   S.pdfBusy=''; render();
 }
+/* লেকচার শীট পড়ার পাতা: PDF নয়, পাতার ছবি (pdf/lec/<নাম>/pNN.jpg; src/lecture/make_pages.sh)। ডাউনলোড/শেয়ার/লং-প্রেসে সেভের ব্যবস্থা নেই;
+   চাপ দিলে বড় করে দেখা যায়। ছবিগুলো OTA বান্ডেলে থাকে না, অনলাইন থেকে আসে (studyUrl এর মতো)। */
+const lecFind=f=>{ for(const c of Object.values(LECTURES)) for(const a of Object.values(c)) for(const x of a) if(x.f===f) return x; return null; };
+const lecImg=(f,n)=>(isNative()&&!window.SOHOG_OTA?'':FILE_BASE)+'pdf/lec/'+f.replace(/\.pdf$/,'')+'/p'+String(n).padStart(2,'0')+'.jpg';
+function vLec(){
+  const x=lecFind(S.lec||'');
+  if(!x) return `<div class="screen">${backTop('লেকচার শীট','qm')}<div class="empty">লেকচার শীটটি পাওয়া যায়নি।</div></div>`;
+  return `<div class="screen lec-view${S.lecZoom?' zoom':''}">${backTop('লেকচার শীট','qm')}
+    <section class="lec-head"><b>${esc(x.t)}</b><small>${bn(x.p)} পৃষ্ঠা · পাতায় চাপ দিলে বড় হবে${S.lecZoom?', আবার চাপলে আগের মতো':''}</small></section>
+    <div class="lec-pages" data-lecpages>${Array.from({length:x.p},(_,k)=>`<div class="lec-page"><img src="${lecImg(x.f,k+1)}" alt="পৃষ্ঠা ${bn(k+1)}" loading="${k<2?'eager':'lazy'}" decoding="async" draggable="false" data-leczoom><span>${bn(k+1)}/${bn(x.p)}</span></div>`).join('')}</div>
+    <p class="muted" style="text-align:center;font-size:12.5px;margin:8px 0 20px">লেকচার শীটটি শুধু অ্যাপে পড়ার জন্য। ইন্টারনেট সংযোগ লাগবে।</p>
+  </div>`;
+}
 function vStudy(){
   const [cid,key]=String(S.study||'').split('|'), c=COURSES[cid], r=c&&(STUDY_PDFS[cid]||{})[key];
   if(!r) return `<div class="screen">${backTop('স্টাডি ম্যাটেরিয়াল',S.studyFrom||'exams')}<div class="empty">ফাইলটি পাওয়া যায়নি।</div></div>`;
@@ -3245,7 +3264,7 @@ const LECTURES={c10:{3:[{f:'lecture-c10-3.1.pdf',t:'বীজগাণিতি�
 function qmLecture(m,chs){
   const L=LECTURES[m.cid]||LECTURES[{c9:'c10',c9h:'c10h'}[m.cid]]||{}, cur=L[m.ch]||[];
   const others=Object.keys(L).filter(k=>String(k)!==String(m.ch)).sort((a,b)=>a-b);
-  const row=x=>{ const busy=S.pdfBusy==='study:'+x.f; return `<div class="qm-lec-row"><span class="file-ic" aria-hidden="true">PDF</span><span class="qm-lec-t">${esc(x.t)}<small>${bn(x.p)} পৃষ্ঠা · ${bn(x.kb)} KB</small></span><button class="btn ghost sm" data-sopen="${esc(x.f)}" data-sname="${esc(x.t)}" ${busy?'disabled':''}>${busy?'…':'খুলুন'}</button><button class="btn sm" data-sdl="${esc(x.f)}" ${busy?'disabled':''}>ডাউনলোড</button></div>`; };
+  const row=x=>`<div class="qm-lec-row"><span class="file-ic" aria-hidden="true">📖</span><span class="qm-lec-t">${esc(x.t)}<small>${bn(x.p)} পৃষ্ঠা · ফ্রী, অ্যাপে পড়ার জন্য</small></span><button class="btn sm" data-lecread="${esc(x.f)}">পড়ুন</button></div>`;
   return `<div class="qm-lec"><div class="qm-lec-h"><span aria-hidden="true">📚</span><div><b>লেকচার শীট</b><small>সূত্র, ধাপে ধাপে সমাধান, অনুশীলনী, MCQ ও শেষ মুহূর্তের রিভিশন</small></div></div>
     ${cur.length?cur.map(row).join(''):`<p class="muted qm-lec-none">এই অধ্যায়ের লেকচার শীট শীঘ্রই যোগ হবে।</p>`}
     ${others.length?`<div class="qm-lec-more">অন্য অধ্যায়ে আছে: ${others.map(k=>`<button class="chip" data-qmlecch="${k}">অধ্যায় ${bn(k)}${chs[k-1]?` · ${esc(chs[k-1])}`:''}</button>`).join('')}</div>`:''}</div>`;
@@ -4795,7 +4814,7 @@ function renderTabs(){
 function render(){
   const authed=!!S.user && !['login','otp'].includes(S.view);
   tabbar.hidden=!authed;
-  const V={qm:vQm,pc:vPc,lclass:()=>vClass('live'),rclass:()=>vClass('rec'),notice:vNotice,chub:vCHub,study:vStudy,buy:vBuy,free:vFree,downloads:vDownloads,pay:vPay,feedback:vFeedback,weekly:vWeekly,exams:vExams,xarchive:vXArchive,xresults:vXResults,xmerit:vXMerit,xwrong:vXWrong,xfav:vXFav,xsyl:vXSyl,xnotes:vXNotes,login:vLogin,otp:vOtp,home:vHome,course:vCourse,bnote:vBNote,routine:vRoutine,admin:vAdmin,exercise:vExercise,leader:vLeader,student:vStudent,exam:vExam,examResult:vExamResult,chapters:vChapters,chapter:vChapter,play:vPlay,quiz:vQuiz,report:vReport,profile:vProfile}[S.view]||vHome;
+  const V={lec:vLec,qm:vQm,pc:vPc,lclass:()=>vClass('live'),rclass:()=>vClass('rec'),notice:vNotice,chub:vCHub,study:vStudy,buy:vBuy,free:vFree,downloads:vDownloads,pay:vPay,feedback:vFeedback,weekly:vWeekly,exams:vExams,xarchive:vXArchive,xresults:vXResults,xmerit:vXMerit,xwrong:vXWrong,xfav:vXFav,xsyl:vXSyl,xnotes:vXNotes,login:vLogin,otp:vOtp,home:vHome,course:vCourse,bnote:vBNote,routine:vRoutine,admin:vAdmin,exercise:vExercise,leader:vLeader,student:vStudent,exam:vExam,examResult:vExamResult,chapters:vChapters,chapter:vChapter,play:vPlay,quiz:vQuiz,report:vReport,profile:vProfile}[S.view]||vHome;
   const gate=needAuth(); if(gate){ tabbar.hidden=true; app.innerHTML=vAuth(); return; }
   app.innerHTML=V()+confirmModal();
   const yb=app.querySelector('[data-xyes]'); if(yb) yb.focus({preventScroll:true});
@@ -4836,6 +4855,7 @@ app.addEventListener('submit',e=>{
 });
 app.addEventListener('click',e=>{
   const ota=e.target.closest('[data-ota]'); if(ota){ e.preventDefault(); otaApply(); return; }
+  { const t=e.target.closest('[data-leczoom]'); if(t){ const pg=t.closest('.lec-page'), k=pg?[...pg.parentNode.children].indexOf(pg):0; S.lecZoom=!S.lecZoom; render(); const el=document.querySelectorAll('.lec-page')[k]; if(el) el.scrollIntoView({block:'start'}); return; } }
   const t=e.target.closest('button'); if(!t) return;
   if(t.dataset.aumode){ const au=S.au||(S.au={}); const id=document.getElementById('auId'); if(id) au.id=id.value; Object.assign(au,{mode:t.dataset.aumode,err:'',msg:t.dataset.aumode==='forgot'?'':au.msg}); return render(); }
   if(t.hasAttribute('data-aushow')){ const au=S.au||(S.au={}); ['auName','auId','auRec','auRoll'].forEach(k=>{ const x=document.getElementById(k); if(x) au[{auName:'name',auId:'id',auRec:'rec',auRoll:'roll'}[k]]=x.value; });
@@ -4934,6 +4954,8 @@ app.addEventListener('click',e=>{
   if(t.dataset.study){ S.studyFrom=S.view==='study'?S.studyFrom:S.view; S.study=t.dataset.study; S.studyAll=false; S.studyShow={}; return go('study'); }
   if(t.hasAttribute('data-stall')){ S.studyAll=!S.studyAll; S.studyShow={}; render(); return; }
   if(t.dataset.stq!==undefined){ S.studyShow=S.studyShow||{}; S.studyShow[+t.dataset.stq]=true; render(); return; }
+  if(t.dataset.lecread){ S.lec=t.dataset.lecread; S.lecZoom=false; return go('lec'); }
+
   if(t.dataset.sopen){ studyOpen(t.dataset.sopen,t.dataset.sname,false); return; }
   if(t.dataset.sdl){ studyOpen(t.dataset.sdl,'',true); return; }
   if(t.dataset.weekly){ S.hubCourse=t.dataset.weekly; S.hubFrom=S.view==='course'?'course':S.view==='exams'?'exams':'home'; S.wkAll=false; return go('weekly'); }
@@ -5112,6 +5134,7 @@ app.addEventListener('input',e=>{
   if(t.dataset.fbf){ const f=fbInit(); f[t.dataset.fbf]=t.value; if(t.dataset.fbf==='text'){ const c=document.getElementById('fbCount'); if(c) c.textContent=bn(t.value.length)+'/১০০০'; } }
   if(t.dataset.xq){ S.xq=t.value; S.xpage=1; const el=document.getElementById('xaList'); if(el&&!routineStateMsg()) el.innerHTML=xaListHTML(); }
 });
+app.addEventListener('contextmenu',e=>{ if(e.target&&e.target.closest&&e.target.closest('.lec-pages')) e.preventDefault(); });
 app.addEventListener('change',e=>{
   if(e.target&&e.target.dataset&&e.target.dataset.qmp==='amt'){ const m=qmInit(); if(m.pay) m.pay.amt=e.target.value; render(); return; }
   const t=e.target;

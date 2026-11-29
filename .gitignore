@@ -11,3 +11,4 @@ src/mcq/__pycache__/
 signing/*.p12
 *.jks
 *.keystore
+src/lecture/pdf/
