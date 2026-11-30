@@ -19,7 +19,12 @@
     </style>
 
 
+    <!-- অ্যাপ খোলার পর্দা: Android ১১ ও নিচে পুরো স্ক্রিনে লোগো (splash.png); Android ১২+ এ সিস্টেম শুধু আইকন দেখায়,
+         তাই ক্রিম পটভূমি মিলিয়ে রাখা হয়েছে এবং ওয়েব অংশে (#bootSplash) সাথে সাথেই পূর্ণ স্ক্রিন লোগো আসে -->
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="android:background">@drawable/splash</item>
+        <item name="windowSplashScreenBackground">@color/splash_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
     </style>
 </resources>

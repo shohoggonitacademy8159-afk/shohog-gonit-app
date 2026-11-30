@@ -14,5 +14,6 @@
       "statsUrl": "",
       "appReadyTimeout": 15000
     }
-  }
+  },
+  "backgroundColor": "#FEFAED"
 }

@@ -6,7 +6,7 @@ import os
 from PIL import Image, ImageDraw, ImageFilter
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES=os.path.join(ROOT,'android/app/src/main/res')
-BG=(253,251,245)
+BG=(254,250,237)  # লোগোর ভেতরের ক্রিম রঙ
 src=Image.open(os.path.join(ROOT,'src/icon_src.png')).convert('RGBA'); W=src.width
 # বাইরের সাদা কোণ স্বচ্ছ: কোণ থেকে flood-fill
 im=src.copy(); px=im.load()
@@ -20,10 +20,12 @@ while q:
     seen.add((x,y)); px[x,y]=(r,g,b,0)
     q.extend(((x+1,y),(x-1,y),(x,y+1),(x,y-1)))
 full=im
-# ফ্রেম ছাড়া ভেতরের অংশ (গোলাকার কোণ ক্রিম দিয়ে ঢাকা)
-m=int(W*0.05); inner=src.crop((m,m,W-m,W-m)).convert('RGBA')
-mask=Image.new('L',inner.size,0); ImageDraw.Draw(mask).rounded_rectangle((0,0,inner.width-1,inner.height-1),radius=int(W*0.13),fill=255)
-base=Image.new('RGBA',inner.size,BG+(255,)); base.paste(inner,(0,0),mask); inner=base
+# ফ্রেম ছাড়া ভেতরের অংশ: সোনালি ফ্রেম ও তার ভেতরের ছায়া গোলাকার আয়তের মাস্কে ক্রিম দিয়ে ঢাকা
+k=W/1254
+fm=Image.new('L',src.size,0); ImageDraw.Draw(fm).rounded_rectangle(tuple(int(v*k) for v in (62,54,1192,1190)),int(160*k),fill=255)
+fm=fm.filter(ImageFilter.GaussianBlur(9*k))
+clean=Image.composite(src.convert('RGB'),Image.new('RGB',src.size,BG),fm)
+m=int(W*0.04); inner=clean.crop((m,m,W-m,W-m)).convert('RGBA')
 def fg(size,share):
     c=Image.new('RGBA',(size,size),(0,0,0,0)); s=int(size*share); t=inner.resize((s,s),Image.LANCZOS)
     c.paste(t,((size-s)//2,(size-s)//2)); return c
@@ -36,12 +38,12 @@ for d,k in {'mdpi':1,'hdpi':1.5,'xhdpi':2,'xxhdpi':3,'xxxhdpi':4}.items():
     L,F=round(48*k),round(108*k); dr=os.path.join(RES,'mipmap-'+d)
     full.resize((L,L),Image.LANCZOS).save(os.path.join(dr,'ic_launcher.png'))
     rnd(L).save(os.path.join(dr,'ic_launcher_round.png'))
-    fg(F,0.56).save(os.path.join(dr,'ic_launcher_foreground.png'))
-open(os.path.join(RES,'values/ic_launcher_background.xml'),'w').write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#FDFBF5</color>\n</resources>')
+    fg(F,0.53).save(os.path.join(dr,'ic_launcher_foreground.png'))
+open(os.path.join(RES,'values/ic_launcher_background.xml'),'w').write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#FEFAED</color>\n</resources>')
 for s in (192,512): full.resize((s,s),Image.LANCZOS).save(os.path.join(ROOT,f'www/icon-{s}.png'))
 # প্রিভিউ: বৃত্ত/স্কুইর্কল মাস্কে adaptive আইকন কেমন দেখাবে
 P=432; prev=Image.new('RGB',(P*3+40,P),(40,40,40))
-a=Image.new('RGBA',(P,P),BG+(255,)); f=fg(P,0.56); a.alpha_composite(f)
+a=Image.new('RGBA',(P,P),BG+(255,)); f=fg(P,0.53); a.alpha_composite(f)
 cm=Image.new('L',(P,P),0); ImageDraw.Draw(cm).ellipse((P*18/108,P*18/108,P*90/108,P*90/108),fill=255)
 v=a.crop((int(P*18/108),int(P*18/108),int(P*90/108),int(P*90/108))).resize((P,P)); cm2=cm.crop((int(P*18/108),int(P*18/108),int(P*90/108),int(P*90/108))).resize((P,P))
 prev.paste(v,(0,0),cm2)
@@ -50,18 +52,17 @@ prev.paste(full.resize((P,P)),(2*P+40,0),full.resize((P,P)))
 prev.save('/tmp/icon_prev.png'); print('icons done')
 # অ্যাপের ভেতরের লোগো (হোম হেডার ও লগইন পাতা)
 full.resize((256,256),Image.LANCZOS).save(os.path.join(ROOT,'www/logo.png'),optimize=True)
-# স্প্ল্যাশ: নীল পটভূমিতে মাঝখানে লোগো
+# স্প্ল্যাশ (Android ১১ ও নিচে): ক্রিম পটভূমিতে ফ্রেম ছাড়া লোগো পুরো স্ক্রিন জুড়ে
 def splash(w,h):
-    top,bot=(63,139,240),(31,111,229); g=Image.new('RGB',(1,h))
-    for y in range(h): t=y/max(1,h-1); g.putpixel((0,y),tuple(int(top[i]+(bot[i]-top[i])*t) for i in range(3)))
-    c=g.resize((w,h)).convert('RGBA'); s=int(min(w,h)*0.46); lg=full.resize((s,s),Image.LANCZOS)
-    sh=Image.new('RGBA',(s+60,s+60),(0,0,0,0)); sh.paste((0,0,0,90),(30,38),lg.split()[3]); sh=sh.filter(ImageFilter.GaussianBlur(14))
-    c.alpha_composite(sh,((w-s)//2-30,(h-s)//2-30)); c.alpha_composite(lg,((w-s)//2,(h-s)//2)); return c.convert('RGB')
+    c=Image.new('RGB',(w,h),BG); s=int(min(w,h)*(1.0 if h>w else 0.96)); lg=inner.resize((s,s),Image.LANCZOS)
+    c.paste(lg,((w-s)//2,(h-s)//2),lg); return c
 splash(480,800).save(os.path.join(RES,'drawable/splash.png'))
 for d,(w,h) in {'mdpi':(320,480),'hdpi':(480,800),'xhdpi':(720,1280),'xxhdpi':(960,1600),'xxxhdpi':(1280,1920)}.items():
     for o,(ww,hh) in (('port',(w,h)),('land',(h,w))):
         p=os.path.join(RES,f'drawable-{o}-{d}')
         if os.path.isdir(p): splash(ww,hh).save(os.path.join(p,'splash.png'))
+# অ্যাপ খোলার সময় পূর্ণ স্ক্রিন লোগো (index.html এর #bootSplash)
+inner.convert('RGB').resize((1080,1080),Image.LANCZOS).save(os.path.join(ROOT,'www/splash.jpg'),quality=86,optimize=True,progressive=True)
 print('logo & splash done')
 # হেডারের ছোট লোগো: শুধু বাড়ি ও চিহ্নগুলো (লেখা ছাড়া), ক্রিম গোলাকার টাইলে
 sc=W/1254; box=[int(v*sc) for v in (95,55,1175,700)]

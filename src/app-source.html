@@ -1050,6 +1050,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .omr-bot{display:flex;justify-content:space-between;gap:20px;border-top:1.5px solid #111;padding-top:8px}.omr-sig,.omr-date{height:48px;display:flex;align-items:flex-end;justify-content:center;font-size:12.5px;font-weight:600}.omr-sig{width:52%}.omr-date{width:32%}
 </style>
 
+<!-- অ্যাপ খোলার সময় পূর্ণ স্ক্রিনে লোগো (শুধু Android অ্যাপে; ওয়েবে সাথে সাথে সরে যায়) -->
+<div id="bootSplash" style="position:fixed;inset:0;z-index:2147483000;background:#FEFAED;display:flex;align-items:center;justify-content:center;transition:opacity .35s ease"><img src="splash.jpg" alt="অংকবাড়ি" style="width:min(100vw,100vh);height:min(100vw,100vh);object-fit:contain" decoding="sync"></div>
+<script>(function(){var el=document.getElementById('bootSplash');var C=window.Capacitor,nat=!!(C&&C.isNativePlatform&&C.isNativePlatform());
+if(!nat){el.remove();return;}var t0=Date.now(),done=false;function hide(){if(done)return;done=true;setTimeout(function(){el.style.opacity='0';el.style.pointerEvents='none';setTimeout(function(){el.remove();},400);},Math.max(0,1500-(Date.now()-t0)));}
+if(document.readyState==='complete')hide();else window.addEventListener('load',hide);setTimeout(hide,4000);})();</script>
 <div class="app" id="app"></div>
 <div class="tabbar" id="tabbar" hidden>
   <nav aria-label="প্রধান নেভিগেশন" id="tabs"></nav>
