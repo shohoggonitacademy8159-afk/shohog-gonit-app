@@ -892,6 +892,9 @@ button.pdf-row{width:100%;font:inherit;text-align:left;cursor:pointer}
 .qs-bal{display:flex;flex-direction:column;gap:10px;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface)}
 .qs-bal.ok{border-color:#86efac;background:linear-gradient(135deg,#ecfdf3,#f7fffa)}.qs-bal small{color:var(--muted);font-size:12.5px;display:block}.qs-bal b{font-size:22px;font-weight:800;color:#15803d}
 .qs-bal-need{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#b45309;font-weight:700;font-size:14px}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:10px 14px;border-radius:999px;background:#25d366;color:#fff;font-weight:700;font-size:14.5px;text-decoration:none}
+.wa-btn .wa-ic{display:inline-flex}.ic.c-wa{background:#e8f8ee;color:#16a34a}
+a.item.mitem{text-decoration:none;color:inherit}
 .qm-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .qm-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;padding:8px 2px 7px;min-height:78px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
 .qm-tile-ic{font-size:20px;line-height:1.2}.qm-tile b{font-size:11.5px;line-height:1.25;font-weight:700}.qm-tile small{font-size:10.5px;line-height:1.25;color:var(--muted)}.qm-tile small.ok{color:#15803d;font-weight:700}
@@ -1912,6 +1915,7 @@ function vProfile(){
     <h3 class="m-sec">সাহায্য এবং নীতি</h3>
     <div class="list">
       ${item('data-go="feedback"','flag','c-red','সমস্যা সম্পর্কে বিস্তারিত লিখে জানাও…','সরাসরি শিক্ষকের কাছে যাবে')}
+      ${waNum()?`<a class="item mitem" href="${esc(waUrl(`আসসালামু আলাইকুম। অংকবাড়ি অ্যাপ থেকে লিখছি। ${waWho()}`))}" target="_blank" rel="noopener"><span class="ic c-wa">${WA_SVG}</span><span class="t">WhatsApp-এ যোগাযোগ<br><span class="s">${esc(bn(payCfg().wa))} · দ্রুত উত্তরের জন্য</span></span></a>`:''}
       ${item('data-reset','pencil','c-amber','অগ্রগতি মুছে নতুন করে শুরু','<span id="resetHint">দুইবার চাপলে মুছে যাবে</span>')}
     </div>
     <h3 class="m-sec">অ্যাকাউন্ট</h3>
@@ -1928,7 +1932,7 @@ function vProfile(){
    অনুরোধ: payments সংগ্রহ (শিক্ষার্থী তৈরি করে status:'pending'; অ্যাডমিন অনুমোদন/বাতিল করে; শিক্ষার্থী নিজের id দিয়ে অবস্থা পড়ে) */
 const PAYM=[['bkash','বিকাশ','#e2136e'],['nagad','নগদ','#ec1c24'],['rocket','রকেট','#8c3494']];
 const payName=m=>(PAYM.find(x=>x[0]===m)||['',m])[1];
-const payCfg=()=>{ const r=SYL.paycfg||{}; return {bkash:String(r.bkash||''),nagad:String(r.nagad||''),rocket:String(r.rocket||''),note:String(r.note||''),enforce:!!r.enforce,days:Math.min(366,Math.max(1,+r.days||30))}; };
+const payCfg=()=>{ const r=SYL.paycfg||{}; return {wa:String(r.wa||''),bkash:String(r.bkash||''),nagad:String(r.nagad||''),rocket:String(r.rocket||''),note:String(r.note||''),enforce:!!r.enforce,days:Math.min(366,Math.max(1,+r.days||30))}; };
 const payMethods=()=>{ const c=payCfg(); return PAYM.filter(([k])=>c[k]); };
 const DAYMS=86400000;
 /* প্যাকেজের মেয়াদ: শিক্ষার্থীর নিজের ফোনে রাখা তথ্যে নয় — সার্ভারে অ্যাডমিনের অনুমোদিত পেমেন্ট দেখে যাচাই (পেমেন্ট শুধু অ্যাডমিন অনুমোদন করতে পারেন) */
@@ -1997,7 +2001,8 @@ function vBuy(){
     <div class="field"><label for="payTrx">Transaction ID (TrxID)</label><input class="input" id="payTrx" data-payf="trx" maxlength="20" autocapitalize="characters" value="${esc(f.trx)}" placeholder="যেমন: 9KD4ABC12X"></div>
     <div class="error" role="alert">${esc(f.err||'')}</div>
     <button class="btn" data-paysend style="width:100%" ${f.busy?'disabled':''}>${f.busy?'জমা হচ্ছে…':`পেমেন্ট যাচাইয়ের জন্য জমা দাও · ৳${bn(amt)}`}</button>
-    <p class="muted" style="margin:0;font-size:13px;text-align:center">শিক্ষক TrxID মিলিয়ে দেখে অনুমোদন দিলে প্যাকেজ চালু হবে। অবস্থা দেখা যাবে "আরো → পেমেন্ট ও অর্ডার হিস্ট্রি"-তে।</p>`}
+    <p class="muted" style="margin:0;font-size:13px;text-align:center">শিক্ষক TrxID মিলিয়ে দেখে অনুমোদন দিলে প্যাকেজ চালু হবে। অবস্থা দেখা যাবে "আরো → পেমেন্ট ও অর্ডার হিস্ট্রি"-তে।</p>
+    ${waBtn(`আসসালামু আলাইকুম। অংকবাড়ি অ্যাপে ${c.name} ${c.subj||''} প্যাকেজের পেমেন্ট নিয়ে জানতে চাই। ${waWho()}`,'পেমেন্টে সমস্যা? WhatsApp করুন')}`}
   </div>`;
 }
 async function sendPay(){
@@ -2055,6 +2060,7 @@ function payPanel(){
     <details class="pdf-box" ${S.pcOpen||!payMethods().length?'open':''} data-pcbox><summary>⚙️ পেমেন্ট নম্বর ও সেটিং</summary>
       <div style="display:flex;flex-direction:column;gap:10px">
       ${PAYM.map(([k,l])=>`<div class="field"><label>${l} পার্সোনাল নম্বর</label><input class="input" data-pcf="${k}" inputmode="tel" maxlength="14" value="${esc(pc[k])}" placeholder="খালি রাখলে এই মাধ্যম দেখাবে না"></div>`).join('')}
+      <div class="field"><label>WhatsApp নম্বর (সাহায্য/যোগাযোগের জন্য, ঐচ্ছিক)</label><input class="input" data-pcf="wa" inputmode="tel" maxlength="14" value="${esc(pc.wa||'')}" placeholder="01XXXXXXXXX · খালি রাখলে WhatsApp বোতাম দেখাবে না"></div>
       <div class="field"><label>শিক্ষার্থীদের জন্য নির্দেশনা (ঐচ্ছিক)</label><textarea class="input area" data-pcf="note" maxlength="300" rows="2" placeholder="যেমন: শুধু Send Money করবেন, Cash Out নয়।">${esc(pc.note)}</textarea></div>
       <div class="field"><label>এক মাসের ফি দিলে প্যাকেজ কত দিন চালু থাকবে</label><input class="input" data-pcf="days" inputmode="numeric" maxlength="3" value="${esc(String(pc.days))}"></div>
       <p class="muted" style="margin:0;font-size:13px">🔒 নিয়ম (সবসময় চালু): প্যাকেজ ছাড়া কেউ পেইড কোর্সের পরীক্ষা দিতে পারবে না। শুধু ফ্রী ব্যাচের পরীক্ষা দেওয়া ও স্টাডি ম্যাটেরিয়াল দেখা যাবে।</p>
@@ -2108,7 +2114,8 @@ async function savePayCfg(){
   const qsv=(v,d)=>{ const x=Math.round(+en(String(v))); return isFinite(x)&&x>0&&x<=10000?x:d; };
   const fr=Math.round(+en(String(pc.qmFree)));
   const bp=(v,d)=>{ const x=Math.round(+en(String(v))); return isFinite(x)&&x>=0&&x<=50?x:d; };
-  const r={type:'paycfg',qmB500:bp(pc.qmB500,8),qmB1000:bp(pc.qmB1000,10),qmFree:isFinite(fr)&&fr>=0&&fr<=1000?fr:15,qmP1:qsv(pc.qmP1,199),qmP3:qsv(pc.qmP3,549),qmP6:qsv(pc.qmP6,999),qmP12:qsv(pc.qmP12,1799),qmCapM:qsv(pc.qmCapM,450),qmCapC:qsv(pc.qmCapC,100),bkash:clean(pc.bkash),nagad:clean(pc.nagad),rocket:clean(pc.rocket),note:String(pc.note||'').slice(0,300),enforce:!!pc.enforce,days:Math.min(366,Math.max(1,Math.round(+en(String(pc.days))||30))),qmM:Math.max(0,+en(String(pc.qmM))||0),qmS:Math.max(0,+en(String(pc.qmS))||0),qmC:Math.max(0,+en(String(pc.qmC))||0),qmDisc:Math.min(90,Math.max(0,Math.round(+en(String(pc.qmDisc))||0))),qmMin:Math.max(0,Math.round(+en(String(pc.qmMin))||0)),publishAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  const r={type:'paycfg',qmB500:bp(pc.qmB500,8),qmB1000:bp(pc.qmB1000,10),qmFree:isFinite(fr)&&fr>=0&&fr<=1000?fr:15,qmP1:qsv(pc.qmP1,199),qmP3:qsv(pc.qmP3,549),qmP6:qsv(pc.qmP6,999),qmP12:qsv(pc.qmP12,1799),qmCapM:qsv(pc.qmCapM,450),qmCapC:qsv(pc.qmCapC,100),wa:(c=>c.startsWith('880')?c.slice(2):c)(clean(pc.wa)),bkash:clean(pc.bkash),nagad:clean(pc.nagad),rocket:clean(pc.rocket),note:String(pc.note||'').slice(0,300),enforce:!!pc.enforce,days:Math.min(366,Math.max(1,Math.round(+en(String(pc.days))||30))),qmM:Math.max(0,+en(String(pc.qmM))||0),qmS:Math.max(0,+en(String(pc.qmS))||0),qmC:Math.max(0,+en(String(pc.qmC))||0),qmDisc:Math.min(90,Math.max(0,Math.round(+en(String(pc.qmDisc))||0))),qmMin:Math.max(0,Math.round(+en(String(pc.qmMin))||0)),publishAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  if(r.wa&&!/^01[3-9]\d{8}$/.test(r.wa)){ pc.err='WhatsApp নম্বর ১১ অঙ্কের হতে হবে (01 দিয়ে শুরু)।'; render(); return; }
   if(['bkash','nagad','rocket'].some(k=>r[k]&&!/^01[3-9]\d{8}$/.test(r[k]))){ pc.err='প্রতিটি নম্বর ১১ অঙ্কের হতে হবে (01 দিয়ে শুরু)।'; render(); return; }
   if(!r.bkash&&!r.nagad&&!r.rocket){ pc.err='কমপক্ষে একটি নম্বর দিন।'; render(); return; }
   pc.busy=true; pc.err=''; render();
@@ -2168,6 +2175,7 @@ function vFeedback(){
       <span class="muted" style="font-size:12.5px">সমস্যা খুঁজতে সুবিধার জন্য ফোনের মডেল ও এপের তথ্য সাথে যাবে।</span></section>
     <div class="error" id="fbErr" role="alert">${esc(f.err||'')}</div>
     ${fbHistory()}
+    ${waBtn(`আসসালামু আলাইকুম। অংকবাড়ি অ্যাপে একটি সমস্যা হচ্ছে। ${waWho()}`,'জরুরি হলে WhatsApp করুন')}
     <div class="fb-bar"><button class="btn fb-submit" data-fbsend ${S.fbSending?'disabled':''}>${S.fbSending?'পাঠানো হচ্ছে…':'সাবমিট'}</button></div>
   </div>`;
 }
@@ -3176,6 +3184,13 @@ const QW_AMT=[100,200,500,1000];
    রিচার্জ জমার সময় বোনাসের অঙ্ক S.pays এ রাখা হয় (পরে হার বদলালেও আগের রিচার্জের বোনাস একই থাকে) */
 const qwBonusCfg=()=>{ const r=SYL.paycfg||{}, n=(v,d)=>{ const x=+v; return isFinite(x)&&x>=0&&x<=50?x:d; }; return {b5:n(r.qmB500,8),b10:n(r.qmB1000,10)}; };
 const qwBonus=a=>{ a=Math.round(+a)||0; const c=qwBonusCfg(); return a>=1000?Math.round(a*c.b10/100):a>=500?Math.round(a*c.b5/100):0; };
+/* WhatsApp যোগাযোগ: অ্যাডমিন পেমেন্ট সেটিংয়ে নম্বর দেন (paycfg.wa)। নম্বর না থাকলে কোথাও বোতাম দেখায় না।
+   wa.me লিংক বাইরের অ্যাপে (WhatsApp) খোলে; বার্তার শুরুতে প্রসঙ্গ লেখা থাকে। */
+const waNum=()=>{ const n=en(String(payCfg().wa||'')).replace(/\D/g,''); return /^01[3-9]\d{8}$/.test(n)?'88'+n:/^8801[3-9]\d{8}$/.test(n)?n:''; };
+const waUrl=t=>'https://wa.me/'+waNum()+(t?'?text='+encodeURIComponent(t):'');
+const waWho=()=>S.student&&S.student.name?`নাম: ${S.student.name}${S.acct&&S.acct.phone?` (${S.acct.phone})`:''}। `:'';
+const waBtn=(t,label)=>waNum()?`<a class="wa-btn" href="${esc(waUrl(t))}" target="_blank" rel="noopener"><span class="wa-ic" aria-hidden="true">${WA_SVG}</span>${label||'WhatsApp-এ যোগাযোগ করুন'}</a>`:'';
+const WA_SVG='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
 const tk=p=>{ const s=(p/100).toFixed(2); return bn(s.endsWith('.00')?s.slice(0,-3):s); };   // পয়সা → "১৩.৫০"
 const qmKey=(t,cid,ch,n)=>`${t}|${cid}|${ch}|${n}`;
 /* কাস্টম প্রশ্নে শ্রেণি সাজানো: এসএসসি ও এইচএসসি গ্রুপ; নবম-দশম একই প্রশ্নব্যাংক, তাই দশম আলাদা দেখানো হয় না */
@@ -3466,7 +3481,8 @@ function vQmWallet(){
     <div class="field"><label for="qwT">Transaction ID (TrxID)</label><input class="input" id="qwT" data-qmp="trx" maxlength="20" autocapitalize="characters" value="${esc(f.trx)}" placeholder="যেমন: 9KD4ABC12X"></div>
     <div class="error" role="alert">${esc(f.err||'')}</div>
     <button class="btn" data-qmpaysend style="width:100%" ${f.busy?'disabled':''}>${f.busy?'জমা হচ্ছে…':`রিচার্জের জন্য জমা দিন · ৳${bn(amt)}`}</button>
-    <p class="muted" style="margin:0;font-size:13px;text-align:center">শিক্ষক TrxID মিলিয়ে অনুমোদন দিলেই টাকা ব্যালেন্সে যোগ হবে।</p>`}
+    <p class="muted" style="margin:0;font-size:13px;text-align:center">শিক্ষক TrxID মিলিয়ে অনুমোদন দিলেই টাকা ব্যালেন্সে যোগ হবে।</p>
+    ${waBtn(`আসসালামু আলাইকুম। অংকবাড়ি অ্যাপে ব্যালেন্স রিচার্জ নিয়ে জানতে চাই। ${waWho()}`,'রিচার্জে সমস্যা? WhatsApp করুন')}`}
     <h3 class="m-sec">লেনদেনের হিসাব</h3>
     <div class="pay-rows qw-log">${log.map(x=>`<span>${esc(x.t)}${x.at?`<small class="muted"> · ${bnD(new Date(x.at)).split(',')[0]}</small>`:''}</span><b class="${x.v<0?'neg':x.v>0?'pos':''}">${x.v<0?'− ':x.v>0?'+ ':''}৳${tk(Math.abs(x.v||x.raw||0))}</b>`).join('')}</div>
   </div>`;
@@ -3502,7 +3518,8 @@ function vQmSub(){
     <div class="field"><label for="qsT">Transaction ID (TrxID)</label><input class="input" id="qsT" data-qmp="trx" maxlength="20" autocapitalize="characters" value="${esc(f.trx)}" placeholder="যেমন: 9KD4ABC12X"></div>
     <div class="error" role="alert">${esc(f.err||'')}</div>
     <button class="btn" data-qmpaysend style="width:100%" ${f.busy?'disabled':''}>${f.busy?'জমা হচ্ছে…':`যাচাইয়ের জন্য জমা দিন · ৳${bn(amt)}`}</button>
-    <p class="muted" style="margin:0;font-size:13px;text-align:center">শিক্ষক TrxID মিলিয়ে অনুমোদন দিলেই সাবস্ক্রিপশন চালু হবে।</p>`}
+    <p class="muted" style="margin:0;font-size:13px;text-align:center">শিক্ষক TrxID মিলিয়ে অনুমোদন দিলেই সাবস্ক্রিপশন চালু হবে।</p>
+    ${waBtn(`আসসালামু আলাইকুম। অংকবাড়ি অ্যাপে কাস্টম প্রশ্নের সাবস্ক্রিপশন নিয়ে জানতে চাই। ${waWho()}`,'সাবস্ক্রিপশন নিয়ে প্রশ্ন? WhatsApp করুন')}`}
   </div>`;
 }
 function qmBreak(calc){
@@ -3638,7 +3655,8 @@ function vQmPay(){
     <div class="field"><label for="qpT">Transaction ID (TrxID)</label><input class="input" id="qpT" data-qmp="trx" maxlength="20" autocapitalize="characters" value="${esc(f.trx)}" placeholder="যেমন: 9KD4ABC12X"></div>
     <div class="error" role="alert">${esc(f.err||'')}</div>
     <button class="btn" data-qmpaysend style="width:100%" ${f.busy?'disabled':''}>${f.busy?'জমা হচ্ছে…':`যাচাইয়ের জন্য জমা দিন · ৳${bn(o.amount)}`}</button>
-    <p class="muted" style="margin:0;font-size:13px;text-align:center">শিক্ষক TrxID মিলিয়ে অনুমোদন দিলেই "আমার তৈরি প্রশ্ন" থেকে PDF ডাউনলোড করা যাবে।</p>`}
+    <p class="muted" style="margin:0;font-size:13px;text-align:center">শিক্ষক TrxID মিলিয়ে অনুমোদন দিলেই "আমার তৈরি প্রশ্ন" থেকে PDF ডাউনলোড করা যাবে।</p>
+    ${waBtn(`আসসালামু আলাইকুম। অংকবাড়ি অ্যাপে কাস্টম প্রশ্নপত্রের পেমেন্ট নিয়ে জানতে চাই। ${waWho()}`,'পেমেন্টে সমস্যা? WhatsApp করুন')}`}
   </div>`;
 }
 async function qmSendPay(){
