@@ -2434,7 +2434,7 @@ function vLec(){
   return `<div class="screen lec-view${S.lecZoom?' zoom':''}">${backTop('লেকচার শীট','qm')}
     <section class="lec-head"><b>${esc(x.t)}</b><small>${bn(x.p)} পৃষ্ঠা · পাতায় চাপ দিলে বড় হবে${S.lecZoom?', আবার চাপলে আগের মতো':''}</small></section>
     <div class="lec-pages" data-lecpages>${Array.from({length:x.p},(_,k)=>`<div class="lec-page"><img src="${lecImg(x.f,k+1)}" alt="পৃষ্ঠা ${bn(k+1)}" loading="${k<2?'eager':'lazy'}" decoding="async" draggable="false" data-leczoom><span>${bn(k+1)}/${bn(x.p)}</span></div>`).join('')}</div>
-    <p class="muted" style="text-align:center;font-size:12.5px;margin:8px 0 20px">লেকচার শীটটি শুধু অ্যাপে পড়ার জন্য। ইন্টারনেট সংযোগ লাগবে।</p>
+    ${x.dl?`<div style="text-align:center;margin:10px 0 20px"><button class="btn" data-sdl="${esc(x.f)}" ${S.pdfBusy?'disabled':''}>${svg('download')} ${S.pdfBusy?'নামানো হচ্ছে…':'ফ্রী PDF ডাউনলোড'}</button></div>`:`<p class="muted" style="text-align:center;font-size:12.5px;margin:8px 0 20px">লেকচার শীটটি শুধু অ্যাপে পড়ার জন্য। ইন্টারনেট সংযোগ লাগবে।</p>`}
   </div>`;
 }
 function vStudy(){
@@ -3373,11 +3373,11 @@ function qmAutoGen(){
 }
 /* ---------- বাছাই পাতা ---------- */
 /* লেকচার শীট (অংকবাড়ি+ PDF): www/pdf/study/ এ থাকে, studyOpen দিয়ে খোলে/ডাউনলোড হয়। c9/c9h নবম শ্রেণি দশমের সাথে একই */
-const LECTURES={c10:{3:[{f:'lecture-c10-3.1.pdf',t:'বীজগাণিতিক রাশি — অনুশীলনী ৩.১ (বর্গ সংবলিত সূত্রাবলি)',p:15,kb:432},{f:'lecture-c10-3.2.pdf',t:'বীজগাণিতিক রাশি — অনুশীলনী ৩.২ (ঘন সংবলিত সূত্রাবলি)',p:15,kb:423}]}};
+const LECTURES={c8:{3:[{f:'lecture-c8-3.pdf',t:'পরিমাপ — এককসমূহ ও অধ্যায়ের সূত্রসমূহ',p:7,kb:353,dl:1}]},c10:{3:[{f:'lecture-c10-3.1.pdf',t:'বীজগাণিতিক রাশি — অনুশীলনী ৩.১ (বর্গ সংবলিত সূত্রাবলি)',p:15,kb:432},{f:'lecture-c10-3.2.pdf',t:'বীজগাণিতিক রাশি — অনুশীলনী ৩.২ (ঘন সংবলিত সূত্রাবলি)',p:15,kb:423}]}};
 function qmLecture(m,chs){
   const L=LECTURES[m.cid]||LECTURES[{c9:'c10',c9h:'c10h'}[m.cid]]||{}, cur=L[m.ch]||[];
   const others=Object.keys(L).filter(k=>String(k)!==String(m.ch)).sort((a,b)=>a-b);
-  const row=x=>`<div class="qm-lec-row"><span class="file-ic" aria-hidden="true">📖</span><span class="qm-lec-t">${esc(x.t)}<small>${bn(x.p)} পৃষ্ঠা · ফ্রী, অ্যাপে পড়ার জন্য</small></span><button class="btn sm" data-lecread="${esc(x.f)}">পড়ুন</button></div>`;
+  const row=x=>`<div class="qm-lec-row"><span class="file-ic" aria-hidden="true">📖</span><span class="qm-lec-t">${esc(x.t)}<small>${bn(x.p)} পৃষ্ঠা · ${x.dl?'ফ্রী, PDF ডাউনলোড করা যাবে':'ফ্রী, অ্যাপে পড়ার জন্য'}</small></span><button class="btn sm" data-lecread="${esc(x.f)}">পড়ুন</button>${x.dl?`<button type="button" class="pdf-dl" data-sdl="${esc(x.f)}" aria-label="PDF ডাউনলোড" ${S.pdfBusy?'disabled':''}>${svg('download')}</button>`:''}</div>`;
   return `<div class="qm-lec"><div class="qm-lec-h"><span aria-hidden="true">📚</span><div><b>লেকচার শীট</b><small>সূত্র, ধাপে ধাপে সমাধান, অনুশীলনী, MCQ ও শেষ মুহূর্তের রিভিশন</small></div></div>
     ${cur.length?cur.map(row).join(''):`<p class="muted qm-lec-none">এই অধ্যায়ের লেকচার শীট শীঘ্রই যোগ হবে।</p>`}
     ${others.length?`<div class="qm-lec-more">অন্য অধ্যায়ে আছে: ${others.map(k=>`<button class="chip" data-qmlecch="${k}">অধ্যায় ${bn(k)}${chs[k-1]?` · ${esc(chs[k-1])}`:''}</button>`).join('')}</div>`:''}</div>`;
