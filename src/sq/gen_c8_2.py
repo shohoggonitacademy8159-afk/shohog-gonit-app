@@ -1,4 +1,4 @@
-"""৮ম শ্রেণি গণিত অধ্যায় ২, অনুশীলনী ২.১
+"""৮ম শ্রেণি গণিত অধ্যায় ২, অনুশীলনী ২.১ (২.২ ও সমন্বিত অংশ gen_c8_2b.py তে)
 - সৃজনশীল: পাঠ্যবইয়ের ১৯ ও ২০ নং হুবহু (b1, b2) + নতুন ৫টি (b3–b7) → src/sq/cq_c8_2.json
 - সংক্ষিপ্ত: পাঠ্যবইয়ের ১–১৮ নং থেকে ১৪টি (b21–b34) → src/sq/c8_2.json এ যোগ (বারবার চালালে ডুপ্লিকেট হয় না)
 gen_c8_sq.py আবার চালালে c8_2.json নতুন করে লেখে, তখন এটিও আবার চালাতে হবে।"""
@@ -130,11 +130,14 @@ assert len(CQ) == 7 and len(SQ) == 14
 for st, p, a, lv in CQ:
     assert len(p) == 3 and a.count('ক)') == 1 and a.count('খ)') == 1 and a.count('গ)') == 1
 
+exec(open(os.path.join(here, 'gen_c8_2b.py'), encoding='utf-8').read())  # অনুশীলনী ২.২ + সমন্বিত
 cq = [{'n': f'b{i+1}', 'ex': EX, 'stem': st, 'p': p, 'a': a, 'lv': lv} for i, (st, p, a, lv) in enumerate(CQ)]
+cq += [{'n': f'b{len(cq)+i+1}', 'ex': ex, 'stem': st, 'p': p, 'a': a, 'lv': lv} for i, (ex, st, p, a, lv) in enumerate(CQ2)]
 json.dump(cq, open(os.path.join(here, 'cq_c8_2.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 sp = os.path.join(here, 'c8_2.json')
-old = [x for x in json.load(open(sp, encoding='utf-8')) if not (x['n'].startswith('b') and 21 <= int(x['n'][1:]) <= 34)]
+old = [x for x in json.load(open(sp, encoding='utf-8')) if not (x['n'].startswith('b') and 21 <= int(x['n'][1:]) <= 60)]
 new = [{'n': f'b{21+i}', 'q': q, 'a': a, 'lv': lv, 'ex': EX} for i, (q, a, lv) in enumerate(SQ)]
+new += [{'n': f'b{35+i}', 'q': q, 'a': a, 'lv': lv, 'ex': ex} for i, (ex, q, a, lv) in enumerate(SQ2)]
 json.dump(old + new, open(sp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('cq_c8_2', len(cq), '| c8_2 সংক্ষিপ্ত', len(old + new))
