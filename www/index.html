@@ -2448,7 +2448,7 @@ function vLec(){
   </div>`;
 }
 /* ===== নিজের নামে লেকচার শীট (শিক্ষক/কোচিং সেন্টারের জন্য) =====
-   ফোনেই PDF তৈরি: লেকচার শীটের পাতার ছবি + প্রচ্ছদে "প্রস্তুতকারী: নাম" + প্রতি পাতার উপরে নাম + শেষে অ্যাপের QR কোডসহ পাতা।
+   ফোনেই PDF তৈরি (সাদা-কালো, প্রিন্টের উপযোগী): লেকচার শীটের পাতার ছবি + প্রচ্ছদে "প্রস্তুতকারী: নাম" + প্রতি পাতার উপরে নাম + স্পষ্ট জলছাপ + প্রতি পাতার নিচের কোণে ছোট QR কোড।
    অংকবাড়ি+ এর নাম/জলছাপ/ফুটার থাকে (প্রচার), প্রতিটি পাতায় ছোট করে অ্যাকাউন্ট আইডি থাকে (কে নামিয়েছে বোঝার জন্য)।
    কে পাবে (এই ক্রমে): অ্যাডমিন → সাবস্ক্রিপশন (১ মাস ৫টি, ৩ মাস ২০টি, ৬ মাস ৫০টি, ১ বছর প্রতি ৩০ দিনে ৩০টি; মেয়াদের শুরু থেকে গোনা)
    → ফ্রী ট্রায়াল (প্রতি অ্যাকাউন্টে ২টি) → ব্যালেন্স থেকে ৳১৫। দাম/ট্রায়াল/বার্ষিক সীমা অ্যাডমিন বদলাতে পারেন (paycfg.lecP, lecTrial, lecY)।
@@ -2499,33 +2499,29 @@ const lecbLoad=src=>new Promise((ok,no)=>{ const im=new Image(); im.crossOrigin=
 const LECB_FONT=(w,px)=>`${w} ${Math.round(px)}px Kalpurush, 'Hind Siliguri', sans-serif`;
 function lecbFit(g,t,w,px,maxW){ let p=px; do{ g.font=LECB_FONT(w,p); if(g.measureText(t).width<=maxW) break; p-=1; }while(p>10); return p; }
 function lecbRR(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+let LECB_QR=null;
 async function lecbPage(x,k,nm,n2,id){
   const im=await lecbLoad(lecImg(x.f,k)), W=im.naturalWidth, H=im.naturalHeight, s=W/1076, c=document.createElement('canvas'); c.width=W; c.height=H;
-  const g=c.getContext('2d'); g.drawImage(im,0,0); g.textAlign='center'; g.textBaseline='alphabetic';
+  const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,W,H);
+  /* সাদা-কালো: পাতার ছবি ধূসর করে আঁকা (filter না থাকলে পিক্সেল ধরে) */
+  if('filter' in g){ g.filter='grayscale(100%)'; g.drawImage(im,0,0); g.filter='none'; }
+  else { g.drawImage(im,0,0); const d=g.getImageData(0,0,W,H), a=d.data; for(let i=0;i<a.length;i+=4){ const v=a[i]*.299+a[i+1]*.587+a[i+2]*.114; a[i]=a[i+1]=a[i+2]=v; } g.putImageData(d,0,0); }
+  /* স্পষ্ট জলছাপ */
+  g.save(); g.translate(W/2,H/2); g.rotate(-35*Math.PI/180); g.textAlign='center'; g.textBaseline='middle'; g.fillStyle='rgba(0,0,0,.11)'; g.font=LECB_FONT(700,170*s); g.fillText('অংকবাড়ি+',0,0); g.restore();
+  g.textAlign='center'; g.textBaseline='alphabetic';
   if(k===1){ const bw=W*0.64, bh=(n2?132:100)*s, bx=(W-bw)/2, by=H*0.772;
-    g.fillStyle='#ffffff'; lecbRR(g,bx,by,bw,bh,18*s); g.fill(); g.lineWidth=4*s; g.strokeStyle='#1e6b3a'; g.stroke();
-    g.fillStyle='#9a6b00'; g.font=LECB_FONT(700,22*s); g.fillText('প্রস্তুতকারী',W/2,by+34*s);
-    g.fillStyle='#1e6b3a'; lecbFit(g,nm,700,38*s,bw-40*s); g.fillText(nm,W/2,by+78*s);
-    if(n2){ g.fillStyle='#333333'; lecbFit(g,n2,400,24*s,bw-40*s); g.fillText(n2,W/2,by+114*s); } }
-  else { const t=nm+(n2?'  ·  '+n2:''); g.fillStyle='#1e6b3a'; lecbFit(g,t,700,24*s,W-140*s); g.fillText(t,W/2,40*s);
-    g.strokeStyle='rgba(30,107,58,.45)'; g.lineWidth=1.5*s; g.beginPath(); g.moveTo(70*s,52*s); g.lineTo(W-70*s,52*s); g.stroke(); }
-  g.textAlign='left'; g.fillStyle='rgba(0,0,0,.38)'; g.font=LECB_FONT(400,12*s); g.fillText(id,20*s,H-10*s);
-  return {data:c.toDataURL('image/jpeg',0.9),w:W,h:H};
-}
-async function lecbLast(nm,n2,id){
-  const W=1076, H=1522, c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
-  g.fillStyle='#fffdf6'; g.fillRect(0,0,W,H); g.lineWidth=8; g.strokeStyle='#e8a317'; lecbRR(g,40,40,W-80,H-80,30); g.stroke();
-  g.textAlign='center';
-  try{ const lg=await lecbLoad('logo.png'); g.drawImage(lg,W/2-110,120,220,220); }catch(e){}
-  g.fillStyle='#1e6b3a'; g.font=LECB_FONT(700,64); g.fillText('অংকবাড়ি+',W/2,420);
-  g.fillStyle='#9a6b00'; g.font=LECB_FONT(400,32); g.fillText('গণিত শেখার নতুন ঠিকানা',W/2,470);
-  g.fillStyle='#333'; g.font=LECB_FONT(400,30); g.fillText('এই লেকচার শীটটি প্রস্তুত করেছে',W/2,560);
-  g.fillStyle='#1e6b3a'; lecbFit(g,nm,700,48,W-200); g.fillText(nm,W/2,620); if(n2){ g.fillStyle='#444'; lecbFit(g,n2,400,30,W-200); g.fillText(n2,W/2,665); }
-  try{ const qr=await lecbLoad('app-qr.png'); g.fillStyle='#fff'; g.fillRect(W/2-200,730,400,400); g.drawImage(qr,W/2-190,740,380,380); }catch(e){}
-  g.fillStyle='#14301f'; g.font=LECB_FONT(700,38); g.fillText('QR কোড স্ক্যান করে অ্যাপ নামাও',W/2,1190);
-  g.fillStyle='#444'; g.font=LECB_FONT(400,30); g.fillText('আরও লেকচার শীট · প্রশ্নব্যাংক · মডেল টেস্ট · কাস্টম প্রশ্ন তৈরি',W/2,1245);
-  g.textAlign='left'; g.fillStyle='rgba(0,0,0,.38)'; g.font=LECB_FONT(400,12); g.fillText(id,60,H-52);
-  return {data:c.toDataURL('image/jpeg',0.9),w:W,h:H};
+    g.fillStyle='#ffffff'; lecbRR(g,bx,by,bw,bh,18*s); g.fill(); g.lineWidth=4*s; g.strokeStyle='#111'; g.stroke();
+    g.fillStyle='#444'; g.font=LECB_FONT(700,22*s); g.fillText('প্রস্তুতকারী',W/2,by+34*s);
+    g.fillStyle='#000'; lecbFit(g,nm,700,38*s,bw-40*s); g.fillText(nm,W/2,by+78*s);
+    if(n2){ g.fillStyle='#222'; lecbFit(g,n2,400,24*s,bw-40*s); g.fillText(n2,W/2,by+114*s); } }
+  else { const t=nm+(n2?'  ·  '+n2:''); g.fillStyle='#000'; lecbFit(g,t,700,24*s,W-140*s); g.fillText(t,W/2,40*s);
+    g.strokeStyle='rgba(0,0,0,.45)'; g.lineWidth=1.5*s; g.beginPath(); g.moveTo(70*s,52*s); g.lineTo(W-70*s,52*s); g.stroke(); }
+  /* প্রতি পাতায় নিচের ডান কোণের ফাঁকা মার্জিনে ছোট QR কোড ও লেখা */
+  try{ if(!LECB_QR) LECB_QR=await lecbLoad('app-qr.png'); const q=50*s, qx=W-22*s-q, qy=H-q-22*s;
+    g.fillStyle='#fff'; g.fillRect(qx-3*s,qy-3*s,q+6*s,q+6*s); g.drawImage(LECB_QR,qx,qy,q,q);
+    g.textAlign='right'; g.fillStyle='#000'; g.font=LECB_FONT(700,11.5*s); g.fillText('অ্যাপটি ডাউনলোড করতে স্ক্যান কর',W-20*s,H-7*s); }catch(e){}
+  g.textAlign='left'; g.fillStyle='rgba(0,0,0,.45)'; g.font=LECB_FONT(400,12*s); g.fillText(id,20*s,H-10*s);
+  return {data:c.toDataURL('image/jpeg',0.88),w:W,h:H};
 }
 async function lecbMake(){
   const F=S.lecbF, x=F&&lecFind(F.f); if(!x||F.busy) return;
@@ -2538,8 +2534,7 @@ async function lecbMake(){
     const lib=await loadPdfLib(); if(!lib.images) throw new Error('old');
     if(document.fonts&&document.fonts.load){ try{ await Promise.all([document.fonts.load('700 30px Kalpurush','অংকবাড়ি'),document.fonts.load('400 30px Kalpurush','অংকবাড়ি')]); }catch(e){} }
     const id='ID: '+String(S.uid||'ADMIN').slice(0,8).toUpperCase(), P=[];
-    for(let k=1;k<=x.p;k++){ P.push(await lecbPage(x,k,nm,n2,id)); toast(`PDF তৈরি হচ্ছে… ${bn(k)}/${bn(x.p+1)} পৃষ্ঠা`); }
-    P.push(await lecbLast(nm,n2,id));
+    for(let k=1;k<=x.p;k++){ P.push(await lecbPage(x,k,nm,n2,id)); toast(`PDF তৈরি হচ্ছে… ${bn(k)}/${bn(x.p)} পৃষ্ঠা`); }
     const pdf=lib.images(P), now=Date.now(), at=new Date(now).toISOString();
     if(!CAN_EDIT){ S.qwlog=S.qwlog||{}; S.qwlog['l'+now.toString(36)]={at,amt:st.mode==='bal'?st.price:0,k:'lec',mode:st.mode,f:x.f,nm,t:'লেকচার শীট: '+x.t}; }
     S.lecb={n:nm,n2,at:b.n===nm?(+b.at||now):now}; persist();
