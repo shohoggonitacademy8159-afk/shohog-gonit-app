@@ -170,6 +170,12 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .skill:first-child{border-top:0}
 .skill .row{display:flex;justify-content:space-between;font-size:15px;font-weight:600}
 .empty{padding:20px;text-align:center;color:var(--muted);font-size:15px}
+.htabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:16px;background:var(--card,#fff);box-shadow:0 2px 10px rgba(0,0,0,.08);margin:2px 0}
+.htab{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 8px;border:0;border-radius:12px;background:transparent;font:inherit;font-size:17px;font-weight:800;color:var(--muted,#64748b);cursor:pointer}
+.htab span{font-size:20px}.htab.on{background:linear-gradient(135deg,#0f766e,#2563eb);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+.tch-home{display:flex;flex-direction:column;gap:12px}.tch-intro{margin:0;font-size:14px;color:var(--muted,#64748b);text-align:center}
+.tch-lecb{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border-radius:18px;border:2px solid #e8a317;font:inherit;text-align:left;cursor:pointer;background:#fff8e3;color:#7a4a00}
+.tch-lecb b{display:block;font-size:16px}.tch-lecb small{display:block;font-size:12.5px}.tch-lecb .arrow{margin-left:auto;font-size:24px}
 .qm-home{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border-radius:18px;border:0;font:inherit;text-align:left;cursor:pointer;color:#fff;background:linear-gradient(135deg,#0f766e,#2563eb);box-shadow:0 8px 20px rgba(37,99,235,.25)}
 .qm-home b{display:block;font-size:17px}.qm-home small{display:block;font-size:12.5px;opacity:.92}.qm-home .qm-home-cta{display:block;margin:3px 0 2px;font-size:14px;font-weight:800;line-height:1.35}.qm-home-ic{font-size:28px}.qm-home .arrow{margin-left:auto;font-size:24px}
 .qm-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:12.5px;font-weight:700;text-align:center}
@@ -1403,6 +1409,7 @@ const S = {
   qorders: saved.qorders||{},
   qwlog: saved.qwlog||{},
   qwmeta: saved.qwmeta||{},
+  homeTab: saved.homeTab==='t'?'t':'s', lecb: saved.lecb&&typeof saved.lecb==='object'?saved.lecb:null,
   qmPref: saved.qmPref||{}, qmLogo: typeof saved.qmLogo==='string'&&saved.qmLogo.startsWith('data:image/')?saved.qmLogo:'',
   results: saved.results||{},     // quizId -> {best,total,last}
   done: saved.done||{},           // "courseId:idx" -> true
@@ -1425,7 +1432,7 @@ const S = {
   view: 'home',
   pendingId:'', course:null, quiz:null
 };
-function persist(){ cloudSoon(); scheduleExamNotifs(); try{ localStorage.setItem(KEY, JSON.stringify({uid:S.uid,acct:S.acct,lastUid:S.lastUid,adminEmail:S.adminEmail,ntfOff:S.ntfOff,theme:S.theme,noticeSeen:S.noticeSeen,student:S.student,dev:S.dev,exams:S.exams,retakes:S.retakes,fav:S.fav,favx:S.favx,reports:S.reports,pays:S.pays,qorders:S.qorders,qwlog:S.qwlog,qwmeta:S.qwmeta,qmPref:S.qmPref,qmLogo:S.qmLogo,examRun:S.examRun,enrolled:S.enrolled,joined:S.joined,user:S.user,results:S.results,done:S.done})); }catch(e){} }
+function persist(){ cloudSoon(); scheduleExamNotifs(); try{ localStorage.setItem(KEY, JSON.stringify({uid:S.uid,acct:S.acct,lastUid:S.lastUid,adminEmail:S.adminEmail,ntfOff:S.ntfOff,theme:S.theme,noticeSeen:S.noticeSeen,student:S.student,dev:S.dev,exams:S.exams,retakes:S.retakes,fav:S.fav,favx:S.favx,reports:S.reports,pays:S.pays,qorders:S.qorders,qwlog:S.qwlog,qwmeta:S.qwmeta,qmPref:S.qmPref,qmLogo:S.qmLogo,homeTab:S.homeTab,lecb:S.lecb,examRun:S.examRun,enrolled:S.enrolled,joined:S.joined,user:S.user,results:S.results,done:S.done})); }catch(e){} }
 
 const app=document.getElementById('app'), tabbar=document.getElementById('tabbar'), tabs=document.getElementById('tabs'), toastEl=document.getElementById('toast');
 let toastT;
@@ -1537,6 +1544,7 @@ function vHome(){
     return `<button class="sqt t-${c.t}" style="--i:${i}" ${attr}>${live?LIVE_B:''}<span class="sqt-art${combo?' two':''}">${arts}</span><b>${c.name}</b>${sub?`<span class="sqt-sub">${esc(sub)}</span>`:''}${fee?`<span class="sqt-fee">${fee}</span>`:''}</button>`; };
   const sqPrime=()=>`<button class="sqt t-green" style="--i:${ti++}" data-primary>${liveToday('p5')||liveToday('p5s')?LIVE_B:''}<span class="sqt-art">${art('kids')}</span><b>পঞ্চম শ্রেণি</b><span class="sqt-sub">গণিত ও বিজ্ঞান</span><span class="sqt-fee ${S.joined?'ok':'free'}">${S.joined?'✓ যুক্ত হয়েছ':'সম্পূর্ণ ফ্রী'}</span></button>`;
   const anim=!HOME_ANIM_DONE; if(anim) setTimeout(()=>{ HOME_ANIM_DONE=true; },1500);
+  const tab=S.homeTab==='t'?'t':'s'; /* হোম: শিক্ষার্থী (কোর্স) / শিক্ষক (প্রশ্ন তৈরি) ট্যাব */
   return `<div class="screen home ${anim?'enter':''}">
     <header class="hero">
       <img class="logo-img" src="logo-mark.png" alt="অংকবাড়ি লোগো" width="60" height="60">
@@ -1545,15 +1553,25 @@ function vHome(){
     </header>
     ${CAN_EDIT?`<button class="adminbar" data-go="admin">${svg('pencil')}<span>অ্যাডমিন প্যানেল: রুটিন ও সিলেবাস প্রকাশ</span></button>`:''}
     ${webApkCard()}
-    ${updBanner()}${todayExamBanner()}
-    ${myPkgBar()}
+    ${updBanner()}
+    <div class="htabs" role="tablist" aria-label="ব্যবহারকারীর ধরন">
+      <button class="htab ${tab==='s'?'on':''}" role="tab" aria-selected="${tab==='s'}" data-hometab="s"><span aria-hidden="true">🎒</span>শিক্ষার্থী</button>
+      <button class="htab ${tab==='t'?'on':''}" role="tab" aria-selected="${tab==='t'}" data-hometab="t"><span aria-hidden="true">👩‍🏫</span>শিক্ষক</button>
+    </div>
+    ${tab==='t'?`<div class="tch-home">
+    <p class="tch-intro">প্রশ্নব্যাংক থেকে নিজের প্রতিষ্ঠানের নামে প্রশ্নপত্র ও লেকচার শীট তৈরি করুন</p>
     <button class="qm-home" data-go="qm"><span class="qm-home-ic" aria-hidden="true">📝</span><span><b>কাস্টম প্রশ্ন তৈরি</b><strong class="qm-home-cta">আপনার প্রতিষ্ঠানের জন্য প্রশ্ন তৈরি করতে ক্লিক করুন</strong><small>প্রশ্নব্যাংক থেকে বেছে নিজের প্রশ্নপত্র PDF · MCQ ৳${tk(qmCfg().m)}/টি</small></span><span class="arrow" aria-hidden="true">›</span></button>
+    ${qmTiles(qmInit())}
+    <button class="tch-lecb" data-qmgo="lec"><span class="qm-home-ic" aria-hidden="true">🏷️</span><span><b>নিজের নামে লেকচার শীট</b><small>প্রতি পাতায় আপনার প্রতিষ্ঠানের নাম · সাদা-কালো PDF · প্রথম ২টি ফ্রি</small></span><span class="arrow" aria-hidden="true">›</span></button>
+    ${qsCard()}${qwCard()}
+    </div>`:`${todayExamBanner()}
+    ${myPkgBar()}
     ${SECTIONS.map(sec=>`<section class="panel">
       <div class="panel-head">${art(sec.art)}<h2>${sec.title}</h2><span class="rule"></span>
         <span class="chev" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span></div>
       <div class="tiles sqgrid">${sec.rows.map(r=>r.kind==='primary'?sqPrime():r.ids.map(id=>sqTile(id,r.kind)).join('')).join('')}</div>
     </section>`).join('')}
-    <section class="cls-home"><h2>🎥 লাইভ ও রেকর্ড ক্লাস</h2>${classBtns(hubCourse())}</section>
+    <section class="cls-home"><h2>🎥 লাইভ ও রেকর্ড ক্লাস</h2>${classBtns(hubCourse())}</section>`}
   </div>`;
 }
 /* শুক্রবার রিভিশন পরীক্ষা: প্রতি শুক্রবার, পেইড কোর্সের শিক্ষার্থীদের জন্য */
@@ -5130,11 +5148,14 @@ app.addEventListener('click',e=>{
   if(t.dataset.aumode){ const au=S.au||(S.au={}); const id=document.getElementById('auId'); if(id) au.id=id.value; Object.assign(au,{mode:t.dataset.aumode,err:'',msg:t.dataset.aumode==='forgot'?'':au.msg}); return render(); }
   if(t.hasAttribute('data-aushow')){ const au=S.au||(S.au={}); ['auName','auId','auRec','auRoll'].forEach(k=>{ const x=document.getElementById(k); if(x) au[{auName:'name',auId:'id',auRec:'rec',auRoll:'roll'}[k]]=x.value; });
     const vals={}; ['auPw','auPw2'].forEach(k=>{ const x=document.getElementById(k); if(x) vals[k]=x.value; }); au.show=!au.show; render(); Object.keys(vals).forEach(k=>{ const x=document.getElementById(k); if(x) x.value=vals[k]; }); return; }
+  if(t.dataset.hometab){ S.homeTab=t.dataset.hometab==='t'?'t':'s'; persist(); window.scrollTo(0,0); return render(); }
+  if(t.dataset.qmgo){ const m=qmInit(), k=t.dataset.qmgo; m.err=''; m.step='pick'; if(k==='lec'){ m.lecOpen=true; qmAuto(m).open=false; } S.qmBackHome=true; return go('qm'); }
   if(t.dataset.qmorders) qmInit().step='orders';
+  if(t.dataset.go==='qm'&&S.view!=='qm') S.qmBackHome=false;
   if(t.dataset.go==='qm'&&S.view==='qm'){ const m=qmInit(); m.step=m.step==='pay'?(m.pay&&(m.pay.id==='sub'||m.pay.id==='wallet')?'pick':'paper'):m.step==='paper'||m.step==='orders'||m.step==='sub'||m.step==='wallet'?'pick':m.step; if(m.pay&&(m.pay.id==='sub'||m.pay.id==='wallet')) m.pay=null; if(!t.dataset.qmorders){ if(m.step==='pick'&&S.qmBackHome){ S.qmBackHome=false; return go('home'); } return render(); } }
   if(t.dataset.go){ if(t.dataset.rtc) S.rtc=t.dataset.rtc; return go(t.dataset.go); }
   /* কাস্টম প্রশ্ন তৈরি */
-  if(t.dataset.qmstep){ const m=qmInit(); m.err=''; m.step=t.dataset.qmstep; window.scrollTo(0,0); return render(); }
+  if(t.dataset.qmstep){ const m=qmInit(); m.err=''; m.step=t.dataset.qmstep; window.scrollTo(0,0); if(S.view!=='qm'){ S.qmBackHome=true; return go('qm'); } return render(); }
   if(t.dataset.qmt){ const m=qmInit(); m.t=t.dataset.qmt; m.page=0; m.admErr=''; return render(); }
   if(t.dataset.qmpg){ const m=qmInit(); m.page=Math.max(0,m.page+(+t.dataset.qmpg)); window.scrollTo(0,0); return render(); }
   if(t.hasAttribute('data-qmclear')){ const m=qmInit(); m.sel={}; m.order=[]; return render(); }
@@ -5148,7 +5169,7 @@ app.addEventListener('click',e=>{
   if(t.hasAttribute&&t.hasAttribute('data-qsbal')){ qsBuyBal(); return; }
   if(t.dataset.qsrecharge){ const m=qmInit(); m.pay=null; m.step='wallet'; render(); const mm=qmInit(); if(mm.pay) mm.pay.amt=+t.dataset.qsrecharge; render(); return; }
   if(t.dataset.qwamt){ const m=qmInit(); if(m.pay) m.pay.amt=+t.dataset.qwamt; render(); return; }
-  if(t.hasAttribute&&t.hasAttribute('data-qmlectog')){ const m=qmInit(); m.lecOpen=!m.lecOpen; if(m.lecOpen) qmAuto(m).open=false; render(); return; }
+  if(t.hasAttribute&&t.hasAttribute('data-qmlectog')){ const m=qmInit(); m.lecOpen=S.view!=='qm'?true:!m.lecOpen; m.step='pick'; if(m.lecOpen) qmAuto(m).open=false; if(S.view!=='qm'){ S.qmBackHome=true; return go('qm'); } render(); return; }
   if(t.dataset.qsplan){ const m=qmInit(); if(m.pay) m.pay.plan=+t.dataset.qsplan; render(); return; }
   if(t.dataset.qmpm){ const m=qmInit(); if(m.pay){ m.pay.m=t.dataset.qmpm; render(); } return; }
   if(t.hasAttribute('data-qmpaysend')){ qmSendPay(); return; }
@@ -5163,7 +5184,7 @@ app.addEventListener('click',e=>{
   if(t.dataset.qmomr){ qmMakeOmr(t.dataset.qmomr); return; }
   if(t.hasAttribute('data-qmlogodel')){ S.qmLogo=''; persist(); render(); toast('লোগো মুছে ফেলা হয়েছে'); return; }
   if(t.dataset.qmlecch){ const m=qmInit(); m.ch=t.dataset.qmlecch; m.page=0; m.ex=''; return render(); }
-  if(t.hasAttribute('data-qmautotog')){ const m=qmInit(), A=qmAuto(m); A.open=!A.open; A.err=''; if(A.open&&!Object.values(A.chs).some(Boolean)) A.chs={[m.ch]:true}; return render(); }
+  if(t.hasAttribute('data-qmautotog')){ const m=qmInit(), A=qmAuto(m); A.open=S.view!=='qm'?true:!A.open; A.err=''; if(A.open){ m.lecOpen=false; m.step='pick'; } if(A.open&&!Object.values(A.chs).some(Boolean)) A.chs={[m.ch]:true}; if(S.view!=='qm'){ S.qmBackHome=true; return go('qm'); } return render(); }
   if(t.hasAttribute('data-qmautoall')){ const m=qmInit(), A=qmAuto(m), n=((COURSES[m.cid]||{}).chapters||[]).length, all=n&&Array.from({length:n},(_,j)=>A.chs[j+1]).every(Boolean); A.chs={}; if(!all) for(let j=1;j<=n;j++) A.chs[j]=true; return render(); }
   if(t.hasAttribute('data-qmautogo')){ qmAutoGen(); return; }
   if(t.dataset.qmpdfa){ qmMakePdf(t.dataset.qmpdfa,true); return; }
