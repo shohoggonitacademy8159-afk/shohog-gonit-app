@@ -17,6 +17,17 @@ window.SohogPDF = {
     }
     return pdf;
   },
+  // লেকচার শীট (নিজের নামে): আগে থেকে আঁকা পাতার ছবি (JPEG dataURL) থেকে সরাসরি A4 PDF
+  images(list) {
+    let pdf = null;
+    list.forEach(p => {
+      const o = p.w > p.h ? 'l' : 'p';
+      if (!pdf) pdf = new jsPDF({ unit: 'pt', format: 'a4', orientation: o, compress: true }); else pdf.addPage('a4', o);
+      const W = o === 'p' ? 595.28 : 841.89, H = o === 'p' ? 841.89 : 595.28;
+      pdf.addImage(p.data, 'JPEG', 0, 0, W, H, undefined, 'FAST');
+    });
+    return pdf;
+  },
   async save(pdf, name) {
     if (Capacitor.isNativePlatform()) {
       const data = pdf.output('datauristring').split(',')[1];

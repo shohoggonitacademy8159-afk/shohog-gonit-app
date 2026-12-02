@@ -55,6 +55,13 @@ service cloud.firestore {
         && request.resource.data.uid == request.auth.uid && request.resource.data.at is string && id.size() <= 64;
       allow list, update, delete: if isAdmin();
     }
+    // নিজের নামে লেকচার শীট ডাউনলোডের রেকর্ড: লগইন করা ব্যবহারকারী শুধু নিজের নামে তৈরি করতে পারে, দেখতে/মুছতে পারেন শুধু অ্যাডমিন
+    match /lecdl/{id} {
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid','em','nm','n2','f','t','mode','at'])
+        && request.resource.data.nm is string && request.resource.data.nm.size() <= 60 && id.size() <= 40;
+      allow read, update, delete: if isAdmin();
+    }
     // শিক্ষার্থীর অ্যাকাউন্ট: নিজের ডকুমেন্ট শুধু নিজে পড়বে/লিখবে (ফলাফল, প্যাকেজ, অগ্রগতি ও কোন ফোনে লগইন আছে); অ্যাডমিন দেখতে পারবেন
     match /users/{uid} {
       allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());

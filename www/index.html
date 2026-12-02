@@ -193,6 +193,15 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .qm-adm summary{cursor:pointer}.qm-adm code{font-size:12px}
 /* প্রশ্নপত্রের পাতা (PDF-এর জন্য, পর্দার বাইরে) */
 .qp-host{position:fixed;left:-10000px;top:0;width:794px;z-index:-1}
+.lecb-cta{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff8e6;border:1.5px solid #e8a317;border-radius:14px;padding:10px 12px;margin:0 0 10px}
+.lecb-cta b{display:block;font-size:15px}.lecb-cta small{color:var(--muted);font-size:12.5px}
+.lecb-form{background:var(--card,#fff);border:1.5px solid #e8a317;border-radius:16px;padding:14px;margin:0 0 12px;display:flex;flex-direction:column;gap:8px}
+.lecb-form h3{margin:0;font-size:17px}.lecb-note{margin:0;font-size:12.5px}
+.lecb-st{margin:0;padding:8px 10px;border-radius:10px;background:#fdecea;color:#8e1b1b;font-size:14px}.lecb-st.ok{background:#e8f5ec;color:#145a2e}
+.lecb-btns{display:flex;gap:8px;flex-wrap:wrap}.lecb-btns .btn{flex:1}
+.qs-lecb{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#fff8e6;border:1px dashed #e8a317;font-size:13.5px}
+.lecdl-row{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line,#ddd);border-radius:12px;margin:0 0 8px}
+.lecdl-row small{color:var(--muted);font-size:12px}
 .qp-page{position:relative;width:794px;height:1123px;padding:46px 54px 26px;background:#fff;color:#111;box-sizing:border-box;display:flex;flex-direction:column;font-size:var(--qfs,15px);line-height:1.55;font-family:var(--qff,'Hind Siliguri',sans-serif)}
 .qp-page .muted{color:#555}
 .qp-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
@@ -2433,8 +2442,123 @@ function vLec(){
   if(!x) return `<div class="screen">${backTop('লেকচার শীট','qm')}<div class="empty">লেকচার শীটটি পাওয়া যায়নি।</div></div>`;
   return `<div class="screen lec-view${S.lecZoom?' zoom':''}">${backTop('লেকচার শীট','qm')}
     <section class="lec-head"><b>${esc(x.t)}</b><small>${bn(x.p)} পৃষ্ঠা · পাতায় চাপ দিলে বড় হবে${S.lecZoom?', আবার চাপলে আগের মতো':''}</small></section>
+    ${lecbBox(x)}${CAN_EDIT?`<p style="margin:0 0 8px;text-align:right"><button class="link" data-go="lecdl">📋 নামে ডাউনলোডের রেকর্ড</button></p>`:''}
     <div class="lec-pages" data-lecpages>${Array.from({length:x.p},(_,k)=>`<div class="lec-page"><img src="${lecImg(x.f,k+1)}" alt="পৃষ্ঠা ${bn(k+1)}" loading="${k<2?'eager':'lazy'}" decoding="async" draggable="false" data-leczoom><span>${bn(k+1)}/${bn(x.p)}</span></div>`).join('')}</div>
     ${x.dl?`<div style="text-align:center;margin:10px 0 20px"><button class="btn" data-sdl="${esc(x.f)}" ${S.pdfBusy?'disabled':''}>${svg('download')} ${S.pdfBusy?'নামানো হচ্ছে…':'ফ্রী PDF ডাউনলোড'}</button></div>`:`<p class="muted" style="text-align:center;font-size:12.5px;margin:8px 0 20px">লেকচার শীটটি শুধু অ্যাপে পড়ার জন্য। ইন্টারনেট সংযোগ লাগবে।</p>`}
+  </div>`;
+}
+/* ===== নিজের নামে লেকচার শীট (শিক্ষক/কোচিং সেন্টারের জন্য) =====
+   ফোনেই PDF তৈরি: লেকচার শীটের পাতার ছবি + প্রচ্ছদে "প্রস্তুতকারী: নাম" + প্রতি পাতার উপরে নাম + শেষে অ্যাপের QR কোডসহ পাতা।
+   অংকবাড়ি+ এর নাম/জলছাপ/ফুটার থাকে (প্রচার), প্রতিটি পাতায় ছোট করে অ্যাকাউন্ট আইডি থাকে (কে নামিয়েছে বোঝার জন্য)।
+   কে পাবে (এই ক্রমে): অ্যাডমিন → সাবস্ক্রিপশন (১ মাস ৫টি, ৩ মাস ২০টি, ৬ মাস ৫০টি, ১ বছর প্রতি ৩০ দিনে ৩০টি; মেয়াদের শুরু থেকে গোনা)
+   → ফ্রী ট্রায়াল (প্রতি অ্যাকাউন্টে ২টি) → ব্যালেন্স থেকে ৳১৫। দাম/ট্রায়াল/বার্ষিক সীমা অ্যাডমিন বদলাতে পারেন (paycfg.lecP, lecTrial, lecY)।
+   হিসাব খরচের খাতায় (S.qwlog, k:'lec'); রেকর্ড Firestore এ lecdl সংগ্রহে (অ্যাডমিন দেখেন)। নাম একবার ঠিক করলে ৩০ দিনে একবার বদলানো যায় (S.lecb)। */
+const LECB_CAP={1:5,3:20,6:50};
+const lecbCfg=()=>{ const r=SYL.paycfg||{}, n=(v,d,mx)=>{ const x=Math.round(+v); return isFinite(x)&&x>=0&&x<=mx?x:d; };
+  return {price:n(r.lecP,15,500)*100,trial:n(r.lecTrial,2,20),y:n(r.lecY,30,1000)}; };
+const lecbLog=()=>Object.values(S.qwlog||{}).filter(x=>x.k==='lec');
+function qsPlan(){ const now=Date.now(), L=[];
+  Object.values(S.qwlog||{}).forEach(x=>{ if(x.k==='sub'&&+x.from<=now&&now<+x.to) L.push({months:+x.months||1,from:+x.from}); });
+  if(PAYV_OK) Object.entries(PAYV).forEach(([id,v])=>{ if(v.course==='qms'&&v.until>now){ const mo=+((S.pays||{})[id]||{}).months||1, from=v.until-qsDays(mo)*DAYMS; if(from<=now) L.push({months:mo,from}); } });
+  return L.sort((a,b)=>b.months-a.months)[0]||(qsOn()?{months:1,from:now-30*DAYMS}:null); }
+function lecbState(){
+  if(CAN_EDIT) return {can:true,mode:'admin'};
+  if(!S.uid) return {can:false,why:'login'};
+  const cf=lecbCfg(), L=lecbLog(), pl=qsOn()?qsPlan():null;
+  if(pl){ const yr=pl.months>=12, cap=yr?cf.y:(LECB_CAP[pl.months]||5);
+    const used=L.filter(x=>x.mode==='sub'&&(yr?Date.now()-Date.parse(x.at)<30*DAYMS:Date.parse(x.at)>=pl.from)).length;
+    if(used<cap) return {can:true,mode:'sub',left:cap-used,yr}; }
+  const tl=cf.trial-L.filter(x=>x.mode==='trial').length;
+  if(tl>0) return {can:true,mode:'trial',left:tl};
+  if(qwBal()>=cf.price) return {can:true,mode:'bal',price:cf.price};
+  return {can:false,why:'bal',price:cf.price,sub:!!pl};
+}
+const lecbF=f=>{ const b=S.lecb||{}; if(!S.lecbF||S.lecbF.f!==f) S.lecbF={f,n:b.n||'',n2:b.n2||'',err:'',busy:false,open:false}; return S.lecbF; };
+const lecbLockTill=()=>{ const b=S.lecb||{}; return b.n&&!CAN_EDIT?(+b.at||0)+30*DAYMS:0; };
+function lecbBox(x){
+  const F=lecbF(x.f), st=lecbState(), cf=lecbCfg(), lock=lecbLockTill();
+  if(!F.open) return `<section class="lecb-cta"><div><b>🏷️ নিজের বা প্রতিষ্ঠানের নামে PDF</b><small>প্রচ্ছদে ও প্রতি পাতায় আপনার নাম · শিক্ষার্থীদের প্রিন্ট করে দিন</small></div><button class="btn" data-lecbopen>নামে ডাউনলোড</button></section>`;
+  const info=st.mode==='admin'?'অ্যাডমিন: সীমাহীন'
+    :st.mode==='sub'?`⭐ সাবস্ক্রিপশন থেকে · ${st.yr?'এই ৩০ দিনে':'এই মেয়াদে'} আরও ${bn(st.left)}টি বাকি`
+    :st.mode==='trial'?`🎁 ফ্রী ট্রায়াল · আরও ${bn(st.left)}টি বাকি`
+    :st.mode==='bal'?`💰 ব্যালেন্স থেকে ৳${tk(st.price)} কাটা হবে (আছে ৳${tk(qwBal())})`
+    :st.why==='login'?'নামে ডাউনলোড করতে লগইন করুন':`ব্যালেন্স যথেষ্ট নয় (লাগবে ৳${tk(st.price)}, আছে ৳${tk(qwBal())})${st.sub?' · এই মেয়াদের সাবস্ক্রিপশন সীমা শেষ':''}`;
+  return `<section class="lecb-form"><h3>🏷️ নিজের নামে লেকচার শীট</h3>
+    <div class="field"><label for="lecbN">নাম বা প্রতিষ্ঠানের নাম</label><input class="input" id="lecbN" data-lecb="n" maxlength="50" value="${esc(F.n)}" placeholder="যেমন: রহমান কোচিং সেন্টার"></div>
+    <div class="field"><label for="lecbN2">দ্বিতীয় লাইন (ঐচ্ছিক)</label><input class="input" id="lecbN2" data-lecb="n2" maxlength="60" value="${esc(F.n2)}" placeholder="যেমন: মোবাইল 01XXXXXXXXX বা ঠিকানা"></div>
+    ${lock>Date.now()?`<p class="muted lecb-note">নাম ঠিক আছে: <b>${esc((S.lecb||{}).n)}</b> · নতুন নাম দেওয়া যাবে ${bnD(new Date(lock)).split(',')[0]} এর পর (দ্বিতীয় লাইন যেকোনো সময় বদলানো যায়)</p>`:`<p class="muted lecb-note">একবার নাম ঠিক করলে ৩০ দিনের মধ্যে বদলানো যাবে না।</p>`}
+    <p class="lecb-st${st.can?' ok':''}">${info}</p>
+    <div class="error" role="alert">${esc(F.err||'')}</div>
+    ${st.can?`<button class="btn" style="width:100%" data-lecbgo ${F.busy?'disabled':''}>${F.busy?'PDF তৈরি হচ্ছে…':'PDF তৈরি করুন'}</button>`
+      :st.why==='login'?`<button class="btn" style="width:100%" data-go="login">লগইন করুন</button>`
+      :`<div class="lecb-btns"><button class="btn" data-lecbsub>⭐ সাবস্ক্রিপশন নিন</button><button class="btn ghost" data-qsrecharge2="${Math.max(20,Math.ceil((st.price-qwBal())/100))}">💰 রিচার্জ করুন</button></div>`}
+    <p class="muted lecb-note">সাবস্ক্রিপশনে: ১ মাসে ${bn(5)}টি, ৩ মাসে ${bn(20)}টি, ৬ মাসে ${bn(50)}টি, ১ বছরে আনলিমিটেড (প্রতি ৩০ দিনে ${bn(cf.y)}টি)। সাবস্ক্রিপশন ছাড়া প্রতিটি ৳${tk(cf.price)}।</p>
+  </section>`;
+}
+const lecbLoad=src=>new Promise((ok,no)=>{ const im=new Image(); im.crossOrigin='anonymous'; im.onload=()=>ok(im); im.onerror=()=>no(new Error('img')); im.src=src; });
+const LECB_FONT=(w,px)=>`${w} ${Math.round(px)}px Kalpurush, 'Hind Siliguri', sans-serif`;
+function lecbFit(g,t,w,px,maxW){ let p=px; do{ g.font=LECB_FONT(w,p); if(g.measureText(t).width<=maxW) break; p-=1; }while(p>10); return p; }
+function lecbRR(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+async function lecbPage(x,k,nm,n2,id){
+  const im=await lecbLoad(lecImg(x.f,k)), W=im.naturalWidth, H=im.naturalHeight, s=W/1076, c=document.createElement('canvas'); c.width=W; c.height=H;
+  const g=c.getContext('2d'); g.drawImage(im,0,0); g.textAlign='center'; g.textBaseline='alphabetic';
+  if(k===1){ const bw=W*0.64, bh=(n2?132:100)*s, bx=(W-bw)/2, by=H*0.772;
+    g.fillStyle='#ffffff'; lecbRR(g,bx,by,bw,bh,18*s); g.fill(); g.lineWidth=4*s; g.strokeStyle='#1e6b3a'; g.stroke();
+    g.fillStyle='#9a6b00'; g.font=LECB_FONT(700,22*s); g.fillText('প্রস্তুতকারী',W/2,by+34*s);
+    g.fillStyle='#1e6b3a'; lecbFit(g,nm,700,38*s,bw-40*s); g.fillText(nm,W/2,by+78*s);
+    if(n2){ g.fillStyle='#333333'; lecbFit(g,n2,400,24*s,bw-40*s); g.fillText(n2,W/2,by+114*s); } }
+  else { const t=nm+(n2?'  ·  '+n2:''); g.fillStyle='#1e6b3a'; lecbFit(g,t,700,24*s,W-140*s); g.fillText(t,W/2,40*s);
+    g.strokeStyle='rgba(30,107,58,.45)'; g.lineWidth=1.5*s; g.beginPath(); g.moveTo(70*s,52*s); g.lineTo(W-70*s,52*s); g.stroke(); }
+  g.textAlign='left'; g.fillStyle='rgba(0,0,0,.38)'; g.font=LECB_FONT(400,12*s); g.fillText(id,20*s,H-10*s);
+  return {data:c.toDataURL('image/jpeg',0.9),w:W,h:H};
+}
+async function lecbLast(nm,n2,id){
+  const W=1076, H=1522, c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
+  g.fillStyle='#fffdf6'; g.fillRect(0,0,W,H); g.lineWidth=8; g.strokeStyle='#e8a317'; lecbRR(g,40,40,W-80,H-80,30); g.stroke();
+  g.textAlign='center';
+  try{ const lg=await lecbLoad('logo.png'); g.drawImage(lg,W/2-110,120,220,220); }catch(e){}
+  g.fillStyle='#1e6b3a'; g.font=LECB_FONT(700,64); g.fillText('অংকবাড়ি+',W/2,420);
+  g.fillStyle='#9a6b00'; g.font=LECB_FONT(400,32); g.fillText('গণিত শেখার নতুন ঠিকানা',W/2,470);
+  g.fillStyle='#333'; g.font=LECB_FONT(400,30); g.fillText('এই লেকচার শীটটি প্রস্তুত করেছে',W/2,560);
+  g.fillStyle='#1e6b3a'; lecbFit(g,nm,700,48,W-200); g.fillText(nm,W/2,620); if(n2){ g.fillStyle='#444'; lecbFit(g,n2,400,30,W-200); g.fillText(n2,W/2,665); }
+  try{ const qr=await lecbLoad('app-qr.png'); g.fillStyle='#fff'; g.fillRect(W/2-200,730,400,400); g.drawImage(qr,W/2-190,740,380,380); }catch(e){}
+  g.fillStyle='#14301f'; g.font=LECB_FONT(700,38); g.fillText('QR কোড স্ক্যান করে অ্যাপ নামাও',W/2,1190);
+  g.fillStyle='#444'; g.font=LECB_FONT(400,30); g.fillText('আরও লেকচার শীট · প্রশ্নব্যাংক · মডেল টেস্ট · কাস্টম প্রশ্ন তৈরি',W/2,1245);
+  g.textAlign='left'; g.fillStyle='rgba(0,0,0,.38)'; g.font=LECB_FONT(400,12); g.fillText(id,60,H-52);
+  return {data:c.toDataURL('image/jpeg',0.9),w:W,h:H};
+}
+async function lecbMake(){
+  const F=S.lecbF, x=F&&lecFind(F.f); if(!x||F.busy) return;
+  const nm=String(F.n||'').trim().replace(/\s+/g,' ').slice(0,50), n2=String(F.n2||'').trim().replace(/\s+/g,' ').slice(0,60), b=S.lecb||{};
+  if([...nm].length<2){ F.err='নাম বা প্রতিষ্ঠানের নাম লিখুন'; return render(); }
+  if(!CAN_EDIT&&b.n&&b.n!==nm&&lecbLockTill()>Date.now()){ F.err=`এখন নাম বদলানো যাবে না। আগের নাম "${b.n}" দিয়েই PDF তৈরি করুন।`; return render(); }
+  const st=lecbState(); if(!st.can){ F.err='এখন ডাউনলোডের সুযোগ নেই'; return render(); }
+  F.busy=true; F.err=''; render(); toast('PDF তৈরি হচ্ছে…');
+  try{
+    const lib=await loadPdfLib(); if(!lib.images) throw new Error('old');
+    if(document.fonts&&document.fonts.load){ try{ await Promise.all([document.fonts.load('700 30px Kalpurush','অংকবাড়ি'),document.fonts.load('400 30px Kalpurush','অংকবাড়ি')]); }catch(e){} }
+    const id='ID: '+String(S.uid||'ADMIN').slice(0,8).toUpperCase(), P=[];
+    for(let k=1;k<=x.p;k++){ P.push(await lecbPage(x,k,nm,n2,id)); toast(`PDF তৈরি হচ্ছে… ${bn(k)}/${bn(x.p+1)} পৃষ্ঠা`); }
+    P.push(await lecbLast(nm,n2,id));
+    const pdf=lib.images(P), now=Date.now(), at=new Date(now).toISOString();
+    if(!CAN_EDIT){ S.qwlog=S.qwlog||{}; S.qwlog['l'+now.toString(36)]={at,amt:st.mode==='bal'?st.price:0,k:'lec',mode:st.mode,f:x.f,nm,t:'লেকচার শীট: '+x.t}; }
+    S.lecb={n:nm,n2,at:b.n===nm?(+b.at||now):now}; persist();
+    if(DB&&S.uid) DB.collection('lecdl').doc('d'+now.toString(36)+Math.random().toString(36).slice(2,6)).set({uid:S.uid,em:String(S.acct?(S.acct.phone||S.acct.email||''):'').slice(0,80),nm,n2,f:x.f,t:x.t.slice(0,120),mode:st.mode,at}).catch(()=>{});
+    await lib.save(pdf,`${nm} - ${x.t}`.replace(/[\\/:*?"<>|]+/g,' ').slice(0,90)+'.pdf');
+    F.open=false; toast(st.mode==='bal'?`PDF তৈরি হয়েছে · ব্যালেন্স থেকে ৳${tk(st.price)} কাটা হয়েছে`:isNative()?'PDF তৈরি হয়েছে — সংরক্ষণ বা শেয়ার করুন':'PDF ডাউনলোড হয়েছে');
+  }catch(e){ F.err=e&&e.message==='old'?'অ্যাপ আপডেট হচ্ছে — একটু পরে আবার চেষ্টা করুন':'PDF তৈরি করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।'; }
+  finally{ F.busy=false; render(); }
+}
+/* অ্যাডমিন: কে কোন নামে কোন লেকচার শীট নামাল */
+let LECDL={}, LECDL_ON=false, LECDL_ERR='';
+function vLecDl(){
+  if(!CAN_EDIT) return `<div class="screen">${backTop('ডাউনলোড রেকর্ড','qm')}<div class="empty">শুধু অ্যাডমিন দেখতে পারেন।</div></div>`;
+  if(!LECDL_ON&&DB){ LECDL_ON=true; try{ DB.collection('lecdl').onSnapshot(sn=>{ const m={}; sn.docs.forEach(d=>m[d.id]=d.data()); LECDL=m; LECDL_ERR=''; softRender(); },e=>{ LECDL_ON=false; LECDL_ERR=e&&e.code==='permission_denied'?'Firestore Rules এ lecdl অংশ যোগ করা হয়নি':'রেকর্ড আনা যায়নি'; softRender(); }); }catch(e){ LECDL_ON=false; } }
+  const L=Object.values(LECDL).sort((a,b)=>String(b.at).localeCompare(String(a.at))), md={sub:'⭐ সাবস্ক্রিপশন',trial:'🎁 ট্রায়াল',bal:'💰 ব্যালেন্স',admin:'অ্যাডমিন'};
+  return `<div class="screen">${backTop('নামে ডাউনলোডের রেকর্ড','lec')}
+    ${LECDL_ERR?`<div class="error">${esc(LECDL_ERR)}</div>`:''}
+    <p class="muted" style="margin:0 0 8px">মোট ${bn(L.length)}টি ডাউনলোড · ব্যালেন্স থেকে ${bn(L.filter(x=>x.mode==='bal').length)}টি</p>
+    ${L.length?L.slice(0,300).map(x=>`<div class="lecdl-row"><b>${esc(x.nm||'')}</b>${x.n2?`<small>${esc(x.n2)}</small>`:''}<span>${esc(x.t||x.f||'')}</span><small>${md[x.mode]||esc(x.mode||'')} · ${esc(x.em||x.uid||'')} · ${bnD(new Date(x.at))}</small></div>`).join(''):'<div class="empty">এখনো কোনো রেকর্ড নেই।</div>'}
   </div>`;
 }
 function vStudy(){
@@ -3000,7 +3124,7 @@ const PHONE_DOMAIN='phone.sohog.app';
 let AUTHBUSY=false, ACCT_UNSUB=null, CLOUD_T=null, AUTH_KNOWN=false;
 const normPhone=v=>{ const d=en(String(v||'')).replace(/[\s-]/g,'').replace(/^\+?88/,''); return /^01[3-9]\d{8}$/.test(d)?d:''; };
 const isEmail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(v||'').trim());
-const ACCT_KEYS=['exams','retakes','fav','favx','results','done','enrolled','pays','qorders','qwlog','qwmeta'];
+const ACCT_KEYS=['exams','retakes','fav','favx','results','done','enrolled','pays','qorders','qwlog','qwmeta','lecb'];
 function acctBlob(){ const o={}; ACCT_KEYS.forEach(k=>o[k]=S[k]||{}); o.joined=!!S.joined; o.reports=(S.reports||[]).slice(-50); return JSON.stringify(o); }
 function applyBlob(str,merge){
   PAYV_OK=false; PAYV={}; setTimeout(()=>verifyPays(true),50);
@@ -3038,6 +3162,9 @@ function acctSignedIn(u){
 var SYL_READY=false;
 /* অ্যাপের নিজস্ব নোটিশ (কোডে লেখা; নির্দিষ্ট দিন পর্যন্ত দেখায়)। সাধারণ নোটিশের মতোই নোটিশ পাতায় আসে ও নোটিফিকেশন যায়। */
 const SYS_NOTICES=[
+  {id:'sys-lecb-0212',sys:true,course:'all',pin:true,at:'2026-12-02T14:00:00.000Z',until:'2027-01-15T17:59:00.000Z',
+   title:'🏷️ নতুন: নিজের বা প্রতিষ্ঠানের নামে লেকচার শীট',
+   body:'শিক্ষক ও কোচিং সেন্টারের জন্য সুখবর!\n\nএখন যেকোনো লেকচার শীট আপনার নিজের বা প্রতিষ্ঠানের নামে PDF করে নামাতে পারবেন — প্রচ্ছদে "প্রস্তুতকারী: আপনার নাম" এবং প্রতি পাতার উপরে আপনার নাম থাকবে। শিক্ষার্থীদের প্রিন্ট করে দিন।\n\n🎁 প্রতিটি অ্যাকাউন্টে ২টি ফ্রী ট্রায়াল\n⭐ সাবস্ক্রিপশনে: ১ মাসে ৫টি, ৩ মাসে ২০টি, ৬ মাসে ৫০টি, ১ বছরে আনলিমিটেড\n💰 সাবস্ক্রিপশন ছাড়া প্রতিটি মাত্র ৳১৫ (ব্যালেন্স থেকে)\n\n🎉 লঞ্চ অফার: ৩১ ডিসেম্বর পর্যন্ত ১ বছরের সাবস্ক্রিপশন মাত্র ৳১৪৯৯ (নিয়মিত ৳১৭৯৯)।\n\nকীভাবে: কাস্টম প্রশ্ন তৈরি → লেকচার শীট → যেকোনো শীটের পাশে "🏷️ নামে" বোতাম।'},
   {id:'sys-qm-2611',sys:true,course:'all',pin:true,at:'2026-11-29T17:30:00.000Z',until:'2026-12-31T17:59:00.000Z',
    title:'🎁 নতুন: অ্যাকাউন্ট ব্যালেন্স, রিচার্জ বোনাস ও সাবস্ক্রিপশন',
    body:'কাস্টম প্রশ্ন তৈরিতে এখন যা যা আছে:\n\n💰 অ্যাকাউন্ট ব্যালেন্স: প্রতিটি নতুন অ্যাকাউন্টে ৳১৫ ফ্রী ব্যালেন্স। ব্যালেন্স থাকলে প্রশ্নপত্রের দাম সাথে সাথে কাটা হয়, আলাদা পেমেন্ট বা অপেক্ষা লাগে না।\n\n🎁 রিচার্জ বোনাস: ৳৫০০ রিচার্জে ব্যালেন্স পাবেন ৳৫৪০, ৳১০০০ রিচার্জে ৳১১০০।\n\n⭐ সাবস্ক্রিপশন: মাসিক ৳১৯৯, ৩ মাস ৳৫৪৯, ৬ মাস ৳৯৯৯, ১ বছর ৳১৭৯৯। প্রতি ৩০ দিনে MCQ ও সংক্ষিপ্ত মিলিয়ে ৪৫০টি এবং সৃজনশীল ১০০টি প্রশ্ন ফ্রী। ব্যালেন্স থেকে এক চাপেই কেনা যায়।\n\n📚 লেকচার শীট অ্যাপে ফ্রী পড়া যায়।\n\nহোম → কাস্টম প্রশ্ন তৈরি → 💰 ব্যালেন্স'}
@@ -3129,7 +3256,10 @@ const qmCfg=()=>{ const r=SYL.paycfg||{}, p=(v,d)=>{ const x=Math.round(parseFlo
    ন্যায্য ব্যবহারের সীমা: প্রতি ৩০ দিনে MCQ+সংক্ষিপ্ত qmCapM টি ও সৃজনশীল qmCapC টি প্রশ্ন (অ্যাকাউন্ট ভাগাভাগি ঠেকাতে)। দাম ও সীমা অ্যাডমিন বদলাতে পারেন। */
 const QS_M=[1,3,6,12], QS_DEF={1:199,3:549,6:999,12:1799};
 const qsName=n=>n===12?'১ বছর':bn(n)+' মাস';
+/* লঞ্চ অফার (নিজের নামে লেকচার শীট চালু উপলক্ষে): ৩১ ডিসেম্বর ২০২৬ পর্যন্ত ১ বছরের সাবস্ক্রিপশন ৳১৪৯৯ */
+const QS_PROMO={n:12,pr:1499,until:Date.parse('2026-12-31T17:59:59Z')}, qsPromo=()=>Date.now()<QS_PROMO.until;
 const qsCfg=()=>{ const r=SYL.paycfg||{}, pr={}; QS_M.forEach(n=>{ const v=Math.round(+r['qmP'+n]); pr[n]=isFinite(v)&&v>0&&v<=10000?v:QS_DEF[n]; });
+  if(qsPromo()) pr[QS_PROMO.n]=Math.min(pr[QS_PROMO.n],QS_PROMO.pr);
   const n=(v,d)=>{ const x=Math.round(+v); return isFinite(x)&&x>0&&x<=100000?x:d; };
   return {pr,capM:n(r.qmCapM,450),capC:n(r.qmCapC,100)}; };
 /* সাবস্ক্রিপশনের মেয়াদ = সার্ভারে অনুমোদিত পেমেন্টের মেয়াদ (pkgUntil) অথবা ব্যালেন্স থেকে কেনা মেয়াদ (S.qwlog এ k:'sub', from/to) — যেটা পরে শেষ হয় */
@@ -3377,7 +3507,7 @@ const LECTURES={c8:{3:[{f:'lecture-c8-3.pdf',t:'পরিমাপ — একক
 function qmLecture(m,chs){
   const L=LECTURES[m.cid]||LECTURES[{c9:'c10',c9h:'c10h'}[m.cid]]||{}, cur=L[m.ch]||[];
   const others=Object.keys(L).filter(k=>String(k)!==String(m.ch)).sort((a,b)=>a-b);
-  const row=x=>`<div class="qm-lec-row"><span class="file-ic" aria-hidden="true">📖</span><span class="qm-lec-t">${esc(x.t)}<small>${bn(x.p)} পৃষ্ঠা · ${x.dl?'ফ্রী, PDF ডাউনলোড করা যাবে':'ফ্রী, অ্যাপে পড়ার জন্য'}</small></span><button class="btn sm" data-lecread="${esc(x.f)}">পড়ুন</button>${x.dl?`<button type="button" class="pdf-dl" data-sdl="${esc(x.f)}" aria-label="PDF ডাউনলোড" ${S.pdfBusy?'disabled':''}>${svg('download')}</button>`:''}</div>`;
+  const row=x=>`<div class="qm-lec-row"><span class="file-ic" aria-hidden="true">📖</span><span class="qm-lec-t">${esc(x.t)}<small>${bn(x.p)} পৃষ্ঠা · ${x.dl?'ফ্রী, PDF ডাউনলোড করা যাবে':'ফ্রী, অ্যাপে পড়ার জন্য'}</small></span><button class="btn sm" data-lecread="${esc(x.f)}">পড়ুন</button><button class="btn sm outline" data-lecbrand="${esc(x.f)}" title="নিজের নামে PDF">🏷️ নামে</button>${x.dl?`<button type="button" class="pdf-dl" data-sdl="${esc(x.f)}" aria-label="PDF ডাউনলোড" ${S.pdfBusy?'disabled':''}>${svg('download')}</button>`:''}</div>`;
   return `<div class="qm-lec"><div class="qm-lec-h"><span aria-hidden="true">📚</span><div><b>লেকচার শীট</b><small>সূত্র, ধাপে ধাপে সমাধান, অনুশীলনী, MCQ ও শেষ মুহূর্তের রিভিশন</small></div></div>
     ${cur.length?cur.map(row).join(''):`<p class="muted qm-lec-none">এই অধ্যায়ের লেকচার শীট শীঘ্রই যোগ হবে।</p>`}
     ${others.length?`<div class="qm-lec-more">অন্য অধ্যায়ে আছে: ${others.map(k=>`<button class="chip" data-qmlecch="${k}">অধ্যায় ${bn(k)}${chs[k-1]?` · ${esc(chs[k-1])}`:''}</button>`).join('')}</div>`:''}</div>`;
@@ -3501,7 +3631,8 @@ function vQmSub(){
       ${qsOn()?`<span class="chip" style="color:var(--good)">চালু · ${bnD(new Date(qsUntil())).split(',')[0]} পর্যন্ত</span>`:''}</section>
     <h3 class="pay-h"><span>১</span> মেয়াদ বেছে নিন</h3>
     <div class="pay-plans">${QS_M.map(n=>{ const pr=cf.pr[n], off=Math.round((base*n-pr)*100/(base*n));
-      return `<button class="pay-plan" aria-pressed="${f.plan===n}" data-qsplan="${n}"><b>${qsName(n)}</b><span class="pp-pr">৳${bn(pr)}</span><small>${n>1?`মাসে ≈ ৳${bn(Math.round(pr/n))}`:'প্রতি মাস'}</small>${off>0?`<i>${bn(off)}% সাশ্রয়</i>`:''}${n===12?'<em>সবচেয়ে লাভজনক</em>':''}</button>`; }).join('')}</div>
+      return `<button class="pay-plan" aria-pressed="${f.plan===n}" data-qsplan="${n}"><b>${qsName(n)}</b><span class="pp-pr">৳${bn(pr)}</span><small>${n>1?`মাসে ≈ ৳${bn(Math.round(pr/n))}`:'প্রতি মাস'}</small>${off>0?`<i>${bn(off)}% সাশ্রয়</i>`:''}${n===12?(qsPromo()?'<em>🎉 লঞ্চ অফার · ৩১ ডিসেম্বর পর্যন্ত</em>':'<em>সবচেয়ে লাভজনক</em>'):''}</button>`; }).join('')}</div>
+    <p class="qs-lecb">🏷️ নতুন: সাবস্ক্রিপশনে নিজের/প্রতিষ্ঠানের নামে লেকচার শীট PDF — ১ মাসে ৫টি, ৩ মাসে ২০টি, ৬ মাসে ৫০টি, ১ বছরে আনলিমিটেড।</p>
     <p class="muted" style="margin:0;font-size:12.5px">মেয়াদ ${bn(qsDays(f.plan))} দিন। এখনকার সাবস্ক্রিপশন চালু থাকলে নতুন মেয়াদ তার শেষ থেকে যোগ হবে।</p>
     ${CAN_EDIT?'':(()=>{ const b=qwBal(), need=amt*100;
       return `<h3 class="pay-h"><span>২</span> ব্যালেন্স থেকে এক চাপে</h3>
@@ -4938,7 +5069,7 @@ function renderTabs(){
 function render(){
   const authed=true;
   tabbar.hidden=!authed;
-  const V={lec:vLec,qm:vQm,pc:vPc,lclass:()=>vClass('live'),rclass:()=>vClass('rec'),notice:vNotice,chub:vCHub,study:vStudy,buy:vBuy,free:vFree,downloads:vDownloads,pay:vPay,feedback:vFeedback,weekly:vWeekly,exams:vExams,xarchive:vXArchive,xresults:vXResults,xmerit:vXMerit,xwrong:vXWrong,xfav:vXFav,xsyl:vXSyl,xnotes:vXNotes,login:vLogin,otp:vOtp,home:vHome,course:vCourse,bnote:vBNote,routine:vRoutine,admin:vAdmin,adminLogin:vAdminLogin,exercise:vExercise,leader:vLeader,student:vStudent,exam:vExam,examResult:vExamResult,chapters:vChapters,chapter:vChapter,play:vPlay,quiz:vQuiz,report:vReport,profile:vProfile}[S.view]||vHome;
+  const V={lec:vLec,lecdl:vLecDl,qm:vQm,pc:vPc,lclass:()=>vClass('live'),rclass:()=>vClass('rec'),notice:vNotice,chub:vCHub,study:vStudy,buy:vBuy,free:vFree,downloads:vDownloads,pay:vPay,feedback:vFeedback,weekly:vWeekly,exams:vExams,xarchive:vXArchive,xresults:vXResults,xmerit:vXMerit,xwrong:vXWrong,xfav:vXFav,xsyl:vXSyl,xnotes:vXNotes,login:vLogin,otp:vOtp,home:vHome,course:vCourse,bnote:vBNote,routine:vRoutine,admin:vAdmin,adminLogin:vAdminLogin,exercise:vExercise,leader:vLeader,student:vStudent,exam:vExam,examResult:vExamResult,chapters:vChapters,chapter:vChapter,play:vPlay,quiz:vQuiz,report:vReport,profile:vProfile}[S.view]||vHome;
   const gate=needAuth(); if(gate){ tabbar.hidden=true; app.innerHTML=vAuth(); return; }
   app.innerHTML=V()+confirmModal();
   const yb=app.querySelector('[data-xyes]'); if(yb) yb.focus({preventScroll:true});
@@ -5101,6 +5232,11 @@ app.addEventListener('click',e=>{
   if(t.hasAttribute('data-stall')){ S.studyAll=!S.studyAll; S.studyShow={}; render(); return; }
   if(t.dataset.stq!==undefined){ S.studyShow=S.studyShow||{}; S.studyShow[+t.dataset.stq]=true; render(); return; }
   if(t.dataset.lecread){ S.lec=t.dataset.lecread; S.lecZoom=false; return go('lec'); }
+  if(t.dataset.lecbrand){ S.lec=t.dataset.lecbrand; S.lecZoom=false; lecbF(S.lec).open=true; go('lec'); setTimeout(()=>{ const e=document.querySelector('.lecb-form'); if(e) e.scrollIntoView({block:'start'}); },60); return; }
+  if(t.dataset.lecbopen!==undefined){ lecbF(S.lec).open=true; return render(); }
+  if(t.dataset.lecbgo!==undefined){ return lecbMake(); }
+  if(t.dataset.lecbsub!==undefined){ const m=qmInit(); m.pay=null; m.step='sub'; return go('qm'); }
+  if(t.dataset.qsrecharge2){ const m=qmInit(); m.pay=null; m.step='wallet'; go('qm'); const mm=qmInit(); if(mm.pay) mm.pay.amt=+t.dataset.qsrecharge2; return render(); }
 
   if(t.dataset.sopen){ studyOpen(t.dataset.sopen,t.dataset.sname,false); return; }
   if(t.dataset.sdl){ studyOpen(t.dataset.sdl,'',true); return; }
@@ -5256,6 +5392,7 @@ app.addEventListener('input',e=>{
   if(t.dataset.qmf){ const m=qmInit(), k=t.dataset.qmf; if(k==='q'){ m.q=t.value; m.page=0; clearTimeout(S.qmQT); S.qmQT=setTimeout(()=>{ const pos=t.selectionStart; render(); const x=document.querySelector('[data-qmf=q]'); if(x){ x.focus(); try{ x.setSelectionRange(pos,pos); }catch(e){} } },350); }
     else if(!['cid','ch','ans','ex','lvl'].includes(k)) m[k]=t.value; }
   if(t.dataset.qmp){ const m=qmInit(); if(m.pay) m.pay[t.dataset.qmp]=t.value; }
+  if(t.dataset.lecb&&S.lecbF){ S.lecbF[t.dataset.lecb]=t.value; }
   if(t.dataset.qmd){ qmSetD(t.dataset.qmo||'',t.dataset.qmd,t.value); clearTimeout(S.qmPT); S.qmPT=setTimeout(qmPreviewAll,300); }
   if(['title','cls','time','marks'].includes(t.dataset.qmf)){ clearTimeout(S.qmPT); S.qmPT=setTimeout(qmPreviewAll,400); }
   if(t.dataset.clf){ cfInitC()[t.dataset.clf]=t.value; }
