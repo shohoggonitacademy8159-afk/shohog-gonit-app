@@ -9,3 +9,4 @@ for f in src/lecture/pdf/*.pdf; do
   for x in "$d"/p-*.jpg; do i=$(basename "$x" .jpg | sed 's/^p-0*//'); mv "$x" "$d/p$(printf %02d "$i").jpg"; done
   echo "$n: $(ls "$d" | wc -l) পাতা"
 done
+python3 "$(dirname "$0")/make_wm_masks.py"   # প্রো শীটের জলছাপ-মাস্ক (wm.png) আবার তৈরি
