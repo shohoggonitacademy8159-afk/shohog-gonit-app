@@ -180,10 +180,12 @@ CQ = [  # (মান, উদ্দীপক, [ক, খ, গ], উত্তর)
  ["দেখাও যে, A ও B বিন্দু L রেখার বিপরীত পাশে অবস্থিত।", "L রেখা AB কে কী অনুপাতে বিভক্ত করে তা এবং বিভাগ বিন্দুটি নির্ণয় কর।", "AB এর লম্বদ্বিখণ্ডকের সমীকরণ নির্ণয় কর এবং L এর উপর এমন একটি বিন্দু নির্ণয় কর যা A ও B থেকে সমদূরবর্তী।"],
  "ক) A এ মান −2, B এ মান 6 — বিপরীত চিহ্ন ⇒ বিপরীত পাশে\nখ) 1 : 3 অনুপাতে অন্তর্বিভক্ত; বিন্দু (7/4, 3/2)\nগ) 6x + 4y − 23 = 0; বিন্দু (−3/2, 8)"),
 ]
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from sol_h11_3 import SOL   # পূর্ণ সমাধান
 items = []
 for i, (lv, st, p_, a_) in enumerate(CQ):
     assert len(p_) == 3 and a_.count('ক)') == 1 and a_.count('খ)') == 1 and a_.count('গ)') == 1, i
-    items.append({'n': f'b{i+1}', 'ex': 'সমন্বিত', 'stem': st, 'p': p_, 'a': a_, 'lv': lv})
+    sol = SOL[i]; assert sol.count('ক)') == 1 and sol.count('খ)') == 1 and sol.count('গ)') == 1 and sol.index('ক)') < sol.index('খ)') < sol.index('গ)'), i
+    items.append({'n': f'b{i+1}', 'ex': 'সমন্বিত', 'stem': st, 'p': p_, 'a': sol, 'lv': lv})   # উত্তরের ঘরে ধাপে ধাপে পূর্ণ সমাধান
 assert len(items) == 23
 json.dump(items, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cq_h11_3.json'), 'w'), ensure_ascii=False, indent=1)
 print('cq_h11_3', len(items), {l: sum(1 for x in items if x['lv'] == l) for l in ('সহজ', 'মধ্যম', 'কঠিন')})

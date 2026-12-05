@@ -1207,7 +1207,7 @@ function statTable(s){ s=String(s);
   if(s.includes('|')&&s.includes('\n')){
     const L=s.split('\n'), out=[]; let buf=[];
     // দুই কলামের (খাড়া) সারণিও চলবে, তবে কমপক্ষে ৩ লাইন হলে
-    const isRow=l=>/^[^|]+(\|[^|]+){1,}$/.test(l.trim())&&!/^\|/.test(l.trim());
+    const isRow=l=>/^[^|]+(\|[^|]+){1,}$/.test(l.trim())&&!/^\|/.test(l.trim())&&!/=|\|\s*\(/.test(l);   // '=' বা নির্ণায়ক |(…)| থাকলে সারণি নয় — পরম মান/নির্ণায়ক
     const flush=()=>{ const w=buf.length?Math.max(...buf.map(r=>r.length)):0; if(buf.length>=(w>=3?2:3)) out.push(stHTML(buf)); else out.push(...buf.map(r=>r.raw)); buf=[]; };
     L.forEach(l=>{ if(isRow(l)){ const r=l.split('|').map(c=>c.trim()); r.raw=l; buf.push(Object.assign(r.map((c,j)=>(j||r.length===2)&&new RegExp(`^${ST_RG}$`).test(c)?stRange(c):c),{raw:l})); } else { flush(); out.push(l); } });
     flush(); s=out.join('\n').replace(/\n?(<span class="stbl-w">)/g,'$1').replace(/(<\/span><\/span><\/span>)\n/g,'$1');

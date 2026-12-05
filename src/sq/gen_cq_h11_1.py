@@ -120,10 +120,12 @@ CQ = [  # (মান, উদ্দীপক, [ক, খ, গ], উত্তর)
 ]
 assert A2**2 == M([7, 10], [15, 22]) and M9**2 == M([9, 8, 8], [8, 9, 8], [8, 8, 9]) and A11**2 == M([10, -9], [6, -5]) and N**2 == M([2, 1, 1], [1, 2, 1], [1, 1, 2])
 assert V.T == M([1, 1, 1], [1, 2, 4], [1, 3, 9])
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from sol_h11_1 import SOL   # পূর্ণ সমাধান
 items = []
 for i, (lv, st, p_, a_) in enumerate(CQ):
     assert len(p_) == 3 and a_.count('ক)') == 1 and a_.count('খ)') == 1 and a_.count('গ)') == 1, i
-    items.append({'n': f'b{i+1}', 'ex': 'সমন্বিত', 'stem': st, 'p': p_, 'a': a_, 'lv': lv})
+    sol = SOL[i]; assert sol.count('ক)') == 1 and sol.count('খ)') == 1 and sol.count('গ)') == 1 and sol.index('ক)') < sol.index('খ)') < sol.index('গ)'), i
+    items.append({'n': f'b{i+1}', 'ex': 'সমন্বিত', 'stem': st, 'p': p_, 'a': sol, 'lv': lv})   # উত্তরের ঘরে ধাপে ধাপে পূর্ণ সমাধান
 assert len(items) == 14
 json.dump(items, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cq_h11_1.json'), 'w'), ensure_ascii=False, indent=1)
 print('cq_h11_1', len(items))
