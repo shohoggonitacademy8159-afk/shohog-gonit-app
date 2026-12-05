@@ -178,7 +178,7 @@ def hide_same(bank, keep=2, floor=40):
                 for q in hide: q['del'] = 1
                 gone += len(hide)
     return gone
-print('same-type hidden:', hide_same(bank))
+print('same-type hidden:', hide_same(bank, keep=3))   # একই ছাঁচ সর্বোচ্চ ৩টি (ব্যবহারকারীর নির্দেশ: ২-৩টি)
 import sys as _s; _s.path.insert(0, str(root / 'src')); import encjs
 encjs.write(root / 'www/mcq.js', {'SOHOG_MCQ': bank}, 'সহগ গণিত একাডেমি — MCQ প্রশ্নব্যাংক (src/mcq/build_bank.py থেকে তৈরি)')
 print({k: len(v) for k, v in bank['c10'].items()}); print('c10h', {k: len(v) for k, v in bank['c10h'].items()}); print('h11', {k: len(v) for k, v in bank['h11'].items()}); print('h12', {k: len(v) for k, v in bank['h12'].items()})
