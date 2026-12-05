@@ -159,7 +159,7 @@ H.append('<div class="row2"><div>' + box('যে ভুলগুলো এড়
          '</div><div>' + box('এক পাতায় সব সূত্র', f'<ul><li>{r} = পরের পদ ÷ আগের পদ</li><li>{m("t")}<sub>{n}</sub> = {pw("ar", "n−1")}</li><li>{Sn} = {F(m("a(r") + sup(n) + m(" − 1)"), m("r − 1"))} বা {F(m("a(1 − r") + sup(n) + m(")"), m("1 − r"))}</li><li>{pw("b", "2")} = {m("ac")}</li><li>Σ{n} = {F(m("n(n+1)"), m("2"))}, Σ{pw("n", "2")} = {F(m("n(n+1)(2n+1)"), m("6"))}, Σ{pw("n", "3")} = ({F(m("n(n+1)"), m("2"))}){sup("2")}</li></ul>', 'g') + '</div></div>')
 
 html = f'<!doctype html><html lang="bn"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(H)}</body></html>'
-hp = '/tmp/lecture-c10-13-gp.html'; open(hp, 'w', encoding='utf-8').write(html)
+hp = '/tmp/lecture-c10-13-gp.html'; open(hp, 'w', encoding='utf-8').write(__import__('radfix').fix(html))
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:

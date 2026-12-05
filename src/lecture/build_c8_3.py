@@ -159,7 +159,7 @@ H.append(box('মনে রাখার কৌশল', '<ul><li>হিসাব�
 
 html = f'<!doctype html><html lang="bn"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(H)}</body></html>'
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
-hp = '/tmp/lecture-c8-3.html'; open(hp, 'w', encoding='utf-8').write(html)
+hp = '/tmp/lecture-c8-3.html'; open(hp, 'w', encoding='utf-8').write(__import__('radfix').fix(html))
 
 async def main():
     from playwright.async_api import async_playwright

@@ -203,7 +203,7 @@ H.append('<div class="row2"><div>' + box('যে ভুলগুলো হয়
 H.append(box('নিজে করো (Self Test)', '<ol><li>একটি টাওয়ারের পাদদেশ থেকে 50 মি. দূরে শীর্ষের উন্নতি কোণ 45° হলে, টাওয়ারের উচ্চতা কত? <i>(উত্তর: 50 মি.)</i></li><li>20 মি. লম্বা মই দেওয়ালের সাথে 60° কোণ করে থাকলে মইয়ের পাদদেশ থেকে দেওয়ালের দূরত্ব কত? <i>(উত্তর: 10√3 ≈ 17.32 মি.)</i></li><li>একটি স্তম্ভের ছায়া স্তম্ভের উচ্চতার √3 গুণ হলে সূর্যের উন্নতি কোণ কত? <i>(উত্তর: 30°)</i></li><li>60 মি. উঁচু পাহাড়ের চূড়া থেকে একটি নৌকার অবনতি কোণ 30° হলে নৌকাটি পাহাড়ের পাদদেশ থেকে কত দূরে? <i>(উত্তর: 60√3 ≈ 103.92 মি.)</i></li></ol>', 'y'))
 
 html = f'<!doctype html><html lang="bn"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(H)}</body></html>'
-hp = '/tmp/lecture-c10-10.html'; open(hp, 'w', encoding='utf-8').write(html)
+hp = '/tmp/lecture-c10-10.html'; open(hp, 'w', encoding='utf-8').write(__import__('radfix').fix(html))
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:

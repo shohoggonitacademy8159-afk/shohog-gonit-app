@@ -151,7 +151,7 @@ H.append('<div class="row2"><div>' + box('যে ভুলগুলো এড়
          '</div><div>' + box('এক নজরে', f'<ul><li>ভাগশেষ = {s_("P(a)")}; {s_("P(a) = 0")} ⇒ {s_("(x − a)")} উৎপাদক</li><li>{s_("a + b + c = 0")} ⇒ {s_("a")}{sup("3")} {s_("+ b")}{sup("3")} {s_("+ c")}{sup("3")} {s_("= 3abc")}</li><li>চক্রক্রমিক: {s_("a = b")} বসিয়ে উৎপাদক খোঁজো</li><li>আংশিক ভগ্নাংশ: আচ্ছাদন পদ্ধতি দ্রুততম</li><li>{F(s_("1"), s_("k(k + 1)"))} = {F(s_("1"), s_("k"))} − {F(s_("1"), s_("k + 1"))}</li></ul>', 'g') + '</div></div>')
 
 html = f'<!doctype html><html lang="bn"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(H)}</body></html>'
-hp = '/tmp/lecture-c10h-2.html'; open(hp, 'w', encoding='utf-8').write(html)
+hp = '/tmp/lecture-c10h-2.html'; open(hp, 'w', encoding='utf-8').write(__import__('radfix').fix(html))
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:

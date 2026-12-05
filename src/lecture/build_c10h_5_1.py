@@ -143,7 +143,7 @@ H.append('<div class="row2"><div>' + box('যে ভুলগুলো এড়
          '</div><div>' + box('এক নজরে', f'<ul><li>{s_("x")} = {F(s_("−b ± √D"), s_("2a"))}, {s_("D = b")}{sup("2")} {s_("− 4ac")}</li><li>{s_("D &gt; 0")}: দুটি বাস্তব; {s_("D = 0")}: সমান; {s_("D &lt; 0")}: বাস্তব নয়</li><li>{s_("D")} পূর্ণবর্গ ⇒ মূলদ মূল</li><li>{s_("a + b + c = 0")} ⇒ {s_("x = 1")} মূল</li><li>বারবার আসা রাশিকে নতুন চলক ধরো</li></ul>', 'g') + '</div></div>')
 
 html = f'<!doctype html><html lang="bn"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(H)}</body></html>'
-hp = '/tmp/lecture-c10h-5.1.html'; open(hp, 'w', encoding='utf-8').write(html)
+hp = '/tmp/lecture-c10h-5.1.html'; open(hp, 'w', encoding='utf-8').write(__import__('radfix').fix(html))
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:

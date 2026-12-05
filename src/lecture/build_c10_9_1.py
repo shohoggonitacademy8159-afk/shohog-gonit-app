@@ -206,7 +206,7 @@ H.append('<div class="row2"><div>' + box('কমন মিসটেক', f'<ul><
          + '</div><div>' + box('এক নজরে', f'<ul><li>{m("sin = ")}{tf("লম্ব", "অতিভুজ")}, {m("cos = ")}{tf("ভূমি", "অতিভুজ")}, {m("tan = ")}{tf("লম্ব", "ভূমি")}</li><li>{m("tan = sin/cos")}</li><li>{sq("sin")} + {sq("cos")} = 1</li><li>{sq("sec")} − {sq("tan")} = 1</li><li>{sq("cosec")} − {sq("cot")} = 1</li></ul>', 'g') + '</div></div>')
 
 html = f'<!doctype html><html lang="bn"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(H)}</body></html>'
-hp = '/tmp/lecture-c10-9.1.html'; open(hp, 'w', encoding='utf-8').write(html)
+hp = '/tmp/lecture-c10-9.1.html'; open(hp, 'w', encoding='utf-8').write(__import__('radfix').fix(html))
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:

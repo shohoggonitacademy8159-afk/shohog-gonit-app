@@ -215,7 +215,7 @@ H.append('<div class="row2"><div>' + box('কমন মিসটেক', f'<ul><
          + '</div><div>' + box('এক নজরে', f'<ul><li>{m("y = …")} বানাও, ৩টি বিন্দুর ছক</li><li>পূর্ণসংখ্যা {y} পেতে হরের গুণিতক {x}</li><li>৫ ঘর = ১ একক, স্কেল লেখো</li><li>ছেদবিন্দু {m("P")} = সমাধান</li><li>এক চলক: দুই পক্ষ দুই রেখা, উত্তর শুধু {x}</li><li>শেষে বসিয়ে যাচাই</li></ul>', 'g') + '</div></div>')
 
 html = f'<!doctype html><html lang="bn"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(H)}</body></html>'
-hp = '/tmp/lecture-c10-12.3.html'; open(hp, 'w', encoding='utf-8').write(html)
+hp = '/tmp/lecture-c10-12.3.html'; open(hp, 'w', encoding='utf-8').write(__import__('radfix').fix(html))
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:

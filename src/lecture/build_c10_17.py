@@ -231,7 +231,7 @@ H.append('<div class="row2"><div>' + box('যে ভুলগুলো এড়
          '</div><div>' + box('এক নজরে', f'<ul><li>মধ্যবিন্দু = (নিম্নসীমা + উচ্চসীমা) ÷ 2</li><li>গড় = {m("a + ")}{F("Σ" + m("fu"), m("n"))} × {m("h")}</li><li>মধ্যক = {m("L + ")}({F(m("n"), m("2"))} − {m("F")}<sub>{m("c")}</sub>) × {F(m("h"), m("f") + "<sub>" + m("m") + "</sub>")}</li><li>প্রচুরক = {m("L + ")}{F(m("f") + "<sub>1</sub>", m("f") + "<sub>1</sub> + " + m("f") + "<sub>2</sub>")} × {m("h")}</li><li>আয়তলেখ: সীমানা বনাম গণসংখ্যা; অজিভ: উচ্চসীমানা বনাম ক্রমযোজিত</li></ul>', 'g') + '</div></div>')
 
 html = f'<!doctype html><html lang="bn"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(H)}</body></html>'
-hp = '/tmp/lecture-c10-17.html'; open(hp, 'w', encoding='utf-8').write(html)
+hp = '/tmp/lecture-c10-17.html'; open(hp, 'w', encoding='utf-8').write(__import__('radfix').fix(html))
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:

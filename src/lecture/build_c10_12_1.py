@@ -163,7 +163,7 @@ H.append('<div class="row2"><div>' + box('যে ভুলগুলো এড়
          '</div><div>' + box('এক নজরে', f'<ul><li>{ra} ≠ {rb} → ছেদী → একটিমাত্র</li><li>তিন অনুপাত সমান → সমাপতিত → অসংখ্য</li><li>প্রথম দুটি সমান, তৃতীয়টি নয় → সমান্তরাল → নেই</li><li>নির্ভরশীল ⊂ সমঞ্জস; অসমঞ্জস ⊂ অনির্ভরশীল</li></ul>', 'g') + '</div></div>')
 
 html = f'<!doctype html><html lang="bn"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(H)}</body></html>'
-hp = '/tmp/lecture-c10-12.1.html'; open(hp, 'w', encoding='utf-8').write(html)
+hp = '/tmp/lecture-c10-12.1.html'; open(hp, 'w', encoding='utf-8').write(__import__('radfix').fix(html))
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:

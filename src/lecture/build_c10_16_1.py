@@ -11,7 +11,8 @@ OUT = os.path.join(ROOT, 'src/lecture/pdf/lecture-c10-16.1.pdf')
 CSS += '''.rt{white-space:nowrap}.rt>span{border-top:1.2px solid #111;padding:1px 2px 0;margin-left:1px}
 .mcq .op.w2{grid-template-columns:1fr 1fr}.fig{text-align:center}.gx{display:flex;gap:12px;align-items:center}.gx>div:first-child{flex:1}
 table.t{break-inside:avoid}'''
-def rt(x): return f'<span class="rt">√<span>{x}</span></span>'
+import radfix
+def rt(x): return radfix.rad(x)
 def fr(a, b): return F(m(a), m(b))
 x = m('x')
 
@@ -173,7 +174,7 @@ H.append('<div class="row2"><div>' + box('কমন মিসটেক', f'<ul><
          + '</div><div>' + box('এক নজরে', f'<ul><li>½ × ভূমি × উচ্চতা</li><li>সমকোণী: ½{m("ab")}</li><li>হেরন: {rt(m("s(s−a)(s−b)(s−c)"))}</li><li>সমবাহু: {F(rt(m("3")), m("4"))}{m("a")}{sup("2")}</li><li>সমদ্বিবাহু: {fr("b", "4")}{rt(m("4a²−b²"))}</li><li>½{m("ab sin θ")}</li></ul>', 'g') + '</div></div>')
 
 html = f'<!doctype html><html lang="bn"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(H)}</body></html>'
-hp = '/tmp/lecture-c10-16.1.html'; open(hp, 'w', encoding='utf-8').write(html)
+hp = '/tmp/lecture-c10-16.1.html'; open(hp, 'w', encoding='utf-8').write(__import__('radfix').fix(html))
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:

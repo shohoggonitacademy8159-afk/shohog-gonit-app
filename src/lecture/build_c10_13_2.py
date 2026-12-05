@@ -228,7 +228,7 @@ H.append(box('নিজে করো (Self Test)', f'<ol><li>{m("1 + 3 + 9 + ⋯
 assert (3 ** 8 - 1) // 2 == 3280 and 12 // 4 == 3 and 10 * 11 * 21 // 6 == 385
 
 html = f'<!doctype html><html lang="bn"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(H)}</body></html>'
-hp = '/tmp/lecture-c10-13.2.html'; open(hp, 'w', encoding='utf-8').write(html)
+hp = '/tmp/lecture-c10-13.2.html'; open(hp, 'w', encoding='utf-8').write(__import__('radfix').fix(html))
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:

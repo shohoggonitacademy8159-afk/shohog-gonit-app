@@ -129,7 +129,7 @@ H.append('<div class="row2"><div>' + box('যে ভুলগুলো এড়
          '</div><div>' + box('এক নজরে', f'<ul><li>প্রতিস্থাপন: একটি থেকে {m("y = …")}, অপরটিতে বসাও</li><li>অপনয়ন: সহগ সমান করো, যোগ/বিয়োগ</li><li>আড়গুণন: {m("b, c, a, b")} সাজিয়ে আড়াআড়ি গুণ − গুণ</li><li>ভগ্নাংশ → ল.সা.গু. দিয়ে গুণ; দশমিক → 10, 100 দিয়ে গুণ</li><li>শেষে দুটো সমীকরণেই যাচাই</li></ul>', 'g') + '</div></div>')
 
 html = f'<!doctype html><html lang="bn"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(H)}</body></html>'
-hp = '/tmp/lecture-c10-12.2.html'; open(hp, 'w', encoding='utf-8').write(html)
+hp = '/tmp/lecture-c10-12.2.html'; open(hp, 'w', encoding='utf-8').write(__import__('radfix').fix(html))
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:

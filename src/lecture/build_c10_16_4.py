@@ -182,7 +182,7 @@ H.append('<div class="row2"><div>' + box('যে ভুলগুলো এড়
          '</div><div>' + box('এক নজরে', f'<ul><li>আয়তাকার: {m("lbh")}, {m("2(lb + bh + hl)")}, {m("√(l")}{sup("2")}{m(" + b")}{sup("2")}{m(" + h")}{sup("2")}{m(")")}</li><li>ঘনক: {m("a")}{sup("3")}, {m("6a")}{sup("2")}, {m("√3a")}</li><li>বেলন: {m("πr")}{sup("2")}{m("h")}, {m("2πrh")}, {m("2πr(r + h)")}</li><li>কোণক: {F(m("1"), m("3"))}{m("πr")}{sup("2")}{m("h")}; গোলক: {F(m("4"), m("3"))}{m("πr")}{sup("3")}, {m("4πr")}{sup("2")}</li><li>1 ঘনমিটার = 1000 লিটার</li></ul>', 'g') + '</div></div>')
 
 html = f'<!doctype html><html lang="bn"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(H)}</body></html>'
-hp = '/tmp/lecture-c10-16.4.html'; open(hp, 'w', encoding='utf-8').write(html)
+hp = '/tmp/lecture-c10-16.4.html'; open(hp, 'w', encoding='utf-8').write(__import__('radfix').fix(html))
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:

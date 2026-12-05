@@ -185,7 +185,7 @@ H.append('<div class="row2"><div>' + box('কমন মিসটেক', f'<ul><
          + '</div><div>' + box('এক নজরে', f'<ul><li>অজানা দুটি {x}, {y} — কী তা লিখে রাখো</li><li>দুই শর্ত ⇒ দুই সমীকরণ</li><li>ভগ্নাংশ: আড়গুণ করো</li><li>অঙ্ক: সংখ্যা {m("10x + y")}</li><li>বেগ: বিপরীতে যোগ, একই দিকে বিয়োগ</li><li>প্রশ্নের ভাষায় উত্তর + যাচাই</li></ul>', 'g') + '</div></div>')
 
 html = f'<!doctype html><html lang="bn"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(H)}</body></html>'
-hp = '/tmp/lecture-c10-12.4.html'; open(hp, 'w', encoding='utf-8').write(html)
+hp = '/tmp/lecture-c10-12.4.html'; open(hp, 'w', encoding='utf-8').write(__import__('radfix').fix(html))
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:

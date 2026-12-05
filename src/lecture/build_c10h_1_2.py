@@ -151,7 +151,7 @@ H.append('<div class="row2"><div>' + box('যে ভুলগুলো এড়
          '</div><div>' + box('এক নজরে', f'<ul><li>ফাংশন: প্রত্যেক ইনপুটের ঠিক একটি আউটপুট</li><li>এক-এক: {s_("f(a) = f(b) ⇒ a = b")}</li><li>বিপরীত: {s_("y = f(x)")} → {s_("x = …")} → অদলবদল</li><li>হর ≠ 0, মূলের ভেতর ≥ 0</li><li>মোট ফাংশন {s_("n")}{sup(s_("m"))}</li></ul>', 'g') + '</div></div>')
 
 html = f'<!doctype html><html lang="bn"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(H)}</body></html>'
-hp = '/tmp/lecture-c10h-1.2.html'; open(hp, 'w', encoding='utf-8').write(html)
+hp = '/tmp/lecture-c10h-1.2.html'; open(hp, 'w', encoding='utf-8').write(__import__('radfix').fix(html))
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:

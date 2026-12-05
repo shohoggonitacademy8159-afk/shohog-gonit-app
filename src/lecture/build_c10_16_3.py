@@ -162,7 +162,7 @@ H.append('<div class="row2"><div>' + box('যে ভুলগুলো এড়
          '</div><div>' + box('এক নজরে', f'<ul><li>{m("C = 2πr")}, {m("A = πr")}{sup("2")}</li><li>চাপ = {F(m("θ"), m("360"))} × পরিধি</li><li>বৃত্তকলা = {F(m("θ"), m("360"))} × ক্ষেত্রফল</li><li>বৃত্তাংশ = বৃত্তকলা − ত্রিভুজ</li><li>বলয় = {m("π(R")}{sup("2")} − {m("r")}{sup("2")}{m(")")}</li><li>ঘূর্ণন = দূরত্ব ÷ পরিধি</li></ul>', 'g') + '</div></div>')
 
 html = f'<!doctype html><html lang="bn"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(H)}</body></html>'
-hp = '/tmp/lecture-c10-16.3.html'; open(hp, 'w', encoding='utf-8').write(html)
+hp = '/tmp/lecture-c10-16.3.html'; open(hp, 'w', encoding='utf-8').write(__import__('radfix').fix(html))
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:

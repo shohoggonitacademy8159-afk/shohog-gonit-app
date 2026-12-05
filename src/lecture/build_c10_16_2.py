@@ -159,7 +159,7 @@ H.append('<div class="row2"><div>' + box('কমন মিসটেক', f'<ul><
          + '</div><div>' + box('এক নজরে', f'<ul><li>আয়ত {m("ab")}; বর্গ {m("a²")} = {fr("d²", "2")}</li><li>সামান্তরিক {m("bh")}</li><li>রম্বস {fr("1", "2")}{m("d₁d₂")}</li><li>ট্রাপিজিয়াম {fr("1", "2")}{m("(a + b)h")}</li><li>সুষম ষড়ভুজ {F(m("3") + rt(m("3")), m("2"))}{m("a²")}</li></ul>', 'g') + '</div></div>')
 
 html = f'<!doctype html><html lang="bn"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(H)}</body></html>'
-hp = '/tmp/lecture-c10-16.2.html'; open(hp, 'w', encoding='utf-8').write(html)
+hp = '/tmp/lecture-c10-16.2.html'; open(hp, 'w', encoding='utf-8').write(__import__('radfix').fix(html))
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:

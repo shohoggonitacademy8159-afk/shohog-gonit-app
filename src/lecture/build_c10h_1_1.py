@@ -163,7 +163,7 @@ H.append('<div class="row2"><div>' + box('যে ভুলগুলো এড়
          '</div><div>' + box('এক নজরে', f'<ul><li>{s_("n(P(A)) = 2")}{sup(s_("n"))}</li><li>{s_("n(A × B) = n(A) · n(B)")}; অন্বয় = {s_("2")}{sup(s_("mn"))}</li><li>{s_("n(A ∪ B) = n(A) + n(B) − n(A ∩ B)")}</li><li>{s_("(A ∪ B)′ = A′ ∩ B′")}, {s_("(A ∩ B)′ = A′ ∪ B′")}</li><li>{s_("A ∖ B = A ∩ B′")}</li></ul>', 'g') + '</div></div>')
 
 html = f'<!doctype html><html lang="bn"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(H)}</body></html>'
-hp = '/tmp/lecture-c10h-1.1.html'; open(hp, 'w', encoding='utf-8').write(html)
+hp = '/tmp/lecture-c10h-1.1.html'; open(hp, 'w', encoding='utf-8').write(__import__('radfix').fix(html))
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
