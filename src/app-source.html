@@ -2883,7 +2883,7 @@ function findExam(k){ return OFFER_IDS().flatMap(id=>examsFor(id).concat(freeExa
    ৫) শিক্ষার্থী আগের পরীক্ষায় (S.exams/S.retakes) যে প্রশ্ন ও যে ধাঁচ পেয়েছে, সেগুলো যতটা সম্ভব বাদ।
    প্রশ্ন কম পড়লে ধাপে ধাপে শর্ত শিথিল হয় — কখনো প্রশ্নসংখ্যা কমে না। প্রশ্নপত্র সহজ → কঠিন ক্রমে সাজানো। */
 const QLV_SKILL={'সহজ':'জ্ঞান ও অনুধাবন','মধ্যম':'প্রয়োগ','কঠিন':'উচ্চতর দক্ষতা'};
-const qTpl=t=>String(t||'').replace(/\s+/g,' ').replace(/√?[0-9০-৯]+([.][0-9০-৯]+)?(\/[0-9০-৯]+)?°?/g,'#');
+const qTpl=t=>String(t||'').replace(/\s+/g,' ').replace(/√?[0-9০-৯]+([.][0-9০-৯]+)?(\/[0-9০-৯]+)?°?/g,'#').replace(/(^|[^A-Za-z])[A-Za-z](?![A-Za-z])/g,'$1@');
 const qShuf=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 function qSeenSet(course){ const z=new Set(); [S.exams,S.retakes].forEach(M=>Object.values(M||{}).forEach(r=>{ if(r&&r.course===course) (r.qs||[]).forEach(x=>z.add(x.ch+'|'+x.n)); })); return z; }
 function examPick(course,pool,n){

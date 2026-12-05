@@ -151,6 +151,34 @@ for f, (c, ch) in _late:
         cur.append(x)
 print('syllabus hidden (ext):', hide_mcq(bank))
 bn_arith(bank)
+
+def hide_same(bank, keep=2, floor=40):
+    """একই ধরনের প্রশ্ন কমানো: প্রতিটি অনুশীলনীতে (অনুশীলনী না থাকলে অধ্যায়ে) একই ছাঁচের প্রশ্ন সর্বোচ্চ `keep`টি দেখানো হয়।
+    ছাঁচ = সংখ্যা ও একক-অক্ষরের চলক (x, y, a …) বাদ দিলে যে লেখা থাকে। আগের (কম নম্বরের, PDF-এর সাথে মেলানো) প্রশ্ন আগে রাখা হয়।
+    কোনো অনুশীলনীতে প্রশ্ন `floor` এর নিচে নেমে গেলে keep বাড়িয়ে নেওয়া হয়। বাকিগুলো del=1 — মুছে ফেলা নয়, তাই পুরোনো খাতা/প্রিয় প্রশ্ন ঠিক থাকে।
+    বহুপদী (mp) প্রশ্ন বাদ পড়ে না। mcq.json (PDF-এর উৎস) এ এটা প্রয়োগ হয় না, শুধু অ্যাপের mcq.js এ।"""
+    import re, collections
+    def tpl(t):
+        t = re.sub(r'√?[0-9০-৯]+([.][0-9০-৯]+)?(/[0-9০-৯]+)?°?', '#', re.sub(r'\s+', ' ', t))
+        return re.sub(r'(?<![A-Za-z])[A-Za-z](?![A-Za-z])', '@', t)
+    gone = 0
+    for c, chs in bank.items():
+        for ch, qs in chs.items():
+            units = collections.defaultdict(list)
+            for q in sorted(qs, key=lambda x: x['n']):
+                if not q.get('del'): units[q.get('ex')].append(q)
+            for uq in units.values():
+                for k in range(keep, 50):
+                    g = collections.Counter(); hide = []
+                    for q in uq:
+                        if q.get('mp'): continue
+                        key = tpl(q['q']); g[key] += 1
+                        if g[key] > k: hide.append(q)
+                    if len(uq) - len(hide) >= min(floor, len(uq)): break
+                for q in hide: q['del'] = 1
+                gone += len(hide)
+    return gone
+print('same-type hidden:', hide_same(bank))
 import sys as _s; _s.path.insert(0, str(root / 'src')); import encjs
 encjs.write(root / 'www/mcq.js', {'SOHOG_MCQ': bank}, 'সহগ গণিত একাডেমি — MCQ প্রশ্নব্যাংক (src/mcq/build_bank.py থেকে তৈরি)')
 print({k: len(v) for k, v in bank['c10'].items()}); print('c10h', {k: len(v) for k, v in bank['c10h'].items()}); print('h11', {k: len(v) for k, v in bank['h11'].items()}); print('h12', {k: len(v) for k, v in bank['h12'].items()})

@@ -9,7 +9,9 @@ import sys, re, json, random, pathlib, collections
 root = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(root / 'src')); import encjs
 OUTD = root / 'src/mcq/ext'
-for f in OUTD.glob('L2_*.json'): f.unlink()          # আগের রান মুছে নতুন করে (ব্যাংক থেকে আগে L2 বাদ দিয়ে পড়া হয়)
+if list(OUTD.glob('L2_*.json')) and '--force' not in sys.argv:
+    sys.exit('L2 ফাইল আগে থেকেই আছে — আবার তৈরি করলে প্রকাশিত প্রশ্নের নম্বর বদলে যাবে (পুরোনো খাতা ভুল দেখাবে)। নতুন প্রশ্ন লাগলে নতুন L3_* ফাইল বানাও।')
+for f in OUTD.glob('L2_*.json'): f.unlink()
 B = encjs.decode_file(root / 'www/mcq.js')['SOHOG_MCQ']
 COURSES = ['c10', 'c10h', 'h11', 'h12', 'c8', 'c7', 'c6', 'p5']
 OPS = ['i ও ii', 'i ও iii', 'ii ও iii', 'i, ii ও iii']
