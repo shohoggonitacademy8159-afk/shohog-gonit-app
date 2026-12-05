@@ -181,6 +181,8 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .qm-adm summary{cursor:pointer}.qm-adm code{font-size:12px}
 /* প্রশ্নপত্রের পাতা (PDF-এর জন্য, পর্দার বাইরে) */
 .qp-host{position:fixed;left:-10000px;top:0;width:794px;z-index:-1}
+.q-skill{align-self:flex-start;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.exi-mix{font-size:12.5px;color:var(--muted);margin-top:2px}
 .off-ban{display:flex;flex-direction:column;gap:2px;margin:0 0 12px;padding:11px 14px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#b91c1c,#e11d48 55%,#f97316);box-shadow:0 8px 18px rgba(225,29,72,.25)}
 .off-ban b{font-size:16px}.off-ban span{font-size:13.5px;line-height:1.5}.off-ban small{font-size:12px;opacity:.9}
 .of-open{background:linear-gradient(135deg,#9f1239,#e11d48 55%,#f97316)!important;margin-top:8px}
@@ -2873,14 +2875,41 @@ function examAction(e){
   return `<button class="btn" data-exstart="${k}">${e.date===today?'লাইভ পরীক্ষা দাও':'পরীক্ষা দাও (দেরিতে)'} · ${n}টি প্রশ্ন · ${e.mins} মিনিট</button>`;
 }
 function findExam(k){ return OFFER_IDS().flatMap(id=>examsFor(id).concat(freeExams(id))).find(e=>examKey(e)===k); }
+/* ===== পরীক্ষার প্রশ্ন বাছাই — একজন দক্ষ পরীক্ষকের নিয়মে =====
+   ১) একই ধাঁচের প্রশ্ন (শুধু সংখ্যা আলাদা) এক পরীক্ষায় একবারই।
+   ২) দক্ষতার স্তর বিন্যাস: জ্ঞান ও অনুধাবন (সহজ) ৪০%, প্রয়োগ (মধ্যম) ৪০%, উচ্চতর দক্ষতা (কঠিন) ২০%।
+   ৩) বহুপদী সমাপ্তিসূচক (i, ii, iii) প্রায় ২০% — এগুলোও স্তরের হিসাবে ধরা হয়।
+   ৪) সিলেবাসের সব অনুশীলনী/অধ্যায় থেকে পালা করে।
+   ৫) শিক্ষার্থী আগের পরীক্ষায় (S.exams/S.retakes) যে প্রশ্ন ও যে ধাঁচ পেয়েছে, সেগুলো যতটা সম্ভব বাদ।
+   প্রশ্ন কম পড়লে ধাপে ধাপে শর্ত শিথিল হয় — কখনো প্রশ্নসংখ্যা কমে না। প্রশ্নপত্র সহজ → কঠিন ক্রমে সাজানো। */
+const QLV_SKILL={'সহজ':'জ্ঞান ও অনুধাবন','মধ্যম':'প্রয়োগ','কঠিন':'উচ্চতর দক্ষতা'};
+const qTpl=t=>String(t||'').replace(/\s+/g,' ').replace(/√?[0-9০-৯]+([.][0-9০-৯]+)?(\/[0-9০-৯]+)?°?/g,'#');
+const qShuf=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function qSeenSet(course){ const z=new Set(); [S.exams,S.retakes].forEach(M=>Object.values(M||{}).forEach(r=>{ if(r&&r.course===course) (r.qs||[]).forEach(x=>z.add(x.ch+'|'+x.n)); })); return z; }
+function examPick(course,pool,n){
+  const seen=qSeenSet(course);
+  const BQ={}, bq=r=>{ const m=BQ[r.ch]||(BQ[r.ch]=new Map(bankAll(course,r.ch).map(q=>[q.n,q]))); return m.get(r.n); };
+  const it=qShuf(pool.map(r=>{ const q=bq(r); return q?{r,lv:q.lv in QLV_SKILL?q.lv:'মধ্যম',mp:!!q.mp,t:q.mp?'mp'+r.ch+'|'+r.n:qTpl(q.q),u:q.ex||'c'+r.ch,s:seen.has(r.ch+'|'+r.n)}:null; }).filter(Boolean));
+  const seenT=new Set(it.filter(x=>x.s).map(x=>x.t)); it.forEach(x=>x.k=x.s?2:seenT.has(x.t)?1:0); it.sort((a,b)=>a.k-b.k);
+  const out=[], usedT=new Set();
+  const take=(ok,cnt,anyT)=>{ if(cnt<=0) return 0; const by=new Map();
+    it.forEach(x=>{ if(!x.used&&ok(x)&&(anyT||!usedT.has(x.t))){ if(!by.has(x.u)) by.set(x.u,[]); by.get(x.u).push(x); } });
+    const U=qShuf([...by.values()]); let got=0;
+    while(got<cnt&&U.some(a=>a.length)) for(const a of U){ if(got>=cnt) break; let x; while((x=a.shift())&&(x.used||(!anyT&&usedT.has(x.t)))); if(!x) continue; x.used=1; usedT.add(x.t); out.push(x); got++; }
+    return got; };
+  const T={'সহজ':Math.round(n*.4),'কঠিন':Math.round(n*.2)}; T['মধ্যম']=n-T['সহজ']-T['কঠিন'];
+  take(x=>x.mp,Math.round(n*.2)); out.forEach(x=>T[x.lv]--);
+  ['কঠিন','সহজ','মধ্যম'].forEach(lv=>take(x=>!x.mp&&x.lv===lv,T[lv]));
+  take(()=>true,n-out.length); take(()=>true,n-out.length,true);
+  const o={'সহজ':0,'মধ্যম':1,'কঠিন':2}; return qShuf(out.slice(0,n)).sort((a,b)=>o[a.lv]-o[b.lv]).map(x=>x.r);
+}
 function startExam(k,again){
   const e=findExam(k); if(!e||(S.exams[k]&&!again)||(again&&!S.exams[k])) return;
   if(needPay(e)){ S.buyCid=pkgKey(e.course); S.course=S.buyCid; S.buy=null; return go('buy'); }
   if(!S.student){ return go('student',{pendingExam:k}); }
   if(S.examRun&&!S.examRun.done){ toast('আগে চলমান পরীক্ষাটি শেষ করো'); return go('exam'); }
   const pool=examPool(e);
-  for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
-  const qs=pool.slice(0,Math.min(e.marks,pool.length));
+  const qs=examPick(e.course,pool,Math.min(e.marks,pool.length));
   S.examRun={key:k,course:e.course,date:e.date,kind:e.kind,title:kindName(e)+' · '+fmtD(parseD(e.date)),
     mins:e.mins,total:qs.length,qs,ans:{},start:Date.now(),late:e.date<todayISO(),done:false,again:!!again};
   if(again) S.examRun.title+=' · আবার';
@@ -2910,6 +2939,7 @@ function examInfo(run){
   return `<section class="ex-info" aria-label="পরীক্ষার তথ্য">
     <div class="exi-row"><span><b class="k">শ্রেণি:</b> <span class="exi-v">${esc(c.name.replace(' শ্রেণি',''))}</span></span><span><b class="k">বিষয়:</b> <span class="exi-v">${esc(c.subj||'')}</span></span></div>
     ${syl?`<div><b class="k">সিলেবাস:</b> ${syl}</div>`:''}
+    ${(()=>{ const c={}; let mp=0; run.qs.forEach(r=>{ const q=bankQ(run.course,r); if(!q) return; c[q.lv]=(c[q.lv]||0)+1; if(q.mp) mp++; }); return `<div class="exi-mix">${Object.keys(QLV_SKILL).filter(l=>c[l]).map(l=>`${QLV_SKILL[l]} ${bn(c[l])}টি`).join(' · ')}${mp?` · এর মধ্যে বহুপদী সমাপ্তিসূচক ${bn(mp)}টি`:''}</div>`; })()}
   </section>`;
 }
 function vExam(){
@@ -3067,7 +3097,7 @@ function wrongList(cid){
 const favKey=(cid,ref)=>`${cid}|${ref.ch}|${ref.n}`;
 const favBtn=(cid,ref)=>{ const on=!!(S.fav&&S.fav[favKey(cid,ref)]); return `<button class="fav-btn ${on?'on':''}" data-fav="${favKey(cid,ref)}" aria-pressed="${on}" aria-label="${on?'প্রিয় থেকে সরাও':'প্রিয়তে রাখো'}">${svg('star')}</button>`; };
 function qReview(cid,ref,q,my,extra){
-  return `<div class="q-card" style="gap:8px"><div style="display:flex;gap:8px;align-items:flex-start"><p style="margin:0;font-weight:600;flex:1">${extra||''}${mq(q.q)}</p>${favBtn(cid,ref)}</div>
+  return `<div class="q-card" style="gap:8px">${q.lv in QLV_SKILL?`<span class="q-skill">${q.mp?'বহুপদী সমাপ্তিসূচক · ':''}${QLV_SKILL[q.lv]}</span>`:''}<div style="display:flex;gap:8px;align-items:flex-start"><p style="margin:0;font-weight:600;flex:1">${extra||''}${mq(q.q)}</p>${favBtn(cid,ref)}</div>
     ${q.o.map((o,k)=>`<div class="opt ${k===q.a?'right':k===my?'wrong':''}" style="cursor:default"><span class="k">${'কখগঘ'[k]}</span><span>${mq(o)}</span></div>`).join('')}
     <div class="feedback ${my===q.a?'ok':'no'}"><b>${my===undefined?'উত্তর দেওয়া হয়নি':my===q.a?'সঠিক':'ভুল'}</b>${q.e?' · '+mq(q.e):''}</div></div>`;
 }
@@ -4902,9 +4932,10 @@ function fillMcq(id){
   const ex=m[3]?`${m[2]}.${m[3]}`:null, lv=m[4];
   const all=ex?exBank(m[1],ex):bankFor(m[1],m[2]);
   if(!QUIZZES[id]) QUIZZES[id]={title:`${ex?'অনুশীলনী '+ex:'অধ্যায় '+m[2]} · ${MCQ_LV[lv]} MCQ`, skill:'MCQ', qs:[]};
-  let pool=lv==='mix'?all.slice():all.filter(x=>x.lv===MCQ_LV[lv]);
-  for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
-  QUIZZES[id].qs=pool.slice(0,MCQ_N);
+  let pool=qShuf(lv==='mix'?all.slice():all.filter(x=>x.lv===MCQ_LV[lv]));
+  if(lv==='mix'){ const ch=ex?exCh(ex):+m[2], R=pool.map(q=>({ch,n:q.n})), pick=examPick(m[1],R,Math.min(MCQ_N,R.length)).map(r=>r.n); QUIZZES[id].qs=pick.map(n=>pool.find(q=>q.n===n)); return; }
+  const uT=new Set(), a=[], b=[]; pool.forEach(q=>{ const t=q.mp?'mp'+q.n:qTpl(q.q); (uT.has(t)?b:a).push(q); uT.add(t); });   // একই ধাঁচ আগে একবার করে
+  QUIZZES[id].qs=a.concat(b).slice(0,MCQ_N);
 }
 function mcqSection(cid,i){ return mcqBox(cid,String(i+1),mcqBank(cid,i)); }
 /* ---------- অনুশীলনী (যেমন 2.1, 3.4) ---------- */
