@@ -1083,6 +1083,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tab[aria-current="page"]{color:var(--tab-on)}
 @media (max-width:370px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3.hs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== কম্পিউটার / ট্যাবলেট: পুরো স্ক্রিন জুড়ে (মোবাইলের নকশা অপরিবর্তিত) ===== */
+@media (min-width:900px){
+  .app{max-width:min(1240px,100%);padding-left:32px;padding-right:32px}
+  .buybar,.fb-bar{max-width:min(1240px,100%)}
+  .tabbar nav{max-width:960px}
+  .screen{gap:22px}
+  .g3,.cgrid,.sqgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}
+  .g4{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .hub-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ex-grid.lessons{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+}
+@media (min-width:1280px){ html{font-size:17px} }
+
 .omr-page{--omr:#d81b60;font-family:var(--qff,'Hind Siliguri',sans-serif);font-size:14px;line-height:1.4}.omr{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;color:#111}
 .omr-head{position:relative;text-align:center;border-bottom:2px solid var(--omr);padding:0 90px 8px;min-height:60px}.omr-head .qp-logo{width:64px;height:64px}.omr-inst{font-size:22px;font-weight:700}.omr-inst2{font-size:13px}.omr-title{font-size:18px;font-weight:700;margin-top:2px}.omr-sub{font-size:12.5px;color:#333}
 .omr-box{border:1.5px solid var(--omr);border-radius:8px;padding:6px 8px}.omr-lab{font-weight:700;color:var(--omr);text-align:center;font-size:13px;margin-bottom:4px}
