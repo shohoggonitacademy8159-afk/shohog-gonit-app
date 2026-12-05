@@ -2769,7 +2769,7 @@ async function saveOffers(){
 function vLecDl(){
   if(!CAN_EDIT) return `<div class="screen">${backTop('ডাউনলোড রেকর্ড','qm')}<div class="empty">শুধু অ্যাডমিন দেখতে পারেন।</div></div>`;
   if(!LECDL_ON&&DB){ LECDL_ON=true; try{ DB.collection('lecdl').onSnapshot(sn=>{ const m={}; sn.docs.forEach(d=>m[d.id]=d.data()); LECDL=m; LECDL_ERR=''; softRender(); },e=>{ LECDL_ON=false; LECDL_ERR=e&&e.code==='permission_denied'?'Firestore Rules এ lecdl অংশ যোগ করা হয়নি':'রেকর্ড আনা যায়নি'; softRender(); }); }catch(e){ LECDL_ON=false; } }
-  const L=Object.values(LECDL).sort((a,b)=>String(b.at).localeCompare(String(a.at))), md={sub:'⭐ সাবস্ক্রিপশন',trial:'🎁 ট্রায়াল',bal:'💰 ব্যালেন্স',admin:'অ্যাডমিন'};
+  const L=Object.values(LECDL).sort((a,b)=>String(b.at).localeCompare(String(a.at))), md={sub:'⭐ সাবস্ক্রিপশন',trial:'🎁 ট্রায়াল',bal:'💰 ব্যালেন্স',admin:'অ্যাডমিন'};['sub','bal','admin'].forEach(k=>{ md['pro-'+k]='⭐ প্রো · '+md[k].replace(/^\S+ /,''); });
   return `<div class="screen">${backTop('নামে ডাউনলোডের রেকর্ড','lec')}
     ${LECDL_ERR?`<div class="error">${esc(LECDL_ERR)}</div>`:''}
     <p class="muted" style="margin:0 0 8px">মোট ${bn(L.length)}টি ডাউনলোড · ব্যালেন্স থেকে ${bn(L.filter(x=>x.mode==='bal').length)}টি</p>
