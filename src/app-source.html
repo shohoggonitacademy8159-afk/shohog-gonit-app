@@ -436,9 +436,29 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .qm-cmt-top{margin:0;padding:8px 12px;border-radius:12px;background:#fff7e6;border:1px solid #f5d38a;color:#7a4b00;font-size:13.5px;line-height:1.5}
 .qm-cmt-guide{padding:10px 14px;border-radius:14px;background:#eef6ff;border:1px dashed #7aa7e0;color:#163a6b;font-size:13.5px;line-height:1.55}
 .qm-cmt-guide ol{margin:4px 0 4px 18px;padding:0}.qm-cmt-guide span{font-size:12.5px;color:#3c5a85}
-.qm-cmt-box{display:flex;flex-direction:column;gap:8px;margin:-4px 0 6px;padding:12px;border:1.5px solid var(--accent);border-radius:14px;background:var(--surface)}
-.qm-cmt-box label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;font-weight:600}
-.qm-cmt-box textarea{min-height:0;resize:vertical;font:inherit;font-weight:400}
+.qrp-back{position:fixed;inset:0;z-index:60;border:0;padding:0;background:rgba(10,15,30,.55);cursor:default}
+.qrp{position:fixed;z-index:61;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 28px));max-height:calc(100% - 40px);display:flex;flex-direction:column;background:var(--surface,#fff);color:var(--fg);border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden}
+.qrp-h{display:flex;align-items:center;gap:12px;padding:18px 18px 8px}
+.qrp-ic{flex:none;width:44px;height:44px;border-radius:12px;background:#fde8e8;display:grid;place-items:center}
+.qrp-h h2{flex:1;margin:0;font-size:19px;font-weight:700}.qrp-h h2 small{font-size:13px;font-weight:500;color:var(--muted)}
+.qrp-x{flex:none;border:0;background:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:6px}
+.qrp-b{padding:6px 18px 8px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.qrp-lab{font-weight:700;font-size:15px;margin-top:4px}.qrp-lab i{color:#e53935;font-style:normal}.qrp-lab small{font-weight:400;color:var(--muted)}
+.qrp-types{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qrp-t{display:flex;align-items:center;gap:10px;min-height:58px;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);color:var(--fg);font:inherit;font-size:14.5px;line-height:1.35;text-align:left;cursor:pointer}
+.qrp-t .qrp-r{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #9aa3ad;box-sizing:border-box}
+.qrp-t.on{border-color:#e53935;background:rgba(229,57,53,.08)}.qrp-t.on .qrp-r{border:6px solid #e53935}
+.qrp-ta{width:100%;box-sizing:border-box;min-height:88px;resize:vertical;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:rgba(127,127,127,.07);color:var(--fg);font:inherit;font-size:15px}
+.qrp-ta:focus{outline:none;border-color:var(--accent);background:var(--surface)}
+.qrp-f{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 18px 18px;border-top:1px solid var(--line)}
+.qrp-cancel{border:0;background:none;font:inherit;font-size:17px;color:var(--muted);cursor:pointer;min-height:50px}
+.qrp-send{border:0;border-radius:14px;background:#e53935;color:#fff;font:inherit;font-size:17px;font-weight:700;min-height:50px;cursor:pointer}
+.qrp-send:disabled{background:#a9adb3;cursor:not-allowed}
+.qm-body,.qm-body .qm-o,.qm-body .qm-cq{font-family:'Kalpurush','Hind Siliguri',sans-serif}
+.qm-body{font-size:16.5px;line-height:1.6;color:var(--fg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+.qm-body .qm-q{font-weight:500;letter-spacing:.1px}
+.qm-body .qm-o,.qm-body .qm-cq{font-size:15.5px;color:var(--fg);opacity:.92}
+.qm-body b{font-weight:700}
 .qm-cmt-act{display:flex;gap:8px;justify-content:flex-end}
 .qm-adm-act{display:flex;flex-direction:column;gap:6px;align-self:flex-start;align-items:flex-end}.qm-adm-act .link{font-size:13px;padding:2px 0}
 .qm-editbox{margin:-4px 0 10px}
@@ -3731,7 +3751,7 @@ function vQm(){
     const body=m.t==='m'?`<div class="qm-q">${mq(x.q)}</div><div class="qm-o">${(x.o||[]).map((o,j)=>`<span>${'কখগঘ'[j]}) ${mq(o)}</span>`).join('')}</div>`
       :m.t==='s'?`<div class="qm-q">${x.ex||x.lv?`<span class="qm-tag">${x.ex?(x.ex==='সমন্বিত'||x.ex==='বোর্ড'?x.ex:'অনু. '+bn(exName(x.ex))):''}${x.ex&&x.lv?' · ':''}${x.lv?esc(x.lv):''}</span> `:''}${mq(x.q)}</div>`
       :`<div class="qm-q">${x.lv?`<span class="qm-tag">${esc(x.lv)}</span> `:''}${x.src?`<span class="qm-tag qm-src">🏫 ${esc(x.src)}</span> `:''}<b>উদ্দীপক:</b> ${mq(x.stem)}</div><div class="qm-cq">${(x.p||[]).map((p,j)=>`<span>${'কখগঘ'[j]}) ${mq(p)} <small class="muted">[${bn(qmCqMarks(x)[j])}]</small></span>`).join('')}</div>`;
-    return `<label class="qm-card ${on?'on':''}"><input type="checkbox" data-qmpick="${esc(String(x.n))}" ${on?'checked':''}><span class="qm-no">${bn(no)}</span><div class="qm-body">${x.sp?'<span class="qm-sp">⭐ অংকবাড়ি স্পেশাল</span>':''}${body}</div>${CAN_EDIT&&m.t!=='m'?`<span class="qm-adm-act"><button class="link" data-qmedit="${esc(String(x.n))}">সম্পাদনা</button><button class="link danger" data-qmdel="${esc(String(x.n))}">মুছুন</button></span>`:''}<button type="button" class="qm-cmt${S.qmCmt&&S.qmCmt.k===qmCmtKey(m,x)?' on':''}" data-qmcmt="${esc(String(x.n))}">💬 মন্তব্য</button></label>${S.qmCmt&&S.qmCmt.k===qmCmtKey(m,x)?qmCmtBox(m,x,no):''}${CAN_EDIT&&m.editN===String(x.n)?qmEditBox(m,x):''}`; };
+    return `<label class="qm-card ${on?'on':''}"><input type="checkbox" data-qmpick="${esc(String(x.n))}" ${on?'checked':''}><span class="qm-no">${bn(no)}</span><div class="qm-body">${x.sp?'<span class="qm-sp">⭐ অংকবাড়ি স্পেশাল</span>':''}${body}</div>${CAN_EDIT&&m.t!=='m'?`<span class="qm-adm-act"><button class="link" data-qmedit="${esc(String(x.n))}">সম্পাদনা</button><button class="link danger" data-qmdel="${esc(String(x.n))}">মুছুন</button></span>`:''}<button type="button" class="qm-cmt${S.qmCmt&&S.qmCmt.k===qmCmtKey(m,x)?' on':''}" data-qmcmt="${esc(String(x.n))}" data-qmno="${no}">💬 মন্তব্য</button></label>${CAN_EDIT&&m.editN===String(x.n)?qmEditBox(m,x):''}`; };
   return `<div class="screen qm">
     ${backTop('কাস্টম প্রশ্ন তৈরি','home')}
     <p class="qm-cmt-top">💬 কোনো প্রশ্ন বা উত্তরে ভুল পেলে প্রশ্নের ডান পাশে নিচের <b>"মন্তব্য"</b> বোতামে লিখে জানান — আমরা যাচাই করে ঠিক করে দেব।</p>
@@ -3759,35 +3779,49 @@ function vQm(){
       :`<div class="empty">${m.t==='m'?'এই অধ্যায়ে প্রশ্ন নেই।':`এই অধ্যায়ে এখনো ${QM_T[m.t][0]} যোগ করা হয়নি।${CAN_EDIT?' উপরের ঘরে যোগ করুন।':' শীঘ্রই যোগ হবে।'}`}</div>`}
     <div style="height:96px"></div>
     ${qmCart(calc,'paper')}
+    ${S.qmCmt?qmCmtModal(m):''}
   </div>`;
 }
 /* ===== প্রশ্নে ভুল জানানো (কাস্টম প্রশ্ন তৈরির প্রতিটি MCQ/সংক্ষিপ্ত/সৃজনশীল প্রশ্নে "মন্তব্য") =====
    যায় reports সংগ্রহে (type 'wrong' — "প্রশ্ন বা উত্তরে ভুল"), অ্যাডমিন → শিক্ষার্থীদের রিপোর্ট এ দেখা যায়; Firestore নিয়ম বদলাতে হয় না। */
 const qmCmtKey=(m,x)=>`${m.cid}|${m.ch}|${m.t}|${x.n}`;
 function qmCmtGuide(){ return `<div class="qm-cmt-guide"><b>💬 "মন্তব্য" বোতামে কী লিখবেন?</b>
-  <ol><li><b>কী ভুল:</b> প্রশ্নে, কোনো অপশনে, উত্তরে নাকি সমাধানে ভুল — সংক্ষেপে লিখুন। যেমন: "সঠিক উত্তর (খ) দেওয়া আছে, কিন্তু হবে (গ)"।</li>
-  <li><b>সঠিক সমাধান:</b> সঠিক উত্তর বা সংশোধিত প্রশ্ন/সমাধান লিখুন। যেমন: "2³ × 2² = 2⁵ = 32, তাই উত্তর (গ) 32"।</li></ol>
+  <ol><li><b>সমস্যার ধরন:</b> প্রশ্নের লেখা, ছবি, অপশন, উত্তর নাকি সমাধানে সমস্যা — একটি বেছে নিন।</li>
+  <li><b>বিবরণ:</b> কী ভুল তা সংক্ষেপে লিখুন। যেমন: "সঠিক উত্তর (খ) দেওয়া আছে, কিন্তু হবে (গ)"।</li>
+  <li><b>সংশোধনী:</b> সঠিক উত্তর বা সমাধান লিখুন। যেমন: "2³ × 2² = 2⁵ = 32, তাই উত্তর (গ) 32"।</li></ol>
   <span>প্রশ্নের নম্বর, অধ্যায় ও শ্রেণি নিজে থেকেই সাথে যাবে। যাচাই করে প্রশ্নব্যাংক ঠিক করা হবে।</span></div>`; }
-function qmCmtBox(m,x,no){ const c=S.qmCmt;
-  return `<div class="qm-cmt-box" role="group" aria-label="${bn(no)} নম্বর প্রশ্নে মন্তব্য"><b>💬 ${bn(no)} নম্বর প্রশ্নে মন্তব্য</b>
-    <label>কী ভুল আছে?<textarea class="input" rows="2" maxlength="400" data-qmcf="wrong" placeholder="যেমন: উত্তর (খ) দেওয়া আছে, কিন্তু সঠিক উত্তর (গ)">${esc(c.wrong||'')}</textarea></label>
-    <label>সঠিক সমাধান কী?<textarea class="input" rows="3" maxlength="450" data-qmcf="fix" placeholder="সঠিক উত্তর বা সংশোধিত প্রশ্ন/সমাধান লিখুন">${esc(c.fix||'')}</textarea></label>
-    <div class="error" role="alert">${esc(c.err||'')}</div>
-    <div class="qm-cmt-act"><button class="btn ghost" data-qmcmtx>বাতিল</button><button class="btn" data-qmcmtsend ${c.busy?'disabled':''}>${c.busy?'পাঠানো হচ্ছে…':'পাঠান'}</button></div></div>`; }
+const QM_CMT_T=[['qtext','প্রশ্নের লেখায় সমস্যা'],['qimg','প্রশ্নের ছবিতে সমস্যা'],['opt','অপশনে ভুল লেখা','m'],['ans','উত্তরে ভুল'],['sol','সমাধান/ব্যাখ্যায় সমস্যা'],['part','অংশে (ক/খ/গ) ভুল','c'],['cls','অধ্যায়/শ্রেণিবিন্যাসে অসামঞ্জস্য'],['dup','একই প্রশ্ন দুবার'],['other','অন্যান্য']];
+const qmCmtTypes=t=>QM_CMT_T.filter(x=>!x[2]||x[2]===t);
+function qmCmtModal(m){ const c=S.qmCmt; if(!c) return ''; const t=c.k.split('|')[2]||'m';
+  return `<button class="qrp-back" data-qmcmtx tabindex="-1" aria-label="বন্ধ করুন"></button>
+  <div class="qrp" role="dialog" aria-modal="true" aria-labelledby="qrpT">
+    <div class="qrp-h"><span class="qrp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 21V4h11l-2 4 2 4H6" fill="#e53935" stroke="#e53935" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+      <h2 id="qrpT">প্রশ্ন রিপোর্ট করুন${c.no?` <small>· ${bn(c.no)} নম্বর</small>`:''}</h2>
+      <button class="qrp-x" data-qmcmtx aria-label="বন্ধ করুন">✕</button></div>
+    <div class="qrp-b">
+      <div class="qrp-lab">সমস্যার ধরন বেছে নিন <i>*</i></div>
+      <div class="qrp-types" role="radiogroup" aria-label="সমস্যার ধরন">${qmCmtTypes(t).map(([k,l])=>`<button type="button" role="radio" aria-checked="${c.type===k}" class="qrp-t${c.type===k?' on':''}" data-qmctype="${k}"><span class="qrp-r" aria-hidden="true"></span><span>${l}</span></button>`).join('')}</div>
+      <label class="qrp-lab" for="qrpW">বিস্তারিত বিবরণ <small>(ঐচ্ছিক)</small></label>
+      <textarea class="qrp-ta" id="qrpW" rows="3" maxlength="400" data-qmcf="wrong" placeholder="কী সমস্যা হয়েছে সেটি বিস্তারিত জানান…">${esc(c.wrong||'')}</textarea>
+      <label class="qrp-lab" for="qrpF">সঠিক উত্তর / সংশোধনী পরামর্শ <small>(ঐচ্ছিক)</small></label>
+      <textarea class="qrp-ta" id="qrpF" rows="3" maxlength="450" data-qmcf="fix" placeholder="সঠিক তথ্য বা সংশোধনী পরামর্শ দিন…">${esc(c.fix||'')}</textarea>
+      <div class="error" role="alert">${esc(c.err||'')}</div>
+    </div>
+    <div class="qrp-f"><button class="qrp-cancel" data-qmcmtx>বাতিল</button><button class="qrp-send" data-qmcmtsend ${!c.type||c.busy?'disabled':''}>${c.busy?'পাঠানো হচ্ছে…':'রিপোর্ট'}</button></div>
+  </div>`; }
 async function qmCmtSend(){
   const c=S.qmCmt; if(!c||c.busy) return; const m=qmInit();
-  const wrong=String(c.wrong||'').trim(), fix=String(c.fix||'').trim();
-  if(wrong.length<3){ c.err='কী ভুল আছে লিখুন।'; return render(); }
-  if(fix.length<1){ c.err='সঠিক সমাধান বা উত্তর লিখুন।'; return render(); }
+  const wrong=String(c.wrong||'').trim(), fix=String(c.fix||'').trim(), tl=(QM_CMT_T.find(z=>z[0]===c.type)||[])[1];
+  if(!tl){ c.err='সমস্যার ধরন বেছে নিন।'; return render(); }
   const [cid,ch,t,n]=c.k.split('|'), x=qmPool(cid,ch,t).find(q=>String(q.n)===n)||{};
   const qt=String(x.q||x.stem||'').replace(/\s+/g,' ').slice(0,160), cn=(COURSES[cid]&&(COURSES[cid].name+' '+(COURSES[cid].subj||'')))||cid;
   const ref=Date.now().toString(36).slice(-6).toUpperCase(), who=(S.student&&S.student.name)||(S.user&&S.user.name)||'';
-  const r={type:'wrong',text:`[প্রশ্ন] ${qt}\nভুল: ${wrong}\nসমাধান: ${fix}`.slice(0,1000),improve:[],rating:0,
+  const r={type:'wrong',text:`[প্রশ্ন] ${qt}\nসমস্যা: ${tl}${wrong?`\nবিবরণ: ${wrong}`:''}${fix?`\nসংশোধনী: ${fix}`:''}`.slice(0,1000),improve:[],rating:0,
     exam:`কাস্টম প্রশ্ন · ${cn} · অধ্যায় ${bn(ch)} · ${QM_T[t][1]} · প্রশ্ন নং ${bn(n)}`.slice(0,200),name:who,roll:'',phone:'',device:S.dev,ua:String(navigator.userAgent||'').slice(0,200),at:new Date().toISOString(),status:'new',ref,sent:false};
   c.busy=true; c.err=''; render();
   S.reports=(S.reports||[]).concat([r]).slice(-30); persist();
   let queued=false; try{ await sendReport(r); r.sent=true; }catch(e){ queued=true; }
-  persist(); S.qmCmt=null; render(); toast(queued?'মন্তব্য সংরক্ষিত — ইন্টারনেট এলে পাঠানো হবে':'ধন্যবাদ! মন্তব্য পাঠানো হয়েছে');
+  persist(); S.qmCmt=null; render(); toast(queued?'রিপোর্ট সংরক্ষিত — ইন্টারনেট এলে পাঠানো হবে':'ধন্যবাদ! রিপোর্ট পাঠানো হয়েছে');
 }
 function qmCart(calc,next){
   const m=qmInit();
@@ -5458,7 +5492,8 @@ app.addEventListener('click',e=>{
   if(t.dataset.stq!==undefined){ S.studyShow=S.studyShow||{}; S.studyShow[+t.dataset.stq]=true; render(); return; }
   if(t.dataset.lecread){ S.lec=t.dataset.lecread; S.lecZoom=false; return go('lec'); }
   if(t.dataset.lecbrand){ S.lec=t.dataset.lecbrand; S.lecZoom=false; lecbF(S.lec).open=true; go('lec'); setTimeout(()=>{ const e=document.querySelector('.lecb-form'); if(e) e.scrollIntoView({block:'start'}); },60); return; }
-  if(t.dataset.qmcmt!==undefined){ e.preventDefault(); const m=qmInit(), k=`${m.cid}|${m.ch}|${m.t}|${t.dataset.qmcmt}`; S.qmCmt=S.qmCmt&&S.qmCmt.k===k?null:{k,wrong:'',fix:'',err:'',busy:false}; return render(); }
+  if(t.dataset.qmcmt!==undefined){ e.preventDefault(); const m=qmInit(), k=`${m.cid}|${m.ch}|${m.t}|${t.dataset.qmcmt}`; S.qmCmt=S.qmCmt&&S.qmCmt.k===k?null:{k,no:+t.dataset.qmno||0,type:'',wrong:'',fix:'',err:'',busy:false}; return render(); }
+  if(t.dataset.qmctype&&S.qmCmt){ S.qmCmt.type=t.dataset.qmctype; S.qmCmt.err=''; return render(); }
   if(t.hasAttribute&&t.hasAttribute('data-qmcmtx')){ S.qmCmt=null; return render(); }
   if(t.hasAttribute&&t.hasAttribute('data-qmcmtsend')){ qmCmtSend(); return; }
   if(t.dataset.lecbpro!==undefined&&S.lecbF){ S.lecbF.pro=t.dataset.lecbpro==='1'; S.lecbF.err=''; return render(); }
@@ -5696,7 +5731,7 @@ app.addEventListener('change',e=>{
   if(t.dataset.rf==='course'){ const rf=rfInit(); rf.course=t.value; rf.vals=null; pendingRender=false; render(); }
 });
 app.addEventListener('focusout',()=>{ setTimeout(()=>{ const a=document.activeElement; if(pendingRender&&!(a&&app.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))){ pendingRender=false; render(); } },0); });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&S.xconfirm){ S.xconfirm=null; render(); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&S.xconfirm){ S.xconfirm=null; render(); } else if(e.key==='Escape'&&S.qmCmt){ S.qmCmt=null; render(); } });
 tabs.addEventListener('click',e=>{
   const t=e.target.closest('[data-tab]'); if(!t) return;
   if(t.dataset.tab==='quiz') startQuiz('daily'); else go(t.dataset.tab);
