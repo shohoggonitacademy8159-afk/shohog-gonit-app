@@ -10,6 +10,11 @@ for f in sorted(glob.glob(os.path.join(here,'*.json'))):
     else: d[m.group(3)]=json.load(open(f))
     if not m.group(1) or m.group(1)=='sqb_':   # সিলেবাস-বহির্ভূত সংক্ষিপ্ত প্রশ্ন বাদ (syllabus_hide.py)
         d[m.group(3)]=[x for x in d[m.group(3)] if not hidden(m.group(2),m.group(3),x.get('q',''),x.get('n'))]
+# সাধারণ গণিত ৪র্থ অধ্যায়ের সৃজনশীল → উচ্চতর গণিত ৯ম অধ্যায় (অ্যাপের তালিকার ৪১–৫৫ নং বাদে সব; ব্যবহারকারীর নির্দেশ ২০২৬-১২-০৭)
+MOVE_C10_4=['b%d'%i for i in range(1,41)]+['bx4','bx5']; EXMAP={'4.1':'9.1','4.2':'9.2','4.3':'9.2'}
+_src=CQ['c10']['4']; _mv=[x for n in MOVE_C10_4 for x in _src if x.get('n')==n]; assert len(_mv)==len(MOVE_C10_4)
+CQ['c10']['4']=[x for x in _src if x.get('n') not in MOVE_C10_4]
+CQ.setdefault('c10h',{})['9']=CQ.get('c10h',{}).get('9',[])+[dict(x,n='g4'+x['n'],ex=EXMAP.get(x.get('ex'),x.get('ex'))) for x in _mv]
 js=lambda o: json.dumps(o,ensure_ascii=False,separators=(',',':'))
 sys.path.insert(0,os.path.join(here,'..')); import encjs
 QB=json.load(open(os.path.join(here,'qb_sets.json'))) if os.path.exists(os.path.join(here,'qb_sets.json')) else []

@@ -3827,9 +3827,11 @@ async function qmAdminImport(){
   }catch(e){ toast('ফায়ারবেসে তোলা যায়নি — ইন্টারনেট ও অ্যাডমিন লগইন দেখুন'); }
   S.qmImpBusy=false; render();
 }
+/* সাধারণ গণিত ৪র্থ অধ্যায়ের যে সৃজনশীলগুলো উচ্চতর গণিত ৯ম অধ্যায়ে সরানো হয়েছে (ফায়ারবেসে তোলা কপিও এখানে আর দেখাবে না) */
+const QM_MOVED=new Set([...Array.from({length:40},(_,i)=>'b'+(i+1)),'bx4','bx5']);
 function qmPool(cid,ch,t){
   if(t==='m') return bankFor(cid,ch).map(x=>({n:x.n,q:x.q,o:x.o,a:x.a,e:x.e,ex:x.ex}));
-  const d=SYL[`${t==='s'?'sq':'cq'}_${cid}_${ch}`], own=d&&Array.isArray(d.items)?d.items:[];
+  const d=SYL[`${t==='s'?'sq':'cq'}_${cid}_${ch}`], mv=t==='c'&&String(ch)==='4'&&(cid==='c10'||cid==='c9')?QM_MOVED:null, own=(d&&Array.isArray(d.items)?d.items:[]).filter(x=>!mv||!mv.has(String(x.n)));
   const imp=qmImpSet(d); return qmBuiltin(cid,ch,t).filter(x=>!imp.has(String(x.n))).concat(own);
 }
 function qmItem(k){ const [t,cid,ch,n]=k.split('|'); return Object.assign({t,cid,ch},(qmPool(cid,ch,t).find(x=>String(x.n)===n)||null)||{missing:true,n}); }
