@@ -3158,7 +3158,7 @@ function startExam(k,again){
 function submitExam(auto){
   const run=S.examRun; if(!run||run.done) return;
   let score=0; run.qs.forEach((ref,i)=>{ const q=bankQ(run.course,ref); if(q&&run.ans[i]===q.a) score++; });
-  if(run.qb){ S.qbDone=S.qbDone||{}; S.qbDone[run.qb]={score,total:run.total,ans:run.ans,at:Date.now()}; S.examRun=null; S.exSubmitArmed=false; persist();
+  if(run.qb){ S.qbDone=S.qbDone||{}; S.qbDone[run.qb]=Object.assign({},S.qbDone[run.qb]||{},{score,total:run.total,ans:run.ans,at:Date.now()}); S.examRun=null; S.exSubmitArmed=false; persist();
     const b=qbInit(); b.set=run.qb; go('qb'); toast(auto?'সময় শেষ, খাতা জমা হয়েছে':'খাতা জমা হয়েছে'); return; }
   run.done=true; run.score=score; run.end=Date.now();
   if(run.again){   // আবার দেওয়া: শুধু নিজের অনুশীলন, মেধাতালিকা ও শিক্ষকের ফলাফলে যায় না
@@ -4083,7 +4083,7 @@ function vQb(){ const b=qbInit();
     ${tabs}${!b.cid?`<div class="empty">উপরের ট্যাব থেকে একটি বিষয় বেছে নাও</div>`:!sets.length?`<div class="empty">এই বিষয়ের ${tab==='m'?'এমসিকিউ':'লিখিত'} প্রশ্ন শীঘ্রই যোগ হবে।</div>`
       :!b.yr?`<div class="qb-lab">সাল নির্বাচন কর</div><div class="qb-years">${[...new Set(sets.map(x=>qbBoardName(x.title)[1]))].sort().reverse().map(y=>{ const n=sets.filter(x=>qbBoardName(x.title)[1]===y).length; return `<button class="qb-yr" data-qbyr="${esc(y)}"><b>${esc(y)}</b><small>${bn(n)}টি ${tab==='m'?'এমসিকিউ':'লিখিত'} সেট</small></button>`; }).join('')}</div>`
       :`<div class="qb-yrhead">📅 ${esc(b.yr)} সাল <button class="qb-yrchg" data-qbyr="">সাল বদলাও</button></div>`+QB_KINDS.map(([k,l])=>{ const xs=sets.filter(x=>x.kind===k&&qbBoardName(x.title)[1]===b.yr); if(!xs.length) return ''; return `<div class="qb-lab">${k==='board'?'বোর্ড':l}</div>`+(tab==='m'
-        ?`<div class="qb-mlist">${xs.map(x=>{ const [nm]=qbBoardName(x.title), d0=S.qbDone&&S.qbDone[x.id], dn=!!(d0&&d0.score!=null), lock=stu&&!dn;
+        ?`<div class="qb-mlist">${xs.map(x=>{ const [nm]=qbBoardName(x.title), d0=S.qbDone&&S.qbDone[x.id], dn=!!(d0&&d0.score!=null), lock=!dn;   /* শিক্ষক-শিক্ষার্থী সবার জন্য: পরীক্ষা না দিলে প্রশ্ন বন্ধ */
             return `<div class="qb-mrow"><div class="qb-mname"><b>${esc(nm)}</b><small>${bn((x.m||[]).length)}টি প্রশ্ন · ${bn((x.m||[]).length)} মিনিট${dn?` · ফল ${bn(d0.score)}/${bn((x.m||[]).length)}`:''}</small></div>
               <div class="qb-mbtns"><button class="qb-mb${lock?' lk':''}" data-qbview="${x.id}">${lock?'🔒':'📄'} প্রশ্ন দেখ</button>${qbExamBtn(x,dn)}</div></div>`; }).join('')}</div>`
         :`<div class="qb-boards">${xs.map(x=>{ const [nm,yr]=qbBoardName(x.title), d0=S.qbDone&&S.qbDone[x.id], d=d0&&d0.written; return `<button class="qb-bd" data-qbset="${x.id}"><b>${esc(nm)}</b><span>${esc(yr)}</span>${stu&&d?'<i aria-label="দেওয়া হয়েছে">✓</i>':''}</button>`; }).join('')}</div>`); }).join('')}`; }
@@ -4100,10 +4100,10 @@ function qbSetView(st,b){ const C=COURSES[st.cid], L='কখগঘ', stu=qbStude
   const sol=(k,a,label)=>{ if(!a) return ''; if(allOpen||(stu&&!run&&S.qbCq&&S.qbCq[k])) return `<div class="qb-sol"><b>${label}</b><div>${mq(a)}</div></div>`;
     return stu&&!run?`<button class="qb-btn qb-wrote" data-qbcq="${esc(k)}">✍️ খাতায় লিখেছি — সমাধান দেখাও</button>`:''; };
   const writ=sq_.length||cq_.length;
-  const acts=`<div class="qb-acts">${stu?'':`<button class="qb-btn${b.ans?' on':''}" data-qbans>${b.ans?'🙈 উত্তর লুকাও':'👁 উত্তর দেখাও'}</button>`}${mq_.length?(S.qbConfirm===st.id?`<button class="qb-btn on" data-qbexam="${st.id}">✔ নিশ্চিত? আবার চাপো</button>`:`<button class="qb-btn" data-qbexam="${st.id}">${d&&d.score!=null?'🔁 অনুশীলন কর':'⏱ পরীক্ষা দাও'}</button>`):''}${stu&&writ&&!run?`<button class="qb-btn" data-qbwrite="${st.id}">⏱ ${d&&d.written?'আবার সময় ধরে পরীক্ষা দাও':'সময় ধরে পরীক্ষা দাও'}</button>`:''}${stu?'':`<button class="qb-btn" data-qbsoon="add">➕ প্রশ্নপত্রে যোগ</button>`}</div>`;
+  const acts=`<div class="qb-acts">${stu||md==='m'?'':`<button class="qb-btn${b.ans?' on':''}" data-qbans>${b.ans?'🙈 উত্তর লুকাও':'👁 উত্তর দেখাও'}</button>`}${mq_.length?(S.qbConfirm===st.id?`<button class="qb-btn on" data-qbexam="${st.id}">✔ নিশ্চিত? আবার চাপো</button>`:`<button class="qb-btn" data-qbexam="${st.id}">${d&&d.score!=null?'🔁 অনুশীলন কর':'⏱ পরীক্ষা দাও'}</button>`):''}${stu&&writ&&!run?`<button class="qb-btn" data-qbwrite="${st.id}">⏱ ${d&&d.written?'আবার সময় ধরে পরীক্ষা দাও':'সময় ধরে পরীক্ষা দাও'}</button>`:''}${stu?'':`<button class="qb-btn" data-qbsoon="add">➕ প্রশ্নপত্রে যোগ</button>`}</div>`;
   const runBar=run?`<div class="qb-run"><span>⏱ পরীক্ষা চলছে · বাকি <b data-qbclock>${qbClock(qbLeft())}</b></span><small>খাতায় উত্তর লেখো। জমা দিলে সব সমাধান খুলে যাবে।</small><button class="btn" data-qbwsubmit>খাতা জমা দাও</button></div>`:'';
   let mcq='';
-  if(mq_.length){ const open=!stu||(d&&d.score!=null), showA=stu?!!(d&&d.score!=null):b.ans;
+  if(mq_.length){ const open=!!(d&&d.score!=null), showA=open;
     const head=`<h3 class="qb-sec">বহুনির্বাচনি অভীক্ষা <small>(${bn(mq_.length)}টি · প্রতিটি ১ নম্বর)</small></h3>`;
     mcq=!open?head+`<div class="qb-lock"><div class="qb-lock-bg" aria-hidden="true">${mq_.slice(0,3).map((x,i)=>`<p>${bn(i+1)}. ${mq(x.q)}</p><p>ক) ··· &nbsp; খ) ··· &nbsp; গ) ··· &nbsp; ঘ) ···</p>`).join('')}</div>
       <div class="qb-lock-c"><span class="qb-lock-ic">🔒</span><b>MCQ অংশ পরীক্ষা দিয়ে খোলো</b><span>${bn(mq_.length)}টি প্রশ্ন · ${bn(mq_.length)} মিনিট · সময় শেষে নিজে থেকে জমা হবে</span><small>পরীক্ষা শেষে সব প্রশ্ন, সঠিক উত্তর ও ব্যাখ্যা খুলে যাবে</small><button class="btn" data-qbexam="${st.id}">⏱ পরীক্ষা শুরু করো</button></div></div>`
@@ -5806,7 +5806,7 @@ app.addEventListener('click',e=>{
   if(t.hasAttribute('data-qbans')){ const b=qbInit(); b.ans=!b.ans; return render(); }
   if(t.dataset.qbexam){ const id=t.dataset.qbexam; if(S.qbConfirm!==id){ S.qbConfirm=id; toast('পরীক্ষা শুরু করতে আবার চাপো — সময় চালু হবে'); clearTimeout(window.__qbCf); window.__qbCf=setTimeout(()=>{ if(S.qbConfirm===id){ S.qbConfirm=null; if(S.view==='qb') render(); } },6000); return render(); }
     S.qbConfirm=null; qbStartExam(id); return; }
-  if(t.dataset.qbview){ const id=t.dataset.qbview, d0=S.qbDone&&S.qbDone[id]; if(qbStudent()&&!(d0&&d0.score!=null)){ toast('🔒 পরীক্ষা দেওয়ার পরে প্রশ্ন খুলবে — আগে "পরীক্ষা দাও" চাপো'); return; } const b=qbInit(); b.set=id; S.qbConfirm=null; window.scrollTo(0,0); return render(); }
+  if(t.dataset.qbview){ const id=t.dataset.qbview, d0=S.qbDone&&S.qbDone[id]; if(!(d0&&d0.score!=null)){ toast('🔒 পরীক্ষা দেওয়ার পরে প্রশ্ন খুলবে — আগে "পরীক্ষা দাও" চাপো'); return; } const b=qbInit(); b.set=id; S.qbConfirm=null; window.scrollTo(0,0); return render(); }
   if(t.dataset.qbyr!==undefined){ const b=qbInit(); b.yr=t.dataset.qbyr; b.set=null; S.qbConfirm=null; window.scrollTo(0,0); return render(); }
   if(t.dataset.qbex){ S.qbEx=S.qbEx||{}; S.qbEx[t.dataset.qbex]=!S.qbEx[t.dataset.qbex]; return render(); }
   if(t.dataset.qbcq){ S.qbCq=S.qbCq||{}; S.qbCq[t.dataset.qbcq]=true; return render(); }
