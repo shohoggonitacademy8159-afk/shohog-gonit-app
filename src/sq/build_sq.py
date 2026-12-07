@@ -3,10 +3,10 @@ import json, glob, os, re, sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from syllabus_hide import hidden
 here=os.path.dirname(os.path.abspath(__file__)); SQ={}; CQ={}
 for f in sorted(glob.glob(os.path.join(here,'*.json'))):
-    m=re.match(r'(cqb_|cqs_|cq_|sqb_)?([a-z0-9]+?)_(\d+)\.json$',os.path.basename(f))
+    m=re.match(r'(cqb_|cqs_|cqz_|cq_|sqb_)?([a-z0-9]+?)_(\d+)\.json$',os.path.basename(f))
     if not m: continue
-    d=(CQ if m.group(1) in ('cqb_','cqs_','cq_') else SQ).setdefault(m.group(2),{})
-    if m.group(1) in ('cqb_','cqs_','sqb_'): d[m.group(3)]=d.get(m.group(3),[])+json.load(open(f))   # বোর্ড প্রশ্ন: অধ্যায়ের সৃজনশীলের শেষে
+    d=(CQ if m.group(1) in ('cqb_','cqs_','cqz_','cq_') else SQ).setdefault(m.group(2),{})
+    if m.group(1) in ('cqb_','cqs_','cqz_','sqb_'): d[m.group(3)]=d.get(m.group(3),[])+json.load(open(f))   # বোর্ড প্রশ্ন: অধ্যায়ের সৃজনশীলের শেষে
     else: d[m.group(3)]=json.load(open(f))
     if not m.group(1) or m.group(1)=='sqb_':   # সিলেবাস-বহির্ভূত সংক্ষিপ্ত প্রশ্ন বাদ (syllabus_hide.py)
         d[m.group(3)]=[x for x in d[m.group(3)] if not hidden(m.group(2),m.group(3),x.get('q',''),x.get('n'))]
