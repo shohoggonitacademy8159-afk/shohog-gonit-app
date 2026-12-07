@@ -108,6 +108,7 @@ def drop_repeats(qs, keep=2):
     seen, kept, gone = {}, set(), 0
     for q in sorted(qs, key=lambda x: x['n']):
         q.pop('del', None)
+        if q.get('b'): continue   # বোর্ড প্রশ্ন কখনো লুকানো হয় না
         k = (q.get('ex'), tpl(q['q'])); g = seen.setdefault(k, [])
         if ana(q) in kept or len(g) >= keep or any(x['o'][x['a']] == q['o'][q['a']] for x in g):
             q['del'] = 1; gone += 1; continue

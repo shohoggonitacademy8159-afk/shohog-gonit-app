@@ -16,5 +16,5 @@ def hide_mcq(bank):
     k = 0
     for (cid, ch) in RULES:
         for x in bank.get(cid, {}).get(ch, []):
-            if not x.get('del') and hidden(cid, ch, x['q']): x['del'] = 1; k += 1
+            if not x.get('del') and not x.get('b') and hidden(cid, ch, x['q']): x['del'] = 1; k += 1   # বোর্ড প্রশ্ন (b) লুকানো হয় না
     return k

@@ -9,7 +9,7 @@ for mod in PAPERS:
     for ch,it in getattr(M,'ITEMS',[]): by.setdefault(ch,[]).append(it)
     for ch,it in getattr(M,'SITEMS',[]): sby.setdefault(ch,[]).append(it)   # বোর্ডের সংক্ষিপ্ত প্রশ্ন → sqb_c10_<ch>.json
     _lvo={'সহজ':0,'মধ্যম':1,'কঠিন':2}
-    for ch,it in sorted(getattr(M,'MITEMS',[]),key=lambda t:_lvo.get(t[1]['lv'],1)): mby.setdefault((M.SET['cid'],ch),[]).append(it)   # প্রতিটি বোর্ড নিজের ভিতরে মান-ক্রমে, নতুন বোর্ড শেষে — আগের নম্বর বদলায় না   # বোর্ডের MCQ → src/mcq/ext/L3_<cid>_<ch>.json
+    for ch,it in sorted(getattr(M,'MITEMS',[]),key=lambda t:_lvo.get(t[1]['lv'],1)): mby.setdefault((M.SET['cid'],ch),[]).append(dict(it,ex='বোর্ড'))   # প্রতিটি বোর্ড নিজের ভিতরে মান-ক্রমে, নতুন বোর্ড শেষে — আগের নম্বর বদলায় না   # বোর্ডের MCQ → src/mcq/ext/L3_<cid>_<ch>.json
     if hasattr(M,'SET'): SETS.append(M.SET)                                # প্রশ্নব্যাংকের পূর্ণ সেট → qb_sets.json
 for f in glob.glob(os.path.join(here,'cqb_c10_*.json'))+glob.glob(os.path.join(here,'sqb_c10_*.json')): os.remove(f)
 for ch,items in sby.items():
