@@ -1065,6 +1065,20 @@ legend .qb-src{display:block;width:max-content;margin-top:4px}
 .qb-lvs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .qb-lv{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 10px;border:1.5px solid var(--line);border-radius:20px;background:var(--surface);color:var(--fg);font:inherit;cursor:pointer;text-align:center}
 .qb-lv-ic{font-size:34px;line-height:1.1}.qb-lv b{font-size:18px}.qb-lv small{font-size:12.5px;color:var(--muted)}.qb-lv i{font-style:normal;font-size:11.5px;padding:2px 8px;border-radius:999px;background:rgba(37,99,235,.12);color:#1d4ed8;margin-top:2px}
+.qb-years{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.qb-yr{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border-radius:16px;border:1.5px solid rgba(79,70,229,.2);background:linear-gradient(160deg,#fff,#eef2ff);font-family:inherit;cursor:pointer;color:#1e1b4b;box-shadow:0 3px 10px rgba(79,70,229,.1)}
+.qb-yr b{font-size:22px;color:#4338ca}.qb-yr small{font-size:12px;color:#64748b}
+.qb-yrhead{display:flex;align-items:center;justify-content:space-between;margin:12px 0 2px;font-weight:800;color:#4338ca}
+.qb-yrchg{border:0;background:none;color:#64748b;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.qb-mlist{display:flex;flex-direction:column;gap:10px}
+.qb-mrow{padding:12px;border-radius:16px;background:linear-gradient(160deg,#fff,#f5f3ff);border:1px solid rgba(124,58,237,.18);box-shadow:0 3px 10px rgba(79,70,229,.08)}
+.qb-mname{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}.qb-mname b{font-size:17px;color:#1e1b4b}.qb-mname small{color:#64748b;font-size:12.5px}
+.qb-mbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.qb-mb{padding:9px 6px;border-radius:12px;border:1.5px solid rgba(79,70,229,.3);background:#fff;color:#4338ca;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.qb-mb.lk{color:#64748b;border-style:dashed}
+.qb-mb.go{border-color:transparent;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff}
+.qb-mb.cf{background:linear-gradient(135deg,#16a34a,#15803d);animation:qbpulse 1s ease-in-out infinite}
+@keyframes qbpulse{50%{box-shadow:0 0 0 5px rgba(22,163,74,.25)}}
 .qb-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
 .qb-tab{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 6px;border-radius:14px;border:1.5px solid rgba(99,102,241,.25);background:linear-gradient(160deg,#ffffff,#eef2ff);font-family:inherit;cursor:pointer;color:#1e1b4b}
 .qb-tab b{font-size:16px}.qb-tab small{font-size:11.5px;color:#64748b}
@@ -1657,7 +1671,7 @@ function go(view, extra){ Object.assign(S, extra||{}); S.view=view; render(); wi
   A.addListener('backButton',()=>{
     try{
       const c=[...document.querySelectorAll('[data-qcancel],[data-clcancel],[data-nfcancel],[data-qmeditcancel]')].find(vis); if(c){ c.click(); return; }
-      const b=[...document.querySelectorAll('.topbar .iconbtn[data-go]')].find(vis); if(b){ b.click(); return; }
+      const b=[...document.querySelectorAll('.topbar .iconbtn[data-go],.topbar .iconbtn[data-qbup],.topbar .iconbtn[data-qbback]')].find(vis); if(b){ b.click(); return; }
       const tabs=TABS.map(t=>t[0]);
       if(S.view!=='home'&&tabs.includes(S.view)){ go('home'); return; }
       if(S.view==='home'||S.view==='login'||!S.view){ if(Date.now()-last<2000){ A.exitApp(); return; } last=Date.now(); toast('অ্যাপ থেকে বের হতে আবার চাপুন'); }
@@ -4113,6 +4127,8 @@ const QB_LV=[
 const qbLv=b=>QB_LV.find(x=>x.k===b.lv);
 const qbSubs=b=>{ const L=qbLv(b); if(!L) return []; if(L.subs) return L.subs; const d=(L.divs||[]).find(x=>x.k===b.div); return d?d.subs:[]; };
 const qbInit=()=>S.qb=S.qb||{lv:'',div:'',cid:'',set:null,ans:false};
+/* এমসিকিউ পরীক্ষার বোতাম: প্রথম চাপে নিশ্চিত হতে বলে (S.qbConfirm), দ্বিতীয় চাপে শুরু; দেওয়া হয়ে গেলে "অনুশীলন কর" */
+const qbExamBtn=(x,dn)=>S.qbConfirm===x.id?`<button class="qb-mb go cf" data-qbexam="${x.id}">✔ নিশ্চিত? আবার চাপো</button>`:`<button class="qb-mb go" data-qbexam="${x.id}">${dn?'🔁 অনুশীলন কর':'⏱ পরীক্ষা দাও'}</button>`;
 const qbBoardName=t=>{ const m=String(t).match(/^(.*?)\s*([০-৯0-9]{4})$/); return m?[m[1],m[2]]:[t,'']; };
 function qbHomeCard(t){ return `<button class="qb-card" data-go="qb"><span class="qb-ic" aria-hidden="true">📚</span><span><b>প্রশ্নব্যাংক</b><small>${t?'বোর্ডের পূর্ণ প্রশ্নসেট, সমাধানসহ — প্রশ্নপত্রে যোগ করুন':'বোর্ড ও সেরা স্কুল-কলেজের পূর্ণ প্রশ্নসেট, সমাধানসহ'}</small></span><span class="qb-go" aria-hidden="true">→</span></button>`; }
 /* লিখিত অংশের সময় ধরা পরীক্ষা (খাতায় লেখা): S.qbRun = {id, end} */
@@ -4131,7 +4147,12 @@ function vQb(){ const b=qbInit();
     const tabs=b.cid?`<div class="qb-tabs" role="tablist">${[['w','✍️ লিখিত','সৃজনশীল ও সংক্ষিপ্ত'],['m','🔘 এমসিকিউ','বহুনির্বাচনি']].map(([k,t,sm])=>{ const n=all.filter(x=>k==='m'?(x.m||[]).length:((x.s||[]).length||(x.c||[]).length)).length; return `<button role="tab" aria-selected="${k===tab}" class="qb-tab${k===tab?' on':''}" data-qbtab="${k}"><b>${t}</b><small>${sm}${n?' · '+bn(n)+'টি সেট':''}</small></button>`; }).join('')}</div>`:'';
     body=`<div class="qb-lab">বিষয় নির্বাচন কর</div><div class="qb-subs" role="tablist">${subs.map(([c,t])=>`<button role="tab" aria-selected="${c===b.cid}" class="qb-sub${c===b.cid?' on':''}" data-qbsub="${c}">${esc(t)}</button>`).join('')}</div>
     ${tabs}${!b.cid?`<div class="empty">উপরের ট্যাব থেকে একটি বিষয় বেছে নাও</div>`:!sets.length?`<div class="empty">এই বিষয়ের ${tab==='m'?'এমসিকিউ':'লিখিত'} প্রশ্ন শীঘ্রই যোগ হবে।</div>`
-      :QB_KINDS.map(([k,l])=>{ const xs=sets.filter(x=>x.kind===k); if(!xs.length) return ''; return `<div class="qb-lab">${k==='board'?'বোর্ড':l}</div><div class="qb-boards">${xs.map(x=>{ const [nm,yr]=qbBoardName(x.title), d0=S.qbDone&&S.qbDone[x.id], d=d0&&(tab==='m'?d0.score!=null:d0.written); return `<button class="qb-bd" data-qbset="${x.id}"><b>${esc(nm)}</b><span>${esc(yr)}</span>${stu&&d?'<i aria-label="দেওয়া হয়েছে">✓</i>':''}</button>`; }).join('')}</div>`; }).join('')}`; }
+      :!b.yr?`<div class="qb-lab">সাল নির্বাচন কর</div><div class="qb-years">${[...new Set(sets.map(x=>qbBoardName(x.title)[1]))].sort().reverse().map(y=>{ const n=sets.filter(x=>qbBoardName(x.title)[1]===y).length; return `<button class="qb-yr" data-qbyr="${esc(y)}"><b>${esc(y)}</b><small>${bn(n)}টি ${tab==='m'?'এমসিকিউ':'লিখিত'} সেট</small></button>`; }).join('')}</div>`
+      :`<div class="qb-yrhead">📅 ${esc(b.yr)} সাল <button class="qb-yrchg" data-qbyr="">সাল বদলাও</button></div>`+QB_KINDS.map(([k,l])=>{ const xs=sets.filter(x=>x.kind===k&&qbBoardName(x.title)[1]===b.yr); if(!xs.length) return ''; return `<div class="qb-lab">${k==='board'?'বোর্ড':l}</div>`+(tab==='m'
+        ?`<div class="qb-mlist">${xs.map(x=>{ const [nm]=qbBoardName(x.title), d0=S.qbDone&&S.qbDone[x.id], dn=!!(d0&&d0.score!=null), lock=stu&&!dn;
+            return `<div class="qb-mrow"><div class="qb-mname"><b>${esc(nm)}</b><small>${bn((x.m||[]).length)}টি প্রশ্ন · ${bn((x.m||[]).length)} মিনিট${dn?` · ফল ${bn(d0.score)}/${bn((x.m||[]).length)}`:''}</small></div>
+              <div class="qb-mbtns"><button class="qb-mb${lock?' lk':''}" data-qbview="${x.id}">${lock?'🔒':'📄'} প্রশ্ন দেখ</button>${qbExamBtn(x,dn)}</div></div>`; }).join('')}</div>`
+        :`<div class="qb-boards">${xs.map(x=>{ const [nm,yr]=qbBoardName(x.title), d0=S.qbDone&&S.qbDone[x.id], d=d0&&d0.written; return `<button class="qb-bd" data-qbset="${x.id}"><b>${esc(nm)}</b><span>${esc(yr)}</span>${stu&&d?'<i aria-label="দেওয়া হয়েছে">✓</i>':''}</button>`; }).join('')}</div>`); }).join('')}`; }
   return `<div class="screen qb">
     <div class="topbar"><button class="iconbtn" ${L?'data-qbup':'data-go="home"'} aria-label="ফিরে যাও">${svg('back','width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"')}</button><h1>📚 প্রশ্নব্যাংক</h1><span></span></div>
     ${crumb?`<div class="qb-crumb">${esc(crumb)}</div>`:''}
@@ -4145,7 +4166,7 @@ function qbSetView(st,b){ const C=COURSES[st.cid], L='কখগঘ', stu=qbStude
   const sol=(k,a,label)=>{ if(!a) return ''; if(allOpen||(stu&&!run&&S.qbCq&&S.qbCq[k])) return `<div class="qb-sol"><b>${label}</b><div>${mq(a)}</div></div>`;
     return stu&&!run?`<button class="qb-btn qb-wrote" data-qbcq="${esc(k)}">✍️ খাতায় লিখেছি — সমাধান দেখাও</button>`:''; };
   const writ=sq_.length||cq_.length;
-  const acts=`<div class="qb-acts">${stu?'':`<button class="qb-btn${b.ans?' on':''}" data-qbans>${b.ans?'🙈 উত্তর লুকাও':'👁 উত্তর দেখাও'}</button>`}${mq_.length?`<button class="qb-btn" data-qbexam="${st.id}">⏱ ${d&&d.score!=null?'আবার MCQ পরীক্ষা দাও':'MCQ পরীক্ষা দাও'}</button>`:''}${stu&&writ&&!run?`<button class="qb-btn" data-qbwrite="${st.id}">⏱ ${d&&d.written?'আবার সময় ধরে পরীক্ষা দাও':'সময় ধরে পরীক্ষা দাও'}</button>`:''}${stu?'':`<button class="qb-btn" data-qbsoon="add">➕ প্রশ্নপত্রে যোগ</button>`}</div>`;
+  const acts=`<div class="qb-acts">${stu?'':`<button class="qb-btn${b.ans?' on':''}" data-qbans>${b.ans?'🙈 উত্তর লুকাও':'👁 উত্তর দেখাও'}</button>`}${mq_.length?(S.qbConfirm===st.id?`<button class="qb-btn on" data-qbexam="${st.id}">✔ নিশ্চিত? আবার চাপো</button>`:`<button class="qb-btn" data-qbexam="${st.id}">${d&&d.score!=null?'🔁 অনুশীলন কর':'⏱ পরীক্ষা দাও'}</button>`):''}${stu&&writ&&!run?`<button class="qb-btn" data-qbwrite="${st.id}">⏱ ${d&&d.written?'আবার সময় ধরে পরীক্ষা দাও':'সময় ধরে পরীক্ষা দাও'}</button>`:''}${stu?'':`<button class="qb-btn" data-qbsoon="add">➕ প্রশ্নপত্রে যোগ</button>`}</div>`;
   const runBar=run?`<div class="qb-run"><span>⏱ পরীক্ষা চলছে · বাকি <b data-qbclock>${qbClock(qbLeft())}</b></span><small>খাতায় উত্তর লেখো। জমা দিলে সব সমাধান খুলে যাবে।</small><button class="btn" data-qbwsubmit>খাতা জমা দাও</button></div>`:'';
   let mcq='';
   if(mq_.length){ const open=!stu||(d&&d.score!=null), showA=stu?!!(d&&d.score!=null):b.ans;
@@ -5863,13 +5884,16 @@ app.addEventListener('click',e=>{
   if(t.dataset.qmcmt!==undefined){ e.preventDefault(); const m=qmInit(), k=`${m.cid}|${m.ch}|${m.t}|${t.dataset.qmcmt}`; S.qmCmt=S.qmCmt&&S.qmCmt.k===k?null:{k,no:+t.dataset.qmno||0,type:'',wrong:'',fix:'',err:'',busy:false}; return render(); }
   if(t.dataset.qblv){ const b=qbInit(); b.lv=t.dataset.qblv; b.div=''; b.cid=''; b.set=null; window.scrollTo(0,0); return render(); }
   if(t.dataset.qbdiv){ const b=qbInit(); b.div=t.dataset.qbdiv; b.cid=''; window.scrollTo(0,0); return render(); }
-  if(t.dataset.qbtab){ const b=qbInit(); b.tab=t.dataset.qbtab; b.set=null; return render(); }
-  if(t.dataset.qbsub){ const b=qbInit(); b.cid=t.dataset.qbsub; return render(); }
-  if(t.hasAttribute('data-qbup')){ const b=qbInit(), L=qbLv(b); if(L&&L.divs&&b.div){ b.div=''; b.cid=''; } else { b.lv=''; b.div=''; b.cid=''; } window.scrollTo(0,0); return render(); }
+  if(t.dataset.qbtab){ const b=qbInit(); b.tab=t.dataset.qbtab; b.set=null; b.yr=''; S.qbConfirm=null; return render(); }
+  if(t.dataset.qbsub){ const b=qbInit(); b.cid=t.dataset.qbsub; b.yr=''; S.qbConfirm=null; return render(); }
+  if(t.hasAttribute('data-qbup')){ const b=qbInit(), L=qbLv(b); S.qbConfirm=null; if(b.yr){ b.yr=''; window.scrollTo(0,0); return render(); } if(L&&L.divs&&b.div){ b.div=''; b.cid=''; } else { b.lv=''; b.div=''; b.cid=''; } window.scrollTo(0,0); return render(); }
   if(t.dataset.qbset){ const b=qbInit(); b.set=t.dataset.qbset; b.ans=false; window.scrollTo(0,0); return render(); }
   if(t.hasAttribute('data-qbback')){ qbInit().set=null; window.scrollTo(0,0); return render(); }
   if(t.hasAttribute('data-qbans')){ const b=qbInit(); b.ans=!b.ans; return render(); }
-  if(t.dataset.qbexam){ qbStartExam(t.dataset.qbexam); return; }
+  if(t.dataset.qbexam){ const id=t.dataset.qbexam; if(S.qbConfirm!==id){ S.qbConfirm=id; toast('পরীক্ষা শুরু করতে আবার চাপো — সময় চালু হবে'); clearTimeout(window.__qbCf); window.__qbCf=setTimeout(()=>{ if(S.qbConfirm===id){ S.qbConfirm=null; if(S.view==='qb') render(); } },6000); return render(); }
+    S.qbConfirm=null; qbStartExam(id); return; }
+  if(t.dataset.qbview){ const id=t.dataset.qbview, d0=S.qbDone&&S.qbDone[id]; if(qbStudent()&&!(d0&&d0.score!=null)){ toast('🔒 পরীক্ষা দেওয়ার পরে প্রশ্ন খুলবে — আগে "পরীক্ষা দাও" চাপো'); return; } const b=qbInit(); b.set=id; S.qbConfirm=null; window.scrollTo(0,0); return render(); }
+  if(t.dataset.qbyr!==undefined){ const b=qbInit(); b.yr=t.dataset.qbyr; b.set=null; S.qbConfirm=null; window.scrollTo(0,0); return render(); }
   if(t.dataset.qbex){ S.qbEx=S.qbEx||{}; S.qbEx[t.dataset.qbex]=!S.qbEx[t.dataset.qbex]; return render(); }
   if(t.dataset.qbcq){ S.qbCq=S.qbCq||{}; S.qbCq[t.dataset.qbcq]=true; return render(); }
   if(t.dataset.qbwrite){ const st=qbFind(t.dataset.qbwrite); if(!st) return; S.qbRun={id:st.id,end:Date.now()+st.mins*60000}; persist(); window.scrollTo(0,0); return render(); }
