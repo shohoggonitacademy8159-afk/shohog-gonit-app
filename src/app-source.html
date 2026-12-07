@@ -1228,6 +1228,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .ex-grid.lessons{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 }
 @media (min-width:1280px){ html{font-size:17px} }
+/* ===== পূর্ণ স্ক্রিন: প্রশ্নব্যাংক ও প্রশ্ন তৈরি — নিচের ট্যাববার লুকানো, দুই পাশের ফাঁকা জায়গা বাদ, পুরো প্রস্থ জুড়ে ===== */
+body.fsv .app{max-width:none;padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px))}
+body.fsv{--tabh:env(safe-area-inset-bottom,0px)}
+body.fsv .screen{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+body.fsv .screen.qm{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+body.fsv .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+body.fsv .buybar,body.fsv .fb-bar{max-width:none;bottom:env(safe-area-inset-bottom,0px)}
+body.fsv .qb-paper{padding:14px 10px;border-radius:14px}
+body.fsv .qm-card{padding-left:8px;padding-right:8px}
+@media (min-width:900px){ body.fsv .app{padding-left:24px;padding-right:24px} body.fsv .qb-paper{padding:22px 28px} }
 
 .omr-page{--omr:#d81b60;font-family:var(--qff,'Hind Siliguri',sans-serif);font-size:14px;line-height:1.4}.omr{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;color:#111}
 .omr-head{position:relative;text-align:center;border-bottom:2px solid var(--omr);padding:0 90px 8px;min-height:60px}.omr-head .qp-logo{width:64px;height:64px}.omr-inst{font-size:22px;font-weight:700}.omr-inst2{font-size:13px}.omr-title{font-size:18px;font-weight:700;margin-top:2px}.omr-sub{font-size:12.5px;color:#333}
@@ -5585,7 +5595,8 @@ function render(){
   const authed=!!S.user && !['login','otp'].includes(S.view);
   tabbar.hidden=!authed;
   const V={lec:vLec,lecdl:vLecDl,stats:vStats,offers:vOffers,qm:vQm,qb:vQb,pc:vPc,lclass:()=>vClass('live'),rclass:()=>vClass('rec'),notice:vNotice,chub:vCHub,study:vStudy,buy:vBuy,free:vFree,downloads:vDownloads,pay:vPay,feedback:vFeedback,weekly:vWeekly,exams:vExams,xarchive:vXArchive,xresults:vXResults,xmerit:vXMerit,xwrong:vXWrong,xfav:vXFav,xsyl:vXSyl,xnotes:vXNotes,login:vLogin,otp:vOtp,home:vHome,course:vCourse,bnote:vBNote,routine:vRoutine,admin:vAdmin,exercise:vExercise,leader:vLeader,student:vStudent,exam:vExam,examResult:vExamResult,chapters:vChapters,chapter:vChapter,play:vPlay,quiz:vQuiz,report:vReport,profile:vProfile}[S.view]||vHome;
-  const gate=needAuth(); if(gate){ tabbar.hidden=true; app.innerHTML=vAuth(); return; }
+  const fsv=authed&&(S.view==='qb'||S.view==='qm'); document.body.classList.toggle('fsv',fsv); if(fsv) tabbar.hidden=true;
+  const gate=needAuth(); if(gate){ tabbar.hidden=true; document.body.classList.remove('fsv'); app.innerHTML=vAuth(); return; }
   app.innerHTML=V()+confirmModal();
   const yb=app.querySelector('[data-xyes]'); if(yb) yb.focus({preventScroll:true});
   if(authed) renderTabs();
