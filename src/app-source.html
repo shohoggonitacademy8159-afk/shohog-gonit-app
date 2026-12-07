@@ -931,6 +931,10 @@ button.pdf-row{width:100%;font:inherit;text-align:left;cursor:pointer}
 .lec-head{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:#fff8e1;border:1px solid #f5d98a}.lec-head small{color:var(--muted);font-size:12.5px}
 .lec-pages{display:flex;flex-direction:column;gap:10px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .lec-page{position:relative;background:#fff;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.12);overflow:hidden}
+.lec-page img:not([src]){display:block;width:100%;color:transparent;font-size:0;aspect-ratio:210/297;background:linear-gradient(90deg,#f3f4f6,#e5e7eb,#f3f4f6);background-size:200% 100%;animation:lecsh 1.2s linear infinite}
+@keyframes lecsh{to{background-position:-200% 0}}
+.lec-page.lec-off img:not([src]){animation:none;background:#f3f4f6}
+.lec-page.lec-off::after{content:'📶 প্রথমবার দেখতে ইন্টারনেট লাগবে';position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;color:#555;font-size:14px}
 .lec-page img{display:block;width:100%;height:auto;aspect-ratio:210/297;-webkit-touch-callout:none;-webkit-user-drag:none;pointer-events:auto;cursor:zoom-in;background:#f3f4f6}
 .lec-page span{position:absolute;right:8px;bottom:6px;font-size:11px;color:#6b7280;background:rgba(255,255,255,.85);border-radius:8px;padding:1px 6px}
 .lec-view.zoom .lec-pages{overflow-x:auto}.lec-view.zoom .lec-page{width:200%}.lec-view.zoom .lec-page img{cursor:zoom-out}
@@ -2509,14 +2513,29 @@ async function studyOpen(f,name,save){
 /* লেকচার শীট পড়ার পাতা: PDF নয়, পাতার ছবি (pdf/lec/<নাম>/pNN.jpg; src/lecture/make_pages.sh)। ডাউনলোড/শেয়ার/লং-প্রেসে সেভের ব্যবস্থা নেই;
    চাপ দিলে বড় করে দেখা যায়। ছবিগুলো OTA বান্ডেলে থাকে না, অনলাইন থেকে আসে (studyUrl এর মতো)। */
 const lecFind=f=>{ for(const c of Object.values(LECTURES)) for(const a of Object.values(c)) for(const x of a) if(x.f===f) return x; return null; };
-const lecImg=(f,n)=>(isNative()&&!window.SOHOG_OTA?'':FILE_BASE)+'pdf/lec/'+f.replace(/\.pdf$/,'')+'/p'+String(n).padStart(2,'0')+'.jpg';
+const lecImg=(f,n)=>FILE_BASE+'pdf/lec/'+f.replace(/\.pdf$/,'')+'/p'+String(n).padStart(2,'0')+'.jpg';
+/* লেকচার শীটের পাতার ছবি APK-তে থাকে না: ওয়েবসাইট থেকে প্রথমবার নামে, ফোনে (CacheStorage) জমা থাকে, পরে ইন্টারনেট ছাড়াই দেখা যায়।
+   ছবি blob URL হিসেবে দেখানো হয়, তাই PDF বানাতে canvas-এ আঁকাও নিরাপদ (cross-origin সমস্যা নেই)। */
+const LEC_CACHE='sohog-lec-v1', LEC_BLOB={};
+function lecCached(url){
+  if(!/^https?:/.test(url)) return Promise.resolve(url);
+  if(LEC_BLOB[url]) return LEC_BLOB[url];
+  return LEC_BLOB[url]=(async()=>{ let c=null;
+    try{ c=await caches.open(LEC_CACHE); const hit=await c.match(url); if(hit) return URL.createObjectURL(await hit.blob()); }catch(e){ c=null; }
+    let r; try{ r=await fetch(url,{cache:'no-cache'}); }catch(e){ throw new Error('offline'); }
+    if(!r.ok) throw new Error('fetch');
+    const bl=await r.blob(); if(c) try{ await c.put(url,new Response(bl.slice(0),{headers:{'Content-Type':bl.type||'image/jpeg'}})); }catch(e){}
+    return URL.createObjectURL(bl); })().catch(e=>{ delete LEC_BLOB[url]; throw e; }); }
+function lecHydrate(){ const ims=app.querySelectorAll('img[data-lecsrc]'); if(!ims.length) return; let off=false;
+  ims.forEach(im=>{ const u=im.dataset.lecsrc; im.removeAttribute('data-lecsrc');
+    lecCached(u).then(b=>{ im.src=b; }).catch(()=>{ const pg=im.closest('.lec-page'); if(pg) pg.classList.add('lec-off'); if(!off){ off=true; toast('প্রথমবার দেখতে ইন্টারনেট লাগবে — একবার দেখলে পরে ইন্টারনেট ছাড়াই খুলবে'); } }); }); }
 function vLec(){
   const x=lecFind(S.lec||'');
   if(!x) return `<div class="screen">${backTop('লেকচার শীট','qm')}<div class="empty">লেকচার শীটটি পাওয়া যায়নি।</div></div>`;
   return `<div class="screen lec-view${S.lecZoom?' zoom':''}">${backTop('লেকচার শীট','qm')}
     <section class="lec-head"><b>${esc(x.t)}</b><small>${bn(x.p)} পৃষ্ঠা · পাতায় চাপ দিলে বড় হবে${S.lecZoom?', আবার চাপলে আগের মতো':''}</small></section>
     ${lecbBox(x)}${CAN_EDIT?`<p style="margin:0 0 8px;text-align:right"><button class="link" data-go="lecdl">📋 নামে ডাউনলোডের রেকর্ড</button></p>`:''}
-    <div class="lec-pages" data-lecpages>${Array.from({length:x.p},(_,k)=>`<div class="lec-page"><img src="${lecImg(x.f,k+1)}" alt="পৃষ্ঠা ${bn(k+1)}" loading="${k<2?'eager':'lazy'}" decoding="async" draggable="false" data-leczoom><span>${bn(k+1)}/${bn(x.p)}</span></div>`).join('')}</div>
+    <div class="lec-pages" data-lecpages>${Array.from({length:x.p},(_,k)=>`<div class="lec-page"><img data-lecsrc="${lecImg(x.f,k+1)}" alt="পৃষ্ঠা ${bn(k+1)}" decoding="async" draggable="false" data-leczoom><span>${bn(k+1)}/${bn(x.p)}</span></div>`).join('')}</div>
     ${x.dl?`<div style="text-align:center;margin:10px 0 20px"><button class="btn" data-sdl="${esc(x.f)}" ${S.pdfBusy?'disabled':''}>${svg('download')} ${S.pdfBusy?'নামানো হচ্ছে…':'ফ্রী PDF ডাউনলোড'}</button></div>`:`<p class="muted" style="text-align:center;font-size:12.5px;margin:8px 0 20px">লেকচার শীটটি শুধু অ্যাপে পড়ার জন্য। ইন্টারনেট সংযোগ লাগবে।</p>`}
   </div>`;
 }
@@ -2601,7 +2620,7 @@ function lecbBox(x){
     <p class="muted lecb-note">সাবস্ক্রিপশনে: ১ মাসে ${bn(5)}টি, ৩ মাসে ${bn(20)}টি, ৬ মাসে ${bn(50)}টি, ১ বছরে আনলিমিটেড (প্রতি ৩০ দিনে ${bn(cf.y)}টি)। সাবস্ক্রিপশন ছাড়া প্রতিটি ৳${tk(cf.price)}।</p>
   </section>`;
 }
-const lecbLoad=src=>new Promise((ok,no)=>{ const im=new Image(); im.crossOrigin='anonymous'; im.onload=()=>ok(im); im.onerror=()=>no(new Error('img')); im.src=src; });
+const lecbLoad=src=>lecCached(src).then(u=>new Promise((ok,no)=>{ const im=new Image(); im.crossOrigin='anonymous'; im.onload=()=>ok(im); im.onerror=()=>no(new Error('img')); im.src=u; }));
 const LECB_FONT=(w,px)=>`${w} ${Math.round(px)}px Kalpurush, 'Hind Siliguri', sans-serif`;
 function lecbFit(g,t,w,px,maxW){ let p=px; do{ g.font=LECB_FONT(w,p); if(g.measureText(t).width<=maxW) break; p-=1; }while(p>10); return p; }
 function lecbRR(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
@@ -5392,6 +5411,7 @@ function render(){
   const ct=app.querySelector('.ctabs .ctab.on'); if(ct&&ct.parentNode.scrollWidth>ct.parentNode.clientWidth) ct.parentNode.scrollLeft=ct.offsetLeft-ct.parentNode.clientWidth/2+ct.offsetWidth/2;
   const f=app.querySelector('#loginId,#otp'); if(f) f.focus({preventScroll:true});
   if(S.view==='qm') qmPreviewAll();
+  lecHydrate();
 }
 function startQuiz(id){
   if(S.view!=='quiz'&&id.indexOf('mcq_')===0) fillMcq(id);
