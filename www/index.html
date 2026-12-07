@@ -1303,10 +1303,12 @@ const MX_E='[^()\\[\\],|]+', MX_R=`\\(\\s*${MX_E}(?:\\s*,\\s*${MX_E})*\\s*\\)`, 
 const MX_DET=new RegExp(`\\|\\s*\\[\\s*(${MX_R}(?:\\s*,\\s*${MX_R})*)\\s*\\]\\s*\\|`,'g');
 /* ভগ্নাংশ a/b → লব উপরে, হর নিচে (মাঝে দাগ)। সংখ্যা, চলক (x, sinθ, m₁m₂, R²), বন্ধনী (x+1)/(x−1), পরম মান |A| — সব।
    বাংলা শব্দ (ও/বা, মি/সে), একক (km/h, m/s), তারিখ (১২/০৩/২০২৪) বাদ। */
-const FR_TOK=/[0-9০-৯A-Za-zα-ωΑ-Ωθπ√′°!₀-₉ₐ-ₜ⁰-⁹ⁿ¹²³⁺⁻·.]/, FR_BN=/[ঀ-৥ৰ-৿]/;
+const FR_TOK=/[0-9০-৯A-Za-zα-ωΑ-Ωθπ√′°!₀-₉ₐ-ₜ⁰-⁹ⁿ¹²³⁺⁻·.ˣʸᶻᴬ-ᵡʳˢᵗᵘᵛʷ∛∜ᵢᵣᵤᵥⱼᵧ₍₎₊₋ᑫ⃗]/, FR_BN=/[ঀ-৥ৰ-৿]/;
 const FR_UN=/^(k?m|cm|mm|k?g|mg|k?J|k?W|N|Pa|mol|m?L|rad)$/, FR_UD=/^(s|s²|h|hr|min|m|m²|m³|cm|cm²|cm³|kg|g|L|mL|mol|K)$/;
 function frMatch(s,i,dir,o,c){ let d=0; for(let k=i;k>=0&&k<s.length;k+=dir){ if(s[k]===c) d++; else if(s[k]===o) d--; if(d===0) return k; } return -1; }
 function frLeft(s,i){ let j=i-1; if(j<0) return null;
+  if(s[j]===']'){ const k=frMatch(s,j,-1,'[',']'); if(k<0) return null; return {L:k,t:s.slice(k+1,j),g:true}; }
+  if(s[j]==='}'){ const k=frMatch(s,j,-1,'{','}'); if(k<0) return null; return {L:k,t:s.slice(k+1,j),g:true}; }   /* {…}/… — বন্ধনী শুধু দল বোঝায়, ভগ্নাংশে দেখায় না */
   if(s[j]===')'&&!(s[frMatch(s,j,-1,'(',')')-1]==='^')){ const k=frMatch(s,j,-1,'(',')'); if(k<0) return null; let a=k; while(a>0&&FR_TOK.test(s[a-1])&&s[a-1]!=='.') a--; return {L:a,t:a===k?s.slice(k+1,j):s.slice(a,j+1),g:a===k}; }
   if(s[j]==='|'){ const k=s.lastIndexOf('|',j-1); if(k<0||j-k<2) return null; return {L:k,t:s.slice(k,j+1)}; }
   let a=j; for(;;){ if(a<0) break;
@@ -1318,6 +1320,8 @@ function frRight(s,i){ let k=i+1; if(k>=s.length) return null; let sg='';
   if(s[k]==='−'||s[k]==='-'){ sg=s[k]; k++; }
   if(s[k]==='('){ const e=frMatch(s,k,1,')','('); if(e<0) return null; let z=e+1; while(z<s.length&&/[⁰-⁹²³¹ⁿ]/.test(s[z])) z++;
     const inner=frHTML(s.slice(k+1,e)); return z>e+1||sg?{R:z,t:sg+'('+inner+')'+s.slice(e+1,z)}:{R:z,t:inner,g:true}; }
+  if(s[k]==='['&&!sg){ const e=frMatch(s,k,1,']','['); if(e<0) return null; return {R:e+1,t:frHTML(s.slice(k+1,e)),g:true}; }
+  if(s[k]==='{'&&!sg){ const e=frMatch(s,k,1,'}','{'); if(e<0) return null; return {R:e+1,t:frHTML(s.slice(k+1,e)),g:true}; }
   if(s[k]==='|'){ const e=s.indexOf('|',k+1); if(e<0||e-k<2) return null; return {R:e+1,t:sg+s.slice(k,e+1)}; }
   let e=k; while(e<s.length){
     if(s[e]==='_'&&s[e+1]==='('&&e>k){ const z=frMatch(s,e+1,1,')','('); if(z<0) break; const lg=/log$/.test(s.slice(k,e)); e=z+1;   /* লগের ভিত্তি হরের সাথেই থাকে: 1/log_a b */
@@ -1338,7 +1342,7 @@ function supHTML(s){ s=String(s).replace(/([⁰¹²³⁴-⁹⁻ᵃᵇᶜᵈᵉ�
     else { const m=s.slice(i+1).match(/^[−\-]?[0-9০-৯]+|^[A-Za-zθπ]/); if(!m){ i++; continue; } e=i+1+m[0].length; t=m[0]; }
     const h=sub?`<sub class="sb">${t}</sub>`:`<sup class="sp">${t}</sup>`; s=s.slice(0,i)+h+s.slice(e); i+=h.length; }
   return s; }
-function frHTML(s){ s=String(s); let i=0;
+function frHTML(s){ s=String(s).replace(/([0-9A-Za-zθπ)\]}²³ⁿ√]) \/ (?=[0-9A-Za-zθπ(\[{√−])/g,'$1/'); let i=0;   /* "35 / 7" → 35/7 (দুই পাশে বাংলা শব্দ নয়) */
   while((i=s.indexOf('/',i))!==-1){
     if(/\S*:\/\/\S*$/.test(s.slice(Math.max(0,i-80),i))){ i++; continue; }
     const l=frLeft(s,i), r=l&&frRight(s,i);
