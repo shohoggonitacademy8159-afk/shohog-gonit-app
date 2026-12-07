@@ -144,7 +144,8 @@ for (c, ch), items in sorted(_add.items()):
 for f, (c, ch) in _late:
     cur = bank[c][ch]; n0 = max(x['n'] for x in cur)
     order = {lv: i for i, lv in enumerate(('সহজ', 'মধ্যম', 'কঠিন'))}
-    items = sorted(json.loads(f.read_text(encoding='utf-8')), key=lambda x: (str(x.get('ex') or ''), order[x['lv']]))
+    items = json.loads(f.read_text(encoding='utf-8'))
+    if not f.stem.startswith('L3_'): items = sorted(items, key=lambda x: (str(x.get('ex') or ''), order[x['lv']]))   # L3 (বোর্ড MCQ): bq_build.py যে ক্রমে লেখে সেটিই — নতুন বোর্ড শেষে
     for i, x in enumerate(items):
         x = dict(x); x['n'] = n0 + 1 + i
         if not x.get('ex'): x.pop('ex', None)

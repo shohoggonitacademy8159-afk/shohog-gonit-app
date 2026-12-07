@@ -131,3 +131,60 @@ arc(ax, N_, .3, 90, 120)
 lab(ax, A_, 'A', -.15, .08); lab(ax, B_, 'B', .1, .14); lab(ax, M_, 'M', -.12, .14); lab(ax, N_, 'N', .14, 0); lab(ax, (R1, 1.25), 'P', .13, 0); lab(ax, (R1, -2.0), 'Q', .13, 0); lab(ax, N_, '30°', -.12, .45, fs=8, it=False)
 save(f, 'dh26m_23.png')
 print('dh26m ok')
+
+# ===== ময়মনসিংহ ২০২৬ সাধারণ গণিত MCQ =====
+# ২: ল্যাম্পপোস্ট AB = h, খুঁটি CE = 3 মি., AC = 8 মি., ছায়া CD = 5 মি.
+f, ax = new(2.6, 1.6); A_ = np.array([0, 0]); B_ = np.array([0, 2.6]); C_ = np.array([2.6, 0]); D_ = np.array([4.2, 0]); E_ = np.array([2.6, 1.0])
+for a_, b_ in [(A_, D_), (A_, B_), (C_, E_)]: seg(ax, a_, b_, **{})
+ax.plot([B_[0], D_[0]], [B_[1], D_[1]], color='k', lw=.8, ls='--')
+ax.text(-.05, 3.0, '☀', fontsize=14, ha='center')
+lab(ax, A_, 'A', 0, -.22); lab(ax, B_, 'B', -.18, 0); lab(ax, C_, 'C', 0, -.22); lab(ax, D_, 'D', .1, -.22); lab(ax, E_, 'E', 0, .2)
+lab(ax, (0, 1.3), 'h', -.18, 0); lab(ax, (2.6, .5), '3 মি.', .32, 0, fs=8, it=False); lab(ax, (1.3, 0), '8 মি.', 0, -.22, fs=8, it=False); lab(ax, (3.4, 0), '5 মি.', 0, -.22, fs=8, it=False)
+save(f, 'my26m_2.png')
+# ৭: বৃত্তস্থ ABCD, ∠A = 2x, বহিঃস্থ ∠DCE = 3y
+f, ax = new(2.2, 2.0); circ(ax); A_ = P(115); B_ = P(195); C_ = P(-70); D_ = P(30); E_ = C_ + (C_ - B_)*.55
+for a_, b_ in [(A_, B_), (B_, C_), (C_, D_), (D_, A_), (C_, E_)]: seg(ax, a_, b_)
+arc(ax, A_, .2, 240, 330); arc(ax, C_, .18, math.degrees(math.atan2(*(E_ - C_)[::-1])), math.degrees(math.atan2(*(D_ - C_)[::-1])))
+lab(ax, A_, 'A', -.05, .13); lab(ax, B_, 'B', -.14, 0); lab(ax, C_, 'C', -.05, -.14); lab(ax, D_, 'D', .13, .03); lab(ax, E_, 'E', .1, -.06)
+lab(ax, A_, '2x', .02, -.32, fs=9); lab(ax, C_, '3y', .3, .08, fs=9)
+save(f, 'my26m_7.png')
+# ৮: সামান্তরিক ABCD, ∠A = x, ∠D = y, বহিঃস্থ ∠CBE = 72°
+f, ax = new(2.6, 1.4); A_ = np.array([0, 0]); B_ = np.array([2.6, 0]); E_ = np.array([3.4, 0]); D_ = np.array([.5, 1.5]); C_ = D_ + (B_ - A_)
+for a_, b_ in [(A_, E_), (A_, D_), (D_, C_), (C_, B_)]: seg(ax, a_, b_)
+an = math.degrees(math.atan2(1.5, .5)); arc(ax, A_, .25, 0, an); arc(ax, D_, .25, an + 180, 360); arc(ax, B_, .3, 0, an)
+lab(ax, A_, 'A', -.12, -.12); lab(ax, B_, 'B', 0, -.18); lab(ax, E_, 'E', .14, 0); lab(ax, C_, 'C', .12, .08); lab(ax, D_, 'D', -.14, .06)
+lab(ax, A_, 'x', .35, .15, fs=9); lab(ax, D_, 'y', .14, -.18, fs=9); lab(ax, B_, '72°', .5, .2, fs=8, it=False)
+save(f, 'my26m_8.png')
+# ১০–১১: PQ ব্যাস, P ও R বিন্দুতে স্পর্শক S এ মিলিত, OR = QR
+f, ax = new(2.6, 2.0); circ(ax); P_ = P(90); Q_ = P(-90); R_ = P(-30); S_ = np.array([math.sqrt(3), 1])
+seg(ax, P_, Q_); seg(ax, P_, R_); seg(ax, O, R_); seg(ax, Q_, R_)
+seg(ax, P_ + np.array([-1.0, 0]), S_); seg(ax, S_, R_ + (R_ - S_)*.9)
+ax.annotate('', xy=R_ + (R_ - S_)*.95, xytext=R_ + (R_ - S_)*.8, arrowprops=dict(arrowstyle='->', lw=1.1), annotation_clip=False)
+ax.annotate('', xy=P_ + np.array([-1.05, 0]), xytext=P_ + np.array([-.9, 0]), arrowprops=dict(arrowstyle='->', lw=1.1), annotation_clip=False)
+for p_, q_ in [(O, R_), (Q_, R_)]:
+    m_ = (p_ + q_)/2; d_ = (q_ - p_)/np.linalg.norm(q_ - p_); nrm = np.array([-d_[1], d_[0]])*.07
+    for t_ in (-.03, .03): ax.plot([m_[0] + d_[0]*t_ - nrm[0], m_[0] + d_[0]*t_ + nrm[0]], [m_[1] + d_[1]*t_ - nrm[1], m_[1] + d_[1]*t_ + nrm[1]], color='k', lw=.9)
+ax.plot(*O, 'k.', ms=4)
+lab(ax, P_, 'P', 0, .14); lab(ax, Q_, 'Q', -.08, -.15); lab(ax, R_, 'R', .1, -.14); lab(ax, S_, 'S', .14, .06); lab(ax, O, 'O', -.14, .02)
+save(f, 'my26m_10.png')
+# ১৬: ΔABC, AB = 7, AC = 8, ∠A = 45°
+f, ax = new(2.4, 1.3); B_ = np.array([0, 0]); A_ = np.array([1.9, 1.15]); C_ = np.array([4.0, 0])
+for a_, b_ in [(A_, B_), (B_, C_), (C_, A_)]: seg(ax, a_, b_)
+arc(ax, A_, .25, 180 + math.degrees(math.atan2(1.15, 1.9)), 360 + math.degrees(math.atan2(-1.15, 2.1)))
+lab(ax, A_, 'A', 0, .15); lab(ax, B_, 'B', -.12, -.1); lab(ax, C_, 'C', .12, -.1); lab(ax, A_, '45°', 0, -.38, fs=8, it=False)
+lab(ax, (A_ + B_)/2, '7 সে.মি.', -.45, .12, fs=8, it=False); lab(ax, (A_ + C_)/2, '8 সে.মি.', .5, .12, fs=8, it=False)
+save(f, 'my26m_16.png')
+# ২৪: ম্যাপিং চিত্র (অপশন)
+def mapfig(name, arrows):
+    f, ax = new(1.2, 1.1); from matplotlib.patches import Ellipse
+    ax.add_patch(Ellipse((0, 0), .7, 1.9, fill=False, lw=1.1)); ax.add_patch(Ellipse((1.6, 0), .7, 1.9, fill=False, lw=1.1))
+    L = {'x': .55, 'y': 0, 'z': -.55}; Rv = {'3': .55, '4': 0, '5': -.55}
+    for k, v in L.items(): lab(ax, (0, v), k, 0, 0, fs=9)
+    for k, v in Rv.items(): lab(ax, (1.6, v), k, 0, 0, fs=9, it=False)
+    for a_, b_ in arrows: ax.annotate('', xy=(1.42, Rv[b_]), xytext=(.18, L[a_]), arrowprops=dict(arrowstyle='->', lw=.9, shrinkA=0, shrinkB=0))
+    ax.set_xlim(-.45, 2.05); ax.set_ylim(-1.05, 1.05); save(f, name)
+mapfig('my26m_24a.png', [('x', '5'), ('y', '4'), ('z', '3')])
+mapfig('my26m_24b.png', [('x', '3'), ('y', '4'), ('y', '5'), ('z', '4')])
+mapfig('my26m_24c.png', [('x', '4'), ('y', '3'), ('y', '5'), ('z', '4')])
+mapfig('my26m_24d.png', [('x', '3'), ('y', '4'), ('z', '3'), ('z', '5')])
+print('my26m ok')
