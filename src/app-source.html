@@ -4058,7 +4058,7 @@ function qbSetView(st,b){ const C=COURSES[st.cid], L='কখগঘ', stu=qbStude
         <div class="qb-pm"><span>সময়: ${qbClock(st.mins*60000).replace(' ০ মিনিট','')}</span><span>পূর্ণমান: ${bn(st.marks)}</span></div></div>
       ${acts}
       ${stu&&writ&&!allOpen&&!run?`<p class="qb-note">✍️ খাতায় উত্তর লিখে "সমাধান দেখাও" চাপো, মিলিয়ে নিজের নম্বর বসাও। অথবা "সময় ধরে পরীক্ষা দাও" চেপে পুরো সেটের পরীক্ষা দাও।</p>`:''}
-      ${mcq}${sqH}${cqH}
+      ${mcq}${st.order==='cs'?cqH+sqH:sqH+cqH}
     </div>
     <div style="height:24px"></div>
   </div>`; }
