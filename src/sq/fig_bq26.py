@@ -56,3 +56,13 @@ lab(a2, O, '54', -.18, .2, fs=10, it=False)
 f.text(.33, .02, '(1)', ha='center', fontsize=10, family='serif'); f.text(.8, .02, '(2)', ha='center', fontsize=10, family='serif')
 save(f, 'my26_7.png')
 print('ok')
+
+# রাজশাহী ২০২৬ সৃজনশীল ৪: R থেকে স্পর্শক RP, RQ; PQ, PS জ্যা; QO ব্যাসার্ধ; R-O-S রেখা
+f, ax = new(2.6, 2.4); circ(ax); P_ = P(100); Q_ = P(200); R_ = np.array([math.cos(math.radians(150)), math.sin(math.radians(150))])/math.cos(math.radians(50))
+S_ = -R_/np.linalg.norm(R_)
+for a, b in [(R_, P_), (P_, Q_), (P_, S_), (Q_, O), (R_, S_)]: seg(ax, a, b)
+for E, D_ in [(P_, P_ + (P_ - R_)*.55), (Q_, Q_ + (Q_ - R_)*.55)]: seg(ax, R_, E); ax.annotate('', xy=D_, xytext=E, arrowprops=dict(arrowstyle='->', lw=1.1)); ax.plot(*D_, alpha=0)
+ax.plot(*O, 'k.', ms=4)
+lab(ax, P_, 'P', .05, .14); lab(ax, Q_, 'Q', -.14, -.05); lab(ax, R_, 'R', -.12, .06); lab(ax, S_, 'S', .1, -.1); lab(ax, O, 'O', .04, -.15)
+save(f, 'rj26_4.png')
+print('rj ok')

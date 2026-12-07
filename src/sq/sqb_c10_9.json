@@ -19,5 +19,19 @@
   "a": "tanθ + 1/tanθ = 2 ⇒ tan²θ − 2tanθ + 1 = 0 ⇒ (tanθ − 1)² = 0\n⇒ tanθ = 1 = tan45° ⇒ θ = 45°",
   "lv": "সহজ",
   "ex": "বোর্ড"
+ },
+ {
+  "n": "rj26_গ",
+  "q": "tan(90° − A) = √3, হলে, A এর মান নির্ণয় কর। [রা. বো. '২৬]",
+  "a": "tan(90° − A) = cotA = √3 = cot30° ⇒ A = 30°",
+  "lv": "সহজ",
+  "ex": "বোর্ড"
+ },
+ {
+  "n": "rj26_ঘ",
+  "q": "cos⁴A + cos²A = 1 হলে প্রমাণ কর যে, cot⁴A − cot²A = 1 [রা. বো. '২৬]",
+  "a": "cos⁴A = 1 − cos²A = sin²A\ncot⁴A = cos⁴A/sin⁴A = sin²A/sin⁴A = 1/sin²A\ncot⁴A − cot²A = 1/sin²A − cos²A/sin²A = (1 − cos²A)/sin²A = sin²A/sin²A = 1 (প্রমাণিত)",
+  "lv": "মধ্যম",
+  "ex": "বোর্ড"
  }
 ]
