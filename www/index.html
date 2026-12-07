@@ -4077,9 +4077,11 @@ const qbSets=(cid,kind)=>QB_ALL().filter(x=>x.cid===cid&&(!kind||x.kind===kind))
 const qbFind=id=>QB_ALL().find(x=>x.id===id);
 const qbStudent=()=>!CAN_EDIT&&S.homeTab!=='t';
 const qbClean=(t,st)=>String(t||'').split(st.tag||'\u0000').join('').replace(/\n+$/,'');
+/* বোর্ডের MCQ: সেটে {ch, b} — b (যেমন dh26h_3) দিয়ে প্রশ্ন খোঁজা, তাই ব্যাংকের নম্বর বদলালেও ঠিক থাকে */
+const qbMq=(cid,r)=>bankAll(cid,r.ch).find(x=>r.b?x.b===r.b:x.n===r.n);
 function qbStartExam(id){ const st=qbFind(id); if(!st||!(st.m||[]).length) return;
   if(S.examRun&&!S.examRun.done){ toast('আগে চলমান পরীক্ষাটি শেষ করো'); return go('exam'); }
-  S.examRun={key:'qb:'+id,qb:id,course:st.cid,date:todayISO(),kind:'qb',title:'প্রশ্নব্যাংক · '+st.title,mins:st.m.length,total:st.m.length,qs:st.m.map(r=>({ch:r.ch,n:r.n})),ans:{},start:Date.now(),late:false,done:false,again:false};
+  S.examRun={key:'qb:'+id,qb:id,course:st.cid,date:todayISO(),kind:'qb',title:'প্রশ্নব্যাংক · '+st.title,mins:st.m.length,total:st.m.length,qs:st.m.map(r=>({ch:r.ch,n:(qbMq(st.cid,r)||{}).n})).filter(r=>r.n!=null),ans:{},start:Date.now(),late:false,done:false,again:false};
   persist(); go('exam'); }
 /* ধাপ: শ্রেণি (প্রাথমিক বৃত্তি / জুনিয়র বৃত্তি / এসএসসি / এইচএসসি) → বিভাগ (থাকলে) → বিষয়ের ট্যাব → বোর্ডের ছোট ট্যাব (নাম + সাল) → পূর্ণ সেট */
 const QB_LV=[
@@ -4094,7 +4096,7 @@ const qbBoardName=t=>{ const m=String(t).match(/^(.*?)\s*([০-৯0-9]{4})$/); r
 function qbHomeCard(t){ return `<button class="qb-card" data-go="qb"><span class="qb-ic" aria-hidden="true">📚</span><span><b>প্রশ্নব্যাংক</b><small>${t?'বোর্ডের পূর্ণ প্রশ্নসেট, সমাধানসহ — প্রশ্নপত্রে যোগ করুন':'বোর্ড ও সেরা স্কুল-কলেজের পূর্ণ প্রশ্নসেট, সমাধানসহ'}</small></span><span class="qb-go" aria-hidden="true">→</span></button>`; }
 /* লিখিত অংশের সময় ধরা পরীক্ষা (খাতায় লেখা): S.qbRun = {id, end} */
 const qbLeft=()=>S.qbRun?Math.max(0,S.qbRun.end-Date.now()):0;
-const qbClock=ms=>{ const m=Math.ceil(ms/60000); return `${bn(Math.floor(m/60))} ঘণ্টা ${bn(m%60)} মিনিট`; };
+const qbClock=ms=>{ const m=Math.ceil(ms/60000); return m<60?`${bn(m)} মিনিট`:`${bn(Math.floor(m/60))} ঘণ্টা ${bn(m%60)} মিনিট`; };
 setInterval(()=>{ if(!S.qbRun) return; const el=document.querySelector('[data-qbclock]'); if(qbLeft()<=0){ qbSubmitWritten(true); return; } if(el) el.textContent=qbClock(qbLeft()); },20000);
 function qbSubmitWritten(auto){ const r=S.qbRun; if(!r) return; S.qbDone=S.qbDone||{}; S.qbDone[r.id]=Object.assign({},S.qbDone[r.id]||{},{written:true,at:Date.now()}); S.qbRun=null; persist(); if(S.view==='qb') render(); toast(auto?'সময় শেষ — সব সমাধান খুলে গেছে':'খাতা জমা হয়েছে — সব সমাধান খুলে গেছে'); }
 function vQb(){ const b=qbInit();
@@ -4114,7 +4116,7 @@ function vQb(){ const b=qbInit();
     ${body}
   </div>`; }
 function qbSetView(st,b){ const C=COURSES[st.cid], L='কখগঘ', stu=qbStudent(), d=S.qbDone&&S.qbDone[st.id], run=S.qbRun&&S.qbRun.id===st.id?S.qbRun:null;
-  const mq_=(st.m||[]).map(r=>Object.assign({ch:r.ch},bankFor(st.cid,r.ch).find(x=>x.n===r.n)||{})).filter(x=>x.q);
+  const mq_=(st.m||[]).map(r=>Object.assign({ch:r.ch},qbMq(st.cid,r)||{})).filter(x=>x.q);
   const sq_=(st.s||[]).map(r=>Object.assign({ch:r.ch,l:r.l},qmPool(st.cid,r.ch,'s').find(x=>String(x.n)===String(r.n))||{})).filter(x=>x.q);
   const cq_=(st.c||[]).map(r=>Object.assign({ch:r.ch,no:r.no,sec:r.sec},qmPool(st.cid,r.ch,'c').find(x=>String(x.n)===String(r.n))||{})).filter(x=>x.stem);
   const allOpen=!stu?b.ans:!!(d&&d.written);

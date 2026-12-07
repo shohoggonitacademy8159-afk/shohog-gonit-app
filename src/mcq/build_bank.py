@@ -171,7 +171,7 @@ def hide_same(bank, keep=2, floor=40):
                 for k in range(keep, 50):
                     g = collections.Counter(); hide = []
                     for q in uq:
-                        if q.get('mp'): continue
+                        if q.get('mp') or q.get('b'): continue
                         key = tpl(q['q']); g[key] += 1
                         if g[key] > k: hide.append(q)
                     if len(uq) - len(hide) >= min(floor, len(uq)): break
