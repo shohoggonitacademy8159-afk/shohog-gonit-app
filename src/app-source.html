@@ -1031,6 +1031,11 @@ legend .qb-src{display:block;width:max-content;margin-top:4px}
 .qb-lvs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .qb-lv{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 10px;border:1.5px solid var(--line);border-radius:20px;background:var(--surface);color:var(--fg);font:inherit;cursor:pointer;text-align:center}
 .qb-lv-ic{font-size:34px;line-height:1.1}.qb-lv b{font-size:18px}.qb-lv small{font-size:12.5px;color:var(--muted)}.qb-lv i{font-style:normal;font-size:11.5px;padding:2px 8px;border-radius:999px;background:rgba(37,99,235,.12);color:#1d4ed8;margin-top:2px}
+.qb-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
+.qb-tab{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 6px;border-radius:14px;border:1.5px solid rgba(99,102,241,.25);background:linear-gradient(160deg,#ffffff,#eef2ff);font-family:inherit;cursor:pointer;color:#1e1b4b}
+.qb-tab b{font-size:16px}.qb-tab small{font-size:11.5px;color:#64748b}
+.qb-tab.on{border-color:transparent;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;box-shadow:0 6px 16px rgba(79,70,229,.3)}.qb-tab.on small{color:rgba(255,255,255,.85)}
+.qb-part{display:inline-block;margin-top:6px;padding:2px 12px;border-radius:999px;background:rgba(79,70,229,.1);color:#4338ca;font-weight:700;font-size:13px}
 .qb-subs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .qb-sub{flex:none;padding:9px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
 .qb-sub.on{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-color:transparent;box-shadow:0 6px 14px -6px rgba(37,99,235,.6)}
@@ -4029,7 +4034,7 @@ const qbStudent=()=>!CAN_EDIT&&S.homeTab!=='t';
 const qbClean=(t,st)=>String(t||'').split(st.tag||'\u0000').join('').replace(/\n+$/,'');
 /* বোর্ডের MCQ: সেটে {ch, b} — b (যেমন dh26h_3) দিয়ে প্রশ্ন খোঁজা, তাই ব্যাংকের নম্বর বদলালেও ঠিক থাকে */
 const qbMq=(cid,r)=>bankAll(cid,r.ch).find(x=>r.b?x.b===r.b:x.n===r.n);
-function qbStartExam(id){ const st=qbFind(id); if(!st||!(st.m||[]).length) return;
+function qbStartExam(id){ const st=qbFind(id); if(!st||!(st.m||[]).length) return; qbInit().tab='m';
   if(S.examRun&&!S.examRun.done){ toast('আগে চলমান পরীক্ষাটি শেষ করো'); return go('exam'); }
   S.examRun={key:'qb:'+id,qb:id,course:st.cid,date:todayISO(),kind:'qb',title:'প্রশ্নব্যাংক · '+st.title,mins:st.m.length,total:st.m.length,qs:st.m.map(r=>({ch:r.ch,n:(qbMq(st.cid,r)||{}).n})).filter(r=>r.n!=null),ans:{},start:Date.now(),late:false,done:false,again:false};
   persist(); go('exam'); }
@@ -4056,19 +4061,20 @@ function vQb(){ const b=qbInit();
   let body='';
   if(!L) body=`<div class="qb-lab">শ্রেণি নির্বাচন কর</div><div class="qb-lvs">${QB_LV.map(x=>{ const n=new Set((x.subs||x.divs.flatMap(d=>d.subs)).flatMap(([c])=>qbSets(c).map(q=>q.id))).size; return `<button class="qb-lv" data-qblv="${x.k}"><span class="qb-lv-ic">${x.ic}</span><b>${x.t}</b><small>${x.s}</small>${n?`<i>${bn(n)}টি প্রশ্নসেট</i>`:''}</button>`; }).join('')}</div>`;
   else if(needDiv) body=`<div class="qb-lab">বিভাগ নির্বাচন কর</div><div class="qb-lvs">${L.divs.map(d=>`<button class="qb-lv" data-qbdiv="${d.k}"><span class="qb-lv-ic">${d.ic}</span><b>${d.t}</b><small>${d.subs.map(x=>x[1]).join(' · ')}</small></button>`).join('')}</div>`;
-  else{ const sets=b.cid?qbSets(b.cid):[];
+  else{ const tab=b.tab==='m'?'m':'w', all=b.cid?qbSets(b.cid):[], sets=all.filter(x=>tab==='m'?(x.m||[]).length:((x.s||[]).length||(x.c||[]).length));
+    const tabs=b.cid?`<div class="qb-tabs" role="tablist">${[['w','✍️ লিখিত','সৃজনশীল ও সংক্ষিপ্ত'],['m','🔘 এমসিকিউ','বহুনির্বাচনি']].map(([k,t,sm])=>{ const n=all.filter(x=>k==='m'?(x.m||[]).length:((x.s||[]).length||(x.c||[]).length)).length; return `<button role="tab" aria-selected="${k===tab}" class="qb-tab${k===tab?' on':''}" data-qbtab="${k}"><b>${t}</b><small>${sm}${n?' · '+bn(n)+'টি সেট':''}</small></button>`; }).join('')}</div>`:'';
     body=`<div class="qb-lab">বিষয় নির্বাচন কর</div><div class="qb-subs" role="tablist">${subs.map(([c,t])=>`<button role="tab" aria-selected="${c===b.cid}" class="qb-sub${c===b.cid?' on':''}" data-qbsub="${c}">${esc(t)}</button>`).join('')}</div>
-    ${!b.cid?`<div class="empty">উপরের ট্যাব থেকে একটি বিষয় বেছে নাও</div>`:!sets.length?`<div class="empty">এই বিষয়ের প্রশ্ন শীঘ্রই যোগ হবে।</div>`
-      :QB_KINDS.map(([k,l])=>{ const xs=sets.filter(x=>x.kind===k); if(!xs.length) return ''; return `<div class="qb-lab">${k==='board'?'বোর্ড':l}</div><div class="qb-boards">${xs.map(x=>{ const [nm,yr]=qbBoardName(x.title), d=S.qbDone&&S.qbDone[x.id]; return `<button class="qb-bd" data-qbset="${x.id}"><b>${esc(nm)}</b><span>${esc(yr)}</span>${stu&&d?'<i aria-label="দেওয়া হয়েছে">✓</i>':''}</button>`; }).join('')}</div>`; }).join('')}`; }
+    ${tabs}${!b.cid?`<div class="empty">উপরের ট্যাব থেকে একটি বিষয় বেছে নাও</div>`:!sets.length?`<div class="empty">এই বিষয়ের ${tab==='m'?'এমসিকিউ':'লিখিত'} প্রশ্ন শীঘ্রই যোগ হবে।</div>`
+      :QB_KINDS.map(([k,l])=>{ const xs=sets.filter(x=>x.kind===k); if(!xs.length) return ''; return `<div class="qb-lab">${k==='board'?'বোর্ড':l}</div><div class="qb-boards">${xs.map(x=>{ const [nm,yr]=qbBoardName(x.title), d0=S.qbDone&&S.qbDone[x.id], d=d0&&(tab==='m'?d0.score!=null:d0.written); return `<button class="qb-bd" data-qbset="${x.id}"><b>${esc(nm)}</b><span>${esc(yr)}</span>${stu&&d?'<i aria-label="দেওয়া হয়েছে">✓</i>':''}</button>`; }).join('')}</div>`; }).join('')}`; }
   return `<div class="screen qb">
     <div class="topbar"><button class="iconbtn" ${L?'data-qbup':'data-go="home"'} aria-label="ফিরে যাও">${svg('back','width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"')}</button><h1>📚 প্রশ্নব্যাংক</h1><span></span></div>
     ${crumb?`<div class="qb-crumb">${esc(crumb)}</div>`:''}
     ${body}
   </div>`; }
 function qbSetView(st,b){ const C=COURSES[st.cid], L='কখগঘ', stu=qbStudent(), d=S.qbDone&&S.qbDone[st.id], run=S.qbRun&&S.qbRun.id===st.id?S.qbRun:null;
-  const mq_=(st.m||[]).map(r=>Object.assign({ch:r.ch},qbMq(st.cid,r)||{})).filter(x=>x.q);
-  const sq_=(st.s||[]).map(r=>Object.assign({ch:r.ch,l:r.l},qmPool(st.cid,r.ch,'s').find(x=>String(x.n)===String(r.n))||{})).filter(x=>x.q);
-  const cq_=(st.c||[]).map(r=>Object.assign({ch:r.ch,no:r.no,sec:r.sec},qmPool(st.cid,r.ch,'c').find(x=>String(x.n)===String(r.n))||{})).filter(x=>x.stem);
+  const md=b.tab==='m'?'m':'w', mq_=md!=='m'?[]:(st.m||[]).map(r=>Object.assign({ch:r.ch},qbMq(st.cid,r)||{})).filter(x=>x.q);
+  const sq_=md==='m'?[]:(st.s||[]).map(r=>Object.assign({ch:r.ch,l:r.l},qmPool(st.cid,r.ch,'s').find(x=>String(x.n)===String(r.n))||{})).filter(x=>x.q);
+  const cq_=md==='m'?[]:(st.c||[]).map(r=>Object.assign({ch:r.ch,no:r.no,sec:r.sec},qmPool(st.cid,r.ch,'c').find(x=>String(x.n)===String(r.n))||{})).filter(x=>x.stem);
   const allOpen=!stu?b.ans:!!(d&&d.written);
   const sol=(k,a,label)=>{ if(!a) return ''; if(allOpen||(stu&&!run&&S.qbCq&&S.qbCq[k])) return `<div class="qb-sol"><b>${label}</b><div>${mq(a)}</div></div>`;
     return stu&&!run?`<button class="qb-btn qb-wrote" data-qbcq="${esc(k)}">✍️ খাতায় লিখেছি — সমাধান দেখাও</button>`:''; };
@@ -4089,7 +4095,7 @@ function qbSetView(st,b){ const C=COURSES[st.cid], L='কখগঘ', stu=qbStude
     ${runBar}
     <div class="qb-paper">
       <div class="qb-ph"><b>${esc(st.title)}</b><span>${esc(C.name)} · ${esc(C.subj||'')}</span><small>${esc(st.meta)}</small>
-        <div class="qb-pm"><span>সময়: ${qbClock(st.mins*60000).replace(' ০ মিনিট','')}</span><span>পূর্ণমান: ${bn(st.marks)}</span></div></div>
+        <span class="qb-part">${md==='m'?'🔘 বহুনির্বাচনি অভীক্ষা':'✍️ সৃজনশীল ও সংক্ষিপ্ত প্রশ্ন'}</span><div class="qb-pm"><span>সময়: ${md==='m'?bn(mq_.length)+' মিনিট':qbClock(st.mins*60000).replace(' ০ মিনিট','')}</span><span>পূর্ণমান: ${bn(md==='m'?mq_.length:st.marks)}</span></div></div>
       ${acts}
       ${stu&&writ&&!allOpen&&!run?`<p class="qb-note">✍️ খাতায় উত্তর লিখে "সমাধান দেখাও" চাপো, মিলিয়ে নিজের নম্বর বসাও। অথবা "সময় ধরে পরীক্ষা দাও" চেপে পুরো সেটের পরীক্ষা দাও।</p>`:''}
       ${mcq}${st.order==='cs'?cqH+sqH:sqH+cqH}
@@ -5771,6 +5777,7 @@ app.addEventListener('click',e=>{
   if(t.dataset.qmcmt!==undefined){ e.preventDefault(); const m=qmInit(), k=`${m.cid}|${m.ch}|${m.t}|${t.dataset.qmcmt}`; S.qmCmt=S.qmCmt&&S.qmCmt.k===k?null:{k,no:+t.dataset.qmno||0,type:'',wrong:'',fix:'',err:'',busy:false}; return render(); }
   if(t.dataset.qblv){ const b=qbInit(); b.lv=t.dataset.qblv; b.div=''; b.cid=''; b.set=null; window.scrollTo(0,0); return render(); }
   if(t.dataset.qbdiv){ const b=qbInit(); b.div=t.dataset.qbdiv; b.cid=''; window.scrollTo(0,0); return render(); }
+  if(t.dataset.qbtab){ const b=qbInit(); b.tab=t.dataset.qbtab; b.set=null; return render(); }
   if(t.dataset.qbsub){ const b=qbInit(); b.cid=t.dataset.qbsub; return render(); }
   if(t.hasAttribute('data-qbup')){ const b=qbInit(), L=qbLv(b); if(L&&L.divs&&b.div){ b.div=''; b.cid=''; } else { b.lv=''; b.div=''; b.cid=''; } window.scrollTo(0,0); return render(); }
   if(t.dataset.qbset){ const b=qbInit(); b.set=t.dataset.qbset; b.ans=false; window.scrollTo(0,0); return render(); }
