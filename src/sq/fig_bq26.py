@@ -101,3 +101,33 @@ s = .3; ax.plot([6 - s, 6 - s, 6], [0, s, s], color='k', lw=.9)
 lab(ax, A_, 'A', -.25, -.1); lab(ax, B_, 'B', 0, -.35); lab(ax, E_, 'E', .3, -.1); lab(ax, C_, 'C', .3, .1); lab(ax, D_, 'D', -.2, .25); lab(ax, (4*math.cos(.55), 4*math.sin(.55)), 'F', .35, 0)
 save(f, 'sy26_6.png')
 print('ct sy ok')
+
+# ঢাকা ২০২৬ সাধারণ গণিত MCQ ১৮–১৯: সামান্তরিক ABCD, ∠D = 3x + 8°, বহিঃস্থ ∠CBE = 2x + 7° (x = 33)
+f, ax = new(2.6, 1.5); A_ = np.array([0, 0]); B_ = np.array([3, 0]); E_ = np.array([3.9, 0]); D_ = np.array([.55, 1.6]); C_ = D_ + (B_ - A_)
+for a_, b_ in [(A_, E_), (A_, D_), (D_, C_), (C_, B_)]: seg(ax, a_, b_)
+ang = math.degrees(math.atan2(1.6, .55)); arc(ax, D_, .3, -ang + 180 - 180, 0) if False else arc(ax, D_, .28, ang + 180, 360); arc(ax, B_, .32, 0, ang)
+for p_, q_ in [(A_, B_), (D_, C_)]:
+    m_ = (p_ + q_)/2; ax.plot([m_[0], m_[0] + .06], [m_[1] - .09, m_[1] + .09], color='k', lw=1)
+for p_, q_ in [(A_, D_), (B_, C_)]:
+    m_ = (p_ + q_)/2
+    for dd in (-.06, .06): ax.plot([m_[0] - .1, m_[0] + .1], [m_[1] + dd - .02, m_[1] + dd + .02], color='k', lw=1)
+lab(ax, A_, 'A', -.15, -.05); lab(ax, B_, 'B', 0, -.2); lab(ax, E_, 'E', .15, -.05); lab(ax, C_, 'C', .15, .08); lab(ax, D_, 'D', -.15, .08)
+lab(ax, D_, '3x + 8°', .65, -.35, fs=9, it=False); lab(ax, B_, '2x + 7°', .7, .3, fs=9, it=False)
+save(f, 'dh26m_18.png')
+# ঢাকা ২০২৬ সাধারণ গণিত MCQ ২০: O কেন্দ্র, A বিন্দুতে AT স্পর্শক, ∠ACB = 50°
+f, ax = new(2.2, 2.0); circ(ax); A_ = P(-90); C_ = P(90); B_ = P(10); T_ = np.array([1.5, -1])
+for a_, b_ in [(C_, A_), (C_, B_), (B_, A_)]: seg(ax, a_, b_)
+seg(ax, A_, T_); ax.annotate('', xy=T_, xytext=T_ - (T_ - A_)*.1, arrowprops=dict(arrowstyle='->', lw=1.1), annotation_clip=False); ax.plot([T_[0] + .2], [T_[1]], alpha=0)
+ax.plot(*np.array([-.45, 0]), 'k.', ms=4); arc(ax, C_, .25, -90, -90 + 50)
+lab(ax, A_, 'A', 0, -.14); lab(ax, C_, 'C', 0, .13); lab(ax, B_, 'B', .14, 0); lab(ax, T_, 'T', .12, 0); lab(ax, (-.45, 0), 'O', -.13, 0); lab(ax, C_, '50°', .2, -.38, fs=8, it=False)
+save(f, 'dh26m_20.png')
+# ঢাকা ২০২৬ সাধারণ গণিত MCQ ২৩–২৪: A ও B কেন্দ্রিক বৃত্ত M বিন্দুতে বহিঃস্পর্শ, PQ সাধারণ স্পর্শক, AN, ∠ANM = 30°
+f, ax = new(2.6, 2.4); R1, R2 = 1.0, .35; A_ = np.array([0, 0]); M_ = np.array([R1, 0]); B_ = np.array([R1 + R2, 0]); N_ = np.array([R1, -R1*math.sqrt(3)])
+circ(ax, A_, R1); circ(ax, B_, R2)
+seg(ax, A_, B_); seg(ax, A_, N_)
+seg(ax, (R1, 1.25), (R1, -2.0)); ax.annotate('', xy=(R1, 1.3), xytext=(R1, 1.1), arrowprops=dict(arrowstyle='->', lw=1.1), annotation_clip=False); ax.annotate('', xy=(R1, -2.05), xytext=(R1, -1.85), arrowprops=dict(arrowstyle='->', lw=1.1), annotation_clip=False)
+ax.plot(*A_, 'k.', ms=4); ax.plot(*B_, 'k.', ms=4); s = .1; ax.plot([R1 - s, R1 - s, R1], [0, -s, -s], color='k', lw=.9)
+arc(ax, N_, .3, 90, 120)
+lab(ax, A_, 'A', -.15, .08); lab(ax, B_, 'B', .1, .14); lab(ax, M_, 'M', -.12, .14); lab(ax, N_, 'N', .14, 0); lab(ax, (R1, 1.25), 'P', .13, 0); lab(ax, (R1, -2.0), 'Q', .13, 0); lab(ax, N_, '30°', -.12, .45, fs=8, it=False)
+save(f, 'dh26m_23.png')
+print('dh26m ok')
