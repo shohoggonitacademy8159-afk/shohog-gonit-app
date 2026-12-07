@@ -62,6 +62,7 @@ jobs:
           npm run build
           FP=$(bash scripts/native-fp.sh); echo "নেটিভ আঙুলছাপ: $FP"
           echo "window.SOHOG_BUILD=${{ github.run_number }};window.SOHOG_NATIVE='$FP';" > www/build.js
+          rm -rf www/pdf/study   # স্টাডি PDF APK-তে নয়: অ্যাপ ওয়েবসাইট থেকে প্রথমবার নামিয়ে ফোনে জমা রাখে
           npx cap sync android
 
       - name: APK তৈরি ও সই
