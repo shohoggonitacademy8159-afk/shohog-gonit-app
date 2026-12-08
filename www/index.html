@@ -1110,6 +1110,12 @@ legend .qb-src{display:block;width:max-content;margin-top:4px}
 .sp-arow{display:flex;gap:10px;align-items:center}.sp-aname{flex:1;display:flex;flex-direction:column;text-align:left;border:1px solid var(--line,#e5e7eb);background:#fff;border-radius:12px;padding:8px 12px;font:inherit;cursor:pointer;color:inherit}
 .sp-aname b{font-size:14.5px}.sp-aname small{font-size:12px;color:#64748b}.sp-acts{display:flex;gap:8px;margin:10px 0}.sp-save{margin-top:16px;width:100%}
 :root[data-theme="dark"] .sp-day,:root[data-theme="dark"] .sp-aname{background:#111827;color:#e5e7eb}
+.hm-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0 4px}
+.hm-duo .qb-card{margin:0;padding:12px;gap:10px;border-radius:18px;flex-direction:column;align-items:flex-start;position:relative;min-height:0}
+.hm-duo .qb-card .qb-ic{width:38px;height:38px;border-radius:12px;font-size:21px}
+.hm-duo .qb-card b{font-size:16px}
+.hm-duo .qb-card small{font-size:11.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hm-duo .qb-card>span:last-child[aria-hidden]{position:absolute;top:12px;right:12px;font-size:18px;width:auto;height:auto;background:none}
 .qb-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
 .qb-tab{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 6px;border-radius:14px;border:1.5px solid rgba(99,102,241,.25);background:linear-gradient(160deg,#ffffff,#eef2ff);font-family:inherit;cursor:pointer;color:#1e1b4b}
 .qb-tab b{font-size:16px}.qb-tab small{font-size:11.5px;color:#64748b}
@@ -1814,11 +1820,11 @@ function vHome(){
     ${tab==='t'?`<div class="tch-home">
     ${offBanner()}
     <button class="tch-cta" data-go="qm"><span class="tch-cta-ic" aria-hidden="true">📝</span><span><b>কাস্টম প্রশ্ন তৈরি</b><strong>এক ক্লিকে প্রশ্ন তৈরি করুন</strong><small>আপনার প্রতিষ্ঠানের নামে প্রশ্নপত্র PDF</small><span class="tch-pr"><i>MCQ ৳${tk(qmCfg().m)}</i><i>SQ ৳${tk(qmCfg().s)}</i><i>CQ ৳${tk(qmCfg().c)}</i><i>লেকচার শীট ৳${tk(lecbCfg().price)}</i></span></span><span class="arrow" aria-hidden="true">›</span></button>
-    ${qbHomeCard(true)}${spHomeCard()}
+    <div class="hm-duo">${qbHomeCard(true)}${spHomeCard()}</div>
     <section class="tch-guide"><h3>কোন অপশন কীভাবে কাজ করে</h3><div class="tg-i"><span class="tg-ic" aria-hidden="true">📝</span><div><b>কাস্টম প্রশ্ন তৈরি</b><p>উপরের সবুজ বোতাম চাপুন। শ্রেণি, অধ্যায় ও অনুশীলনী বেছে নিন, তারপর MCQ, সংক্ষিপ্ত বা সৃজনশীল ধরন বেছে পছন্দের প্রশ্নে টিক দিন। "এই পাতার সব" বা "এলোমেলো ১০টি" দিয়ে একসাথেও নেওয়া যায়।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">📄</span><div><b>প্রশ্নপত্র</b><p>"পরবর্তী" চাপলে পরীক্ষার নাম, শ্রেণি, সময় ও পূর্ণমান লিখুন। ফন্ট, লেখার সাইজ, কলাম ও প্রশ্নের সেট (ক, খ, গ, ঘ) বাছুন। প্রতিষ্ঠানের নাম, ঠিকানা ও লোগো একবার দিলে পরের সব প্রশ্নপত্রে নিজে থেকে বসবে। চাইলে উত্তরপত্রও তৈরি হবে।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">💳</span><div><b>পেমেন্ট ও PDF</b><p>দাম ব্যালেন্স থেকে কাটা হয়, সাবস্ক্রিপশন থাকলে ফ্রি। এরপর PDF ডাউনলোড করে সরাসরি প্রিন্ট করুন।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">⚡</span><div><b>স্বয়ংক্রিয়</b><p>অধ্যায় বেছে কয়টি MCQ, সংক্ষিপ্ত ও সৃজনশীল লাগবে আর কঠিনতা লিখে দিন। অ্যাপ নিজেই অধ্যায়গুলো থেকে সমানভাবে প্রশ্ন বেছে প্রশ্নপত্র বানিয়ে দেবে, পরে চাইলে বদলাতে পারবেন।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">📚</span><div><b>লেকচার শীট</b><p>অধ্যায়ভিত্তিক লেকচার শীট বিনামূল্যে পড়ুন। "🏷️ নামে" চাপলে নিজের বা প্রতিষ্ঠানের নাম ও ঠিকানা লিখে সাদা-কালো PDF নিন, যার প্রতি পাতায় আপনার নাম থাকবে। প্রথম ২টি ফ্রি, এরপর প্রতিটি ৳১৫, সাবস্ক্রিপশনে নির্দিষ্ট সংখ্যক ফ্রি।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">💰</span><div><b>ব্যালেন্স</b><p>বিকাশ/নগদ ইত্যাদিতে টাকা পাঠিয়ে ট্রানজেকশন আইডি দিন। যাচাই হলে ব্যালেন্সে যোগ হবে; ৳৫০০ বা তার বেশি রিচার্জে বোনাস।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">⭐</span><div><b>সাবস্ক্রিপশন</b><p>মেয়াদ চলাকালে প্রতি ৩০ দিনে নির্দিষ্ট সংখ্যক প্রশ্ন আলাদা টাকা ছাড়াই, সাথে নিজের নামে লেকচার শীট। ১ মাস, ৩ মাস, ৬ মাস ও ১ বছরের প্যাকেজ আছে।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">📁</span><div><b>আমার প্রশ্ন</b><p>আগে তৈরি সব প্রশ্নপত্র এখানে থাকে। আবার ডাউনলোড করুন বা ডিজাইন বদলান, বাড়তি টাকা লাগবে না।</p></div></div></section>
     </div>`:`${todayExamBanner()}
     ${myPkgBar()}
-    ${qbHomeCard(false)}${spHomeCard()}
+    <div class="hm-duo">${qbHomeCard(false)}${spHomeCard()}</div>
     ${SECTIONS.map(sec=>`<section class="panel">
       <div class="panel-head">${art(sec.art)}<h2>${sec.title}</h2><span class="rule"></span>
         <span class="chev" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span></div>
@@ -4229,7 +4235,7 @@ const spSt=id=>(S.sp=S.sp||{},S.sp[id]=S.sp[id]||{done:{}});
 const spToday=id=>{ const s=S.sp&&S.sp[id]; if(!s||!s.start) return 0; return Math.floor((Date.parse(todayISO())-Date.parse(s.start))/864e5)+1; };
 function spHomeCard(){ const V=spVisible().filter(p=>spPub()[p.id]); if(!V.length&&!CAN_EDIT) return '';
   const act=V.find(p=>S.sp&&S.sp[p.id]&&S.sp[p.id].start); const t=act?spToday(act.id):0;
-  return `<button class="qb-card sp-card" data-go="sp" data-sphome><span class="qb-ic" aria-hidden="true">📅</span><span><b>পড়ার রুটিন</b><small>${act?`${esc(act.title)} · আজ দিন ${bn(Math.max(1,Math.min(t,act.days)))}`:'এসএসসি, এইচএসসি ও শ্রেণিভিত্তিক ষাণ্মাসিক–বার্ষিক রুটিন — প্রতিদিন টিক দাও'}</small></span><span aria-hidden="true" style="font-size:22px">›</span></button>`; }
+  return `<button class="qb-card sp-card" data-go="sp" data-sphome><span class="qb-ic" aria-hidden="true">📅</span><span><b>পড়ার রুটিন</b><small>${act?`${esc(act.title)} · আজ দিন ${bn(Math.max(1,Math.min(t,act.days)))}`:'এসএসসি, এইচএসসি ও শ্রেণিভিত্তিক — প্রতিদিন টিক দাও'}</small></span><span aria-hidden="true" style="font-size:22px">›</span></button>`; }
 function vSp(){ const id=S.spId, p=id&&SP_DEFS.find(x=>x.id===id&&(spPub()[x.id]||CAN_EDIT));
   if(p) return spView(p);
   const V=spVisible(), grps=[...new Set(V.map(x=>x.grp))];
