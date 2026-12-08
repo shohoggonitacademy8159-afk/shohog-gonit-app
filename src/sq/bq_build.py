@@ -2,7 +2,7 @@
 # চালাও: python3 src/sq/bq_build.py   (নতুন বোর্ডের প্রশ্ন: gen_bq_<বোর্ড><সাল>.py বানিয়ে নিচের তালিকায় যোগ করো)
 import json, os, sys, glob, importlib
 here=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,here)
-PAPERS=['gen_bq_my25','gen_bq_dn25','gen_bq_sy25','gen_bq_dh26','gen_bq_my26','gen_bq_rj26','gen_bq_dn26','gen_bq_cu26','gen_bq_ct26','gen_bq_sy26','gen_bq_dh26h','gen_bq_p5mt1']
+PAPERS=['gen_bq_my25','gen_bq_dn25','gen_bq_sy25','gen_bq_dh26','gen_bq_my26','gen_bq_rj26','gen_bq_dn26','gen_bq_cu26','gen_bq_ct26','gen_bq_sy26','gen_bq_dh26h','gen_bq_p5mt1','gen_bq_ba26h','gen_bq_je26h']
 by={}; sby={}; mby={}; SETS=[]
 for mod in PAPERS:
     M=importlib.import_module(mod)

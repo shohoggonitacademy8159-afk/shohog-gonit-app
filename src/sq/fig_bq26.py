@@ -297,3 +297,33 @@ f, ax = new(2.4, 2.3); ax.add_patch(_Rect((-1.2, -1.35), 2.7, 2.55, fill=False, 
 for t_, x_, y_ in [('1', -.62, .3), ('2', -.02, .5), ('3', .62, .6), ('6', .05, .1), ('7', .45, .0), ('5', -.32, -.15), ('4', .25, -.6), ('A', -.75, .85), ('B', .85, .9), ('C', .62, -.85), ('U', 1.35, 1.05)]: lab(ax, (x_, y_), t_, fs=10, it=t_ in 'ABCU')
 ax.set_xlim(-1.25, 1.55); ax.set_ylim(-1.4, 1.25); save(f, 'sy26m_30.png')
 print('cu ct sy ok')
+
+# ===== বরিশাল ও যশোর ২০২৬ উচ্চতর গণিত MCQ =====
+def varrow(ax, a, b, t=.55):
+    a, b = np.array(a, float), np.array(b, float); m = a + (b - a)*t; d = (b - a)/np.linalg.norm(b - a)*.12
+    ax.annotate('', xy=m + d/2, xytext=m - d/2, arrowprops=dict(arrowstyle='-|>', lw=1, color='k', mutation_scale=11))
+# বরিশাল ১৮: সমকোণী ত্রিভুজ, ∠B = 90°, AB = q, AC = p
+f, ax = new(1.6, 2.0); A_ = np.array([0, 2]); B_ = np.array([0, 0]); C_ = np.array([1.4, 0])
+for a_, b_ in [(A_, B_), (B_, C_), (C_, A_)]: seg(ax, a_, b_)
+ax.plot([.16, .16, 0], [0, .16, .16], color='k', lw=.9)
+lab(ax, A_, 'A', 0, .14); lab(ax, B_, 'B', -.13, -.05); lab(ax, C_, 'C', .13, -.05); lab(ax, (0, 1), 'q', -.14, 0); lab(ax, (.7, 1), 'p', .14, .08)
+save(f, 'ba26h_18.png')
+# বরিশাল ২১: সামান্তরিক ABCD, AB = v, AD = u, কর্ণ AC
+f, ax = new(2.6, 1.6); A_ = np.array([0, 0]); B_ = np.array([2, 0]); D_ = np.array([.6, 1.2]); C_ = B_ + D_
+for a_, b_ in [(A_, B_), (B_, C_), (C_, D_), (D_, A_), (A_, C_)]: seg(ax, a_, b_)
+for a_, b_ in [(A_, B_), (A_, D_), (A_, C_)]: varrow(ax, a_, b_)
+lab(ax, A_, 'A', -.12, -.05); lab(ax, B_, 'B', .1, -.12); lab(ax, C_, 'C', .12, .06); lab(ax, D_, 'D', -.08, .12)
+lab(ax, (1, 0), 'v', 0, -.16); lab(ax, (.3, .6), 'u', -.16, 0)
+save(f, 'ba26h_21.png')
+# বরিশাল ২৩: ΔABC, তীর B→C, B→A, A→C
+f, ax = new(2.4, 1.7); A_ = np.array([1.5, 1.4]); B_ = np.array([0, 0]); C_ = np.array([2.1, 0])
+for a_, b_ in [(B_, A_), (B_, C_), (A_, C_)]: seg(ax, a_, b_); varrow(ax, a_, b_)
+lab(ax, A_, 'A', 0, .13); lab(ax, B_, 'B', -.12, 0); lab(ax, C_, 'C', .12, 0)
+save(f, 'ba26h_23.png')
+# যশোর ২১: সামান্তরিক EFGH, কর্ণ EG
+f, ax = new(2.6, 1.5); E_ = np.array([0, 0]); F_ = np.array([2, 0]); G_ = np.array([2.2, 1.1]); H_ = np.array([.2, 1.1])
+for a_, b_ in [(E_, F_), (F_, G_), (G_, H_), (H_, E_), (E_, G_)]: seg(ax, a_, b_)
+for a_, b_ in [(E_, F_), (F_, G_), (H_, G_), (E_, H_), (E_, G_)]: varrow(ax, a_, b_)
+lab(ax, E_, 'E', -.12, -.05); lab(ax, F_, 'F', .12, -.08); lab(ax, G_, 'G', .12, .06); lab(ax, H_, 'H', -.1, .1)
+save(f, 'je26h_21.png')
+print('ba je ok')
