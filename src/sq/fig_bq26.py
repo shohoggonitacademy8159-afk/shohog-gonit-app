@@ -188,3 +188,44 @@ mapfig('my26m_24b.png', [('x', '3'), ('y', '4'), ('y', '5'), ('z', '4')])
 mapfig('my26m_24c.png', [('x', '4'), ('y', '3'), ('y', '5'), ('z', '4')])
 mapfig('my26m_24d.png', [('x', '3'), ('y', '4'), ('z', '3'), ('z', '5')])
 print('my26m ok')
+
+# ===== রাজশাহী ২০২৬ সাধারণ গণিত MCQ =====
+# ৩–৪: O কেন্দ্র, বৃত্তস্থ ∠BAC = x, কেন্দ্রস্থ ∠BOC = x + 70°
+f, ax = new(2.2, 2.2); circ(ax); A_ = P(95); B_ = P(212); C_ = P(328)
+for a_, b_ in [(A_, B_), (A_, C_), (O, B_), (O, C_)]: seg(ax, a_, b_)
+ax.plot(*O, 'k.', ms=4); arc(ax, A_, .22, 238, 302); arc(ax, O, .22, 212, 328)
+lab(ax, A_, 'A', 0, .13); lab(ax, B_, 'B', -.13, -.03); lab(ax, C_, 'C', .13, -.03); lab(ax, O, 'O', 0, .15); lab(ax, A_, 'x', 0, -.35, fs=10); lab(ax, O, 'x + 70°', 0, -.38, fs=8, it=False)
+save(f, 'rj26m_3.png')
+# ১১–১২: ΔABC, ∠BAC = 90°, AB = 8, BC = 10; AC ব্যাসের উপর অর্ধবৃত্ত (কেন্দ্র O, শীর্ষে D)
+f, ax = new(2.0, 2.4); A_ = np.array([0, 0]); C_ = np.array([1.8, 0]); B_ = np.array([.25, -2.4]); O_ = (A_ + C_)/2
+for a_, b_ in [(A_, C_), (A_, B_), (B_, C_)]: seg(ax, a_, b_)
+th = np.linspace(0, math.pi, 80); ax.plot(O_[0] + .9*np.cos(th), O_[1] + .9*np.sin(th), color='k', lw=1.2)
+d_ = (B_ - A_)/np.linalg.norm(B_ - A_); s_ = .12; q1 = A_ + np.array([s_, 0]); q2 = q1 + d_*s_; q3 = A_ + d_*s_; ax.plot([q1[0], q2[0], q3[0]], [q1[1], q2[1], q3[1]], color='k', lw=.9)
+ax.plot(*O_, 'k.', ms=4)
+lab(ax, A_, 'A', -.14, 0); lab(ax, C_, 'C', .14, 0); lab(ax, B_, 'B', 0, -.15); lab(ax, O_, 'O', 0, .14); lab(ax, (O_[0], .9), 'D', 0, .14)
+lab(ax, (A_ + B_)/2, '8 cm', -.35, 0, fs=9, it=False); lab(ax, (C_ + B_)/2, '10 cm', .42, 0, fs=9, it=False)
+save(f, 'rj26m_11.png')
+# ===== দিনাজপুর ২০২৬ সাধারণ গণিত MCQ =====
+# ৫: O কেন্দ্র, ∠AOB = 90°, P ও Q বৃত্তের উপর
+f, ax = new(2.2, 2.2); circ(ax); A_ = P(215); B_ = P(325); P_ = P(100); Q_ = P(75)
+for a_, b_ in [(P_, A_), (P_, B_), (Q_, A_), (Q_, B_), (O, A_), (O, B_)]: seg(ax, a_, b_)
+ax.plot(*O, 'k.', ms=4); arc(ax, O, .18, 215, 325)
+lab(ax, A_, 'A', -.12, -.05); lab(ax, B_, 'B', .12, -.05); lab(ax, P_, 'P', -.05, .13); lab(ax, Q_, 'Q', .06, .13); lab(ax, O, 'O', 0, .14); lab(ax, O, '90°', 0, -.32, fs=8, it=False)
+save(f, 'dn26m_5.png')
+# ৭: ভেনচিত্র P = {1, 4, 2, 5}, Q = {2, 5, 3, 6}
+f, ax = new(2.4, 1.5); circ(ax, (0, 0), .8); circ(ax, (1.0, 0), .8)
+for t_, x_, y_ in [('1', -.35, .25), ('4', -.35, -.2), ('2', .5, .3), ('5', .5, -.15), ('3', 1.35, .25), ('6', 1.35, -.2)]: lab(ax, (x_, y_), t_, fs=11, it=False)
+lab(ax, (0, -.8), 'P', 0, -.15); lab(ax, (1, -.8), 'Q', 0, -.15); ax.set_xlim(-.9, 1.9); ax.set_ylim(-1.1, .9)
+save(f, 'dn26m_7.png')
+# ২৯–৩০: বৃত্তস্থ ABCD, ∠BAD = 85°, ∠ABC = 110°, AD কে E পর্যন্ত বর্ধিত, CD = DE
+f, ax = new(2.8, 2.1); circ(ax); A_ = P(150); B_ = P(205); C_ = P(290); D_ = P(30)
+E_ = D_ + (D_ - A_)/np.linalg.norm(D_ - A_)*np.linalg.norm(C_ - D_)
+for a_, b_ in [(A_, B_), (B_, C_), (C_, D_), (A_, E_), (C_, E_)]: seg(ax, a_, b_)
+ax.plot(*O, 'k.', ms=4)
+for p_, q_ in [(C_, D_), (D_, E_)]:
+    m_ = (p_ + q_)/2; d_ = (q_ - p_)/np.linalg.norm(q_ - p_); nrm = np.array([-d_[1], d_[0]])*.07
+    for t_ in (-.03, .03): ax.plot([m_[0] + d_[0]*t_ - nrm[0], m_[0] + d_[0]*t_ + nrm[0]], [m_[1] + d_[1]*t_ - nrm[1], m_[1] + d_[1]*t_ + nrm[1]], color='k', lw=.9)
+lab(ax, A_, 'A', -.13, .03); lab(ax, B_, 'B', -.13, -.03); lab(ax, C_, 'C', 0, -.14); lab(ax, D_, 'D', .02, .14); lab(ax, E_, 'E', .13, 0); lab(ax, O, 'O', .12, .05)
+lab(ax, A_, '85°', .32, -.1, fs=8, it=False); lab(ax, B_, '110°', .3, .05, fs=8, it=False)
+save(f, 'dn26m_29.png')
+print('rj dn ok')
