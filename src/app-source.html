@@ -441,7 +441,8 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .qm-card{position:relative}
 .qm-cmt{position:absolute;right:10px;bottom:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer}
 .qm-cmt:hover,.qm-cmt.on{color:var(--accent);border-color:var(--accent)}
-.qm-tools{position:absolute;right:10px;bottom:8px;display:flex;gap:6px;align-items:center}.qm-tools .qm-cmt{position:static}
+.qm-tools{position:absolute;left:44px;right:10px;bottom:8px;display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.qm-bd{margin-right:auto;padding:3px 10px;border-radius:8px;font-size:12.5px;font-weight:800;color:#7a2e00;background:linear-gradient(90deg,#ffe08a,#ffd166)}.qm-tools .qm-cmt{position:static}
 .qm-tb{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer}
 .qm-tb.on{color:#15803d;border-color:#16a34a;background:rgba(22,163,74,.08);font-weight:700}
 .qm-o span.qm-ok{color:#15803d;font-weight:700;background:rgba(22,163,74,.1);border-radius:6px}.qm-tk{color:#16a34a}
@@ -3995,13 +3996,13 @@ function vQm(){
   const isSel=x=>!!m.sel[qmKey(m.t,m.cid,m.ch,x.n)];
   const card=(x,i)=>{ const on=isSel(x), no=m.page*PER+i+1;
     const ak=m.cid+'|'+m.ch+'|'+x.n, shA=!!(S.qmA&&S.qmA[ak]), shE=!!(S.qmE&&S.qmE[ak]);
-    const body=m.t==='m'?`<div class="qm-q">${mq(x.q)}</div><div class="qm-o">${(x.o||[]).map((o,j)=>`<span class="${shA&&j===+x.a?'qm-ok':''}">${'কখগঘ'[j]}) ${mq(o)}${shA&&j===+x.a?' <b class="qm-tk">✓</b>':''}</span>`).join('')}</div>`
-      :m.t==='s'?`<div class="qm-q">${x.ex||x.lv?`<span class="qm-tag">${x.ex?(x.ex==='সমন্বিত'||x.ex==='বোর্ড'?x.ex:'অনু. '+bn(exName(x.ex))):''}${x.ex&&x.lv?' · ':''}${x.lv?esc(x.lv):''}</span> `:''}${mq(x.q)}</div>`
-      :`<div class="qm-q">${x.lv?`<span class="qm-tag">${esc(x.lv)}</span> `:''}${x.src?`<span class="qm-tag qm-src">🏫 ${esc(x.src)}</span> `:''}<b>উদ্দীপক:</b> ${mq(x.stem)}</div><div class="qm-cq">${(x.p||[]).map((p,j)=>`<span>${'কখগঘ'[j]}) ${mq(p)} <small class="muted">[${bn(qmCqMarks(x)[j])}]</small></span>`).join('')}</div>`;
+    const body=m.t==='m'?`<div class="qm-q">${mq(qmNoTag(x.q))}</div><div class="qm-o">${(x.o||[]).map((o,j)=>`<span class="${shA&&j===+x.a?'qm-ok':''}">${'কখগঘ'[j]}) ${mq(o)}${shA&&j===+x.a?' <b class="qm-tk">✓</b>':''}</span>`).join('')}</div>`
+      :m.t==='s'?`<div class="qm-q">${x.ex||x.lv?`<span class="qm-tag">${x.ex?(x.ex==='সমন্বিত'||x.ex==='বোর্ড'?x.ex:'অনু. '+bn(exName(x.ex))):''}${x.ex&&x.lv?' · ':''}${x.lv?esc(x.lv):''}</span> `:''}${mq(qmNoTag(x.q))}</div>`
+      :`<div class="qm-q">${x.lv?`<span class="qm-tag">${esc(x.lv)}</span> `:''}${x.src?`<span class="qm-tag qm-src">🏫 ${esc(x.src)}</span> `:''}<b>উদ্দীপক:</b> ${mq(qmNoTag(x.stem))}</div><div class="qm-cq">${(x.p||[]).map((p,j)=>`<span>${'কখগঘ'[j]}) ${mq(p)} <small class="muted">[${bn(qmCqMarks(x)[j])}]</small></span>`).join('')}</div>`;
     /* MCQ: মন্তব্যের বামে "উত্তর" (চাপলে সঠিক অপশনে ✓), তার বামে "ব্যাখ্যা" (চাপলে খোলে, আবার চাপলে লুকায়) — শুধু সাবস্ক্রাইবার/অ্যাডমিনের জন্য খোলা */
     const open=qsOn()||CAN_EDIT, bd=qmBoardOf(x), ans=m.t==='m'&&shE&&x.e&&open?`<div class="qm-ans-e">💡 <b>ব্যাখ্যা:</b> ${mq(x.e)}</div>`:'';
     const tools=m.t!=='m'?'':`${x.e?`<button type="button" class="qm-tb${shE?' on':''}" data-qmex="${esc(ak)}">${open?'':'🔒 '}💡 ব্যাখ্যা</button>`:''}<button type="button" class="qm-tb${shA?' on':''}" data-qmans="${esc(ak)}">${open?'':'🔒 '}✅ উত্তর</button>`;
-    return `<label class="qm-card ${on?'on':''}"><input type="checkbox" data-qmpick="${esc(String(x.n))}" ${on?'checked':''}><span class="qm-no">${bn(no)}</span><div class="qm-body">${x.sp?'<span class="qm-sp">⭐ অংকবাড়ি স্পেশাল</span>':''}${body}${ans}${bd?`<div class="qm-board">${String(bd).startsWith('📝')?'📝 '+esc(bd.slice(2)):'🏛 বোর্ড প্রশ্ন'+(bd===true?'':' · '+esc(bd))}</div>`:''}</div>${CAN_EDIT&&m.t!=='m'?`<span class="qm-adm-act"><button class="link" data-qmedit="${esc(String(x.n))}">সম্পাদনা</button><button class="link danger" data-qmdel="${esc(String(x.n))}">মুছুন</button></span>`:''}<span class="qm-tools">${tools}<button type="button" class="qm-cmt${S.qmCmt&&S.qmCmt.k===qmCmtKey(m,x)?' on':''}" data-qmcmt="${esc(String(x.n))}" data-qmno="${no}">💬 মন্তব্য</button></span></label>${CAN_EDIT&&m.editN===String(x.n)?qmEditBox(m,x):''}`; };
+    return `<label class="qm-card ${on?'on':''}"><input type="checkbox" data-qmpick="${esc(String(x.n))}" ${on?'checked':''}><span class="qm-no">${bn(no)}</span><div class="qm-body">${x.sp?'<span class="qm-sp">⭐ অংকবাড়ি স্পেশাল</span>':''}${body}${ans}</div>${CAN_EDIT&&m.t!=='m'?`<span class="qm-adm-act"><button class="link" data-qmedit="${esc(String(x.n))}">সম্পাদনা</button><button class="link danger" data-qmdel="${esc(String(x.n))}">মুছুন</button></span>`:''}<span class="qm-tools">${bd?`<span class="qm-bd">${String(bd).startsWith('📝')?'📝 ':'🏛 '}${esc(qmBoardShort(x))}</span>`:''}${tools}<button type="button" class="qm-cmt${S.qmCmt&&S.qmCmt.k===qmCmtKey(m,x)?' on':''}" data-qmcmt="${esc(String(x.n))}" data-qmno="${no}">💬 মন্তব্য</button></span></label>${CAN_EDIT&&m.editN===String(x.n)?qmEditBox(m,x):''}`; };
   return `<div class="screen qm">
     ${backTop('কাস্টম প্রশ্ন তৈরি','home')}
     <p class="qm-cmt-top">💬 কোনো প্রশ্ন বা উত্তরে ভুল পেলে প্রশ্নের ডান পাশে নিচের <b>"মন্তব্য"</b> বোতামে লিখে জানান — আমরা যাচাই করে ঠিক করে দেব।</p>
@@ -4087,6 +4088,11 @@ const qbSets=(cid,kind)=>QB_ALL().filter(x=>x.cid===cid&&(!kind||x.kind===kind))
 const qbFind=id=>QB_ALL().find(x=>x.id===id);
 /* প্রশ্ন তৈরিতে বোর্ড প্রশ্ন চেনা: MCQ-তে b (যেমন dh26_m3), সংক্ষিপ্ত/সৃজনশীলে ex 'বোর্ড' ও n (যেমন dh26_ক) — সেট থাকলে বোর্ডের নাম, নইলে লেখার ট্যাগ [ঢা. বো. '২৬] */
 const QM_BD_AB={'ঢা':'ঢাকা','ম':'ময়মনসিংহ','রা':'রাজশাহী','দি':'দিনাজপুর','কু':'কুমিল্লা','চ':'চট্টগ্রাম','সি':'সিলেট','য':'যশোর','ব':'বরিশাল','মা':'মাদ্রাসা'};
+/* বোর্ডের ট্যাগ প্রশ্নের লেখা থেকে সরানো — বোর্ড শুধু নিচের সারির হাইলাইটে দেখায় */
+const QM_TAG_RE=/\s*\[[^\]\[]*(?:বো\.|মডেল টেস্ট)[^\]\[]*\]/g;
+const qmNoTag=t=>String(t||'').replace(QM_TAG_RE,'');
+function qmBoardShort(x){ const m=String(x.q||x.stem||'').match(/\[([^\]\[]*(?:বো\.|মডেল টেস্ট)[^\]\[]*)\]/); if(m) return m[1].trim();
+  const id=String(x.b||'').split('_')[0]||String(x.n).split('_')[0], st=id&&QB_ALL().find(y=>y.id===id); return st?String(st.tag||st.title).replace(/^\[|\]$/g,''):'বোর্ড'; }
 function qmBoardOf(x){ const id=String(x.b||'').split('_')[0]||(x.ex==='বোর্ড'?String(x.n).split('_')[0]:'');
   const tg=String(x.q||x.stem||'').match(/\[([^\].]+)\.\s*বো\.\s*'([০-৯]{2})\]/);
   if(!id&&!tg&&x.ex!=='বোর্ড') return '';
