@@ -277,7 +277,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .qm-tag.qm-src{background:#fff3e0;color:#9a4a00}
 .qm-board{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:8px;font-size:12.5px;font-weight:800;color:#7a2e00;background:linear-gradient(90deg,#ffe08a,#ffd166);box-shadow:0 1px 0 rgba(0,0,0,.08)}
 .qm-ans{display:block;width:100%;text-align:left;margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(22,163,74,.09);border:1px solid rgba(22,163,74,.25);font-size:14px;color:inherit;font-family:inherit}
-.qm-ans>b{color:#15803d}.qm-ans-e{margin-top:4px;font-size:13.5px}
+.qm-ans>b{color:#15803d}.qm-ans-e{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(22,163,74,.08);border:1px solid rgba(22,163,74,.25);font-size:13.5px}
 .qm-ans-lock{background:repeating-linear-gradient(135deg,rgba(100,116,139,.08) 0 8px,rgba(100,116,139,.14) 8px 16px);border:1px dashed rgba(100,116,139,.5);font-weight:700;cursor:pointer}
 .qm-ans-lock small{font-weight:500;color:var(--muted,#64748b);margin-left:4px}
 .rv-btn{display:inline-block;align-self:flex-start;margin-top:6px;padding:5px 16px;border-radius:999px;border:1.5px solid rgba(79,70,229,.35);background:linear-gradient(160deg,#fff,#eef2ff);color:#4338ca;font:inherit;font-size:14px;font-weight:800;cursor:pointer;margin-right:6px}
@@ -475,7 +475,11 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .qm-card{position:relative}
 .qm-cmt{position:absolute;right:10px;bottom:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer}
 .qm-cmt:hover,.qm-cmt.on{color:var(--accent);border-color:var(--accent)}
-.qm-card .qm-body{padding-bottom:22px}
+.qm-tools{position:absolute;right:10px;bottom:8px;display:flex;gap:6px;align-items:center}.qm-tools .qm-cmt{position:static}
+.qm-tb{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.qm-tb.on{color:#15803d;border-color:#16a34a;background:rgba(22,163,74,.08);font-weight:700}
+.qm-o span.qm-ok{color:#15803d;font-weight:700;background:rgba(22,163,74,.1);border-radius:6px}.qm-tk{color:#16a34a}
+.qm-card .qm-body{padding-bottom:34px}
 .qm-sp{display:inline-block;margin:0 0 5px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;color:#7c2d12;background:linear-gradient(135deg,#fde68a,#fdba74);border:1px solid #f59e0b}
 .qm-cmt-top{margin:0;padding:8px 12px;border-radius:12px;background:#fff7e6;border:1px solid #f5d38a;color:#7a4b00;font-size:13.5px;line-height:1.5}
 .qm-cmt-guide{padding:10px 14px;border-radius:14px;background:#eef6ff;border:1px dashed #7aa7e0;color:#163a6b;font-size:13.5px;line-height:1.55}
@@ -4056,12 +4060,14 @@ function vQm(){
   const shown=list.slice(m.page*PER,m.page*PER+PER), calc=qmCalc(m.order);
   const isSel=x=>!!m.sel[qmKey(m.t,m.cid,m.ch,x.n)];
   const card=(x,i)=>{ const on=isSel(x), no=m.page*PER+i+1;
-    const body=m.t==='m'?`<div class="qm-q">${mq(x.q)}</div><div class="qm-o">${(x.o||[]).map((o,j)=>`<span>${'কখগঘ'[j]}) ${mq(o)}</span>`).join('')}</div>`
+    const ak=m.cid+'|'+m.ch+'|'+x.n, shA=!!(S.qmA&&S.qmA[ak]), shE=!!(S.qmE&&S.qmE[ak]);
+    const body=m.t==='m'?`<div class="qm-q">${mq(x.q)}</div><div class="qm-o">${(x.o||[]).map((o,j)=>`<span class="${shA&&j===+x.a?'qm-ok':''}">${'কখগঘ'[j]}) ${mq(o)}${shA&&j===+x.a?' <b class="qm-tk">✓</b>':''}</span>`).join('')}</div>`
       :m.t==='s'?`<div class="qm-q">${x.ex||x.lv?`<span class="qm-tag">${x.ex?(x.ex==='সমন্বিত'||x.ex==='বোর্ড'?x.ex:'অনু. '+bn(exName(x.ex))):''}${x.ex&&x.lv?' · ':''}${x.lv?esc(x.lv):''}</span> `:''}${mq(x.q)}</div>`
       :`<div class="qm-q">${x.lv?`<span class="qm-tag">${esc(x.lv)}</span> `:''}${x.src?`<span class="qm-tag qm-src">🏫 ${esc(x.src)}</span> `:''}<b>উদ্দীপক:</b> ${mq(x.stem)}</div><div class="qm-cq">${(x.p||[]).map((p,j)=>`<span>${'কখগঘ'[j]}) ${mq(p)} <small class="muted">[${bn(qmCqMarks(x)[j])}]</small></span>`).join('')}</div>`;
-    const bd=qmBoardOf(x), ans=m.t!=='m'?'':(qsOn()||CAN_EDIT)?`<div class="qm-ans"><b>✅ উত্তর:</b> ${'কখগঘ'[+x.a]||''}) ${mq((x.o||[])[+x.a]||'')}${x.e?`<div class="qm-ans-e">💡 <b>ব্যাখ্যা:</b> ${mq(x.e)}</div>`:''}</div>`
-      :`<button type="button" class="qm-ans qm-ans-lock" data-qmanslock>🔒 উত্তর ও ব্যাখ্যা <small>সাবস্ক্রাইবারদের জন্য খোলা</small></button>`;
-    return `<label class="qm-card ${on?'on':''}"><input type="checkbox" data-qmpick="${esc(String(x.n))}" ${on?'checked':''}><span class="qm-no">${bn(no)}</span><div class="qm-body">${x.sp?'<span class="qm-sp">⭐ অংকবাড়ি স্পেশাল</span>':''}${body}${ans}${bd?`<div class="qm-board">${String(bd).startsWith('📝')?'📝 '+esc(bd.slice(2)):'🏛 বোর্ড প্রশ্ন'+(bd===true?'':' · '+esc(bd))}</div>`:''}</div>${CAN_EDIT&&m.t!=='m'?`<span class="qm-adm-act"><button class="link" data-qmedit="${esc(String(x.n))}">সম্পাদনা</button><button class="link danger" data-qmdel="${esc(String(x.n))}">মুছুন</button></span>`:''}<button type="button" class="qm-cmt${S.qmCmt&&S.qmCmt.k===qmCmtKey(m,x)?' on':''}" data-qmcmt="${esc(String(x.n))}" data-qmno="${no}">💬 মন্তব্য</button></label>${CAN_EDIT&&m.editN===String(x.n)?qmEditBox(m,x):''}`; };
+    /* MCQ: মন্তব্যের বামে "উত্তর" (চাপলে সঠিক অপশনে ✓), তার বামে "ব্যাখ্যা" (চাপলে খোলে, আবার চাপলে লুকায়) — শুধু সাবস্ক্রাইবার/অ্যাডমিনের জন্য খোলা */
+    const open=qsOn()||CAN_EDIT, bd=qmBoardOf(x), ans=m.t==='m'&&shE&&x.e&&open?`<div class="qm-ans-e">💡 <b>ব্যাখ্যা:</b> ${mq(x.e)}</div>`:'';
+    const tools=m.t!=='m'?'':`${x.e?`<button type="button" class="qm-tb${shE?' on':''}" data-qmex="${esc(ak)}">${open?'':'🔒 '}💡 ব্যাখ্যা</button>`:''}<button type="button" class="qm-tb${shA?' on':''}" data-qmans="${esc(ak)}">${open?'':'🔒 '}✅ উত্তর</button>`;
+    return `<label class="qm-card ${on?'on':''}"><input type="checkbox" data-qmpick="${esc(String(x.n))}" ${on?'checked':''}><span class="qm-no">${bn(no)}</span><div class="qm-body">${x.sp?'<span class="qm-sp">⭐ অংকবাড়ি স্পেশাল</span>':''}${body}${ans}${bd?`<div class="qm-board">${String(bd).startsWith('📝')?'📝 '+esc(bd.slice(2)):'🏛 বোর্ড প্রশ্ন'+(bd===true?'':' · '+esc(bd))}</div>`:''}</div>${CAN_EDIT&&m.t!=='m'?`<span class="qm-adm-act"><button class="link" data-qmedit="${esc(String(x.n))}">সম্পাদনা</button><button class="link danger" data-qmdel="${esc(String(x.n))}">মুছুন</button></span>`:''}<span class="qm-tools">${tools}<button type="button" class="qm-cmt${S.qmCmt&&S.qmCmt.k===qmCmtKey(m,x)?' on':''}" data-qmcmt="${esc(String(x.n))}" data-qmno="${no}">💬 মন্তব্য</button></span></label>${CAN_EDIT&&m.editN===String(x.n)?qmEditBox(m,x):''}`; };
   return `<div class="screen qm">
     ${backTop('কাস্টম প্রশ্ন তৈরি','home')}
     <p class="qm-cmt-top">💬 কোনো প্রশ্ন বা উত্তরে ভুল পেলে প্রশ্নের ডান পাশে নিচের <b>"মন্তব্য"</b> বোতামে লিখে জানান — আমরা যাচাই করে ঠিক করে দেব।</p>
@@ -6034,6 +6040,8 @@ app.addEventListener('click',e=>{
   if(t.dataset.stq!==undefined){ S.studyShow=S.studyShow||{}; S.studyShow[+t.dataset.stq]=true; render(); return; }
   if(t.dataset.lecread){ S.lec=t.dataset.lecread; S.lecZoom=false; return go('lec'); }
   if(t.dataset.lecbrand){ S.lec=t.dataset.lecbrand; S.lecZoom=false; lecbF(S.lec).open=true; go('lec'); setTimeout(()=>{ const e=document.querySelector('.lecb-form'); if(e) e.scrollIntoView({block:'start'}); },60); return; }
+  if(t.dataset.qmans||t.dataset.qmex){ e.preventDefault(); if(!(qsOn()||CAN_EDIT)){ toast('🔒 MCQ-র উত্তর ও ব্যাখ্যা শুধু সাবস্ক্রাইবারদের জন্য — সাবস্ক্রিপশন নিলে খুলে যাবে'); const m=qmInit(); m.pay=null; m.step='sub'; return render(); }
+    const k=t.dataset.qmans?'qmA':'qmE', id=t.dataset.qmans||t.dataset.qmex; S[k]=S[k]||{}; S[k][id]=!S[k][id]; const y=window.scrollY; render(); window.scrollTo(0,y); return; }
   if(t.dataset.qmanslock!==undefined){ e.preventDefault(); toast('🔒 MCQ-র উত্তর ও ব্যাখ্যা শুধু সাবস্ক্রাইবারদের জন্য — সাবস্ক্রিপশন নিলে খুলে যাবে'); const m=qmInit(); m.pay=null; m.step='sub'; return render(); }
   if(t.dataset.qmcmt!==undefined){ e.preventDefault(); const m=qmInit(), k=`${m.cid}|${m.ch}|${m.t}|${t.dataset.qmcmt}`; S.qmCmt=S.qmCmt&&S.qmCmt.k===k?null:{k,no:+t.dataset.qmno||0,type:'',wrong:'',fix:'',err:'',busy:false}; return render(); }
   if(t.dataset.qblv){ const b=qbInit(); b.lv=t.dataset.qblv; b.div=''; b.cid=''; b.set=null; window.scrollTo(0,0); return render(); }
