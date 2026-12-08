@@ -441,8 +441,8 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .qm-card{position:relative}
 .qm-cmt{position:absolute;right:10px;bottom:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer}
 .qm-cmt:hover,.qm-cmt.on{color:var(--accent);border-color:var(--accent)}
-.qm-tools{position:absolute;left:44px;right:10px;bottom:8px;display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
-.qm-bd{margin-right:auto;padding:3px 10px;border-radius:8px;font-size:12.5px;font-weight:800;color:#7a2e00;background:linear-gradient(90deg,#ffe08a,#ffd166)}.qm-tools .qm-cmt{position:static}
+.qm-actbar{position:absolute;left:44px;right:10px;bottom:8px;display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.qm-bd{margin-right:auto;padding:3px 10px;border-radius:8px;font-size:12.5px;font-weight:800;color:#7a2e00;background:linear-gradient(90deg,#ffe08a,#ffd166)}.qm-actbar .qm-cmt{position:static}
 .qm-tb{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer}
 .qm-tb.on{color:#15803d;border-color:#16a34a;background:rgba(22,163,74,.08);font-weight:700}
 .qm-o span.qm-ok{color:#15803d;font-weight:700;background:rgba(22,163,74,.1);border-radius:6px}.qm-tk{color:#16a34a}
@@ -4002,7 +4002,7 @@ function vQm(){
     /* MCQ: মন্তব্যের বামে "উত্তর" (চাপলে সঠিক অপশনে ✓), তার বামে "ব্যাখ্যা" (চাপলে খোলে, আবার চাপলে লুকায়) — শুধু সাবস্ক্রাইবার/অ্যাডমিনের জন্য খোলা */
     const open=qsOn()||CAN_EDIT, bd=qmBoardOf(x), ans=m.t==='m'&&shE&&x.e&&open?`<div class="qm-ans-e">💡 <b>ব্যাখ্যা:</b> ${mq(x.e)}</div>`:'';
     const tools=m.t!=='m'?'':`${x.e?`<button type="button" class="qm-tb${shE?' on':''}" data-qmex="${esc(ak)}">${open?'':'🔒 '}💡 ব্যাখ্যা</button>`:''}<button type="button" class="qm-tb${shA?' on':''}" data-qmans="${esc(ak)}">${open?'':'🔒 '}✅ উত্তর</button>`;
-    return `<label class="qm-card ${on?'on':''}"><input type="checkbox" data-qmpick="${esc(String(x.n))}" ${on?'checked':''}><span class="qm-no">${bn(no)}</span><div class="qm-body">${x.sp?'<span class="qm-sp">⭐ অংকবাড়ি স্পেশাল</span>':''}${body}${ans}</div>${CAN_EDIT&&m.t!=='m'?`<span class="qm-adm-act"><button class="link" data-qmedit="${esc(String(x.n))}">সম্পাদনা</button><button class="link danger" data-qmdel="${esc(String(x.n))}">মুছুন</button></span>`:''}<span class="qm-tools">${bd?`<span class="qm-bd">${String(bd).startsWith('📝')?'📝 ':'🏛 '}${esc(qmBoardShort(x))}</span>`:''}${tools}<button type="button" class="qm-cmt${S.qmCmt&&S.qmCmt.k===qmCmtKey(m,x)?' on':''}" data-qmcmt="${esc(String(x.n))}" data-qmno="${no}">💬 মন্তব্য</button></span></label>${CAN_EDIT&&m.editN===String(x.n)?qmEditBox(m,x):''}`; };
+    return `<label class="qm-card ${on?'on':''}"><input type="checkbox" data-qmpick="${esc(String(x.n))}" ${on?'checked':''}><span class="qm-no">${bn(no)}</span><div class="qm-body">${x.sp?'<span class="qm-sp">⭐ অংকবাড়ি স্পেশাল</span>':''}${body}${ans}</div>${CAN_EDIT&&m.t!=='m'?`<span class="qm-adm-act"><button class="link" data-qmedit="${esc(String(x.n))}">সম্পাদনা</button><button class="link danger" data-qmdel="${esc(String(x.n))}">মুছুন</button></span>`:''}<span class="qm-actbar">${bd?`<span class="qm-bd">${String(bd).startsWith('📝')?'📝 ':'🏛 '}${esc(qmBoardShort(x))}</span>`:''}${tools}<button type="button" class="qm-cmt${S.qmCmt&&S.qmCmt.k===qmCmtKey(m,x)?' on':''}" data-qmcmt="${esc(String(x.n))}" data-qmno="${no}">💬 মন্তব্য</button></span></label>${CAN_EDIT&&m.editN===String(x.n)?qmEditBox(m,x):''}`; };
   return `<div class="screen qm">
     ${backTop('কাস্টম প্রশ্ন তৈরি','home')}
     <p class="qm-cmt-top">💬 কোনো প্রশ্ন বা উত্তরে ভুল পেলে প্রশ্নের ডান পাশে নিচের <b>"মন্তব্য"</b> বোতামে লিখে জানান — আমরা যাচাই করে ঠিক করে দেব।</p>
