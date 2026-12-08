@@ -4938,7 +4938,7 @@ const updFrom=(nRel,o)=>{ /* OTA মিললে সেটাই; না হল�
   return nRel>APP_BUILD?{n:nRel,ota:null}:null; };
 async function checkUpdate(force){
   if(!APP_BUILD||UPD_BUSY) return;
-  if(!force&&NTF_ST.updLatest&&Date.now()-(+NTF_ST.updAt||0)<3*3600e3){ UPD=updFrom(NTF_ST.updRel??NTF_ST.updLatest,NTF_ST.updOta); return; }
+  if(!force&&NTF_ST.updLatest&&Date.now()-(+NTF_ST.updAt||0)<15*60e3)   /* ১৫ মিনিট পরপর নতুন সংস্করণ খোঁজে (আগে ৩ ঘণ্টা ছিল — ঘনঘন রিলিজে আপডেট দেরিতে দেখাত) */{ UPD=updFrom(NTF_ST.updRel??NTF_ST.updLatest,NTF_ST.updOta); return; }
   UPD_BUSY=true;
   try{
     const [rel,ota]=await Promise.allSettled([
@@ -4952,7 +4952,7 @@ async function checkUpdate(force){
     if(nRel||o){
       const was=!!UPD; UPD=updFrom(nRel,o); const n=UPD?UPD.n:Math.max(nRel,APP_BUILD);
       const pend=UPD&&!UPD.ota&&o&&o.native===window.SOHOG_NATIVE&&otaOk()&&o.build<nRel;
-      NTF_ST.updAt=pend?Date.now()-3*3600e3+5*60e3:Date.now(); NTF_ST.updLatest=n; NTF_ST.updRel=nRel; NTF_ST.updOta=o; ntfSave();
+      NTF_ST.updAt=pend?Date.now()-15*60e3+5*60e3:Date.now(); NTF_ST.updLatest=n; NTF_ST.updRel=nRel; NTF_ST.updOta=o; ntfSave();
       if(pend) UPD_WHY='এক চাপের আপডেট-ফাইল প্রস্তুত হচ্ছে — কয়েক মিনিট পর "আপডেট আছে কি না দেখো" চাপো, তখন APK ছাড়াই হবে';
       if(UPD&&NTF_ST.updNotified!==n){ NTF_ST.updNotified=n; ntfSave();
         if(NTF&&NTF.native&&!S.ntfOff) NTF.schedule([{id:ntfId('upd#'+n),title:'🆕 অ্যাপের নতুন সংস্করণ এসেছে',body:`সংস্করণ ${verName(n)} — ${UPD.ota?'এক চাপেই আপডেট হবে।':'চাপ দিয়ে এখনই আপডেট করো।'}`,extra:{go:'downloads'}}]); }
