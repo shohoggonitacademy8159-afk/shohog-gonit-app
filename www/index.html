@@ -1087,6 +1087,29 @@ legend .qb-src{display:block;width:max-content;margin-top:4px}
 .qb-or{margin:10px auto;width:max-content;padding:2px 18px;border-radius:999px;background:linear-gradient(90deg,#fde68a,#fcd34d);color:#78350f;font-weight:900;font-size:14px}
 .qb-prt{display:inline-block;margin:2px 0 4px;padding:1px 10px;border-radius:8px;background:rgba(79,70,229,.09);color:#4338ca;font-size:12.5px;font-weight:800}
 .qb-yr-m b{font-size:18px}
+.sp-card{background:linear-gradient(135deg,#065f46,#059669 55%,#10b981)!important;box-shadow:0 10px 24px rgba(5,150,105,.3)!important}
+.sp-open{background:linear-gradient(135deg,#065f46,#059669 55%,#10b981)!important}
+.sp-list,.sp-adm{display:flex;flex-direction:column;gap:10px}
+.sp-item{position:relative;display:flex;flex-direction:column;gap:3px;text-align:left;padding:12px 14px;border-radius:16px;border:1px solid rgba(5,150,105,.25);background:linear-gradient(160deg,#fff,#ecfdf5);font:inherit;cursor:pointer;color:#064e3b}
+.sp-item b{font-size:16px}.sp-item small{color:#475569;font-size:12.5px}.sp-unpub{position:absolute;top:8px;right:10px;font-style:normal;font-size:11px;padding:1px 8px;border-radius:999px;background:#fee2e2;color:#991b1b}
+.sp-bar{display:block;height:6px;border-radius:99px;background:rgba(5,150,105,.15);overflow:hidden;margin-top:4px}.sp-bar>span{display:block;height:100%;background:linear-gradient(90deg,#10b981,#059669)}.sp-bar.big{height:10px;flex:1}
+.sp-head{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:18px;background:linear-gradient(160deg,#fff,#ecfdf5);border:1px solid rgba(5,150,105,.25);margin-bottom:10px}
+.sp-head>b{font-size:18px;color:#064e3b}.sp-head>small{color:#475569}.sp-prog{display:flex;align-items:center;gap:10px}.sp-prog i{font-style:normal;font-weight:800;color:#065f46;font-size:13px}
+.sp-start{margin:4px 0 0;font-size:13px;color:#475569}.sp-link{border:0;background:none;color:#059669;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;padding:0}
+.sp-go{margin-top:6px}
+.sp-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.sp-sb{padding:8px;border-radius:999px;border:1.5px solid rgba(5,150,105,.35);background:#fff;color:#065f46;font:inherit;font-weight:800;font-size:14px;cursor:pointer}.sp-sb.on{background:#059669;border-color:#059669;color:#fff}
+.sp-days{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:8px}
+.sp-day{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:14px;background:#fff;border:1px solid var(--line,#e5e7eb)}
+.sp-day.fri{background:#fffbeb;border-color:#fde68a}.sp-day.rev{background:#f0fdf4;border-color:#bbf7d0}.sp-day.mt{background:#fdf2f8;border-color:#fbcfe8}
+.sp-day.now{box-shadow:0 0 0 2px #10b981}.sp-day.ok .sp-body{opacity:.6}
+.sp-tick{flex:none;width:34px;height:34px;border-radius:10px;border:2px solid #10b981;background:#fff;color:#fff;font-size:20px;font-weight:900;line-height:1;cursor:pointer;display:grid;place-items:center}
+.sp-tick.on{background:#10b981}
+.sp-body{flex:1;min-width:0}.sp-dh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:#475569}.sp-dh b{font-size:15px;color:#0f172a}
+.sp-dh em{font-style:normal;font-size:11.5px;font-weight:800;padding:1px 8px;border-radius:999px;background:rgba(79,70,229,.1);color:#4338ca}.sp-dh em.sp-now{background:#10b981;color:#fff}
+.sp-it{margin-top:4px}.sp-it b{font-size:14px;color:#0f172a}.sp-it small{color:#64748b}.sp-it p{margin:1px 0 0;font-size:13px;color:#334155}
+.sp-arow{display:flex;gap:10px;align-items:center}.sp-aname{flex:1;display:flex;flex-direction:column;text-align:left;border:1px solid var(--line,#e5e7eb);background:#fff;border-radius:12px;padding:8px 12px;font:inherit;cursor:pointer;color:inherit}
+.sp-aname b{font-size:14.5px}.sp-aname small{font-size:12px;color:#64748b}.sp-acts{display:flex;gap:8px;margin:10px 0}.sp-save{margin-top:16px;width:100%}
+:root[data-theme="dark"] .sp-day,:root[data-theme="dark"] .sp-aname{background:#111827;color:#e5e7eb}
 .qb-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
 .qb-tab{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 6px;border-radius:14px;border:1.5px solid rgba(99,102,241,.25);background:linear-gradient(160deg,#ffffff,#eef2ff);font-family:inherit;cursor:pointer;color:#1e1b4b}
 .qb-tab b{font-size:16px}.qb-tab small{font-size:11.5px;color:#64748b}
@@ -1643,6 +1666,7 @@ const S = {
   exams: saved.exams||{},
   retakes: saved.retakes||{},
   qbDone: saved.qbDone||{},
+  sp: saved.sp||{},
   qbRun: saved.qbRun||null,
   fav: saved.fav||{},
   favx: saved.favx||{},
@@ -1661,7 +1685,7 @@ const S = {
   view: 'home',
   pendingId:'', course:null, quiz:null
 };
-function persist(){ cloudSoon(); scheduleExamNotifs(); try{ localStorage.setItem(KEY, JSON.stringify({uid:S.uid,acct:S.acct,lastUid:S.lastUid,adminEmail:S.adminEmail,ntfOff:S.ntfOff,theme:S.theme,noticeSeen:S.noticeSeen,student:S.student,dev:S.dev,exams:S.exams,retakes:S.retakes,qbDone:S.qbDone,qbRun:S.qbRun,fav:S.fav,favx:S.favx,reports:S.reports,pays:S.pays,qorders:S.qorders,qwlog:S.qwlog,qwmeta:S.qwmeta,qmPref:S.qmPref,qmLogo:S.qmLogo,homeTab:S.homeTab,lecb:S.lecb,examRun:S.examRun,enrolled:S.enrolled,joined:S.joined,user:S.user,results:S.results,done:S.done})); }catch(e){} }
+function persist(){ cloudSoon(); scheduleExamNotifs(); try{ localStorage.setItem(KEY, JSON.stringify({uid:S.uid,acct:S.acct,lastUid:S.lastUid,adminEmail:S.adminEmail,ntfOff:S.ntfOff,theme:S.theme,noticeSeen:S.noticeSeen,student:S.student,dev:S.dev,exams:S.exams,retakes:S.retakes,qbDone:S.qbDone,sp:S.sp,qbRun:S.qbRun,fav:S.fav,favx:S.favx,reports:S.reports,pays:S.pays,qorders:S.qorders,qwlog:S.qwlog,qwmeta:S.qwmeta,qmPref:S.qmPref,qmLogo:S.qmLogo,homeTab:S.homeTab,lecb:S.lecb,examRun:S.examRun,enrolled:S.enrolled,joined:S.joined,user:S.user,results:S.results,done:S.done})); }catch(e){} }
 
 const app=document.getElementById('app'), tabbar=document.getElementById('tabbar'), tabs=document.getElementById('tabs'), toastEl=document.getElementById('toast');
 let toastT;
@@ -1790,11 +1814,11 @@ function vHome(){
     ${tab==='t'?`<div class="tch-home">
     ${offBanner()}
     <button class="tch-cta" data-go="qm"><span class="tch-cta-ic" aria-hidden="true">📝</span><span><b>কাস্টম প্রশ্ন তৈরি</b><strong>এক ক্লিকে প্রশ্ন তৈরি করুন</strong><small>আপনার প্রতিষ্ঠানের নামে প্রশ্নপত্র PDF</small><span class="tch-pr"><i>MCQ ৳${tk(qmCfg().m)}</i><i>SQ ৳${tk(qmCfg().s)}</i><i>CQ ৳${tk(qmCfg().c)}</i><i>লেকচার শীট ৳${tk(lecbCfg().price)}</i></span></span><span class="arrow" aria-hidden="true">›</span></button>
-    ${qbHomeCard(true)}
+    ${qbHomeCard(true)}${spHomeCard()}
     <section class="tch-guide"><h3>কোন অপশন কীভাবে কাজ করে</h3><div class="tg-i"><span class="tg-ic" aria-hidden="true">📝</span><div><b>কাস্টম প্রশ্ন তৈরি</b><p>উপরের সবুজ বোতাম চাপুন। শ্রেণি, অধ্যায় ও অনুশীলনী বেছে নিন, তারপর MCQ, সংক্ষিপ্ত বা সৃজনশীল ধরন বেছে পছন্দের প্রশ্নে টিক দিন। "এই পাতার সব" বা "এলোমেলো ১০টি" দিয়ে একসাথেও নেওয়া যায়।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">📄</span><div><b>প্রশ্নপত্র</b><p>"পরবর্তী" চাপলে পরীক্ষার নাম, শ্রেণি, সময় ও পূর্ণমান লিখুন। ফন্ট, লেখার সাইজ, কলাম ও প্রশ্নের সেট (ক, খ, গ, ঘ) বাছুন। প্রতিষ্ঠানের নাম, ঠিকানা ও লোগো একবার দিলে পরের সব প্রশ্নপত্রে নিজে থেকে বসবে। চাইলে উত্তরপত্রও তৈরি হবে।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">💳</span><div><b>পেমেন্ট ও PDF</b><p>দাম ব্যালেন্স থেকে কাটা হয়, সাবস্ক্রিপশন থাকলে ফ্রি। এরপর PDF ডাউনলোড করে সরাসরি প্রিন্ট করুন।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">⚡</span><div><b>স্বয়ংক্রিয়</b><p>অধ্যায় বেছে কয়টি MCQ, সংক্ষিপ্ত ও সৃজনশীল লাগবে আর কঠিনতা লিখে দিন। অ্যাপ নিজেই অধ্যায়গুলো থেকে সমানভাবে প্রশ্ন বেছে প্রশ্নপত্র বানিয়ে দেবে, পরে চাইলে বদলাতে পারবেন।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">📚</span><div><b>লেকচার শীট</b><p>অধ্যায়ভিত্তিক লেকচার শীট বিনামূল্যে পড়ুন। "🏷️ নামে" চাপলে নিজের বা প্রতিষ্ঠানের নাম ও ঠিকানা লিখে সাদা-কালো PDF নিন, যার প্রতি পাতায় আপনার নাম থাকবে। প্রথম ২টি ফ্রি, এরপর প্রতিটি ৳১৫, সাবস্ক্রিপশনে নির্দিষ্ট সংখ্যক ফ্রি।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">💰</span><div><b>ব্যালেন্স</b><p>বিকাশ/নগদ ইত্যাদিতে টাকা পাঠিয়ে ট্রানজেকশন আইডি দিন। যাচাই হলে ব্যালেন্সে যোগ হবে; ৳৫০০ বা তার বেশি রিচার্জে বোনাস।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">⭐</span><div><b>সাবস্ক্রিপশন</b><p>মেয়াদ চলাকালে প্রতি ৩০ দিনে নির্দিষ্ট সংখ্যক প্রশ্ন আলাদা টাকা ছাড়াই, সাথে নিজের নামে লেকচার শীট। ১ মাস, ৩ মাস, ৬ মাস ও ১ বছরের প্যাকেজ আছে।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">📁</span><div><b>আমার প্রশ্ন</b><p>আগে তৈরি সব প্রশ্নপত্র এখানে থাকে। আবার ডাউনলোড করুন বা ডিজাইন বদলান, বাড়তি টাকা লাগবে না।</p></div></div></section>
     </div>`:`${todayExamBanner()}
     ${myPkgBar()}
-    ${qbHomeCard(false)}
+    ${qbHomeCard(false)}${spHomeCard()}
     ${SECTIONS.map(sec=>`<section class="panel">
       <div class="panel-head">${art(sec.art)}<h2>${sec.title}</h2><span class="rule"></span>
         <span class="chev" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span></div>
@@ -3624,7 +3648,7 @@ const PHONE_DOMAIN='phone.sohog.app';
 let AUTHBUSY=false, ACCT_UNSUB=null, CLOUD_T=null, AUTH_KNOWN=false;
 const normPhone=v=>{ const d=en(String(v||'')).replace(/[\s-]/g,'').replace(/^\+?88/,''); return /^01[3-9]\d{8}$/.test(d)?d:''; };
 const isEmail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(v||'').trim());
-const ACCT_KEYS=['exams','retakes','fav','favx','results','done','enrolled','pays','qorders','qwlog','qwmeta','lecb'];
+const ACCT_KEYS=['sp','exams','retakes','fav','favx','results','done','enrolled','pays','qorders','qwlog','qwmeta','lecb'];
 function acctBlob(){ const o={}; ACCT_KEYS.forEach(k=>o[k]=S[k]||{}); o.joined=!!S.joined; o.reports=(S.reports||[]).slice(-50); return JSON.stringify(o); }
 function applyBlob(str,merge){
   PAYV_OK=false; PAYV={}; setTimeout(()=>verifyPays(true),50);
@@ -3633,7 +3657,7 @@ function applyBlob(str,merge){
   S.joined=!!d.joined||(merge&&!!S.joined);
   const r=Array.isArray(d.reports)?d.reports:[]; const rk=x=>x?String(x.at||'')+'|'+String(x.text||'').slice(0,40):''; S.reports=merge?r.concat((S.reports||[]).filter(x=>!r.some(y=>rk(y)===rk(x)))):r;
 }
-const clearPersonal=()=>(PAYV={},PAYV_OK=false,Object.assign(S,{student:null,exams:{},retakes:{},qbDone:{},qbRun:null,fav:{},favx:{},enrolled:{},pays:{},qorders:{},qwlog:{},qwmeta:{},results:{},done:{},examRun:null,reports:[],joined:false}),S.qm=null);
+const clearPersonal=()=>(PAYV={},PAYV_OK=false,Object.assign(S,{student:null,exams:{},retakes:{},qbDone:{},sp:{},qbRun:null,fav:{},favx:{},enrolled:{},pays:{},qorders:{},qwlog:{},qwmeta:{},results:{},done:{},examRun:null,reports:[],joined:false}),S.qm=null);
 function cloudSoon(){ if(!S.uid||!DB||!DB.docSet||AUTHBUSY) return; clearTimeout(CLOUD_T); CLOUD_T=setTimeout(cloudSave,1500); }
 function cloudSave(){ if(!S.uid||!DB||AUTHBUSY) return;
   const st=S.student||{};
@@ -4146,6 +4170,102 @@ const qbHasW=x=>['s','c','fb','sa','pr'].some(k=>(x[k]||[]).length);
 /* সাল/দল: বোর্ড প্রশ্ন সাল অনুযায়ী, মডেল টেস্ট ইত্যাদি নিজের দলে */
 const qbGrp=x=>x.kind==='board'?qbBoardName(x.title)[1]:((QB_KINDS.find(k=>k[0]===x.kind)||[])[1]||'অন্যান্য');
 const qbBoardName=t=>{ const m=String(t).match(/^(.*?)\s*([০-৯0-9]{4})$/); return m?[m[1],m[2]]:[t,'']; };
+/* ===== পড়ার রুটিন (Study Plan) =====
+   এসএসসি ও এইচএসসি ৯০ দিনের রুটিন + অন্যান্য শ্রেণির ষাণ্মাসিক ও বার্ষিক রুটিন — অধ্যায় তালিকা থেকে অ্যাপেই তৈরি হয়।
+   প্রকাশ: অ্যাডমিন → 📅 পড়ার রুটিন প্রকাশ (টিক দিয়ে) → Firestore syllabus/studyplans {type:'studyplans', pub:{<id>:true}}
+   শিক্ষার্থী: S.sp[id] = {start:'YYYY-MM-DD', done:{<দিন>:1}} — প্রতিদিনের কাজে টিক, অগ্রগতি অ্যাকাউন্টে সংরক্ষিত।
+   গঠন: শেখা (প্রতি শুক্রবার সাপ্তাহিক পরীক্ষা) → রিভিশন → মডেল টেস্ট। দিন ১ = শনিবার। */
+const SP_WD=['শনিবার','রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার'];
+const SP_DEFS=(()=>{ const L=[
+  {id:'ssc90',grp:'এসএসসি',title:'এসএসসি — ৯০ দিনে পুরো সিলেবাস',sub:'সাধারণ গণিত + উচ্চতর গণিত',days:90,learn:70,rev:10,mins:'প্রতিদিন প্রায় ৩ ঘণ্টা',
+    parts:[{cid:'c10',lab:'সাধারণ গণিত',w:[3,4,7,3,2,3,4,5,4,2,4,3,3,2,2,6,3]},{cid:'c10h',lab:'উচ্চতর গণিত',w:[5,5,4,3,5,3,3,7,4,4,6,4,4,3]}]},
+  {id:'hsc90',grp:'এইচএসসি',title:'এইচএসসি — ৯০ দিনে পুরো সিলেবাস',sub:'উচ্চতর গণিত ১ম + ২য় পত্র',days:90,learn:70,rev:10,mins:'প্রতিদিন প্রায় ৪ ঘণ্টা',
+    parts:[{cid:'h11',lab:'১ম পত্র',w:[6,5,8,6,5,4,7,4,8,7]},{cid:'h12',lab:'২য় পত্র',w:[4,4,7,6,5,8,6,7,7,6]}]}];
+  [['p5','প্রাথমিক'],['p5s','প্রাথমিক'],['c6','৬ষ্ঠ–৮ম'],['c6s','৬ষ্ঠ–৮ম'],['c7','৬ষ্ঠ–৮ম'],['c7s','৬ষ্ঠ–৮ম'],['c8','৬ষ্ঠ–৮ম'],['c8s','৬ষ্ঠ–৮ম'],['c9','নবম–একাদশ'],['c9h','নবম–একাদশ'],['h11','নবম–একাদশ']].forEach(([cid,grp])=>{
+    const C=COURSES[cid]; if(!C||!(C.chapters||[]).length) return; const n=C.chapters.length, h=Math.ceil(n/2);
+    const nm=`${C.name} ${C.subj}`;
+    L.push({id:cid+'_half',grp,cid,title:`${nm} — ষাণ্মাসিক পরীক্ষার রুটিন`,sub:`অধ্যায় ১–${bn(h)} · ৯০ দিন`,days:90,learn:70,rev:10,mins:'প্রতিদিন প্রায় ১–১.৫ ঘণ্টা',parts:[{cid,lab:C.subj,chs:Array.from({length:h},(_,i)=>i+1)}]});
+    L.push({id:cid+'_year',grp,cid,title:`${nm} — বার্ষিক পরীক্ষার রুটিন`,sub:`পুরো বই (অধ্যায় ১–${bn(n)}) · ১২০ দিন`,days:120,learn:91,rev:15,mins:'প্রতিদিন প্রায় ১–১.৫ ঘণ্টা',parts:[{cid,lab:C.subj,chs:Array.from({length:n},(_,i)=>i+1)}]});
+  });
+  return L; })();
+const spPub=()=>{ const r=SYL.studyplans; return r&&r.pub&&typeof r.pub==='object'?r.pub:{}; };
+const spVisible=()=>SP_DEFS.filter(p=>spPub()[p.id]||CAN_EDIT);
+/* অধ্যায়ের দিন ভাগ: দেওয়া থাকলে সেটাই, নইলে অনুশীলনীর সংখ্যা অনুযায়ী (প্রতি অধ্যায়ে কমপক্ষে ২ দিন) */
+function spAlloc(part,sessions){ const C=COURSES[part.cid], chs=part.chs||C.chapters.map((_,i)=>i+1);
+  if(part.w&&part.w.reduce((a,b)=>a+b,0)===sessions) return chs.map((c,i)=>[c,part.w[i]]);
+  const raw=chs.map(c=>1+((C.exs&&C.exs[c])||[1,1]).length), mn=sessions>=chs.length*2?2:1, rest=sessions-mn*chs.length, sum=raw.reduce((a,b)=>a+b,0);
+  const q=raw.map(r=>rest*r/sum), base=q.map(Math.floor); let left=rest-base.reduce((a,b)=>a+b,0);
+  q.map((v,i)=>[v-base[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,left).forEach(([,i])=>base[i]++);
+  return chs.map((c,i)=>[c,mn+base[i]]); }
+function spSessions(part,sessions){ const C=COURSES[part.cid], out=[];
+  spAlloc(part,sessions).forEach(([c,d])=>{ const nm=C.chapters[c-1], exs=(C.exs&&C.exs[c])||[];
+    for(let k=0;k<d;k++){ let t;
+      if(k===0) t='মূল ধারণা, সংজ্ঞা ও সূত্র + বইয়ের উদাহরণ';
+      else if(k===d-1&&d>1) t='অধ্যায়ের প্রশ্ন অনুশীলন + অ্যাপে অধ্যায়ের MCQ পরীক্ষা';
+      else if(exs.length){ const m=d-2, j=k-1, e=exs.length>=m?exs.slice(Math.floor(j*exs.length/m),Math.floor((j+1)*exs.length/m)):(j<exs.length?[exs[j]]:[]);
+        t=e.length?'অনুশীলনী '+e.map(bn).join(', ')+' — বইয়ের সব অঙ্ক':'অনুশীলনীর কঠিন অঙ্ক + বিগত প্রশ্ন'; }
+      else t=['বইয়ের অনুশীলনী (প্রথম অর্ধেক)','বইয়ের অনুশীলনী (বাকি অর্ধেক)','বিগত প্রশ্ন ও কঠিন অঙ্ক','সংক্ষিপ্ত প্রশ্ন ও বাছাই অঙ্ক','অধ্যায়ের পুনরাবৃত্তি'][(k-1)%5];
+      out.push({c,nm,k:k+1,d,t}); } });
+  return out; }
+const SP_CACHE={};
+function spBuild(p){ if(SP_CACHE[p.id]) return SP_CACHE[p.id];
+  const learnS=p.learn-Math.floor(p.learn/7), S2=p.parts.map(pt=>spSessions(pt,learnS)), rows=[]; let si=0, wk=p.parts.map(()=>new Set());
+  for(let day=1;day<=p.days;day++){ const wd=SP_WD[(day-1)%7];
+    if(day<=p.learn){
+      if(wd==='শুক্রবার'){ rows.push({day,wd,kind:'fri',items:[{h:'সাপ্তাহিক পরীক্ষা',t:'এ সপ্তাহের অধ্যায়: '+p.parts.map((pt,i)=>pt.lab+' '+[...wk[i]].map(bn).join(', ')).join(' · ')+' — অ্যাপের শুক্রবারের পরীক্ষা দাও, তারপর ভুলগুলো আবার সমাধান কর'}]}); wk=p.parts.map(()=>new Set()); continue; }
+      rows.push({day,wd,kind:'learn',items:p.parts.map((pt,i)=>{ const s=S2[i][si]; wk[i].add(s.c); return {h:`${pt.lab}: অধ্যায় ${bn(s.c)} — ${s.nm}`,sm:`দিন ${bn(s.k)}/${bn(s.d)}`,t:s.t,cid:pt.cid,ch:s.c}; })}); si++; }
+    else if(day<=p.learn+p.rev){ const k=day-p.learn-1;
+      rows.push({day,wd,kind:'rev',items:p.parts.map(pt=>{ const chs=spAlloc(pt,learnS).map(x=>x[0]), g=chs.slice(Math.floor(k*chs.length/p.rev),Math.floor((k+1)*chs.length/p.rev)), C=COURSES[pt.cid];
+        return {h:`রিভিশন — ${pt.lab}: `+(g.length?g.map(c=>bn(c)+'. '+C.chapters[c-1]).join(', '):'দুর্বল অধ্যায়'),t:'সূত্র মুখস্থ যাচাই, প্রতি অধ্যায় থেকে বাছাই প্রশ্ন খাতায় লেখ, ভুল ও উত্তরহীন প্রশ্ন আবার কর'}; })}); }
+    else { const k=day-p.learn-p.rev-1, n=p.days-p.learn-p.rev, P=p.parts, last=n-k;
+      let it;
+      if(last===1) it={h:'চূড়ান্ত প্রস্তুতি ও বিশ্রাম',t:'হালকা পুনরাবৃত্তি, দ্রুত MCQ অনুশীলন, পর্যাপ্ত ঘুম'};
+      else if(last===2) it={h:'সব সূত্র ও গুরুত্বপূর্ণ উপপাদ্য এক নজরে',t:'সূত্রের খাতা, জ্যামিতির প্রমাণের ধাপ'};
+      else { const cyc=P.length+1, j=k%cyc, no=Math.floor(k/cyc)+1;
+        it=j<P.length?{h:`মডেল টেস্ট–${bn(no)}: ${P[j].lab} (পূর্ণ প্রশ্নপত্র)`,t:'প্রশ্নব্যাংকের সেট বা বিগত প্রশ্নপত্র — পূর্ণ সময় ধরে লিখিত + MCQ'}:{h:'মডেল টেস্টের ভুল বিশ্লেষণ',t:'ভুল হওয়া অধ্যায়গুলো চিহ্নিত করে আবার পড়'}; }
+      rows.push({day,wd,kind:'mt',items:[it]}); } }
+  return SP_CACHE[p.id]=rows; }
+const spSt=id=>(S.sp=S.sp||{},S.sp[id]=S.sp[id]||{done:{}});
+const spToday=id=>{ const s=S.sp&&S.sp[id]; if(!s||!s.start) return 0; return Math.floor((Date.parse(todayISO())-Date.parse(s.start))/864e5)+1; };
+function spHomeCard(){ const V=spVisible().filter(p=>spPub()[p.id]); if(!V.length&&!CAN_EDIT) return '';
+  const act=V.find(p=>S.sp&&S.sp[p.id]&&S.sp[p.id].start); const t=act?spToday(act.id):0;
+  return `<button class="qb-card sp-card" data-go="sp" data-sphome><span class="qb-ic" aria-hidden="true">📅</span><span><b>পড়ার রুটিন</b><small>${act?`${esc(act.title)} · আজ দিন ${bn(Math.max(1,Math.min(t,act.days)))}`:'এসএসসি, এইচএসসি ও শ্রেণিভিত্তিক ষাণ্মাসিক–বার্ষিক রুটিন — প্রতিদিন টিক দাও'}</small></span><span aria-hidden="true" style="font-size:22px">›</span></button>`; }
+function vSp(){ const id=S.spId, p=id&&SP_DEFS.find(x=>x.id===id&&(spPub()[x.id]||CAN_EDIT));
+  if(p) return spView(p);
+  const V=spVisible(), grps=[...new Set(V.map(x=>x.grp))];
+  return `<div class="screen sp">${backTop('📅 পড়ার রুটিন','home')}
+    ${V.length?grps.map(g=>`<div class="qb-lab">${esc(g)}</div><div class="sp-list">${V.filter(x=>x.grp===g).map(x=>{ const s=S.sp&&S.sp[x.id], dn=s?Object.keys(s.done||{}).length:0;
+      return `<button class="sp-item" data-spopen="${x.id}"><b>${esc(x.title)}</b><small>${esc(x.sub)}${dn?` · ${bn(dn)}/${bn(x.days)} দিন শেষ`:''}</small>${CAN_EDIT&&!spPub()[x.id]?'<i class="sp-unpub">অপ্রকাশিত</i>':''}<span class="sp-bar"><span style="width:${Math.round(dn*100/x.days)}%"></span></span></button>`; }).join('')}</div>`).join('')
+      :'<div class="empty">এখনো কোনো রুটিন প্রকাশ হয়নি।</div>'}</div>`; }
+function spView(p){ const rows=spBuild(p), s=S.sp&&S.sp[p.id]||{done:{}}, done=s.done||{}, dn=Object.keys(done).length, today=spToday(p.id);
+  const flt=S.spFlt||'all';
+  const list=rows.filter(r=>flt==='all'||(flt==='left'?!done[r.day]:done[r.day]));
+  const KN={learn:'',fri:'শুক্রবার — সাপ্তাহিক পরীক্ষা',rev:'রিভিশন',mt:'মডেল টেস্ট'};
+  return `<div class="screen sp">${backTop('📅 পড়ার রুটিন','sp')}
+    <div class="sp-head"><b>${esc(p.title)}</b><small>${esc(p.sub)} · ${esc(p.mins)} + অ্যাপে দৈনিক পরীক্ষা</small>
+      <div class="sp-prog"><span class="sp-bar big"><span style="width:${Math.round(dn*100/p.days)}%"></span></span><i>${bn(dn)}/${bn(p.days)} দিন</i></div>
+      ${s.start?`<p class="sp-start">শুরু: ${esc(bnDate(s.start))} · আজ দিন ${bn(Math.max(1,Math.min(today,p.days)))} <button class="sp-link" data-spstart="${p.id}">আজ থেকে আবার শুরু</button></p>`
+        :`<button class="btn sp-go" data-spstart="${p.id}">▶ আজ থেকে শুরু করব</button><p class="sp-start">দিন ১ = শনিবার ধরে সাজানো; শুক্রবারে সাপ্তাহিক পরীক্ষা।</p>`}
+      ${CAN_EDIT?`<p class="sp-start">${spPub()[p.id]?'✅ প্রকাশিত':'⏸ অপ্রকাশিত — শিক্ষার্থীরা দেখছে না'} · <button class="sp-link" data-go="spadm">প্রকাশ সেটিং</button></p>`:''}</div>
+    <div class="sp-seg" role="tablist">${[['all','সব দিন'],['left','বাকি'],['done','শেষ']].map(([k,l])=>`<button class="sp-sb${flt===k?' on':''}" role="tab" aria-selected="${flt===k}" data-spflt="${k}">${l}</button>`).join('')}</div>
+    <ol class="sp-days">${list.map(r=>`<li class="sp-day ${r.kind}${done[r.day]?' ok':''}${r.day===today?' now':''}" id="spd${r.day}">
+      <button class="sp-tick${done[r.day]?' on':''}" data-sptick="${p.id}|${r.day}" aria-label="দিন ${bn(r.day)} ${done[r.day]?'শেষ — টিক তুলে নাও':'শেষ হলে টিক দাও'}">${done[r.day]?'✓':''}</button>
+      <div class="sp-body"><div class="sp-dh"><b>দিন ${bn(r.day)}</b><span>${r.wd}</span>${KN[r.kind]?`<em>${KN[r.kind]}</em>`:''}${r.day===today?'<em class="sp-now">আজ</em>':''}</div>
+        ${r.items.map(it=>`<div class="sp-it"><b>${esc(it.h)}</b>${it.sm?` <small>(${it.sm})</small>`:''}<p>${esc(it.t)}</p></div>`).join('')}</div></li>`).join('')||'<div class="empty">এখানে কিছু নেই।</div>'}</ol></div>`; }
+const bnDate=iso=>{ const [y,m,d]=String(iso).split('-'); return `${bn(+d)} ${['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'][+m-1]||''} ${bn(y)}`; };
+/* অ্যাডমিন: কোন রুটিন প্রকাশিত — টিক দিয়ে চালু/বন্ধ */
+function vSpAdm(){ if(!CAN_EDIT) return `<div class="screen">${backTop('📅 পড়ার রুটিন প্রকাশ','admin')}<div class="empty">শুধু অ্যাডমিন।</div></div>`;
+  const pub=Object.assign({},spPub(),S.spEdit||{}), grps=[...new Set(SP_DEFS.map(x=>x.grp))], ch=!!S.spEdit&&Object.keys(S.spEdit).some(k=>!!S.spEdit[k]!==!!spPub()[k]);
+  return `<div class="screen sp">${backTop('📅 পড়ার রুটিন প্রকাশ','admin')}
+    <p class="muted" style="margin:0;font-size:14px">টিক দেওয়া রুটিনগুলো শিক্ষার্থীরা হোমে "পড়ার রুটিন" এ দেখবে। নাম চাপলে রুটিনটি দেখে নিতে পারবেন।</p>
+    <div class="sp-acts"><button class="qb-btn" data-spall="1">সব টিক</button><button class="qb-btn" data-spall="0">সব খালি</button></div>
+    ${grps.map(g=>`<div class="qb-lab">${esc(g)}</div><div class="sp-adm">${SP_DEFS.filter(x=>x.grp===g).map(x=>`<div class="sp-arow"><button class="sp-tick${pub[x.id]?' on':''}" data-sppub="${x.id}" aria-label="${pub[x.id]?'প্রকাশ বন্ধ করুন':'প্রকাশ করুন'}">${pub[x.id]?'✓':''}</button>
+      <button class="sp-aname" data-spopen="${x.id}"><b>${esc(x.title)}</b><small>${esc(x.sub)} · ${pub[x.id]?'প্রকাশিত':'অপ্রকাশিত'}</small></button></div>`).join('')}</div>`).join('')}
+    <button class="btn sp-save" data-spsave ${ch?'':'disabled'}>${ch?'✅ প্রকাশ সংরক্ষণ করুন':'কোনো পরিবর্তন নেই'}</button></div>`; }
+async function spSavePub(){ const pub=Object.assign({},spPub(),S.spEdit||{}); Object.keys(pub).forEach(k=>{ if(!pub[k]) delete pub[k]; });
+  try{ await DB.collection('syllabus').doc('studyplans').set({type:'studyplans',pub,updatedAt:new Date().toISOString()}); SYL.studyplans={id:'studyplans',type:'studyplans',pub}; S.spEdit=null; toast('রুটিন প্রকাশ সংরক্ষণ হয়েছে'); render(); }
+  catch(e){ toast('সংরক্ষণ হয়নি — ইন্টারনেট ও অ্যাডমিন লগইন দেখুন'); } }
+
 function qbHomeCard(t){ return `<button class="qb-card" data-go="qb"><span class="qb-ic" aria-hidden="true">📚</span><span><b>প্রশ্নব্যাংক</b><small>${t?'বোর্ডের পূর্ণ প্রশ্নসেট, সমাধানসহ — প্রশ্নপত্রে যোগ করুন':'বোর্ড ও সেরা স্কুল-কলেজের পূর্ণ প্রশ্নসেট, সমাধানসহ'}</small></span><span class="qb-go" aria-hidden="true">→</span></button>`; }
 /* লিখিত অংশের সময় ধরা পরীক্ষা (খাতায় লেখা): S.qbRun = {id, end} */
 const qbLeft=()=>S.qbRun?Math.max(0,S.qbRun.end-Date.now()):0;
@@ -5700,6 +5820,7 @@ function vAdmin(){
   return `<div class="screen">
     <div class="topbar"><button class="iconbtn" data-go="home" aria-label="হোমে ফিরে যান">${svg('back','width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"')}</button><h1>অ্যাডমিন প্যানেল</h1><span style="width:44px"></span></div>
     <button class="st-open" data-go="stats">📊 পরিসংখ্যান — কতজন ব্যবহার করছে, কত প্রশ্ন তৈরি হলো <span aria-hidden="true">›</span></button>
+    <button class="st-open of-open sp-open" data-go="spadm">📅 পড়ার রুটিন প্রকাশ — এসএসসি, এইচএসসি ও শ্রেণিভিত্তিক <span aria-hidden="true">›</span></button>
     <button class="st-open of-open" data-go="offers">🎁 অফার ও প্রো প্ল্যান — চালু/বন্ধ, তারিখ ও দাম <span aria-hidden="true">›</span></button>
     <p class="muted" style="margin:0;font-size:14px">ফোনের অ্যাপ বা কম্পিউটারের ওয়েব সংস্করণ, যেখান থেকেই অ্যাডমিন লগইন করবেন, এখান থেকে প্রকাশ করতে পারবেন। প্রকাশ করার সাথে সাথে শিক্ষার্থীদের অ্যাপে চলে যায়।</p>
     <div class="stats">
@@ -5732,7 +5853,7 @@ function renderTabs(){
 function render(){
   const authed=true;
   tabbar.hidden=!authed;
-  const V={lec:vLec,lecdl:vLecDl,stats:vStats,offers:vOffers,qm:vQm,qb:vQb,pc:vPc,lclass:()=>vClass('live'),rclass:()=>vClass('rec'),notice:vNotice,chub:vCHub,study:vStudy,buy:vBuy,free:vFree,downloads:vDownloads,pay:vPay,feedback:vFeedback,weekly:vWeekly,exams:vExams,xarchive:vXArchive,xresults:vXResults,xmerit:vXMerit,xwrong:vXWrong,xfav:vXFav,xsyl:vXSyl,xnotes:vXNotes,login:vLogin,otp:vOtp,home:vHome,course:vCourse,bnote:vBNote,routine:vRoutine,admin:vAdmin,adminLogin:vAdminLogin,exercise:vExercise,leader:vLeader,student:vStudent,exam:vExam,examResult:vExamResult,chapters:vChapters,chapter:vChapter,play:vPlay,quiz:vQuiz,report:vReport,profile:vProfile}[S.view]||vHome;
+  const V={sp:vSp,spadm:vSpAdm,lec:vLec,lecdl:vLecDl,stats:vStats,offers:vOffers,qm:vQm,qb:vQb,pc:vPc,lclass:()=>vClass('live'),rclass:()=>vClass('rec'),notice:vNotice,chub:vCHub,study:vStudy,buy:vBuy,free:vFree,downloads:vDownloads,pay:vPay,feedback:vFeedback,weekly:vWeekly,exams:vExams,xarchive:vXArchive,xresults:vXResults,xmerit:vXMerit,xwrong:vXWrong,xfav:vXFav,xsyl:vXSyl,xnotes:vXNotes,login:vLogin,otp:vOtp,home:vHome,course:vCourse,bnote:vBNote,routine:vRoutine,admin:vAdmin,adminLogin:vAdminLogin,exercise:vExercise,leader:vLeader,student:vStudent,exam:vExam,examResult:vExamResult,chapters:vChapters,chapter:vChapter,play:vPlay,quiz:vQuiz,report:vReport,profile:vProfile}[S.view]||vHome;
   const fsv=authed&&(S.view==='qb'||S.view==='qm'); document.body.classList.toggle('fsv',fsv); if(fsv) tabbar.hidden=true;
   const gate=needAuth(); if(gate){ tabbar.hidden=true; document.body.classList.remove('fsv'); app.innerHTML=vAuth(); return; }
   app.innerHTML=V()+confirmModal();
@@ -5807,8 +5928,10 @@ app.addEventListener('click',e=>{
   if(t.dataset.hometab){ S.homeTab=t.dataset.hometab==='t'?'t':'s'; persist(); window.scrollTo(0,0); return render(); }
   if(t.dataset.qmgo){ const m=qmInit(), k=t.dataset.qmgo; m.err=''; m.step='pick'; if(k==='lec'){ m.lecOpen=true; qmAuto(m).open=false; } S.qmBackHome=true; return go('qm'); }
   if(t.dataset.qmorders) qmInit().step='orders';
+  if(t.dataset.go==='sp'&&S.view==='sp'&&S.spId){ S.spId=null; render(); window.scrollTo(0,0); return; }
   if(t.dataset.go==='qm'&&S.view!=='qm') S.qmBackHome=false;
   if(t.dataset.go==='qm'&&S.view==='qm'){ const m=qmInit(); m.step=m.step==='pay'?(m.pay&&(m.pay.id==='sub'||m.pay.id==='wallet')?'pick':'paper'):m.step==='paper'||m.step==='orders'||m.step==='sub'||m.step==='wallet'?'pick':m.step; if(m.pay&&(m.pay.id==='sub'||m.pay.id==='wallet')) m.pay=null; if(!t.dataset.qmorders){ if(m.step==='pick'&&S.qmBackHome){ S.qmBackHome=false; return go('home'); } return render(); } }
+  if(t.hasAttribute('data-sphome')){ const V=spVisible().filter(p=>spPub()[p.id]), a=V.find(p=>S.sp&&S.sp[p.id]&&S.sp[p.id].start); S.spId=a?a.id:null; }
   if(t.dataset.go){ if(t.dataset.rtc) S.rtc=t.dataset.rtc; return go(t.dataset.go); }
   /* কাস্টম প্রশ্ন তৈরি */
   if(t.dataset.qmstep){ const m=qmInit(); m.err=''; m.step=t.dataset.qmstep; window.scrollTo(0,0); if(S.view!=='qm'){ S.qmBackHome=true; return go('qm'); } return render(); }
@@ -5909,6 +6032,13 @@ app.addEventListener('click',e=>{
   if(t.dataset.qmcmt!==undefined){ e.preventDefault(); const m=qmInit(), k=`${m.cid}|${m.ch}|${m.t}|${t.dataset.qmcmt}`; S.qmCmt=S.qmCmt&&S.qmCmt.k===k?null:{k,no:+t.dataset.qmno||0,type:'',wrong:'',fix:'',err:'',busy:false}; return render(); }
   if(t.dataset.qblv){ const b=qbInit(); b.lv=t.dataset.qblv; b.div=''; b.cid=''; b.set=null; window.scrollTo(0,0); return render(); }
   if(t.dataset.qbdiv){ const b=qbInit(); b.div=t.dataset.qbdiv; b.cid=''; window.scrollTo(0,0); return render(); }
+  if(t.dataset.spopen){ S.spId=t.dataset.spopen; S.spFlt='all'; S.view='sp'; render(); const d=spToday(S.spId); const el=d>0&&document.getElementById('spd'+d); if(el) el.scrollIntoView({block:'center'}); else window.scrollTo(0,0); return; }
+  if(t.dataset.spflt){ S.spFlt=t.dataset.spflt; return render(); }
+  if(t.dataset.spstart){ const st=spSt(t.dataset.spstart); st.start=todayISO(); persist(); toast('শুরু হলো — আজ দিন ১'); return render(); }
+  if(t.dataset.sptick){ const [id,d]=t.dataset.sptick.split('|'), st=spSt(id); st.done=st.done||{}; if(st.done[d]) delete st.done[d]; else st.done[d]=1; if(!st.start) st.start=todayISO(); persist(); return render(); }
+  if(t.dataset.sppub){ S.spEdit=S.spEdit||{}; const id=t.dataset.sppub, cur=id in S.spEdit?S.spEdit[id]:!!spPub()[id]; S.spEdit[id]=!cur; return render(); }
+  if(t.dataset.spall!==undefined){ S.spEdit={}; SP_DEFS.forEach(x=>S.spEdit[x.id]=t.dataset.spall==='1'); return render(); }
+  if(t.hasAttribute('data-spsave')){ spSavePub(); return; }
   if(t.dataset.qbtab){ const b=qbInit(); b.tab=t.dataset.qbtab; b.set=null; b.yr=''; S.qbConfirm=null; return render(); }
   if(t.dataset.qbsub){ const b=qbInit(); b.cid=t.dataset.qbsub; b.yr=''; S.qbConfirm=null; return render(); }
   if(t.hasAttribute('data-qbup')){ const b=qbInit(), L=qbLv(b); S.qbConfirm=null; if(b.yr){ b.yr=''; window.scrollTo(0,0); return render(); } if(L&&L.divs&&b.div){ b.div=''; b.cid=''; } else { b.lv=''; b.div=''; b.cid=''; } window.scrollTo(0,0); return render(); }
@@ -5953,7 +6083,7 @@ app.addEventListener('click',e=>{
   if(t.hasAttribute('data-stulogout')){
     if(!S.stuOutArmed){ S.stuOutArmed=true; render(); setTimeout(()=>{ if(S.stuOutArmed){ S.stuOutArmed=false; render(); } },5000); return; }
     S.stuOutArmed=false; if(S.uid) return acctLogout(false);
-    Object.assign(S,{student:null,exams:{},retakes:{},qbDone:{},qbRun:null,fav:{},favx:{},enrolled:{},pays:{},results:{},done:{},examRun:null,reports:[],dev:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)});
+    Object.assign(S,{student:null,exams:{},retakes:{},qbDone:{},sp:{},qbRun:null,fav:{},favx:{},enrolled:{},pays:{},results:{},done:{},examRun:null,reports:[],dev:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)});
     persist(); go('home'); toast('লগ আউট হয়েছে'); return; }
   if(t.hasAttribute('data-frpast')){ S.frPast=!S.frPast; render(); return; }
   if(t.dataset.frcourse){ if(S.fr&&S.fr.dirty&&S.fr.cid!==t.dataset.frcourse) toast('আগের ফ্রী ব্যাচের অপ্রকাশিত পরিবর্তন বাদ গেছে'); S.frCid=t.dataset.frcourse; S.fr=null; render(); return; }
