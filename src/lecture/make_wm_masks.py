@@ -2,7 +2,7 @@
 পাতার ছবিতে "অংকবাড়ি+" জলছাপ আধা-স্বচ্ছ কালো (α ≈ ০.০৯–০.১১) — দেখা মান = আসল × (১ − α)।
 মাস্কে রাখা হয় W = ২৫৫ × (১ − α); অ্যাপ প্রো PDF বানানোর সময় প্রতিটি পিক্সেল = দেখা × ২৫৫ / W করে জলছাপ তুলে ফেলে।
 জলছাপ শুধু CSS দিয়ে আলাদা করে এঁকে নেওয়া হয় (একই ফন্ট/মাপ/অবস্থান), তারপর প্রতিটি শীটের সাথে মিলিয়ে (প্রয়োজনে Chrome এর shrink-to-fit স্কেল খুঁজে) মাস্ক লেখা হয়।
-যে শীটে জলছাপ নেই (পুরোনো রঙিন শীট) সেখানে মাস্ক লেখা হয় না। চালাও: python3 src/lecture/make_wm_masks.py (make_pages.sh এর পরে)"""
+যে শীটে জলছাপ নেই (পুরোনো রঙিন শীট) সেখানে মাস্ক লেখা হয় না। চালাও: python3 src/lecture/make_wm_masks.py [ফোল্ডার...] (make_pages.sh এর পরে)"""
 import os, sys, glob, asyncio, subprocess, numpy as np
 from PIL import Image
 from scipy import ndimage as nd
@@ -22,13 +22,14 @@ async def main():
 asyncio.run(main())
 subprocess.run(['pdftoppm', '-r', '130', '-gray', '-f', '2', '-l', '2', '/tmp/wmonly.pdf', '/tmp/wmonly'], check=True)
 R = 1 - np.asarray(Image.open(glob.glob('/tmp/wmonly*.pgm')[0]), dtype=np.float32) / 255
+TOL = float(os.environ.get('WMTOL', '5'))  # ঘন লেখার শীটে (যেমন c10-10) WMTOL=5.5
 def T(s, ty, tx): return nd.affine_transform(R, [1 / s, 1 / s], offset=[-ty / s, -tx / s], order=1)
 def err(mx, t):
     m = (t > 0.03) | ((mx < 245) & (mx > 215))
     return float(np.mean(np.abs(mx[m] - 255 * (1 - t[m]))))
 def fit(mx):
     best = (err(mx, R), 1, 0, 0)
-    if best[0] < 5: return best
+    if best[0] < TOL: return best
     for s in np.arange(0.80, 1.0, 0.01):
         for dy in range(-30, 31, 6):
             for dx in range(-30, 31, 6):
@@ -42,6 +43,7 @@ def fit(mx):
                 if e2 < best[0]: best = (e2, s2, ty2, tx2)
     return best
 for d in sorted(glob.glob(os.path.join(ROOT, 'www/pdf/lec/*/'))):
+    if len(sys.argv) > 1 and os.path.basename(d[:-1]) not in sys.argv[1:]: continue
     n = os.path.basename(d[:-1]); P = sorted(glob.glob(d + 'p*.jpg'))[1:]
     mx = np.stack([np.asarray(Image.open(p).convert('L'), dtype=np.float32) for p in P]).max(0)
     m = R > 0.03
@@ -49,7 +51,7 @@ for d in sorted(glob.glob(os.path.join(ROOT, 'www/pdf/lec/*/'))):
         if os.path.exists(d + 'wm.png'): os.remove(d + 'wm.png')
         print(n, 'জলছাপ নেই'); continue
     e, s, ty, tx = fit(mx)
-    if e > 5: print(n, 'মেলেনি!', e); continue
+    if e > TOL: print(n, 'মেলেনি!', e); continue
     a = R if s == 1 else T(s, ty, tx)
     Image.fromarray((255 * (1 - np.clip(a, 0, 0.3))).round().astype(np.uint8)).save(d + 'wm.png', optimize=True)
     print(n, 'মাস্ক', round(e, 1), round(float(s), 3))

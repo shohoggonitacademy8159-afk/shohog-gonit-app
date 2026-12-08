@@ -1,4 +1,5 @@
 """SSC সাধারণ গণিত অধ্যায় ১০ (দূরত্ব ও উচ্চতা) — লেকচার শীট (শুধু অ্যাপে পড়ার জন্য, ফ্রী)।
+কালপুরুষ ফন্ট, সব পাতা সাদা-কালো (সব রঙ ধূসরে রূপান্তর), প্রতি পাতায় "অংকবাড়ি+" জলছাপ।
 চালাও: python3 src/lecture/build_c10_10.py → src/lecture/pdf/lecture-c10-10.pdf (gitignored), তারপর sh src/lecture/make_pages.sh"""
 import os, base64, asyncio, math
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -202,6 +203,31 @@ H.append('<div class="row2"><div>' + box('যে ভুলগুলো হয়
          '</div><div>' + box('এক নজরে', '<ul><li>30°: উচ্চতা = দূরত্ব/√3</li><li>45°: উচ্চতা = দূরত্ব</li><li>60°: উচ্চতা = √3 × দূরত্ব</li><li>60° ও 30° থেকে, মাঝের দূরত্ব d: কাছের দূরত্ব = d/2, উচ্চতা = (√3/2)d</li><li>উন্নতি কোণ বাড়লে বস্তুর কাছে যাওয়া হয়</li><li>√3 ≈ 1.732, √2 ≈ 1.414, 1/√3 ≈ 0.577</li></ul>', 'g') + '</div></div>')
 H.append(box('নিজে করো (Self Test)', '<ol><li>একটি টাওয়ারের পাদদেশ থেকে 50 মি. দূরে শীর্ষের উন্নতি কোণ 45° হলে, টাওয়ারের উচ্চতা কত? <i>(উত্তর: 50 মি.)</i></li><li>20 মি. লম্বা মই দেওয়ালের সাথে 60° কোণ করে থাকলে মইয়ের পাদদেশ থেকে দেওয়ালের দূরত্ব কত? <i>(উত্তর: 10√3 ≈ 17.32 মি.)</i></li><li>একটি স্তম্ভের ছায়া স্তম্ভের উচ্চতার √3 গুণ হলে সূর্যের উন্নতি কোণ কত? <i>(উত্তর: 30°)</i></li><li>60 মি. উঁচু পাহাড়ের চূড়া থেকে একটি নৌকার অবনতি কোণ 30° হলে নৌকাটি পাহাড়ের পাদদেশ থেকে কত দূরে? <i>(উত্তর: 60√3 ≈ 103.92 মি.)</i></li></ol>', 'y'))
 
+# ---------- সাদা-কালো + কালপুরুষ + জলছাপ ----------
+import re
+def _g(r, g, b): return round(.299 * r + .587 * g + .114 * b)
+def _gray(t):
+    t = re.sub(r'#([0-9a-fA-F]{6})\b', lambda mo: '#%02x%02x%02x' % ((_g(*bytes.fromhex(mo.group(1))),) * 3), t)
+    t = re.sub(r'#([0-9a-fA-F]{3})\b', lambda mo: '#%02x%02x%02x' % ((_g(*[int(ch * 2, 16) for ch in mo.group(1)]),) * 3), t)
+    return re.sub(r'rgba?\((\d+),\s*(\d+),\s*(\d+)', lambda mo: 'rgba(%d,%d,%d' % ((_g(int(mo.group(1)), int(mo.group(2)), int(mo.group(3))),) * 3), t)
+# ফন্ট: LFONT=kalpurush (মূল, অ্যাপে দেখায়) | nikosh | hind — ডাউনলোডের সময় ফন্ট বাছাই (www/pdf/lec/lecture-c10-10-<ফন্ট>/)
+LFONT = os.environ.get('LFONT', 'kalpurush')
+KP = {'kalpurush': os.path.join(ROOT, 'src/vendor/fonts/kalpurush.ttf'), 'nikosh': os.path.join(ROOT, 'www/fonts/nikosh.woff2'),
+      'hind': os.path.join(FONTDIR, 'hind-siliguri-bengali-400-normal.woff2')}[LFONT]
+KPW = os.path.join(ROOT,'src/vendor/fonts/kalpurush.ttf') if 'ROOT' in dir() else KP
+if LFONT != 'kalpurush': OUT = OUT.replace('.pdf', f'-{LFONT}.pdf')
+CSS = _gray(CSS) + f"""
+@font-face{{font-family:K;src:url('file://{KP}')}}
+@font-face{{font-family:WK;src:url('file://{KPW}')}}
+body,svg text,table,th,td,.q,h1,h2,h3{{font-family:K,'Latin Modern Roman',serif!important}}
+body{{color:#111;font-size:12pt}}
+.ans,.lv{{background:#222!important;color:#fff!important}}
+.wm{{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:50}}
+.wm div{{font-size:110pt;font-weight:700;white-space:nowrap;color:rgba(0,0,0,.09);transform:rotate(-38deg);font-family:WK!important}}
+.wm div b{{color:rgba(0,0,0,.11)}}
+img{{filter:grayscale(1)}}
+"""
+H = ['<div class="wm"><div>অংকবাড়ি<b>+</b></div></div>'] + [_gray(x) for x in H]
 html = f'<!doctype html><html lang="bn"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(H)}</body></html>'
 hp = '/tmp/lecture-c10-10.html'; open(hp, 'w', encoding='utf-8').write(__import__('radfix').fix(html))
 async def main():
@@ -211,7 +237,7 @@ async def main():
         await pg.goto('file://' + hp); await pg.evaluate('document.fonts.ready'); await pg.wait_for_timeout(500)
         await pg.pdf(path=OUT, format='A4', print_background=True, margin={'top': '13mm', 'bottom': '15mm', 'left': '13mm', 'right': '13mm'},
                      display_header_footer=True, header_template='<span></span>',
-                     footer_template='<div style="font-size:8px;width:100%;text-align:center;color:#9a6b00;font-family:sans-serif">অংকবাড়ি+ · SSC সাধারণ গণিত · অধ্যায় ১০: দূরত্ব ও উচ্চতা · <span class="pageNumber"></span>/<span class="totalPages"></span></div>')
+                     footer_template='<div style="font-size:8px;width:100%;text-align:center;color:#555;font-family:sans-serif">অংকবাড়ি+ · SSC সাধারণ গণিত · অধ্যায় ১০: দূরত্ব ও উচ্চতা · <span class="pageNumber"></span>/<span class="totalPages"></span></div>')
         await b.close()
 asyncio.run(main())
 print('ok', OUT, os.path.getsize(OUT) // 1024, 'KB')

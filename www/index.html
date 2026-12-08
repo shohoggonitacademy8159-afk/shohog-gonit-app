@@ -1121,6 +1121,9 @@ legend .qb-src{display:block;width:max-content;margin-top:4px}
 .hm-duo .qb-card b{font-size:16px}
 .hm-duo .qb-card small{font-size:11.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .hm-duo .qb-card>span:last-child[aria-hidden]{position:absolute;top:12px;right:12px;font-size:18px;width:auto;height:auto;background:none}
+.lecb-font{margin:10px 0}.lecb-font>div{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.lecb-font button{flex:1 1 90px;padding:9px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-size:16px;cursor:pointer;color:inherit}
+.lecb-font button[aria-pressed="true"]{border-color:var(--accent);background:rgba(37,99,235,.08);font-weight:700}
 .qb-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
 .qb-tab{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 6px;border-radius:14px;border:1.5px solid rgba(99,102,241,.25);background:linear-gradient(160deg,#ffffff,#eef2ff);font-family:inherit;cursor:pointer;color:#1e1b4b}
 .qb-tab b{font-size:16px}.qb-tab small{font-size:11.5px;color:#64748b}
@@ -2833,6 +2836,10 @@ function lecbState(pro){
   if(qwBal()>=cf.price) return {can:true,mode:'bal',price:cf.price};
   return {can:false,why:'bal',price:cf.price,sub:!!pl};
 }
+/* ডাউনলোডের ফন্ট: যে শীটে fonts আছে, তার প্রতিটি ফন্টে আলাদা পাতার ছবি (www/pdf/lec/<নাম>-<ফন্ট>/), কালপুরুষ মূল */
+const LEC_FONT_NM={kalpurush:'কালপুরুষ',nikosh:'নিকস',hind:'হিন্দ শিলিগুড়ি'};
+const lecFontVar=(x,fo)=>!x.fonts||!fo||fo==='kalpurush'||!x.fonts[fo]?x:Object.assign({},x,{f:x.f.replace(/\.pdf$/,'')+'-'+fo+'.pdf',p:x.fonts[fo]});
+const lecFontSel=(x,F)=>x.fonts?`<div class="lecb-font"><span class="qm-lab">ফন্ট বাছাই করুন</span><div>${Object.keys(x.fonts).map(k=>`<button type="button" data-lecfont="${k}" aria-pressed="${(F.font||'kalpurush')===k}" style="font-family:'${k==='hind'?'Hind Siliguri':k==='nikosh'?'Nikosh':'Kalpurush'}'">${LEC_FONT_NM[k]||k}</button>`).join('')}</div></div>`:'';
 const lecbF=f=>{ const b=S.lecb||{}; if(!S.lecbF||S.lecbF.f!==f) S.lecbF={f,n:b.n||'',n2:b.n2||'',err:'',busy:false,open:false,pro:!!b.pro&&proCfg().on}; return S.lecbF; };
 const lecbLockTill=()=>{ const b=S.lecb||{}; return b.n&&!CAN_EDIT?(+b.at||0)+30*DAYMS:0; };
 function lecbBox(x){
@@ -2845,6 +2852,7 @@ function lecbBox(x){
     :st.mode==='bal'?`💰 ব্যালেন্স থেকে ৳${tk(st.price)} কাটা হবে (আছে ৳${tk(qwBal())})`
     :st.why==='login'?'নামে ডাউনলোড করতে লগইন করুন':st.why==='pro'?'প্রো প্ল্যান এখন বন্ধ আছে':`ব্যালেন্স যথেষ্ট নয় (লাগবে ৳${tk(st.price)}, আছে ৳${tk(qwBal())})${st.sub?' · এই মেয়াদের সাবস্ক্রিপশন সীমা শেষ':''}`;
   return `${offBanner()}<section class="lecb-form"><h3>🏷️ নিজের নামে লেকচার শীট</h3>
+    ${lecFontSel(x,F)}
     ${pc.on?`<div class="lecb-mode"><button data-lecbpro="0" aria-pressed="${!F.pro}"><b>সাধারণ</b>অংকবাড়ি+ সহ · ৳${tk(cf.price)}</button><button data-lecbpro="1" aria-pressed="${!!F.pro}"><b>⭐ প্রো</b>শুধু আপনার ব্র্যান্ড · ৳${tk(pc.price)}</button></div>
     ${F.pro?`<p class="lecb-pro">⭐ প্রো তে অংকবাড়ি+ এর লোগো, জলছাপ ও QR কোড থাকবে না। প্রচ্ছদে আপনার লোগো ও নাম, প্রতি পাতায় আপনার নামে হালকা জলছাপ এবং নিচে নাম ও পৃষ্ঠা নম্বর থাকবে।</p>
     <div class="lecb-logo">${S.qmLogo?`<img src="${S.qmLogo}" alt="প্রতিষ্ঠানের লোগো"><span class="muted" style="font-size:13px">এই লোগো প্রচ্ছদে বসবে</span><button class="btn ghost" data-qmlogodel style="margin-left:auto">মুছুন</button>`
@@ -2925,7 +2933,7 @@ async function lecbProPage(x,k,nm,n2,id,P){
   return {data:c.toDataURL('image/jpeg',0.88),w,h};
 }
 async function lecbMake(){
-  const F=S.lecbF, x=F&&lecFind(F.f); if(!x||F.busy) return;
+  const F=S.lecbF; let x=F&&lecFind(F.f); if(!x||F.busy) return;
   const nm=String(F.n||'').trim().replace(/\s+/g,' ').slice(0,50), n2=String(F.n2||'').trim().replace(/\s+/g,' ').slice(0,60), b=S.lecb||{};
   if([...nm].length<2){ F.err='নাম বা প্রতিষ্ঠানের নাম লিখুন'; return render(); }
   if(!CAN_EDIT&&b.n&&b.n!==nm&&lecbLockTill()>Date.now()){ F.err=`এখন নাম বদলানো যাবে না। আগের নাম "${b.n}" দিয়েই PDF তৈরি করুন।`; return render(); }
@@ -2935,6 +2943,7 @@ async function lecbMake(){
     const lib=await loadPdfLib(); if(!lib.images) throw new Error('old');
     if(document.fonts&&document.fonts.load){ try{ await Promise.all([document.fonts.load('700 30px Kalpurush','অংকবাড়ি'),document.fonts.load('400 30px Kalpurush','অংকবাড়ি')]); }catch(e){} }
     const id='ID: '+String(S.uid||'ADMIN').slice(0,8).toUpperCase(), P=[];
+    x=lecFontVar(x,F.font);
     const PP=pro?{mask:await lecbMask(x),logo:S.qmLogo?await lecbLoad(S.qmLogo).catch(()=>null):null,n:x.p}:null;
     for(let k=1;k<=x.p;k++){ P.push(pro?await lecbProPage(x,k,nm,n2,id,PP):await lecbPage(x,k,nm,n2,id)); toast(`PDF তৈরি হচ্ছে… ${bn(k)}/${bn(x.p)} পৃষ্ঠা`); }
     const pdf=lib.images(P), now=Date.now(), at=new Date(now).toISOString();
@@ -4040,7 +4049,7 @@ function qmAutoGen(){
 }
 /* ---------- বাছাই পাতা ---------- */
 /* লেকচার শীট (অংকবাড়ি+ PDF): www/pdf/study/ এ থাকে, studyOpen দিয়ে খোলে/ডাউনলোড হয়। c9/c9h নবম শ্রেণি দশমের সাথে একই */
-const LECTURES={c8:{3:[{f:'lecture-c8-3.pdf',t:'পরিমাপ — এককসমূহ ও অধ্যায়ের সূত্রসমূহ',p:7,kb:349,dl:1}]},c10:{2:[{f:'lecture-c10-2.1.pdf',t:'সেট ও ফাংশন — অনুশীলনী ২.১ (সেট, ভেনচিত্রে প্রমাণ ও কার্তেসীয় গুণজ)',p:9,kb:633},{f:'lecture-c10-2.2.pdf',t:'সেট ও ফাংশন — অনুশীলনী ২.২ (অন্বয়, ফাংশন ও লেখচিত্র — সহজ ভাষায়)',p:11,kb:645}],4:[{f:'lecture-c10-4.1.pdf',t:'সূচক ও লগারিদম — অনুশীলনী ৪.১ (সূচক: ৫ সূত্র, শূন্য/ঋণাত্মক/ভগ্নাংশ সূচক — সহজ ভাষায়)',p:10,kb:584},{f:'lecture-c10-4.2.pdf',t:'সূচক ও লগারিদম — অনুশীলনী ৪.২ (লগারিদম: লগ কী, ৫ সূত্র, বইয়ের সব প্রশ্নের সমাধান)',p:10,kb:573}],9:[{f:'lecture-c10-9.1.pdf',t:'ত্রিকোণমিতিক অনুপাত — অনুশীলনী ৯.১ (অনুপাত, অভেদ ও জ্যামিতিক প্রমাণ)',p:11,kb:605},{f:'lecture-c10-9.2.pdf',t:'ত্রিকোণমিতিক অনুপাত — অনুশীলনী ৯.২ (0°, 30°, 45°, 60°, 90° কোণ ও প্রমাণ)',p:11,kb:566}],3:[{f:'lecture-c10-3.1.pdf',t:'বীজগাণিতিক রাশি — অনুশীলনী ৩.১ (বর্গ সংবলিত সূত্রাবলি)',p:15,kb:432},{f:'lecture-c10-3.2.pdf',t:'বীজগাণিতিক রাশি — অনুশীলনী ৩.২ (ঘন সংবলিত সূত্রাবলি)',p:15,kb:423}],12:[{f:'lecture-c10-12.1.pdf',t:'সরল সহসমীকরণ — অনুশীলনী ১২.১ (সমঞ্জসতা ও নির্ভরশীলতা)',p:8,kb:513},{f:'lecture-c10-12.2.pdf',t:'সরল সহসমীকরণ — অনুশীলনী ১২.২ (প্রতিস্থাপন, অপনয়ন ও আড়গুণন পদ্ধতি)',p:8,kb:503},{f:'lecture-c10-12.3.pdf',t:'সরল সহসমীকরণ — অনুশীলনী ১২.৩ (লেখচিত্রের সাহায্যে সমাধান)',p:10,kb:653},{f:'lecture-c10-12.4.pdf',t:'সরল সহসমীকরণ — অনুশীলনী ১২.৪ (বাস্তবভিত্তিক সমস্যার সমীকরণ গঠন ও সমাধান)',p:11,kb:669}],10:[{f:'lecture-c10-10.pdf',t:'দূরত্ব ও উচ্চতা — অনুশীলনী ১০ (চিত্রসহ সমাধান)',p:8,kb:400}],13:[{f:'lecture-c10-13-gp.pdf',t:'সসীম ধারা — গুণোত্তর ধারা (ধারণা, সূত্র, উদাহরণ, MCQ ও অনুশীলন)',p:9,kb:715}],16:[{f:'lecture-c10-16.1.pdf',t:'পরিমিতি — অনুশীলনী ১৬.১ (ত্রিভুজক্ষেত্রের ক্ষেত্রফল)',p:8,kb:569},{f:'lecture-c10-16.2.pdf',t:'পরিমিতি — অনুশীলনী ১৬.২ (চতুর্ভুজ ও সুষম বহুভুজের ক্ষেত্রফল)',p:9,kb:544},{f:'lecture-c10-16.3.pdf',t:'পরিমিতি — অনুশীলনী ১৬.৩ (বৃত্তের পরিধি, চাপ, ক্ষেত্রফল, বৃত্তকলা ও বৃত্তাংশ)',p:10,kb:695},{f:'lecture-c10-16.4.pdf',t:'পরিমিতি — অনুশীলনী ১৬.৪ (ঘনবস্তু: আয়তাকার ঘনবস্তু, ঘনক, বেলন; সাথে কোণক ও গোলক)',p:9,kb:692}],17:[{f:'lecture-c10-17.pdf',t:'পরিসংখ্যান — গণসংখ্যা নিবেশন, লেখচিত্র, গড়, মধ্যক ও প্রচুরক (বাস্তব জীবনে ব্যবহার ও অনুশীলনী ১৭ সহ)',p:10,kb:661}]},c10h:{1:[{f:'lecture-c10h-1.1.pdf',t:'সেট ও ফাংশন — অনুশীলনী ১.১ (সেট: প্রক্রিয়া, বিধি, প্রমাণ, গুণজ সেট ও ভেনচিত্র)',p:7,kb:610},{f:'lecture-c10h-1.2.pdf',t:'সেট ও ফাংশন — অনুশীলনী ১.২ (অন্বয়, ফাংশন, ডোমেন-রেঞ্জ, এক-এক, বিপরীত ও যৌগিক ফাংশন)',p:8,kb:563}],2:[{f:'lecture-c10h-2.pdf',t:'বীজগাণিতিক রাশি — বহুপদী, ভাগশেষ ও উৎপাদক উপপাদ্য, প্রতিসম-চক্রক্রমিক রাশি ও আংশিক ভগ্নাংশ',p:9,kb:547}],5:[{f:'lecture-c10h-5.1.pdf',t:'সমীকরণ — অনুশীলনী ৫.১ (দ্বিঘাত সমীকরণ: সমাধান, নিশ্চায়ক ও মূলের প্রকৃতি)',p:8,kb:522}]}};
+const LECTURES={c8:{3:[{f:'lecture-c8-3.pdf',t:'পরিমাপ — এককসমূহ ও অধ্যায়ের সূত্রসমূহ',p:7,kb:349,dl:1}]},c10:{2:[{f:'lecture-c10-2.1.pdf',t:'সেট ও ফাংশন — অনুশীলনী ২.১ (সেট, ভেনচিত্রে প্রমাণ ও কার্তেসীয় গুণজ)',p:9,kb:633},{f:'lecture-c10-2.2.pdf',t:'সেট ও ফাংশন — অনুশীলনী ২.২ (অন্বয়, ফাংশন ও লেখচিত্র — সহজ ভাষায়)',p:11,kb:645}],4:[{f:'lecture-c10-4.1.pdf',t:'সূচক ও লগারিদম — অনুশীলনী ৪.১ (সূচক: ৫ সূত্র, শূন্য/ঋণাত্মক/ভগ্নাংশ সূচক — সহজ ভাষায়)',p:10,kb:584},{f:'lecture-c10-4.2.pdf',t:'সূচক ও লগারিদম — অনুশীলনী ৪.২ (লগারিদম: লগ কী, ৫ সূত্র, বইয়ের সব প্রশ্নের সমাধান)',p:10,kb:573}],9:[{f:'lecture-c10-9.1.pdf',t:'ত্রিকোণমিতিক অনুপাত — অনুশীলনী ৯.১ (অনুপাত, অভেদ ও জ্যামিতিক প্রমাণ)',p:11,kb:605},{f:'lecture-c10-9.2.pdf',t:'ত্রিকোণমিতিক অনুপাত — অনুশীলনী ৯.২ (0°, 30°, 45°, 60°, 90° কোণ ও প্রমাণ)',p:11,kb:566}],3:[{f:'lecture-c10-3.1.pdf',t:'বীজগাণিতিক রাশি — অনুশীলনী ৩.১ (বর্গ সংবলিত সূত্রাবলি)',p:15,kb:432},{f:'lecture-c10-3.2.pdf',t:'বীজগাণিতিক রাশি — অনুশীলনী ৩.২ (ঘন সংবলিত সূত্রাবলি)',p:15,kb:423}],12:[{f:'lecture-c10-12.1.pdf',t:'সরল সহসমীকরণ — অনুশীলনী ১২.১ (সমঞ্জসতা ও নির্ভরশীলতা)',p:8,kb:513},{f:'lecture-c10-12.2.pdf',t:'সরল সহসমীকরণ — অনুশীলনী ১২.২ (প্রতিস্থাপন, অপনয়ন ও আড়গুণন পদ্ধতি)',p:8,kb:503},{f:'lecture-c10-12.3.pdf',t:'সরল সহসমীকরণ — অনুশীলনী ১২.৩ (লেখচিত্রের সাহায্যে সমাধান)',p:10,kb:653},{f:'lecture-c10-12.4.pdf',t:'সরল সহসমীকরণ — অনুশীলনী ১২.৪ (বাস্তবভিত্তিক সমস্যার সমীকরণ গঠন ও সমাধান)',p:11,kb:669}],10:[{f:'lecture-c10-10.pdf',t:'দূরত্ব ও উচ্চতা — অনুশীলনী ১০ (চিত্রসহ সমাধান)',p:9,kb:400,fonts:{kalpurush:9,nikosh:8,hind:9}}],13:[{f:'lecture-c10-13-gp.pdf',t:'সসীম ধারা — গুণোত্তর ধারা (ধারণা, সূত্র, উদাহরণ, MCQ ও অনুশীলন)',p:9,kb:715}],16:[{f:'lecture-c10-16.1.pdf',t:'পরিমিতি — অনুশীলনী ১৬.১ (ত্রিভুজক্ষেত্রের ক্ষেত্রফল)',p:8,kb:569},{f:'lecture-c10-16.2.pdf',t:'পরিমিতি — অনুশীলনী ১৬.২ (চতুর্ভুজ ও সুষম বহুভুজের ক্ষেত্রফল)',p:9,kb:544},{f:'lecture-c10-16.3.pdf',t:'পরিমিতি — অনুশীলনী ১৬.৩ (বৃত্তের পরিধি, চাপ, ক্ষেত্রফল, বৃত্তকলা ও বৃত্তাংশ)',p:10,kb:695},{f:'lecture-c10-16.4.pdf',t:'পরিমিতি — অনুশীলনী ১৬.৪ (ঘনবস্তু: আয়তাকার ঘনবস্তু, ঘনক, বেলন; সাথে কোণক ও গোলক)',p:9,kb:692}],17:[{f:'lecture-c10-17.pdf',t:'পরিসংখ্যান — গণসংখ্যা নিবেশন, লেখচিত্র, গড়, মধ্যক ও প্রচুরক (বাস্তব জীবনে ব্যবহার ও অনুশীলনী ১৭ সহ)',p:10,kb:661}]},c10h:{1:[{f:'lecture-c10h-1.1.pdf',t:'সেট ও ফাংশন — অনুশীলনী ১.১ (সেট: প্রক্রিয়া, বিধি, প্রমাণ, গুণজ সেট ও ভেনচিত্র)',p:7,kb:610},{f:'lecture-c10h-1.2.pdf',t:'সেট ও ফাংশন — অনুশীলনী ১.২ (অন্বয়, ফাংশন, ডোমেন-রেঞ্জ, এক-এক, বিপরীত ও যৌগিক ফাংশন)',p:8,kb:563}],2:[{f:'lecture-c10h-2.pdf',t:'বীজগাণিতিক রাশি — বহুপদী, ভাগশেষ ও উৎপাদক উপপাদ্য, প্রতিসম-চক্রক্রমিক রাশি ও আংশিক ভগ্নাংশ',p:9,kb:547}],5:[{f:'lecture-c10h-5.1.pdf',t:'সমীকরণ — অনুশীলনী ৫.১ (দ্বিঘাত সমীকরণ: সমাধান, নিশ্চায়ক ও মূলের প্রকৃতি)',p:8,kb:522}]}};
 function qmLecture(m,chs){
   const L=LECTURES[m.cid]||LECTURES[{c9:'c10',c9h:'c10h'}[m.cid]]||{}, cur=L[m.ch]||[];
   const others=Object.keys(L).filter(k=>String(k)!==String(m.ch)).sort((a,b)=>a-b);
@@ -6080,6 +6089,7 @@ app.addEventListener('click',e=>{
   if(t.dataset.qmctype&&S.qmCmt){ S.qmCmt.type=t.dataset.qmctype; S.qmCmt.err=''; return render(); }
   if(t.hasAttribute&&t.hasAttribute('data-qmcmtx')){ S.qmCmt=null; return render(); }
   if(t.hasAttribute&&t.hasAttribute('data-qmcmtsend')){ qmCmtSend(); return; }
+  if(t.dataset.lecfont&&S.lecbF){ S.lecbF.font=t.dataset.lecfont; return render(); }
   if(t.dataset.lecbpro!==undefined&&S.lecbF){ S.lecbF.pro=t.dataset.lecbpro==='1'; S.lecbF.err=''; return render(); }
   if(t.dataset.lecbopen!==undefined){ lecbF(S.lec).open=true; return render(); }
   if(t.dataset.lecbgo!==undefined){ return lecbMake(); }
