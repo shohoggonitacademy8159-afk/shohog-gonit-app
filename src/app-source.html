@@ -1049,6 +1049,10 @@ legend .qb-src{display:block;width:max-content;margin-top:4px}
 .qb-mb.go{border-color:transparent;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff}
 .qb-mb.cf{background:linear-gradient(135deg,#16a34a,#15803d);animation:qbpulse 1s ease-in-out infinite}
 @keyframes qbpulse{50%{box-shadow:0 0 0 5px rgba(22,163,74,.25)}}
+.qb-pl{list-style:none;padding-left:0;counter-reset:qbp}.qb-pl>li{counter-increment:qbp;position:relative;padding-left:30px}.qb-pl>li::before{content:counter(qbp,bengali) ".";position:absolute;left:0;top:0;font-weight:800;color:#4338ca}
+.qb-or{margin:10px auto;width:max-content;padding:2px 18px;border-radius:999px;background:linear-gradient(90deg,#fde68a,#fcd34d);color:#78350f;font-weight:900;font-size:14px}
+.qb-prt{display:inline-block;margin:2px 0 4px;padding:1px 10px;border-radius:8px;background:rgba(79,70,229,.09);color:#4338ca;font-size:12.5px;font-weight:800}
+.qb-yr-m b{font-size:18px}
 .qb-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
 .qb-tab{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 6px;border-radius:14px;border:1.5px solid rgba(99,102,241,.25);background:linear-gradient(160deg,#ffffff,#eef2ff);font-family:inherit;cursor:pointer;color:#1e1b4b}
 .qb-tab b{font-size:16px}.qb-tab small{font-size:11.5px;color:#64748b}
@@ -3961,7 +3965,7 @@ function vQm(){
       :`<div class="qm-q">${x.lv?`<span class="qm-tag">${esc(x.lv)}</span> `:''}${x.src?`<span class="qm-tag qm-src">🏫 ${esc(x.src)}</span> `:''}<b>উদ্দীপক:</b> ${mq(x.stem)}</div><div class="qm-cq">${(x.p||[]).map((p,j)=>`<span>${'কখগঘ'[j]}) ${mq(p)} <small class="muted">[${bn(qmCqMarks(x)[j])}]</small></span>`).join('')}</div>`;
     const bd=qmBoardOf(x), ans=m.t!=='m'?'':(qsOn()||CAN_EDIT)?`<div class="qm-ans"><b>✅ উত্তর:</b> ${'কখগঘ'[+x.a]||''}) ${mq((x.o||[])[+x.a]||'')}${x.e?`<div class="qm-ans-e">💡 <b>ব্যাখ্যা:</b> ${mq(x.e)}</div>`:''}</div>`
       :`<button type="button" class="qm-ans qm-ans-lock" data-qmanslock>🔒 উত্তর ও ব্যাখ্যা <small>সাবস্ক্রাইবারদের জন্য খোলা</small></button>`;
-    return `<label class="qm-card ${on?'on':''}"><input type="checkbox" data-qmpick="${esc(String(x.n))}" ${on?'checked':''}><span class="qm-no">${bn(no)}</span><div class="qm-body">${x.sp?'<span class="qm-sp">⭐ অংকবাড়ি স্পেশাল</span>':''}${body}${ans}${bd?`<div class="qm-board">🏛 বোর্ড প্রশ্ন${bd===true?'':' · '+esc(bd)}</div>`:''}</div>${CAN_EDIT&&m.t!=='m'?`<span class="qm-adm-act"><button class="link" data-qmedit="${esc(String(x.n))}">সম্পাদনা</button><button class="link danger" data-qmdel="${esc(String(x.n))}">মুছুন</button></span>`:''}<button type="button" class="qm-cmt${S.qmCmt&&S.qmCmt.k===qmCmtKey(m,x)?' on':''}" data-qmcmt="${esc(String(x.n))}" data-qmno="${no}">💬 মন্তব্য</button></label>${CAN_EDIT&&m.editN===String(x.n)?qmEditBox(m,x):''}`; };
+    return `<label class="qm-card ${on?'on':''}"><input type="checkbox" data-qmpick="${esc(String(x.n))}" ${on?'checked':''}><span class="qm-no">${bn(no)}</span><div class="qm-body">${x.sp?'<span class="qm-sp">⭐ অংকবাড়ি স্পেশাল</span>':''}${body}${ans}${bd?`<div class="qm-board">${String(bd).startsWith('📝')?'📝 '+esc(bd.slice(2)):'🏛 বোর্ড প্রশ্ন'+(bd===true?'':' · '+esc(bd))}</div>`:''}</div>${CAN_EDIT&&m.t!=='m'?`<span class="qm-adm-act"><button class="link" data-qmedit="${esc(String(x.n))}">সম্পাদনা</button><button class="link danger" data-qmdel="${esc(String(x.n))}">মুছুন</button></span>`:''}<button type="button" class="qm-cmt${S.qmCmt&&S.qmCmt.k===qmCmtKey(m,x)?' on':''}" data-qmcmt="${esc(String(x.n))}" data-qmno="${no}">💬 মন্তব্য</button></label>${CAN_EDIT&&m.editN===String(x.n)?qmEditBox(m,x):''}`; };
   return `<div class="screen qm">
     ${backTop('কাস্টম প্রশ্ন তৈরি','home')}
     <p class="qm-cmt-top">💬 কোনো প্রশ্ন বা উত্তরে ভুল পেলে প্রশ্নের ডান পাশে নিচের <b>"মন্তব্য"</b> বোতামে লিখে জানান — আমরা যাচাই করে ঠিক করে দেব।</p>
@@ -4050,7 +4054,7 @@ const QM_BD_AB={'ঢা':'ঢাকা','ম':'ময়মনসিংহ','র
 function qmBoardOf(x){ const id=String(x.b||'').split('_')[0]||(x.ex==='বোর্ড'?String(x.n).split('_')[0]:'');
   const tg=String(x.q||x.stem||'').match(/\[([^\].]+)\.\s*বো\.\s*'([০-৯]{2})\]/);
   if(!id&&!tg&&x.ex!=='বোর্ড') return '';
-  const st=id&&QB_ALL().find(y=>y.id===id); if(st) return st.title;
+  const st=id&&QB_ALL().find(y=>y.id===id); if(st) return st.kind==='board'?st.title:'📝'+st.title;
   if(tg) return `${QM_BD_AB[tg[1].trim()]||tg[1]} বোর্ড ২০${tg[2]}`;
   return true; }
 const qbStudent=()=>!CAN_EDIT&&S.homeTab!=='t';
@@ -4072,6 +4076,9 @@ const qbSubs=b=>{ const L=qbLv(b); if(!L) return []; if(L.subs) return L.subs; c
 const qbInit=()=>S.qb=S.qb||{lv:'',div:'',cid:'',set:null,ans:false};
 /* এমসিকিউ পরীক্ষার বোতাম: প্রথম চাপে নিশ্চিত হতে বলে (S.qbConfirm), দ্বিতীয় চাপে শুরু; দেওয়া হয়ে গেলে "অনুশীলন কর" */
 const qbExamBtn=(x,dn)=>S.qbConfirm===x.id?`<button class="qb-mb go cf" data-qbexam="${x.id}">✔ নিশ্চিত? আবার চাপো</button>`:`<button class="qb-mb go" data-qbexam="${x.id}">${dn?'🔁 অনুশীলন কর':'⏱ পরীক্ষা দাও'}</button>`;
+const qbHasW=x=>['s','c','fb','sa','pr'].some(k=>(x[k]||[]).length);
+/* সাল/দল: বোর্ড প্রশ্ন সাল অনুযায়ী, মডেল টেস্ট ইত্যাদি নিজের দলে */
+const qbGrp=x=>x.kind==='board'?qbBoardName(x.title)[1]:((QB_KINDS.find(k=>k[0]===x.kind)||[])[1]||'অন্যান্য');
 const qbBoardName=t=>{ const m=String(t).match(/^(.*?)\s*([০-৯0-9]{4})$/); return m?[m[1],m[2]]:[t,'']; };
 function qbHomeCard(t){ return `<button class="qb-card" data-go="qb"><span class="qb-ic" aria-hidden="true">📚</span><span><b>প্রশ্নব্যাংক</b><small>${t?'বোর্ডের পূর্ণ প্রশ্নসেট, সমাধানসহ — প্রশ্নপত্রে যোগ করুন':'বোর্ড ও সেরা স্কুল-কলেজের পূর্ণ প্রশ্নসেট, সমাধানসহ'}</small></span><span class="qb-go" aria-hidden="true">→</span></button>`; }
 /* লিখিত অংশের সময় ধরা পরীক্ষা (খাতায় লেখা): S.qbRun = {id, end} */
@@ -4086,12 +4093,12 @@ function vQb(){ const b=qbInit();
   let body='';
   if(!L) body=`<div class="qb-lab">শ্রেণি নির্বাচন কর</div><div class="qb-lvs">${QB_LV.map(x=>{ const n=new Set((x.subs||x.divs.flatMap(d=>d.subs)).flatMap(([c])=>qbSets(c).map(q=>q.id))).size; return `<button class="qb-lv" data-qblv="${x.k}"><span class="qb-lv-ic">${x.ic}</span><b>${x.t}</b><small>${x.s}</small>${n?`<i>${bn(n)}টি প্রশ্নসেট</i>`:''}</button>`; }).join('')}</div>`;
   else if(needDiv) body=`<div class="qb-lab">বিভাগ নির্বাচন কর</div><div class="qb-lvs">${L.divs.map(d=>`<button class="qb-lv" data-qbdiv="${d.k}"><span class="qb-lv-ic">${d.ic}</span><b>${d.t}</b><small>${d.subs.map(x=>x[1]).join(' · ')}</small></button>`).join('')}</div>`;
-  else{ const tab=b.tab==='m'?'m':'w', all=b.cid?qbSets(b.cid):[], sets=all.filter(x=>tab==='m'?(x.m||[]).length:((x.s||[]).length||(x.c||[]).length));
-    const tabs=b.cid?`<div class="qb-tabs" role="tablist">${[['w','✍️ লিখিত','সৃজনশীল ও সংক্ষিপ্ত'],['m','🔘 এমসিকিউ','বহুনির্বাচনি']].map(([k,t,sm])=>{ const n=all.filter(x=>k==='m'?(x.m||[]).length:((x.s||[]).length||(x.c||[]).length)).length; return `<button role="tab" aria-selected="${k===tab}" class="qb-tab${k===tab?' on':''}" data-qbtab="${k}"><b>${t}</b><small>${sm}${n?' · '+bn(n)+'টি সেট':''}</small></button>`; }).join('')}</div>`:'';
+  else{ const tab=b.tab==='m'?'m':'w', all=b.cid?qbSets(b.cid):[], sets=all.filter(x=>tab==='m'?(x.m||[]).length:qbHasW(x));
+    const tabs=b.cid?`<div class="qb-tabs" role="tablist">${[['w','✍️ লিখিত',all.some(x=>(x.pr||[]).length)?'শূন্যস্থান, সংক্ষিপ্ত ও সমস্যা':'সৃজনশীল ও সংক্ষিপ্ত'],['m','🔘 এমসিকিউ','বহুনির্বাচনি']].map(([k,t,sm])=>{ const n=all.filter(x=>k==='m'?(x.m||[]).length:qbHasW(x)).length; return `<button role="tab" aria-selected="${k===tab}" class="qb-tab${k===tab?' on':''}" data-qbtab="${k}"><b>${t}</b><small>${sm}${n?' · '+bn(n)+'টি সেট':''}</small></button>`; }).join('')}</div>`:'';
     body=`<div class="qb-lab">বিষয় নির্বাচন কর</div><div class="qb-subs" role="tablist">${subs.map(([c,t])=>`<button role="tab" aria-selected="${c===b.cid}" class="qb-sub${c===b.cid?' on':''}" data-qbsub="${c}">${esc(t)}</button>`).join('')}</div>
     ${tabs}${!b.cid?`<div class="empty">উপরের ট্যাব থেকে একটি বিষয় বেছে নাও</div>`:!sets.length?`<div class="empty">এই বিষয়ের ${tab==='m'?'এমসিকিউ':'লিখিত'} প্রশ্ন শীঘ্রই যোগ হবে।</div>`
-      :!b.yr?`<div class="qb-lab">সাল নির্বাচন কর</div><div class="qb-years">${[...new Set(sets.map(x=>qbBoardName(x.title)[1]))].sort().reverse().map(y=>{ const n=sets.filter(x=>qbBoardName(x.title)[1]===y).length; return `<button class="qb-yr" data-qbyr="${esc(y)}"><b>${esc(y)}</b><small>${bn(n)}টি ${tab==='m'?'এমসিকিউ':'লিখিত'} সেট</small></button>`; }).join('')}</div>`
-      :`<div class="qb-yrhead">📅 ${esc(b.yr)} সাল <button class="qb-yrchg" data-qbyr="">সাল বদলাও</button></div>`+QB_KINDS.map(([k,l])=>{ const xs=sets.filter(x=>x.kind===k&&qbBoardName(x.title)[1]===b.yr); if(!xs.length) return ''; return `<div class="qb-lab">${k==='board'?'বোর্ড':l}</div>`+(tab==='m'
+      :!b.yr?`<div class="qb-lab">${sets.some(x=>x.kind==='board')?'সাল / ধরন নির্বাচন কর':'ধরন নির্বাচন কর'}</div><div class="qb-years">${[...new Set(sets.map(qbGrp))].sort((a,b)=>/^[০-৯0-9]/.test(a)===/^[০-৯0-9]/.test(b)?b.localeCompare(a):/^[০-৯0-9]/.test(a)?-1:1).map(y=>{ const n=sets.filter(x=>qbGrp(x)===y).length, isY=/^[০-৯0-9]/.test(y); return `<button class="qb-yr${isY?'':' qb-yr-m'}" data-qbyr="${esc(y)}"><b>${isY?esc(y):'📝 '+esc(y)}</b><small>${bn(n)}টি ${tab==='m'?'এমসিকিউ':'লিখিত'} সেট</small></button>`; }).join('')}</div>`
+      :`<div class="qb-yrhead">${/^[০-৯0-9]/.test(b.yr)?'📅 '+esc(b.yr)+' সাল':'📝 '+esc(b.yr)} <button class="qb-yrchg" data-qbyr="">${/^[০-৯0-9]/.test(b.yr)?'সাল বদলাও':'ফিরে যাও'}</button></div>`+QB_KINDS.map(([k,l])=>{ const xs=sets.filter(x=>x.kind===k&&qbGrp(x)===b.yr); if(!xs.length) return ''; return `<div class="qb-lab">${k==='board'?'বোর্ড':l}</div>`+(tab==='m'
         ?`<div class="qb-mlist">${xs.map(x=>{ const [nm]=qbBoardName(x.title), d0=S.qbDone&&S.qbDone[x.id], dn=!!(d0&&d0.score!=null), lock=!dn;   /* শিক্ষক-শিক্ষার্থী সবার জন্য: পরীক্ষা না দিলে প্রশ্ন বন্ধ */
             return `<div class="qb-mrow"><div class="qb-mname"><b>${esc(nm)}</b><small>${bn((x.m||[]).length)}টি প্রশ্ন · ${bn((x.m||[]).length)} মিনিট${dn?` · ফল ${bn(d0.score)}/${bn((x.m||[]).length)}`:''}</small></div>
               <div class="qb-mbtns"><button class="qb-mb${lock?' lk':''}" data-qbview="${x.id}">${lock?'🔒':'📄'} প্রশ্ন দেখ</button>${qbExamBtn(x,dn)}</div></div>`; }).join('')}</div>`
@@ -4101,6 +4108,14 @@ function vQb(){ const b=qbInit();
     ${crumb?`<div class="qb-crumb">${esc(crumb)}</div>`:''}
     ${body}
   </div>`; }
+/* প্রাথমিক বৃত্তির লিখিত অংশ: ২. শূন্যস্থান, ৩. সংক্ষিপ্ত, ৪–১১. সমস্যা (প্রতিটিতে "অথবা") */
+function qbPrimary(st,fb,sa,pr,sol){ if(!fb.length&&!sa.length&&!pr.length) return '';
+  const ch=x=>`<small class="qb-ch">অধ্যায় ${bn(x.ch)}: ${esc(chTitle(st.cid,x.ch-1))}</small>`;
+  const fbH=fb.length?`<h3 class="qb-sec">২. শূন্যস্থান পূরণ কর <small>(${bn(fb.length)} × ১ = ${bn(fb.length)})</small></h3><ol class="qb-sq qb-pl">${fb.map((x,i)=>`<li><div class="qb-q">${mq(x.q)}</div>${sol(st.id+'|f|'+i,x.a,'উত্তর')}${ch(x)}</li>`).join('')}</ol>`:'';
+  const saH=sa.length?`<h3 class="qb-sec">৩. সংক্ষিপ্ত উত্তর প্রশ্ন <small>(${bn(sa.length)} × ১ = ${bn(sa.length)})</small></h3><ol class="qb-sq qb-pl">${sa.map((x,i)=>`<li><div class="qb-q">${mq(x.q)}</div>${sol(st.id+'|a|'+i,x.a,'উত্তর')}${ch(x)}</li>`).join('')}</ol>`:'';
+  const prH=pr.length?`<h3 class="qb-sec">সমস্যা সমাধান <small>(৪–১১ · ${bn(pr.length)} × ৮ = ${bn(pr.length*8)})</small></h3>${st.prNote?`<p class="qb-rule">${esc(st.prNote)}</p>`:''}<div class="qb-cq">${pr.map(x=>`<div class="qb-cqi qb-pr"><div class="qb-q"><b class="qb-no">${bn(x.no)}.</b> <span class="qb-prt">${esc(x.top)}</span><br>${mq(x.q)}</div>${sol(st.id+'|p|'+x.no,x.a,'সমাধান')}
+      ${x.oq?`<div class="qb-or">অথবা</div><div class="qb-q">${mq(x.oq)}</div>${sol(st.id+'|o|'+x.no,x.oa,'সমাধান')}`:''}${ch(x)}</div>`).join('')}</div>`:'';
+  return fbH+saH+prH; }
 function qbSetView(st,b){ const C=COURSES[st.cid], L='কখগঘ', stu=qbStudent(), d=S.qbDone&&S.qbDone[st.id], run=S.qbRun&&S.qbRun.id===st.id?S.qbRun:null;
   const md=b.tab==='m'?'m':'w', mq_=md!=='m'?[]:(st.m||[]).map(r=>Object.assign({ch:r.ch},qbMq(st.cid,r)||{})).filter(x=>x.q);
   const sq_=md==='m'?[]:(st.s||[]).map(r=>Object.assign({ch:r.ch,l:r.l},qmPool(st.cid,r.ch,'s').find(x=>String(x.n)===String(r.n))||{})).filter(x=>x.q);
@@ -4108,7 +4123,8 @@ function qbSetView(st,b){ const C=COURSES[st.cid], L='কখগঘ', stu=qbStude
   const allOpen=!stu?b.ans:!!(d&&d.written);
   const sol=(k,a,label)=>{ if(!a) return ''; if(allOpen||(stu&&!run&&S.qbCq&&S.qbCq[k])) return `<div class="qb-sol"><b>${label}</b><div>${mq(a)}</div></div>`;
     return stu&&!run?`<button class="qb-btn qb-wrote" data-qbcq="${esc(k)}">✍️ খাতায় লিখেছি — সমাধান দেখাও</button>`:''; };
-  const writ=sq_.length||cq_.length;
+  const fb_=md==='m'?[]:(st.fb||[]), sa_=md==='m'?[]:(st.sa||[]), pr_=md==='m'?[]:(st.pr||[]);
+  const writ=sq_.length||cq_.length||fb_.length||sa_.length||pr_.length;
   const acts=`<div class="qb-acts">${stu||md==='m'?'':`<button class="qb-btn${b.ans?' on':''}" data-qbans>${b.ans?'🙈 উত্তর লুকাও':'👁 উত্তর দেখাও'}</button>`}${mq_.length?(S.qbConfirm===st.id?`<button class="qb-btn on" data-qbexam="${st.id}">✔ নিশ্চিত? আবার চাপো</button>`:`<button class="qb-btn" data-qbexam="${st.id}">${d&&d.score!=null?'🔁 অনুশীলন কর':'⏱ পরীক্ষা দাও'}</button>`):''}${stu&&writ&&!run?`<button class="qb-btn" data-qbwrite="${st.id}">⏱ ${d&&d.written?'আবার সময় ধরে পরীক্ষা দাও':'সময় ধরে পরীক্ষা দাও'}</button>`:''}${stu?'':`<button class="qb-btn" data-qbsoon="add">➕ প্রশ্নপত্রে যোগ</button>`}</div>`;
   const runBar=run?`<div class="qb-run"><span>⏱ পরীক্ষা চলছে · বাকি <b data-qbclock>${qbClock(qbLeft())}</b></span><small>খাতায় উত্তর লেখো। জমা দিলে সব সমাধান খুলে যাবে।</small><button class="btn" data-qbwsubmit>খাতা জমা দাও</button></div>`:'';
   let mcq='';
@@ -4125,10 +4141,10 @@ function qbSetView(st,b){ const C=COURSES[st.cid], L='কখগঘ', stu=qbStude
     ${runBar}
     <div class="qb-paper">
       <div class="qb-ph"><b>${esc(st.title)}</b><span>${esc(C.name)} · ${esc(C.subj||'')}</span><small>${esc(st.meta)}</small>
-        <span class="qb-part">${md==='m'?'🔘 বহুনির্বাচনি অভীক্ষা':'✍️ সৃজনশীল ও সংক্ষিপ্ত প্রশ্ন'}</span><div class="qb-pm"><span>সময়: ${md==='m'?bn(mq_.length)+' মিনিট':qbClock(st.mins*60000).replace(' ০ মিনিট','')}</span><span>পূর্ণমান: ${bn(md==='m'?mq_.length:st.marks)}</span></div></div>
+        <span class="qb-part">${md==='m'?'🔘 বহুনির্বাচনি অভীক্ষা':(st.pr||[]).length?'✍️ লিখিত অংশ (প্রশ্ন ২–১১)':'✍️ সৃজনশীল ও সংক্ষিপ্ত প্রশ্ন'}</span><div class="qb-pm"><span>সময়: ${md==='m'?bn(mq_.length)+' মিনিট':qbClock(st.mins*60000).replace(' ০ মিনিট','')}</span><span>পূর্ণমান: ${bn(md==='m'?mq_.length:st.marks)}</span></div></div>
       ${acts}
       ${stu&&writ&&!allOpen&&!run?`<p class="qb-note">✍️ খাতায় উত্তর লিখে "সমাধান দেখাও" চাপো, মিলিয়ে নিজের নম্বর বসাও। অথবা "সময় ধরে পরীক্ষা দাও" চেপে পুরো সেটের পরীক্ষা দাও।</p>`:''}
-      ${mcq}${st.order==='cs'?cqH+sqH:sqH+cqH}
+      ${mcq}${st.order==='cs'?cqH+sqH:sqH+cqH}${qbPrimary(st,fb_,sa_,pr_,sol)}
     </div>
     <div style="height:24px"></div>
   </div>`; }
