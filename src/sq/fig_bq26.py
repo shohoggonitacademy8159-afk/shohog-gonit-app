@@ -327,3 +327,20 @@ for a_, b_ in [(E_, F_), (F_, G_), (H_, G_), (E_, H_), (E_, G_)]: varrow(ax, a_,
 lab(ax, E_, 'E', -.12, -.05); lab(ax, F_, 'F', .12, -.08); lab(ax, G_, 'G', .12, .06); lab(ax, H_, 'H', -.1, .1)
 save(f, 'je26h_21.png')
 print('ba je ok')
+
+# ===== সিলেট ও চট্টগ্রাম ২০২৬ উচ্চতর গণিত MCQ =====
+# সিলেট ৪: ΔABC, তীর A→B, B→C, A→C
+f, ax = new(2.2, 1.6); A_ = np.array([1.1, 1.3]); B_ = np.array([0, 0]); C_ = np.array([2.2, 0])
+for a_, b_ in [(A_, B_), (B_, C_), (A_, C_)]: seg(ax, a_, b_); varrow(ax, a_, b_)
+lab(ax, A_, 'A', 0, .13); lab(ax, B_, 'B', -.13, 0); lab(ax, C_, 'C', .13, 0)
+save(f, 'sy26h_4.png')
+# সিলেট ১৬: ΔPQR, M ও N যথাক্রমে PQ ও PR এর মধ্যবিন্দু, MN ∥ QR
+f, ax = new(2.2, 1.8); P_ = np.array([1.1, 1.6]); Q_ = np.array([0, 0]); R_ = np.array([2.2, 0]); M_ = (P_ + Q_)/2; N_ = (P_ + R_)/2
+for a_, b_ in [(P_, Q_), (Q_, R_), (P_, R_), (M_, N_)]: seg(ax, a_, b_)
+varrow(ax, M_, N_); varrow(ax, Q_, R_)
+for a_, b_, k in [(P_, M_, 1), (M_, Q_, 1), (P_, N_, 2), (N_, R_, 2)]:
+    m = (a_ + b_)/2; d = (b_ - a_)/np.linalg.norm(b_ - a_); nrm = np.array([-d[1], d[0]])*.07
+    for j in range(k): o = d*(j - (k - 1)/2)*.06; ax.plot([m[0] + o[0] - nrm[0], m[0] + o[0] + nrm[0]], [m[1] + o[1] - nrm[1], m[1] + o[1] + nrm[1]], color='k', lw=1)
+lab(ax, P_, 'P', 0, .13); lab(ax, Q_, 'Q', -.13, 0); lab(ax, R_, 'R', .13, 0); lab(ax, M_, 'M', -.15, .03); lab(ax, N_, 'N', .15, .03)
+save(f, 'sy26h_16.png')
+print('sy ct h ok')
