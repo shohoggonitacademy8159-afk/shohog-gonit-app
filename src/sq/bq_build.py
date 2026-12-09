@@ -11,6 +11,7 @@ for mod in PAPERS:
     _lvo={'সহজ':0,'মধ্যম':1,'কঠিন':2}
     for ch,it in sorted(getattr(M,'MITEMS',[]),key=lambda t:_lvo.get(t[1]['lv'],1)): mby.setdefault((M.SET['cid'],ch),[]).append(dict(it,ex=getattr(M,'MEX','বোর্ড')))   # প্রতিটি বোর্ড নিজের ভিতরে মান-ক্রমে, নতুন বোর্ড শেষে — আগের নম্বর বদলায় না   # বোর্ডের MCQ → src/mcq/ext/L3_<cid>_<ch>.json
     if hasattr(M,'SET'): SETS.append(M.SET)                                # প্রশ্নব্যাংকের পূর্ণ সেট → qb_sets.json
+import bq_c10_7_fig; bq_c10_7_fig.apply(by)   # অধ্যায় ৭ এর বোর্ড সৃজনশীলে অঙ্কনের চিত্র ও বইয়ের সম্পাদ্য নম্বর
 for f in glob.glob(os.path.join(here,'cqb_c10_*.json'))+glob.glob(os.path.join(here,'sqb_c10_*.json')): os.remove(f)
 for ch,items in sby.items():
     ns=[x['n'] for x in items]; assert len(ns)==len(set(ns)),ch
