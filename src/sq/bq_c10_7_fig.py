@@ -54,9 +54,9 @@ def apply(by):
             o = OVR.get(it['n'])
             if not o: continue
             assert ch == 7, it['n']; sfig, pf, book, full, ptxt = o; seen.add(it['n'])
-            if sfig:  # উদ্দীপকের চিত্র লেখার পরে, বোর্ড ট্যাগের আগে
+            if sfig:  # উদ্দীপকের চিত্র: লেখা ও বোর্ড ট্যাগের পরে
                 m = re.search(r"\s*\[[^\[\]]*'২[০-৯]\]\s*$", it['stem']); tag = m.group(0).strip() if m else ''
-                base = it['stem'][:m.start()] if m else it['stem']; it['stem'] = base.rstrip() + '\n' + F(sfig) + ('\n' + tag if tag else '')
+                base = it['stem'][:m.start()] if m else it['stem']; it['stem'] = base.rstrip() + (' ' + tag if tag else '') + '\n' + F(sfig)
             if full: it['a'] = full; continue
             ps = _parts(it['a'])
             for i, k in enumerate('কখগ'):

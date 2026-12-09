@@ -224,6 +224,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .qp-opts{display:grid;grid-template-columns:1fr 1fr;gap:1px 14px;padding-left:1.4em;margin-top:2px}.qp-opts.oc1{grid-template-columns:1fr}.qp-opts.oc4{grid-template-columns:repeat(4,auto);justify-content:space-between}
 .qp-parts{padding-left:1.4em;margin-top:4px}.qp-parts>div{display:flex;gap:6px}.qp-parts .qp-pt{flex:1;min-width:0}.qp-parts i{margin-left:auto;font-style:normal;font-weight:700}
 .qp-ans{margin:4px 0 0 1.4em;padding:6px 10px;border-left:3px solid #16a34a;background:#f0fdf4;white-space:pre-line}
+.qp-ac-n{margin-top:0;padding-top:2px}.qp-ac{margin-bottom:0}.qp-page .qp-ans .q-fig{max-width:min(100%,230px);max-height:190px;width:auto;margin:4px auto}
 .qp-akey{display:grid;grid-template-columns:repeat(var(--akc,6),1fr);gap:4px 8px;margin-bottom:10px}
 .qp-wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:5;overflow:hidden}
 .qp-wm span{transform:rotate(-32deg);font-weight:700;color:rgba(15,23,42,.075);white-space:nowrap;font-family:var(--qff,'Hind Siliguri',sans-serif)}
@@ -4469,9 +4470,15 @@ function qmLayout(host,o,answers,d,maxPages){
   }
   return pages;
 }
+/* পাতা সাজানোর আগে সব চিত্র লোড — না হলে ছবির উচ্চতা শূন্য ধরে মাপা হয় আর পরে ছবি পাতার নিচে কেটে যায় */
+const QM_IMG_OK=new Set();
+function qmPreImgs(o,answers,d){ const srcs=new Set(); qmBlocks(o,answers,d).forEach(h=>String(h).replace(/<img class="q-fig" src="([^"]+)"/g,(x,u)=>srcs.add(u.replace(/&amp;/g,'&'))));
+  const need=[...srcs].filter(u=>!QM_IMG_OK.has(u)); if(!need.length) return Promise.resolve(false);
+  return Promise.all(need.map(u=>new Promise(r=>{ const im=new Image(); im.onload=im.onerror=()=>{ QM_IMG_OK.add(u); (im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(r); }; im.src=u; }))).then(()=>true); }
 function qmFillPreview(el){
   const oid=el.dataset.qmo||'', o0=qmPrevOrder(oid); if(!o0) return;
   const d=qmD(oid), o=qmSetOrder(o0,0,d.sets); el.innerHTML='';
+  qmPreImgs(o,false,d).then(again=>{ if(again&&el.isConnected) qmFillPreview(el); });
   const pages=qmLayout(el,o,false,d,0); if(!pages.length) return;
   const sc=(el.clientWidth||300)/794, H=Math.round(1123*sc), gap=10;
   pages.forEach((pg,i)=>{ qmFoot(pg,d,i+1,pages.length,pages.length===1,o.setLbl); pg.style.top=(i*(H+gap))+'px'; pg.style.transform=`scale(${sc})`; });
@@ -4672,6 +4679,13 @@ async function qmAdminDel(n){
 /* ---------- PDF ---------- */
 let PDFLIB=null;
 const loadPdfLib=()=>PDFLIB||(PDFLIB=new Promise((ok,no)=>{ if(window.SohogPDF) return ok(window.SohogPDF); const s=document.createElement('script'); s.src='pdfgen.js'; s.onload=()=>window.SohogPDF?ok(window.SohogPDF):no(); s.onerror=()=>{ PDFLIB=null; no(); }; document.head.appendChild(s); }));
+/* উত্তরপত্রে লম্বা সৃজনশীল সমাধান ছোট ছোট টুকরায় (ক/খ/গ, প্রতিটি চিত্র আলাদা, সর্বোচ্চ ৬ লাইন) — যেন কলাম/পাতা ধরে ভাগ হয়, পাতার নিচে কেটে না যায় */
+function qmAnsChunks(a){ const out=[]; let cur=[];
+  const flush=()=>{ if(cur.length){ out.push(cur.join('\n')); cur=[]; } };
+  String(a).split('\n').forEach(l=>{ const fig=/\[\[চিত্র:/.test(l);
+    if(/^[কখগঘ]\) /.test(l)||fig||cur.length>=6) flush();
+    cur.push(l); if(fig) flush(); });
+  flush(); return out; }
 function qmBlocks(o,answers,d){
   d=d||qmDef(); const items=o.items.map(k=>Object.assign(qmItem(k),{_k:k})).filter(x=>!x.missing), PM=o.perm||{}, by=t=>items.filter(x=>x.t===t), B=[];
   const bt=v=>d.bt===0?String(v||'').replace(QM_BT_RE,''):v;   /* বোর্ড প্রশ্নের [ম. বো. '২৫] ধরনের চিহ্ন বাদ দেওয়ার অপশন */
@@ -4689,7 +4703,8 @@ function qmBlocks(o,answers,d){
     L.forEach(x=>{ no++;
       if(t==='m'){ const os=(PM[x._k]?PM[x._k].map(j=>(x.o||[])[j]):(x.o||[])).map(mq); B.push(`<div class="qp-q"><div><b>${bn(no)}.</b> ${mq(bt(x.q))}</div><div class="qp-opts oc${ocOf(os)}">${os.map((op,j)=>`<span>${'কখগঘ'[j]}) ${op}</span>`).join('')}</div></div>`); }
       else if(t==='s') B.push(`<div class="qp-q"><b>${bn(no)}.</b> ${mq(bt(x.q))}${answers?`<div class="qp-ans">${x.a?mq(x.a):'<i>উত্তর দেওয়া নেই</i>'}</div>`:''}</div>`);
-      else B.push(`<div class="qp-q qp-cq"><div><b>${bn(no)}.</b> ${mq(bt(x.stem))}</div><div class="qp-parts">${(x.p||[]).map((p,j)=>`<div><span>${'কখগঘ'[j]})</span><span class="qp-pt">${mq(p)}</span><i>${bn(qmCqMarks(x)[j])}</i></div>`).join('')}</div>${answers?`<div class="qp-ans">${x.a?mq(x.a):'<i>উত্তর দেওয়া নেই</i>'}</div>`:''}</div>`);
+      else B.push(`<div class="qp-q qp-cq"><div><b>${bn(no)}.</b> ${mq(bt(x.stem))}</div><div class="qp-parts">${(x.p||[]).map((p,j)=>`<div><span>${'কখগঘ'[j]})</span><span class="qp-pt">${mq(p)}</span><i>${bn(qmCqMarks(x)[j])}</i></div>`).join('')}</div>${answers&&!x.a?`<div class="qp-ans"><i>উত্তর দেওয়া নেই</i></div>`:''}</div>`);
+      if(answers&&x.a) qmAnsChunks(x.a).forEach((c,k)=>B.push(`<div class="qp-ans qp-ac${k?' qp-ac-n':''}">${mq(c)}</div>`));
     }); };
   sec('m','বহুনির্বাচনি প্রশ্ন',QM_MARK.m); sec('s','সংক্ষিপ্ত প্রশ্ন',QM_MARK.s); sec('c','সৃজনশীল প্রশ্ন',QM_MARK.c);
   return B;
@@ -4705,7 +4720,7 @@ async function qmMakePdf(id,answers){
     const d=Object.assign(qmDef(),o.d||{});
     if(document.fonts&&document.fonts.load){ try{ await Promise.all([document.fonts.load(`${d.fs}px ${QM_FONTS[d.font][1]}`,'অআকখ১২'),document.fonts.load(`700 ${d.fs}px ${QM_FONTS[d.font][1]}`,'অআকখ')]); }catch(e){} }
     let pages=[];
-    for(let st=0;st<(d.sets||1);st++){ const os=qmSetOrder(o,st,d.sets), P=qmLayout(host,os,answers,d,0); P.forEach((p,i)=>qmFoot(p,d,i+1,P.length,false,os.setLbl)); pages=pages.concat(P); }
+    for(let st=0;st<(d.sets||1);st++){ const os=qmSetOrder(o,st,d.sets); await qmPreImgs(os,answers,d); const P=qmLayout(host,os,answers,d,0); P.forEach((p,i)=>qmFoot(p,d,i+1,P.length,false,os.setLbl)); pages=pages.concat(P); }
     if(document.fonts&&document.fonts.ready) await document.fonts.ready;
     const pdf=await lib.render(pages,(k,n)=>toast(`PDF তৈরি হচ্ছে… ${bn(k)}/${bn(n)} পৃষ্ঠা`));
     const name=`${o.title.replace(/[\\/:*?"<>|]+/g,' ').trim()||'prosnopotro'}${answers?' - uttor':''}${d.sets>1?' - '+d.sets+' set':''}.pdf`;
