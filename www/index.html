@@ -475,12 +475,14 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .qm-card{position:relative}
 .qm-cmt{position:absolute;right:10px;bottom:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer}
 .qm-cmt:hover,.qm-cmt.on{color:var(--accent);border-color:var(--accent)}
-.qm-actbar{position:absolute;left:44px;right:10px;bottom:8px;display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
-.qm-bd{margin-right:auto;padding:3px 10px;border-radius:8px;font-size:12.5px;font-weight:800;color:#7a2e00;background:linear-gradient(90deg,#ffe08a,#ffd166)}.qm-actbar .qm-cmt{position:static}
+.qm-card{flex-wrap:wrap}.qm-card .qm-body{flex:1 1 0;min-width:0}
+.qm-actbar{position:static;flex:0 0 calc(100% - 32px);max-width:calc(100% - 32px);margin:4px 0 -2px 32px;display:flex;gap:5px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.qm-actbar .qm-tb,.qm-actbar .qm-cmt{font-size:11.5px;padding:2px 8px}
+.qm-bd{margin-right:auto;padding:2px 8px;border-radius:8px;font-size:11.5px;font-weight:800;color:#7a2e00;background:linear-gradient(90deg,#ffe08a,#ffd166)}.qm-actbar .qm-cmt{position:static}
 .qm-tb{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer}
 .qm-tb.on{color:#15803d;border-color:#16a34a;background:rgba(22,163,74,.08);font-weight:700}
 .qm-o span.qm-ok{color:#15803d;font-weight:700;background:rgba(22,163,74,.1);border-radius:6px}.qm-tk{color:#16a34a}
-.qm-card .qm-body{padding-bottom:34px}
+.qm-card .qm-body{padding-bottom:0}
 .qm-sp{display:inline-block;margin:0 0 5px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;color:#7c2d12;background:linear-gradient(135deg,#fde68a,#fdba74);border:1px solid #f59e0b}
 .qm-cmt-top{margin:0;padding:8px 12px;border-radius:12px;background:#fff7e6;border:1px solid #f5d38a;color:#7a4b00;font-size:13.5px;line-height:1.5}
 .qm-cmt-guide{padding:10px 14px;border-radius:14px;background:#eef6ff;border:1px dashed #7aa7e0;color:#163a6b;font-size:13.5px;line-height:1.55}
