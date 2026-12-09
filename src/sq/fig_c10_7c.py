@@ -111,9 +111,6 @@ def para_diag(ax, p, q, deg, kind='para'):
     lab(ax, A, 'A', -.28, 0); lab(ax, C, 'C', .28, 0); lab(ax, B, 'B', -.1 if kind != 'rhombus' else 0, -.3); lab(ax, D, 'D', .1 if kind != 'rhombus' else 0, .3)
     return A, B, C, D, O
 # ================= সিলেট ২০২৫, প্রশ্ন ৪ =================
-@fig('sy25_4s')
-def _(ax):
-    seg_given(ax, V(0, 1.4), V(6, 1.4), 'a'); seg_given(ax, V(0, 0), V(2, 0), 'c'); angle_given(ax, V(3.2, -.2), 25, 'x', 2.6)
 @fig('sy25_4k')
 def _(ax): equilateral(ax, 5)
 @fig('sy25_4kh')
@@ -132,9 +129,6 @@ def _(ax):
     lab(ax, A, 'A', -.25, .3); lab(ax, B, 'B', -.15, -.32); lab(ax, C, 'C', .1, -.32); lab(ax, foot, 'H', 0, -.32, 10)
     dot(ax, C2); lab(ax, C2, "C'", 0, -.32, 10)
 # ================= ময়মনসিংহ ২০২৬, প্রশ্ন ৪ =================
-@fig('my26_4s')
-def _(ax):
-    seg_given(ax, V(0, 1.6), V(7.5, 1.6), 'P'); seg_given(ax, V(0, 0), V(5, 0), 'Q'); angle_given(ax, V(6.2, -.9), 55, 'x', 1.9)
 @fig('my26_4k')
 def _(ax): equilateral(ax, 10 / 3)
 @fig('my26_4kh')
@@ -181,8 +175,6 @@ def _(ax):
     for k in range(5): p = V(11 * k / 4, y); L(ax, p - V(0, .16), p + V(0, .16), 1.1)
     lab(ax, P, 'P', -.35, 0); lab(ax, Q, 'Q', .35, 0); lab(ax, V(11 / 8, y), '2.75', 0, .38, 9, False)
     square(ax, 2.75, V(4.1, -3.6))
-@fig('rj26_5s')
-def _(ax): angle_given(ax, V(0, 0), 75, 'x', 2.3); angle_given(ax, V(3.2, 0), 60, 'y', 2.3)
 # ================= কুমিল্লা ২০২৬, প্রশ্ন ৪ =================
 @fig('cu26_4k')
 def _(ax):
@@ -194,9 +186,6 @@ def _(ax):
     for p, x in zip(pts[:2], X): dash(ax, p, x); dot(ax, x)
     lab(ax, X[0], 'S', 0, .3, 10); lab(ax, X[1], 'T', 0, .3, 10)
     equilateral(ax, 11 / 3, V(3.65, 1.3))
-@fig('cu26_4s')
-def _(ax):
-    seg_given(ax, V(0, 1.5), V(10, 1.5), 'a'); seg_given(ax, V(0, 0), V(3, 0), 'd'); angle_given(ax, V(4.6, -.3), 35, 'x', 3.0)
 @fig('cu26_4kh')
 def _(ax): tri_diff(ax, 10, 35, 3)
 @fig('cu26_4g')
