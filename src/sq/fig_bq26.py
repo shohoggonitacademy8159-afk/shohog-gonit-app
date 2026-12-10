@@ -366,4 +366,40 @@ for a_, b_ in [(P_, Q_), (S_, R_), (P_, S_), (Q_, R_), (P_, R_), (Q_, S_)]: seg(
 for a_, b_, t_ in [(P_, Q_, .55), (S_, R_, .55), (P_, S_, .55), (Q_, R_, .55), (P_, R_, .3), (Q_, S_, .3)]: varrow(ax, a_, b_, t_)
 lab(ax, P_, 'P', -.13, 0); lab(ax, Q_, 'Q', .1, -.1); lab(ax, R_, 'R', .13, .02); lab(ax, S_, 'S', -.1, .1); lab(ax, C_, 'C', -.02, .17)
 save(f, 'my26h_6.png')
-print('sy ct dn my h ok')
+# ===== যশোর ২০২৬ সাধারণ গণিত MCQ =====
+# ৪–৫: বৃত্তস্থ চতুর্ভুজ ABCD, কেন্দ্র O; A তে 40°, C তে x, O তে (A এর দিকে) প্রবৃদ্ধ কোণ
+f, ax = new(2.2, 2.2); circ(ax); A_, B_, C_, D_ = P(90), P(192), P(270), P(348)
+for a_, b_ in [(A_, B_), (A_, D_), (B_, C_), (C_, D_), (O, B_), (O, D_)]: seg(ax, a_, b_)
+arc(ax, A_, .2, 228, 312); lab(ax, A_, '40°', 0, -.33, 9, False); arc(ax, O, .14, 12, 168); arc(ax, C_, .17, 48, 132); lab(ax, C_, 'x', 0, .3, 10)
+ax.plot(*O, 'ko', ms=2.5); lab(ax, O, 'O', 0, -.17, 10, False)
+lab(ax, A_, 'A', 0, .13); lab(ax, B_, 'B', -.14, 0); lab(ax, C_, 'C', 0, -.14); lab(ax, D_, 'D', .14, -.02)
+save(f, 'je26m_4.png')
+# ৯: সমকোণী ত্রিভুজ ABC, ∠B = 90°, AC = 2, BC = 1
+f, ax = new(1.8, 1.5); C_ = np.array([0, 0.]); B_ = np.array([1, 0.]); A_ = np.array([1, math.sqrt(3)])
+for a_, b_ in [(A_, B_), (B_, C_), (C_, A_)]: seg(ax, a_, b_)
+ax.plot([.88, .88, 1], [0, .12, .12], color='k', lw=.9)
+lab(ax, A_, 'A', .08, .1); lab(ax, B_, 'B', .1, -.1); lab(ax, C_, 'C', -.1, -.05); lab(ax, (A_ + C_)/2, '2', -.12, .1, 10, False); lab(ax, (B_ + C_)/2, '1', 0, -.14, 10, False)
+save(f, 'je26m_9.png')
+# ১২: বৃত্তে ΔABC, কেন্দ্র O; A তে x, O তে (A এর দিকে) 4x
+f, ax = new(2.0, 2.0); circ(ax); A_, B_, C_ = P(90), P(215), P(325)
+for a_, b_ in [(A_, B_), (A_, C_), (O, B_), (O, C_)]: seg(ax, a_, b_)
+arc(ax, A_, .2, 235, 305); lab(ax, A_, 'x', 0, -.34, 10); arc(ax, O, .15, -35, 215); lab(ax, O, '4x', 0, .3, 9)
+ax.plot(*O, 'ko', ms=2.5); lab(ax, O, 'O', 0, -.15, 10, False)
+lab(ax, A_, 'A', 0, .13); lab(ax, B_, 'B', -.14, -.04); lab(ax, C_, 'C', .14, -.04)
+save(f, 'je26m_12.png')
+# ১৯: সামান্তরিক PQRS (P নিচে বামে, Q উপরে বামে, R উপরে ডানে, S নিচে ডানে), P তে কোণচিহ্ন
+f, ax = new(2.2, 1.3); P_, S_, Q_ = np.array([0, 0.]), np.array([1.7, 0.]), np.array([.65, 1.1]); R_ = S_ + Q_
+for a_, b_ in [(P_, S_), (S_, R_), (R_, Q_), (Q_, P_)]: seg(ax, a_, b_)
+arc(ax, P_, .17, 0, math.degrees(math.atan2(1.1, .65)))
+lab(ax, P_, 'P', -.05, -.12); lab(ax, Q_, 'Q', -.05, .12); lab(ax, R_, 'R', .07, .1); lab(ax, S_, 'S', .07, -.12)
+save(f, 'je26m_19.png')
+# ৩০: কেন্দ্র O, P থেকে স্পর্শক PA ও PB, ∠APB = 65°
+f, ax = new(2.6, 1.9); circ(ax); h = 65/2; Pp = np.array([1/math.sin(math.radians(h)), 0])
+Bt = P(90 - h); At = P(-(90 - h))
+for T_ in (At, Bt):
+    seg(ax, O, T_); d = (T_ - Pp)/np.linalg.norm(T_ - Pp); E_ = T_ + d*1.35; seg(ax, Pp, E_)
+    ax.annotate('', xy=E_, xytext=E_ - d*.25, arrowprops=dict(arrowstyle='-|>', lw=1, color='k', mutation_scale=10))
+arc(ax, Pp, .25, 180 - h, 180 + h); lab(ax, Pp, '65°', -.48, 0, 8, False); arc(ax, O, .13, -(90 - h), 90 - h)
+ax.plot(*O, 'ko', ms=2.5); lab(ax, O, 'O', -.15, 0, 10, False); lab(ax, Pp, 'P', .13, 0); lab(ax, Bt, 'B', .02, .14); lab(ax, At, 'A', .02, -.15)
+save(f, 'je26m_30.png')
+print('sy ct dn my h + je26m ok')
