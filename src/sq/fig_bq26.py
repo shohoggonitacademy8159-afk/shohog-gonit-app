@@ -348,4 +348,22 @@ f, ax = new(2.6, 1.6); P_ = np.array([.45, 1.2]); S_ = np.array([2.35, 1.2]); Q_
 for a_, b_ in [(P_, S_), (Q_, R_), (Q_, P_), (R_, S_)]: seg(ax, a_, b_); varrow(ax, a_, b_)
 lab(ax, P_, 'P', -.05, .14); lab(ax, S_, 'S', .12, .1); lab(ax, Q_, 'Q', -.14, 0); lab(ax, R_, 'R', .1, -.12)
 save(f, 'dn26h_5.png')
-print('sy ct dn h ok')
+# ময়মনসিংহ উচ্চতর ২: অক্ষরেখা, C(3, 0) ও D(0, −4) বিন্দুগামী রেখা
+f, ax = new(2.6, 2.6)
+def _ar(a, b):
+    a, b = np.array(a, float), np.array(b, float); seg(ax, a, b)
+    for p_, q_ in ((a, b), (b, a)): ax.annotate('', xy=p_, xytext=p_ + (q_ - p_)/np.linalg.norm(q_ - p_)*.35, arrowprops=dict(arrowstyle='-|>', lw=1, color='k', mutation_scale=10))
+_ar((-2.6, 0), (5.2, 0)); _ar((0, 2.6), (0, -5.6))
+C_ = np.array([3., 0]); D_ = np.array([0., -4]); d = (C_ - D_)/5
+_ar(D_ - d*1.6, C_ + d*1.9)
+lab(ax, (5.55, 0), 'X', fs=10, it=False); lab(ax, (-3.0, 0), "X'", fs=10, it=False); lab(ax, (0, 2.95), 'Y', fs=10, it=False); lab(ax, (0, -5.95), "Y'", fs=10, it=False)
+lab(ax, (-.4, .4), 'O', fs=10, it=False); lab(ax, C_, 'C(3, 0)', -1.35, .5, 10, False); lab(ax, D_, 'D(0, −4)', 1.75, -.1, 10, False)
+ax.set_xlim(-3.3, 5.9); ax.set_ylim(-6.3, 3.3)
+save(f, 'my26h_2.png')
+# ময়মনসিংহ উচ্চতর ৬: সামান্তরিক PQRS (P নিচে বামে, Q নিচে ডানে, R উপরে ডানে, S উপরে বামে), কর্ণ PR ও QS, ছেদবিন্দু C
+f, ax = new(2.6, 1.6); P_ = np.array([0, 0]); Q_ = np.array([2.0, 0]); R_ = np.array([2.25, 1.1]); S_ = np.array([.25, 1.1]); C_ = (P_ + R_)/2
+for a_, b_ in [(P_, Q_), (S_, R_), (P_, S_), (Q_, R_), (P_, R_), (Q_, S_)]: seg(ax, a_, b_)
+for a_, b_, t_ in [(P_, Q_, .55), (S_, R_, .55), (P_, S_, .55), (Q_, R_, .55), (P_, R_, .3), (Q_, S_, .3)]: varrow(ax, a_, b_, t_)
+lab(ax, P_, 'P', -.13, 0); lab(ax, Q_, 'Q', .1, -.1); lab(ax, R_, 'R', .13, .02); lab(ax, S_, 'S', -.1, .1); lab(ax, C_, 'C', -.02, .17)
+save(f, 'my26h_6.png')
+print('sy ct dn my h ok')
