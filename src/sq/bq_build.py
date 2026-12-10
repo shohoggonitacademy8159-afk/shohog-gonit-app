@@ -4,7 +4,7 @@ import json, os, sys, glob, importlib
 here=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,here)
 PAPERS=['gen_bq_my25','gen_bq_dn25','gen_bq_sy25','gen_bq_dh26','gen_bq_my26','gen_bq_rj26','gen_bq_dn26','gen_bq_cu26','gen_bq_ct26','gen_bq_sy26','gen_bq_je26','gen_bq_dh26h','gen_bq_p5mt1','gen_bq_ba26h','gen_bq_je26h','gen_bq_ct26h','gen_bq_sy26h','gen_bq_cu26h','gen_bq_dn26h','gen_bq_my26h','gen_bq_rj26h']
 # যেসব সেটের লিখিত অংশ পরে যোগ হয়েছে (MCQ আগে থেকে ছিল): তাদের লিখিত প্রশ্ন অধ্যায়ের একদম শেষে, এই ক্রমে — আগের নম্বর বদলায় না
-WLATE=['gen_bq_dn26h','gen_bq_cu26h','gen_bq_ct26h']
+WLATE=['gen_bq_dn26h','gen_bq_cu26h','gen_bq_ct26h','gen_bq_sy26h','gen_bq_je26h','gen_bq_ba26h']
 by={}; sby={}; mby={}; SETS=[]; _late={}
 for mod in PAPERS:
     M=importlib.import_module(mod)
