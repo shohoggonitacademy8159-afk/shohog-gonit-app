@@ -382,6 +382,227 @@ GRAPHS['cu24_10g'] = dict(xs=[40, 50, 60, 70, 80, 90, 100], ys=[0, 6, 16, 34, 42
                          xt=[40, 50, 60, 70, 80, 90, 100], yt=range(0, 56, 5), xlim=(37, 103), ylim=(0, 55))
 GRAPHS['cu24_11g'] = dict(xs=[37, 42, 47, 52, 57, 62, 67, 72], ys=[0, 6, 10, 12, 20, 8, 4, 0], xlab='X: class mid-value (kg)', ylab='Y: frequency',
                          xt=[37, 42, 47, 52, 57, 62, 67, 72], yt=range(0, 23, 2), xlim=(34, 75), ylim=(0, 22))
+
+# ---------------- ধাপ ৩ ----------------
+from fig_c10_7c import tri_diff, equilateral
+def angle45(ax):
+    A = V(0, 0); B = V(3.0, 0); L(ax, V(-1.3, 0), B, 1.6); P1, P2 = V(-.9, 0), V(.9, 0); X = V(0, 2.1); mark(ax, P1, X, 14); mark(ax, P2, X, 14)
+    thin(ax, A, U(90) * 2.6); r = 1.2; arc(ax, A, r, -5, 100); Y = U(45) * 1.9; mark(ax, V(r, 0), Y, 14); mark(ax, U(90) * r, Y, 14); L(ax, A, U(45) * 2.9, 1.8)
+    angmark(ax, A, B, U(45), .55, '45°', fs=10, rr=.95)
+    names(ax, ((A, 'A', -.2, -.22), (B, 'B', .2, -.2), (U(90) * 2.6, 'X', -.2, .05), (U(45) * 2.9, 'C', .15, .15)))
+def iso_right(ax, nm=('D', 'E', 'F', 'A', 'G')):
+    E, F = V(0, 0), V(4, 0); D = V(2, 2); G = V(2, 0); A = V(3.0, 0); poly(ax, [D, E, F]); dash(ax, D, G); L(ax, D, A, 1.3); right(ax, G, 0, .15); right2(ax, D, E, F, .18)
+    ticks(ax, D, E, 1); ticks(ax, D, F, 1)
+    names(ax, ((D, nm[0], 0, .25), (E, nm[1], -.22, -.1), (F, nm[2], .22, -.1), (A, nm[3], 0, -.27), (G, nm[4], 0, -.27)))
+def chord_quad(ax, ang, nm, O=V(0, 0), r=1.9):
+    return [U(t) * r + O for t in ang]
+# ======================= চট্টগ্রাম ২০২৪ =======================
+_c4 = dict(P=U(95) * 1.9, L=U(200) * 1.9, M=U(245) * 1.9, N=U(-20) * 1.9)
+def _ct4(ax, reflex=True):
+    O = V(0, 0); circ(ax, O, 1.9); P, Ll, M, N = _c4['P'], _c4['L'], _c4['M'], _c4['N']; poly(ax, [P, Ll, M, N]); L(ax, O, Ll, 1.3); L(ax, O, N, 1.3); dot(ax, O)
+    if reflex: arc(ax, O, .35, -20, 200, .9)
+    names(ax, ((O, 'O', .05, -.3), (P, 'P', 0, .27), (Ll, 'L', -.27, 0), (M, 'M', 0, -.27), (N, 'N', .27, 0)))
+    return O, P, Ll, M, N
+@fig('ct24_4s')
+def _(ax): _ct4(ax)
+@fig('ct24_4kh')
+def _(ax):
+    O, P, Ll, M, N = _ct4(ax, False); K = O + (O - M) / np.hypot(*(O - M)) * 1.9; dash(ax, M, K); dot(ax, K)
+    angmark(ax, M, Ll, O, .5, '1', fs=8, rr=.75); angmark(ax, M, O, N, .5, '2', fs=8, rr=.75)
+    angmark(ax, O, Ll, K, .3, '3', fs=8, rr=.5); angmark(ax, O, K, N, .38, '4', fs=8, rr=.58); names(ax, ((K, 'K', .1, .27),))
+@fig('ct24_4g')
+def _(ax):
+    O, P, Ll, M, N = _ct4(ax, False); L(ax, P, M, 1.3); L(ax, Ll, N, 1.3); dash(ax, O, M); dash(ax, O, P); E = _ix(P, M, Ll, N); dot(ax, E); names(ax, ((E, 'E', .2, .18),))
+@fig('ct24_5k')
+def _(ax): equilateral(ax, 4.5 * .7)
+@fig('ct24_5kh')
+def _(ax):
+    s = .7; B, C = V(0, 0), V(4.5 * s, 0); A = ix_circles(B, 3.5 * s, C, 4 * s); mark(ax, B, A, 22); mark(ax, C, A, 22); incircle(ax, A, B, C)
+@fig('ct24_5g')
+def _(ax): kite_tangents(ax, 3.5 * .55, 90, '3.5 cm')
+@fig('ct24_6k')
+def _(ax):
+    P, Q, R = V(1.1, 2.4), V(0, 0), V(3.2, 0); B, C = mid(P, Q), mid(P, R); poly(ax, [P, Q, R]); L(ax, B, C, 1.3); ticks(ax, P, B, 1); ticks(ax, B, Q, 1); ticks(ax, P, C, 2); ticks(ax, C, R, 2)
+    names(ax, ((P, 'P', 0, .25), (Q, 'Q', -.22, -.1), (R, 'R', .22, -.1), (B, 'B', -.25, .05), (C, 'C', .22, .1)))
+    o = V(4.3, 0); E, F, D = o, o + V(3.4, 0), o + V(1.7, 1.7); A = o + V(2.5, 0); poly(ax, [D, E, F]); L(ax, D, A, 1.2); right2(ax, D, E, F, .18); ticks(ax, D, E, 1); ticks(ax, D, F, 1)
+    names(ax, ((D, 'D', 0, .25), (E, 'E', -.22, -.1), (F, 'F', .22, -.1), (A, 'A', 0, -.27)))
+@fig('ct24_6kh')
+def _(ax): mid_ext(ax, ('P', 'Q', 'R', 'B', 'C', 'K'))
+@fig('ct24_6g')
+def _(ax): iso_right(ax)
+@fig('ct24_9kh')
+def _(ax): tree_break(ax, 21, 21 * math.sqrt(3), 30, total=63, s=.06)
+@fig('ct24_9g')
+def _(ax):
+    s = .04; B = V(0, 0); A = V(0, 63 * s); C1 = V(-21 * math.sqrt(3) * s, 0); C2 = V(-63 * math.sqrt(3) * s, 0)
+    L(ax, C2 - V(.3, 0), B + V(.3, 0), 1.0); L(ax, B, A, 2.2); L(ax, A, C1, 1.4); L(ax, A, C2, 1.4); right(ax, B, 90, .15)
+    angmark(ax, C1, B, A, .45, '60°', fs=9, rr=.75); angmark(ax, C2, B, A, .8, '30°', fs=9, rr=1.15)
+    names(ax, ((A, 'A', .25, 0), (B, 'B', .2, -.2), (C1, 'C', 0, -.27), (C2, 'D', -.15, -.25)))
+    lab(ax, mid(C1, B), '21√3 m', 0, -.6, 9, False); lab(ax, mid(C2, C1), '42√3 m', 0, -.6, 9, False)
+GRAPHS['ct24_11g'] = dict(xs=[40, 50, 60, 70, 80, 90, 100], ys=[0, 4, 13, 28, 40, 46, 50], xlab='X: upper class limit', ylab='Y: cumulative frequency',
+                         xt=[40, 50, 60, 70, 80, 90, 100], yt=range(0, 56, 5), xlim=(37, 103), ylim=(0, 55))
+# ======================= সিলেট ২০২৪ =======================
+@fig('sy24_4k')
+def _(ax):
+    A, B, C = V(1.6, 2.6), V(0, 0), V(3.2, 0); D = mid(B, C); poly(ax, [A, B, C]); L(ax, A, D, 1.4); ticks(ax, A, B, 2); ticks(ax, A, C, 2); ticks(ax, B, D, 1); ticks(ax, D, C, 1)
+    names(ax, ((A, 'A', 0, .25), (B, 'B', -.22, -.1), (C, 'C', .22, -.1), (D, 'D', 0, -.27)))
+@fig('sy24_4kh')
+def _(ax): mid_ext(ax, ('A', 'B', 'C', 'E', 'F', 'K'))
+@fig('sy24_4g')
+def _(ax): median_ext(ax, ('A', 'B', 'C', 'D', 'G'))
+@fig('sy24_5k')
+def _(ax): angle45(ax)
+@fig('sy24_5kh')
+def _(ax): perim_tri(ax, 10, 60, 45, s=.5)
+@fig('sy24_5g')
+def _(ax): square(ax, 2.5)
+_Ps = V(0, 0); _rs = 1.8; _Ds, _Es, _Fs = U(90) * _rs, U(215) * _rs, U(-35) * _rs
+@fig('sy24_6s')
+def _(ax):
+    circ(ax, _Ps, _rs); L(ax, _Ps, _Ds, 1.4); dot(ax, _Ps); dot(ax, _Es); dot(ax, _Fs)
+    names(ax, ((_Ps, 'P', 0, -.27), (_Ds, 'D', 0, .27), (_Es, 'E', -.27, -.05), (_Fs, 'F', .27, -.05)))
+@fig('sy24_6kh')
+def _(ax):
+    circ(ax, _Ps, _rs); L(ax, _Ds, _Es, 1.8); L(ax, _Ds, _Fs, 1.8); G, H = mid(_Ds, _Es), mid(_Ds, _Fs); L(ax, _Ps, G, 1.2); L(ax, _Ps, H, 1.2); dash(ax, _Ps, _Ds); dot(ax, _Ps)
+    right2(ax, G, _Ds, _Ps, .14); right2(ax, H, _Ds, _Ps, .14)
+    names(ax, ((_Ps, 'P', 0, -.27), (_Ds, 'D', 0, .27), (_Es, 'E', -.27, -.05), (_Fs, 'F', .27, -.05), (G, 'G', -.22, .1), (H, 'H', .22, .1)))
+@fig('sy24_6g')
+def _(ax): incircle(ax, _Ds, _Es, _Fs, ('D', 'E', 'F'))
+@fig('sy24_8kh')
+def _(ax):
+    s = .18; B = V(0, 0); A = V(0, 8 * math.sqrt(3) * s); C = V(-8 * s, 0); L(ax, C - V(.5, 0), B + V(.4, 0), 1.0); L(ax, B, A + V(0, .4), 3.0); L(ax, C, A, 1.8); right(ax, B, 90, .15)
+    angmark(ax, C, B, A, .45, '60°', fs=9, rr=.75); names(ax, ((A, 'A', .25, 0), (B, 'B', .2, -.2), (C, 'C', 0, -.27))); lab(ax, mid(A, C), '16 m', -.35, .1, 10, False)
+@fig('sy24_8g')
+def _(ax):
+    s = .18; B = V(0, 0); A = V(0, 8 * math.sqrt(3) * s); C = V(-8 * s, 0); A2 = V(0, 8 * math.sqrt(2) * s); C2 = V(-8 * math.sqrt(2) * s, 0)
+    L(ax, C2 - V(.4, 0), B + V(.4, 0), 1.0); L(ax, B, A + V(0, .4), 3.0); dash(ax, C, A); L(ax, C2, A2, 1.8); right(ax, B, 90, .15)
+    angmark(ax, C, B, A, .4, '60°', fs=8, rr=.68); angmark(ax, C2, B, A2, .55, '45°', fs=8, rr=.85)
+    names(ax, ((A, 'A', .25, 0), (A2, 'E', .25, 0), (B, 'B', .2, -.2), (C, 'C', 0, -.27), (C2, 'D', 0, -.27)))
+GRAPHS['sy24_10g'] = dict(GRAPHS['cu25_11g'])
+GRAPHS['sy24_11g'] = dict(xs=[44, 49, 54, 59, 64, 69, 74], ys=[0, 4, 12, 22, 42, 54, 60], xlab='X: upper class limit (kg)', ylab='Y: cumulative frequency',
+                         xt=[44, 49, 54, 59, 64, 69, 74], yt=range(0, 66, 5), xlim=(42, 76), ylim=(0, 65))
+# ======================= যশোর ২০২৪ =======================
+@fig('je24_4s')
+def _(ax):
+    P, Q, R = V(1.5, 2.6), V(0, 0), V(3.0, 0); M, N, S = mid(P, Q), mid(P, R), mid(Q, R); poly(ax, [P, Q, R], 1.6)
+    for p in (M, N, S): ticks(ax, p - (P - Q if p is M else (P - R if p is N else Q - R)) * .02, p, 1, .1)
+    names(ax, ((P, 'P', 0, .25), (Q, 'Q', -.22, -.05), (R, 'R', .22, -.05), (M, 'M', -.25, .05), (N, 'N', .25, .05), (S, 'S', 0, -.27)))
+@fig('je24_4k')
+def _(ax):
+    B, C, A = V(0, 0), V(3.2, 0), V(0, 2.2); poly(ax, [A, B, C]); right(ax, B, 0, .18); angmark(ax, A, B, C, .4); angmark(ax, C, A, B, .55, n=2)
+    names(ax, ((A, 'A', -.2, .1), (B, 'B', -.2, -.15), (C, 'C', .22, -.1)))
+@fig('je24_4kh')
+def _(ax): mid_ext(ax, ('P', 'Q', 'R', 'M', 'N', 'K'), A=V(1.5, 2.6), B=V(0, 0), C=V(3.0, 0))
+@fig('je24_4g')
+def _(ax):
+    P, Q, R = V(2.0, 2.6), V(0, 0), V(3.2, 0); S = mid(Q, R); D = V(P[0], 0); poly(ax, [P, Q, R]); L(ax, P, S, 1.3); dash(ax, P, D); right(ax, D, 0, .15)
+    ticks(ax, Q, S, 1); ticks(ax, S, R, 1); names(ax, ((P, 'P', 0, .25), (Q, 'Q', -.22, -.1), (R, 'R', .22, -.1), (S, 'S', 0, -.27), (D, 'D', 0, -.27)))
+_Cj, _rj = V(0, 0), 1.6; _Pj, _Rj, _Sj, _Qj = U(90) * _rj, U(212) * _rj, U(-32) * _rj, U(-90) * _rj
+def _je5(ax):
+    circ(ax, _Cj, _rj); L(ax, _Cj, _Qj, 1.4); L(ax, _Qj - V(1.4, 0), _Qj + V(2.4, 0), 1.6)
+    ax.annotate('', xy=_Qj + V(2.45, 0), xytext=_Qj + V(2.3, 0), arrowprops=dict(arrowstyle='-|>', color='k', lw=1, mutation_scale=10)); dot(ax, _Cj)
+    names(ax, ((_Cj, 'C', -.25, .1), (_Pj, 'P', 0, .27), (_Rj, 'R', -.27, 0), (_Sj, 'S', .27, 0), (_Qj, 'Q', 0, -.3), (_Qj + V(2.4, 0), 'O', .1, -.28), (_Qj - V(1.4, 0), 'T', -.05, -.28)))
+@fig('je24_5s')
+def _(ax): _je5(ax)
+@fig('je24_5kh')
+def _(ax):
+    _je5(ax); L(ax, _Pj, _Rj, 1.4); L(ax, _Pj, _Sj, 1.4); dash(ax, _Cj, _Rj); dash(ax, _Cj, _Sj); dash(ax, _Pj, _Cj)
+    angmark(ax, _Pj, _Rj, _Sj, .45); angmark(ax, _Cj, _Rj, _Sj, .3, n=2)
+@fig('je24_5g')
+def _(ax):
+    _je5(ax); Mj = _Qj + V(1.5, 0); dash(ax, _Cj, Mj); right2(ax, _Qj, _Cj, Mj, .15); names(ax, ((Mj, 'M', 0, -.28),))
+@fig('je24_6k')
+def _(ax):
+    s = .5; A = V(0, 0); B = V(5 * s, 0); D = U(60) * 8 * s; C = ix_circles(B, 6 * s, D, 7 * s, up=False)
+    if C[0] < B[0]: C = ix_circles(B, 6 * s, D, 7 * s, up=True)
+    L(ax, V(-.4, 0), B + V(.5, 0), .9); thin(ax, A, U(60) * (8 * s + .5)); angmark(ax, A, B, D, .45, '60°', fs=9, rr=.8)
+    mark(ax, A, D, 18); mark(ax, B, C, 18); mark(ax, D, C, 18); poly(ax, [A, B, C, D])
+    names(ax, ((A, 'A', -.22, -.15), (B, 'B', .1, -.27), (C, 'C', .25, 0), (D, 'D', -.2, .15)))
+    lab(ax, mid(A, B), '5', 0, -.28, 9, False); lab(ax, mid(B, C), '6', .3, 0, 9, False); lab(ax, mid(C, D), '7', .15, .25, 9, False); lab(ax, mid(A, D), '8', -.3, .1, 9, False)
+@fig('je24_6kh')
+def _(ax): perim_tri(ax, 11, 55, 60)
+@fig('je24_6g')
+def _(ax): rhombus_perim(ax, 2.75, 30, s=1.1)
+@fig('je24_7k')
+def _(ax):
+    B, C, A = V(0, 0), V(3.2, 0), V(0, 2.0); poly(ax, [A, B, C]); right(ax, B, 0, .18); angmark(ax, C, A, B, .6, 'θ', fs=10, rr=.9)
+    names(ax, ((A, 'A', -.2, .1), (B, 'B', -.2, -.15), (C, 'C', .22, -.1)))
+@fig('je24_8kh')
+def _(ax):
+    s = .22; B = V(0, 0); A = V(0, 8 * s); C = V(-8 * math.sqrt(3) * s, 0); L(ax, C - V(.4, 0), B + V(.4, 0), 1.0); L(ax, B, A, 2.2); L(ax, A, C, 1.5); right(ax, B, 90, .15)
+    L(ax, A, A - V(2.2, 0), .8, (0, (2, 2))); angmark(ax, A, A - V(1, 0), C, .6, '30°', fs=9, rr=.95); angmark(ax, C, B, A, .6, '30°', fs=9, rr=.95)
+    names(ax, ((A, 'A', .25, 0), (B, 'B', .2, -.2), (C, 'C', 0, -.27), (A - V(2.2, 0), 'X', -.2, 0))); lab(ax, mid(A, C), '16 m', .1, .3, 10, False)
+@fig('je24_8g')
+def _(ax): two_obs(ax, 8 * math.sqrt(3), 45, 60, s=.2, lbl='5.86 m')
+def lines_graph(name):
+    import matplotlib.pyplot as plt2
+    from fig_c10_7c import OUT
+    f, ax = plt2.subplots(figsize=(5.0, 3.8), dpi=160); xs = np.linspace(-2, 4.5, 50)
+    ax.plot(xs, (10 - 3 * xs) / 2, 'k-', lw=1.6); ax.plot(xs, (2 * xs + 2) / 3, 'k--', lw=1.6)
+    ax.fill([-1, 10 / 3, 2], [0, 0, 2], facecolor='#ddd', edgecolor='k', lw=.8)
+    for (x, y), t, d in (((2, 2), '(2, 2)', (8, 6)), ((-1, 0), '(-1, 0)', (-14, 8)), ((10 / 3, 0), '(10/3, 0)', (4, 8))): ax.plot(x, y, 'ko', ms=4); ax.annotate(t, (x, y), textcoords='offset points', xytext=d, fontsize=8)
+    ax.axhline(0, color='k', lw=.9); ax.axvline(0, color='k', lw=.9); ax.set_xlim(-2, 4.5); ax.set_ylim(-1.5, 4.5); ax.set_xticks(range(-2, 5)); ax.set_yticks(range(-1, 5))
+    ax.grid(True, color='#bbb', lw=.5); ax.minorticks_on(); ax.grid(True, which='minor', color='#e5e5e5', lw=.3); ax.tick_params(labelsize=8)
+    ax.text(3.4, -.9, '3x + 2y = 10', fontsize=8); ax.text(2.6, 2.6, '2x − 3y = −2', fontsize=8); ax.set_xlabel('X', fontsize=9); ax.set_ylabel('Y', fontsize=9)
+    f.savefig(OUT + name + '.png', bbox_inches='tight', pad_inches=.05, facecolor='white'); plt2.close(f)
+GRAPHS['je24_10g'] = dict(xs=[35.5, 45.5, 55.5, 65.5, 75.5, 85.5, 95.5, 105.5], ys=[0, 4, 10, 15, 12, 6, 3, 0], xlab='X: class mid-value', ylab='Y: frequency',
+                         xt=[35.5, 45.5, 55.5, 65.5, 75.5, 85.5, 95.5, 105.5], yt=range(0, 19, 2), xlim=(30, 110), ylim=(0, 18))
+GRAPHS['je24_11g'] = dict(xs=[35, 42, 49, 56, 63, 70, 77, 84, 91], ys=[0, 5, 7, 13, 16, 20, 27, 29, 32], xlab='X: upper class limit', ylab='Y: cumulative frequency',
+                         xt=[35, 42, 49, 56, 63, 70, 77, 84, 91], yt=range(0, 36, 4), xlim=(33, 93), ylim=(0, 35))
+# ======================= বরিশাল ২০২৪ =======================
+_Mb, _Qb, _Rb = V(0, 2.6), V(0, 0), V(3.4, 0); _Pb = mid(_Mb, _Rb)
+@fig('ba24_4s')
+def _(ax): poly(ax, [_Mb, _Qb, _Rb], 1.6); dot(ax, _Pb); names(ax, ((_Mb, 'M', -.2, .1), (_Qb, 'Q', -.2, -.12), (_Rb, 'R', .22, -.1), (_Pb, 'P', .2, .15)))
+@fig('ba24_4k')
+def _(ax):
+    O = V(0, 0); r = 1.8; circ(ax, O, r); P, Q = U(200) * r, U(20) * r; C, D = U(115) * r, U(-30) * r
+    L(ax, P, Q, 1.8); L(ax, C, D, 1.8); dash(ax, O, C); dash(ax, O, D); dot(ax, O)
+    names(ax, ((O, 'O', -.05, -.3), (P, 'A', -.25, -.05), (Q, 'B', .25, .05), (C, 'C', -.1, .25), (D, 'D', .2, -.2)))
+@fig('ba24_4kh')
+def _(ax): mid_ext(ax, ('M', 'Q', 'R', 'L', 'P', 'K'), A=_Mb, B=_Qb, C=_Rb)
+@fig('ba24_4g')
+def _(ax):
+    poly(ax, [_Mb, _Qb, _Rb]); L(ax, _Qb, _Pb, 1.3); ticks(ax, _Mb, _Pb, 1); ticks(ax, _Pb, _Rb, 1); ticks(ax, _Qb, _Pb, 1)
+    angmark(ax, _Mb, _Qb, _Pb, .4, '1', fs=8, rr=.62); angmark(ax, _Qb, _Pb, _Mb, .4, '2', fs=8, rr=.62); angmark(ax, _Qb, _Rb, _Pb, .55, '3', fs=8, rr=.78); angmark(ax, _Rb, _Pb, _Qb, .55, '4', fs=8, rr=.8)
+    names(ax, ((_Mb, 'M', -.2, .1), (_Qb, 'Q', -.2, -.12), (_Rb, 'R', .22, -.1), (_Pb, 'P', .2, .15)))
+@fig('ba24_5k')
+def _(ax): square(ax, 3)
+@fig('ba24_5kh')
+def _(ax): tri_diff(ax, 6.5 * .85, 30, 2 * .85)
+@fig('ba24_5g')
+def _(ax): kite_tangents(ax, 1.6, 60, '2 cm')
+@fig('ba24_6k')
+def _(ax):
+    a = 1.8; A, B, C, D = V(0, 0), V(a, 0), V(a, a), V(0, a); poly(ax, [A, B, C, D]); L(ax, A, C, 1.4); right(ax, B, 90, .15)
+    u = C - A; n = V(u[1], -u[0]); E, F = C + n, A + n; poly(ax, [A, C, E, F], 1.4)
+    names(ax, ((A, 'A', -.22, .05), (B, 'B', .05, .27), (C, 'C', .25, .05), (D, 'D', -.22, .1), (E, 'E', .22, -.1), (F, 'F', -.05, -.27)))
+    lab(ax, mid(A, B), 'a', 0, .25, 10); lab(ax, mid(A, C), 'a√2', -.35, .15, 9, False)
+_Ob, _rb = V(0, 0), 1.8; _Eb, _Fb, _Hb, _Gb = U(95) * _rb, U(210) * _rb, U(270) * _rb, U(-30) * _rb
+@fig('ba24_6kh')
+def _(ax):
+    circ(ax, _Ob, _rb); L(ax, _Eb, _Fb, 1.6); L(ax, _Eb, _Gb, 1.6); L(ax, _Ob, _Fb, 1.3); L(ax, _Ob, _Gb, 1.3); K = -_Eb; dash(ax, _Eb, K); dot(ax, _Ob)
+    angmark(ax, _Ob, _Fb, K, .3, '1', fs=8, rr=.52); angmark(ax, _Ob, K, _Gb, .3, '2', fs=8, rr=.52)
+    names(ax, ((_Ob, 'O', .25, .1), (_Eb, 'E', 0, .27), (_Fb, 'F', -.27, 0), (_Gb, 'G', .27, 0), (K, 'K', 0, -.27)))
+@fig('ba24_6g')
+def _(ax):
+    F, G = U(200) * _rb, U(20) * _rb; E, H = U(110) * _rb, U(-60) * _rb; circ(ax, _Ob, _rb); L(ax, E, F, 1.6); L(ax, E, G, 1.6); L(ax, E, H, 1.2); dash(ax, F, G); dot(ax, _Ob); right2(ax, E, F, G, .18)
+    names(ax, ((_Ob, 'O', 0, -.27), (E, 'E', 0, .27), (F, 'F', -.27, 0), (G, 'G', .27, 0), (H, 'H', .1, -.27)))
+@fig('ba24_7s')
+def _(ax):
+    B, C, A = V(0, 0), V(2.6, 0), V(0, 2.6); poly(ax, [A, B, C], 1.6); right(ax, B, 0, .15); angmark(ax, C, A, B, .5, 'θ', fs=10, rr=.78)
+    names(ax, ((A, 'A', -.15, .2), (B, 'B', -.2, -.15), (C, 'C', .2, -.15)))
+@fig('ba24_8kh')
+def _(ax): two_obs(ax, 96, 30, 60, s=.02, lbl='d m')
+@fig('ba24_8g')
+def _(ax):
+    h = 96 * math.sqrt(3) * (2 - math.sqrt(3)); p = 96 * (2 - math.sqrt(3)); s = .035; A, C = V(0, 0), V(p * s, 0); B = V(0, h * s); T = V(0, 96 * s)
+    L(ax, V(-.5, 0), C + V(.6, 0), 1.0); L(ax, A, B, 2.2); L(ax, B, C, 2.2); right(ax, A, 0, .15); dash(ax, B, T)
+    angmark(ax, B, C, A, .55, '30°', fs=9, rr=.85)
+    names(ax, ((A, 'A', -.25, -.15), (B, 'B', -.28, 0), (C, 'C', .2, -.22), (T, 'D', -.28, 0))); lab(ax, mid(A, C), 'p m', 0, -.3, 10, False)
+GRAPHS['ba24_10g'] = dict(xs=[34, 39, 44, 49, 54, 59, 64, 69], ys=[0, 2, 5, 10, 15, 20, 27, 30], xlab='X: upper class limit', ylab='Y: cumulative frequency',
+                         xt=[34, 39, 44, 49, 54, 59, 64, 69], yt=range(0, 34, 3), xlim=(32, 71), ylim=(0, 33))
+GRAPHS['ba24_11g'] = dict(xs=[24.5, 34.5, 44.5, 54.5, 64.5, 74.5, 84.5, 94.5], ys=[0, 4, 5, 7, 12, 8, 4, 0], xlab='X: class mid-value (kg)', ylab='Y: frequency',
+                         xt=[24.5, 34.5, 44.5, 54.5, 64.5, 74.5, 84.5, 94.5], yt=range(0, 15, 2), xlim=(20, 99), ylim=(0, 14))
 if __name__ == '__main__':
     import sys
     only = sys.argv[1:]
@@ -391,4 +612,5 @@ if __name__ == '__main__':
     for k, g in GRAPHS.items():
         if only and not any(k.startswith(o) for o in only): continue
         graph(k, **g)
+    if not only or any('je24'.startswith(o) or o.startswith('je24') for o in only): lines_graph('je24_3g')
     print('gm24 figs', len(FIGS) + len(GRAPHS))

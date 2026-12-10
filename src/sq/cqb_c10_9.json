@@ -207,5 +207,60 @@
    "প্রমাণ কর যে, (m² − n²)² = 16mn"
   ],
   "a": "ক) sin60° = √3/2 ⇒ sin³60° = ((√3)³)/8 = 3√3/8\n∴ 3sinθ − 4sin³θ = 3 × √3/2 − 4 × 3√3/8 = 3√3/2 − 3√3/2 = 0\nখ) m/n = (cotθ + cosθ)/(cotθ − cosθ) = (2 + √3)/(2 − √3)\nযোজন-বিয়োজন করে: 2cotθ/(2cosθ) = 4/(2√3) ⇒ cotθ/cosθ = 2/√3\nকিন্তু cotθ/cosθ = (cosθ/sinθ) × (1/cosθ) = 1/sinθ ⇒ 1/sinθ = 2/√3 ⇒ sinθ = √3/2 ⇒ θ = 60°\n∴ tanθ = tan60° = √3\nগ) ধাপ ১: m² − n² = (m + n)(m − n) = 2cotθ × 2cosθ = 4cotθcosθ\n⇒ (m² − n²)² = 16cot²θcos²θ\nধাপ ২: mn = (cotθ + cosθ)(cotθ − cosθ) = cot²θ − cos²θ = cos²θ/sin²θ − cos²θ\n= cos²θ(1 − sin²θ)/sin²θ = cos²θ × cos²θ/sin²θ = cos²θcot²θ\n⇒ 16mn = 16cot²θcos²θ\nধাপ ৩: ধাপ ১ ও ধাপ ২ থেকে (m² − n²)² = 16mn (প্রমাণিত)"
+ },
+ {
+  "n": "ct24_7",
+  "ex": "বোর্ড",
+  "stem": "cosB = √3sinB এবং √2 − sinP = cosP, যেখানে B, P সূক্ষ্মকোণ। [চ. বো. '২৪]",
+  "p": [
+   "tan9x = cot9x হলে x এর মান নির্ণয় কর।",
+   "(cosec²B − sec²B)/(sin²B − cos²B) এর মান নির্ণয় কর।",
+   "উদ্দীপকের তথ্য অনুসারে P এর মান নির্ণয় কর।"
+  ],
+  "a": "ক) tan9x = cot9x = tan(90° − 9x) ⇒ 9x = 90° − 9x ⇒ 18x = 90° ⇒ x = 5°\nখ) cosB = √3sinB ⇒ cosB/sinB = √3 ⇒ cotB = √3 = cot30° ⇒ B = 30°\nsin30° = 1/2, cos30° = √3/2 ⇒ cosec²30° = 4, sec²30° = 4/3\nলব = 4 − 4/3 = 8/3; হর = sin²30° − cos²30° = 1/4 − 3/4 = −1/2\n∴ মান = (8/3) ÷ (−1/2) = −16/3\nগ) √2 − sinP = cosP ⇒ sinP + cosP = √2\nবর্গ করে: sin²P + cos²P + 2sinPcosP = 2 ⇒ 1 + 2sinPcosP = 2 ⇒ 2sinPcosP = 1\nতাহলে (sinP − cosP)² = sin²P + cos²P − 2sinPcosP = 1 − 1 = 0 ⇒ sinP = cosP\n⇒ sinP/cosP = 1 ⇒ tanP = 1 = tan45° ⇒ P = 45°\n[যাচাই: sin45° + cos45° = 1/√2 + 1/√2 = 2/√2 = √2 ✓]"
+ },
+ {
+  "n": "ct24_8",
+  "ex": "বোর্ড",
+  "stem": "cosθ = m − cotθ,\ncotθ = n + cosθ এবং\ncos(m + n) = (1)/(2) = sin(m − n); m, n সূক্ষ্মকোণ। [চ. বো. '২৪]",
+  "p": [
+   "cot(90° − θ) = √3 হলে sinθ এর মান নির্ণয় কর।",
+   "দেখাও যে, ((m² − n²)/(4))² = mn।",
+   "দেখাও যে, m = 45° এবং n = 15°"
+  ],
+  "a": "ক) cot(90° − θ) = tanθ ⇒ tanθ = √3 = tan60° ⇒ θ = 60°\n∴ sinθ = sin60° = √3/2\nখ) উদ্দীপক থেকে, m = cotθ + cosθ এবং n = cotθ − cosθ\nধাপ ১: m² − n² = (m + n)(m − n) = 2cotθ × 2cosθ = 4cotθcosθ\n⇒ ((m² − n²)/4)² = cot²θcos²θ\nধাপ ২: mn = (cotθ + cosθ)(cotθ − cosθ) = cot²θ − cos²θ = cos²θ/sin²θ − cos²θ\n= cos²θ(1 − sin²θ)/sin²θ = cos²θ × cos²θ/sin²θ = cos²θcot²θ\n∴ ((m² − n²)/4)² = mn (দেখানো হলো)\nগ) cos(m + n) = 1/2 = cos60° ⇒ m + n = 60° … (i)\nsin(m − n) = 1/2 = sin30° ⇒ m − n = 30° … (ii)\n(i) + (ii): 2m = 90° ⇒ m = 45°; (i) − (ii): 2n = 30° ⇒ n = 15°\n∴ m = 45° এবং n = 15° (দেখানো হলো)"
+ },
+ {
+  "n": "sy24_7",
+  "ex": "বোর্ড",
+  "stem": "p = cosecθ + cotθ, q = cosecθ − cotθ, c = (secθ + 1)/(secθ − 1) [সি. বো. '২৪]",
+  "p": [
+   "θ = 30° হলে, pq এর মান নির্ণয় কর।",
+   "প্রমাণ কর যে, p² = c.",
+   "(q)/(p) = (2 − √3)/(2 + √3) এবং θ সূক্ষ্মকোণ হলে secθ এর মান নির্ণয় কর।"
+  ],
+  "a": "ক) pq = (cosecθ + cotθ)(cosecθ − cotθ) = cosec²θ − cot²θ = 1\n∴ θ = 30° সহ যেকোনো θ এর জন্য pq = 1\n[যাচাই: cosec30° = 2, cot30° = √3 ⇒ pq = (2 + √3)(2 − √3) = 4 − 3 = 1]\nখ) p = cosecθ + cotθ = 1/sinθ + cosθ/sinθ = (1 + cosθ)/sinθ\np² = ((1 + cosθ)²)/sin²θ = ((1 + cosθ)²)/(1 − cos²θ) = ((1 + cosθ)²)/{(1 + cosθ)(1 − cosθ)} = (1 + cosθ)/(1 − cosθ)\nc = (secθ + 1)/(secθ − 1) = (1/cosθ + 1)/(1/cosθ − 1) = (1 + cosθ)/(1 − cosθ) [লব-হরকে cosθ দিয়ে গুণ করে]\n∴ p² = c (প্রমাণিত)\nগ) q = (1 − cosθ)/sinθ এবং p = (1 + cosθ)/sinθ ⇒ q/p = (1 − cosθ)/(1 + cosθ)\n∴ (1 − cosθ)/(1 + cosθ) = (2 − √3)/(2 + √3)\nযোজন-বিয়োজন করে: ((1 − cosθ) + (1 + cosθ))/((1 − cosθ) − (1 + cosθ)) = ((2 − √3) + (2 + √3))/((2 − √3) − (2 + √3))\n⇒ 2/(−2cosθ) = 4/(−2√3) ⇒ 1/cosθ = 2/√3\n∴ secθ = 2/√3 [অর্থাৎ θ = 30°]"
+ },
+ {
+  "n": "je24_7",
+  "ex": "বোর্ড",
+  "stem": "(i) cosp + cotp = x এবং cotp − cosp = y.\n(ii) 2sin²θ + 3cosθ − 3 = 0. [য. বো. '২৪]",
+  "p": [
+   "জ্যামিতিকভাবে প্রমাণ কর যে, sec²θ − tan²θ = 1",
+   "(i) নং তথ্যের আলোকে প্রমাণ কর যে, (x² − y²)/(√(xy)) = 4.",
+   "(ii) নং তথ্যের আলোকে θ-এর মান নির্ণয় কর, যেখানে 0° < θ < 90°"
+  ],
+  "a": "ক) ধরি, ΔABC এ ∠B = 90° এবং ∠ACB = θ।\n[[চিত্র:qimg/je24_7k.png]]\nθ কোণের সাপেক্ষে: বিপরীত বাহু AB, সন্নিহিত বাহু BC, অতিভুজ AC\nsecθ = AC/BC, tanθ = AB/BC\nsec²θ − tan²θ = AC²/BC² − AB²/BC² = (AC² − AB²)/BC²\nপিথাগোরাসের উপপাদ্য অনুযায়ী AC² = AB² + BC² ⇒ AC² − AB² = BC²\n∴ sec²θ − tan²θ = BC²/BC² = 1 (প্রমাণিত)\nখ) ধাপ ১: x² − y² = (x + y)(x − y) = 2cotp × 2cosp = 4cotp cosp\nধাপ ২: xy = (cotp + cosp)(cotp − cosp) = cot²p − cos²p = cos²p/sin²p − cos²p\n= cos²p(1 − sin²p)/sin²p = cos²p × cos²p/sin²p = cos²p cot²p\n⇒ √(xy) = cotp cosp [সূক্ষ্মকোণের জন্য ধনাত্মক]\nধাপ ৩: (x² − y²)/(√(xy)) = 4cotp cosp/(cotp cosp) = 4 (প্রমাণিত)\nগ) 2sin²θ + 3cosθ − 3 = 0 ⇒ 2(1 − cos²θ) + 3cosθ − 3 = 0\n⇒ 2 − 2cos²θ + 3cosθ − 3 = 0 ⇒ 2cos²θ − 3cosθ + 1 = 0 [−1 দিয়ে গুণ করে]\n⇒ 2cos²θ − 2cosθ − cosθ + 1 = 0 ⇒ (cosθ − 1)(2cosθ − 1) = 0\ncosθ = 1 ⇒ θ = 0°, যা গ্রহণযোগ্য নয় [0° < θ < 90°]\ncosθ = 1/2 = cos60° ⇒ θ = 60°\n∴ θ = 60°"
+ },
+ {
+  "n": "ba24_7",
+  "ex": "বোর্ড",
+  "stem": "[[চিত্র:qimg/ba24_7s.png]] [ব. বো. '২৪]",
+  "p": [
+   "tan(90° − β) = (1)/(√3) হলে, cosecβ এর মান নির্ণয় কর।",
+   "প্রমাণ কর যে, ((AB)/(BC) + (AC)/(BC))² = (1 + sinθ)/(1 − sinθ)",
+   "(AB)/(AC) + (BC)/(AC) = √2 হলে θ এর মান নির্ণয় কর।"
+  ],
+  "a": "ক) tan(90° − β) = cotβ ⇒ cotβ = 1/√3 = cot60° ⇒ β = 60°\n∴ cosecβ = cosec60° = 2/√3\nখ) চিত্রে ∠B = 90°, ∠ACB = θ; θ এর বিপরীত বাহু AB, সন্নিহিত বাহু BC, অতিভুজ AC\n⇒ AB/BC = tanθ, AC/BC = secθ\nবামপক্ষ = (tanθ + secθ)² = (sinθ/cosθ + 1/cosθ)² = ((1 + sinθ)²)/cos²θ\n= ((1 + sinθ)²)/(1 − sin²θ) = ((1 + sinθ)²)/{(1 + sinθ)(1 − sinθ)} = (1 + sinθ)/(1 − sinθ) = ডানপক্ষ (প্রমাণিত)\nগ) AB/AC = sinθ, BC/AC = cosθ ⇒ sinθ + cosθ = √2\nবর্গ করে: 1 + 2sinθcosθ = 2 ⇒ 2sinθcosθ = 1\n⇒ (sinθ − cosθ)² = 1 − 2sinθcosθ = 0 ⇒ sinθ = cosθ ⇒ tanθ = 1 ⇒ θ = 45°"
  }
 ]
