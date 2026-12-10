@@ -8,7 +8,7 @@
    "যদি {f(x)}⁴ + {f(x)}² = 1 হয় তবে প্রমাণ কর যে, {f(x)/f(90° − x)}⁴ − {f(x)/f(90° − x)}² = 1.",
    "A² + B = 4 হলে θ এর মান বের কর।"
   ],
-  "a": "ক) tanθ = √3\nখ) প্রমাণ\nগ) θ = 30°"
+  "a": "ক) 3B = 2√3 + 3 ⇒ 3(cosecθ + 1) = 2√3 + 3 ⇒ 3cosecθ = 2√3 ⇒ cosecθ = 2/√3\n⇒ sinθ = √3/2 = sin60° ⇒ θ = 60° (সূক্ষ্মকোণ ধরে)\n∴ tanθ = tan60° = √3\nখ) f(x) = sinx এবং f(90° − x) = sin(90° − x) = cosx\nশর্ত: sin⁴x + sin²x = 1 ⇒ sin⁴x = 1 − sin²x = cos²x … (i)\nবামপক্ষ = (sinx/cosx)⁴ − (sinx/cosx)² = (sin⁴x)/(cos⁴x) − (sin²x)/(cos²x)\n= (cos²x)/(cos⁴x) − (sin²x)/(cos²x) [(i) থেকে] = (1)/(cos²x) − (sin²x)/(cos²x) = (1 − sin²x)/(cos²x) = (cos²x)/(cos²x) = 1 = ডানপক্ষ (প্রমাণিত)\nগ) A² + B = 4 ⇒ (cosecθ − 1)² + cosecθ + 1 = 4\n⇒ cosec²θ − 2cosecθ + 1 + cosecθ + 1 − 4 = 0 ⇒ cosec²θ − cosecθ − 2 = 0\n⇒ (cosecθ − 2)(cosecθ + 1) = 0\ncosecθ = 2 ⇒ sinθ = 1/2 ⇒ θ = 30°\ncosecθ = −1 ⇒ sinθ = −1 ⇒ θ = 270° (সূক্ষ্মকোণ নয়)\n∴ θ = 30° (সূক্ষ্মকোণ ধরে)"
  },
  {
   "n": "dn25_7",
@@ -108,5 +108,16 @@
    "ab = 1/√2 হলে A এর মান নির্ণয় করো, যখন A সূক্ষ্মকোণ।"
   ],
   "a": "ক) tanθ = √3 = tan60° ⇒ θ = 60°\nsin²60° = (√3/2)² = 3/4; cos²(60°/2) = cos²30° = (√3/2)² = 3/4\n∴ sin²θ = cos²(θ/2) (দেখানো হলো)\nখ) a² − b² = cot²A − cos²A = cos²A/sin²A − cos²A = cos²A(1 − sin²A)/sin²A = cos²A × cos²A/sin²A = cos²A cot²A\n⇒ √(a² − b²) = cosA cotA = ab (দেখানো হলো)\nগ) ab = cotA cosA = cos²A/sinA = 1/√2 ⇒ √2(1 − sin²A) = sinA\n⇒ √2 sin²A + sinA − √2 = 0 ⇒ sinA = {−1 ± √(1 + 8)}/(2√2) = (−1 ± 3)/(2√2)\nসূক্ষ্মকোণ ⇒ sinA = 2/(2√2) = 1/√2 = sin45° ⇒ A = 45°"
+ },
+ {
+  "n": "rj25_7",
+  "ex": "বোর্ড",
+  "stem": "a = secθ, b = cosecθ এবং c = tanθ. [রা. বো. '২৫]",
+  "p": [
+   "দেখাও যে, b√(a² − 1) = a.",
+   "a + c = x হলে, প্রমাণ কর যে, sinθ = (x² − 1)/(x² + 1)",
+   "(1)/(a) + (1)/(b) = √2 হলে, θ এর মান নির্ণয় কর, যেখানে θ সূক্ষ্মকোণ।"
+  ],
+  "a": "ক) বামপক্ষ = b√(a² − 1) = cosecθ √(sec²θ − 1) = cosecθ √(tan²θ) [sec²θ − 1 = tan²θ]\n= cosecθ × tanθ [θ সূক্ষ্মকোণ ধরে tanθ > 0] = (1/sinθ)(sinθ/cosθ) = 1/cosθ = secθ = a = ডানপক্ষ (দেখানো হলো)\nখ) a + c = x ⇒ secθ + tanθ = x … (i)\nআমরা জানি, sec²θ − tan²θ = 1 ⇒ (secθ + tanθ)(secθ − tanθ) = 1 ⇒ secθ − tanθ = 1/x … (ii)\n(i) + (ii): 2secθ = x + 1/x = (x² + 1)/x ⇒ secθ = (x² + 1)/(2x)\n(i) − (ii): 2tanθ = x − 1/x = (x² − 1)/x ⇒ tanθ = (x² − 1)/(2x)\nsinθ = (sinθ/cosθ) × cosθ = tanθ/secθ = ((x² − 1)/(2x)) ÷ ((x² + 1)/(2x))\n∴ sinθ = (x² − 1)/(x² + 1) (প্রমাণিত)\nগ) 1/a + 1/b = √2 ⇒ cosθ + sinθ = √2\nউভয়পক্ষ বর্গ করে: cos²θ + sin²θ + 2sinθcosθ = 2 ⇒ 1 + 2sinθcosθ = 2 ⇒ 2sinθcosθ = 1\n⇒ sin²θ + cos²θ − 2sinθcosθ = 0 ⇒ (sinθ − cosθ)² = 0 ⇒ sinθ = cosθ ⇒ tanθ = 1\n∴ θ = 45° [যাচাই: cos45° + sin45° = 1/√2 + 1/√2 = √2 ✓]"
  }
 ]
