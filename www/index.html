@@ -258,7 +258,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .qp-opts{display:grid;grid-template-columns:1fr 1fr;gap:1px 14px;padding-left:1.4em;margin-top:2px}.qp-opts.oc1{grid-template-columns:1fr}.qp-opts.oc4{grid-template-columns:repeat(4,auto);justify-content:space-between}
 .qp-parts{padding-left:1.4em;margin-top:4px}.qp-parts>div{display:flex;gap:6px}.qp-parts .qp-pt{flex:1;min-width:0}.qp-parts i{margin-left:auto;font-style:normal;font-weight:700}
 .qp-ans{margin:4px 0 0 1.4em;padding:6px 10px;border-left:3px solid #16a34a;background:#f0fdf4;white-space:pre-line}
-.qp-ac-n{margin-top:0;padding-top:2px}.qp-ac{margin-bottom:0}.qp-page .qp-ans .q-fig{max-width:min(100%,230px);max-height:190px;width:auto;margin:4px auto}
+.qp-ac-n{margin-top:0;padding-top:2px}.qp-ac{margin-bottom:0}.qp-page .qp-ans .q-fig{max-width:min(100%,230px);max-height:190px;width:auto;margin:4px auto}.qp-page .q-fig.q-fig-w{max-width:100%;max-height:250px}
 .qp-akey{display:grid;grid-template-columns:repeat(var(--akc,6),1fr);gap:4px 8px;margin-bottom:10px}
 .qp-wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:5;overflow:hidden}
 .qp-wm span{transform:rotate(-32deg);font-weight:700;color:rgba(15,23,42,.075);white-space:nowrap;font-family:var(--qff,'Hind Siliguri',sans-serif)}
@@ -516,7 +516,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .qm-editbox{margin:-4px 0 10px}
 .vec{position:relative;display:inline-block;padding-top:.18em;line-height:1}.vec::before{content:'';position:absolute;left:.05em;right:.05em;top:.02em;border-top:1.3px solid currentColor}.vec::after{content:'';position:absolute;right:0;top:-.14em;border:.16em solid transparent;border-left:.3em solid currentColor;border-right:0}
 .rdot{position:relative;display:inline-block}.rdot::after{content:'';position:absolute;left:50%;top:-.02em;width:.17em;height:.17em;margin-left:-.085em;border-radius:50%;background:currentColor}
-.q-fig{display:block;max-width:min(100%,300px);height:auto;margin:6px auto;background:#fff;border-radius:4px}
+.q-fig{display:block;max-width:min(100%,300px);height:auto;margin:6px auto;background:#fff;border-radius:4px}.q-fig.q-fig-w{max-width:100%}/* সম্ভাবনার ট্রি (*_tree.png): চওড়া, তাই পুরো প্রস্থ */
 .sqgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .sqt{position:relative;aspect-ratio:1/1;min-width:0;background:var(--surface);border:1.5px solid var(--tb,var(--line));border-radius:14px;box-shadow:0 1px 4px rgba(16,35,63,.07);color:var(--fg);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;text-align:center;transition:transform .15s}
 .sqt:active{transform:scale(.96)}
@@ -1503,7 +1503,7 @@ function mxHTML(s){ return supHTML(frHTML(statTable(mxSemi(texConv(logBase(s))))
   return `<span class="mx ${o==='['?'mx-m':'mx-d'}" role="math" aria-label="${o==='['?'ম্যাট্রিক্স':'নির্ণায়ক'}"><span class="mx-g" style="grid-template-columns:repeat(${n},auto)">${rows.flat().map(x=>`<span>${x}</span>`).join('')}</span></span>`; }); }
 /* প্রশ্নের লেখায় চিত্র: [[চিত্র:qimg/নাম.png]] (অ্যাপের qimg/ ফোল্ডারের ছবি; PDF-এও আসে) */
 const mq=s=>{ const F=[]; s=String(s==null?'':s).replace(/\[\[চিত্র:([\w.\/-]+\.(?:png|jpg|svg))\]\]/g,(x,p)=>(F.push(p),`\u0001${'abcdefghij'[F.length-1]||'z'}\u0001`));
-  return mxHTML(esc(s)).replace(/(\d)\u0307/g,'<span class="rdot">$1</span>').replace(/([A-Z]{1,2}|[a-z0-9])\u20D7/g,'<span class="vec">$1</span>').replace(/\u0001([a-z])\u0001/g,(x,k)=>{ const p=F['abcdefghij'.indexOf(k)]; return p&&!/\.\./.test(p)?`<img class="q-fig" src="${esc(p)}" alt="চিত্র">`:''; }); };
+  return mxHTML(esc(s)).replace(/(\d)\u0307/g,'<span class="rdot">$1</span>').replace(/([A-Z]{1,2}|[a-z0-9])\u20D7/g,'<span class="vec">$1</span>').replace(/\u0001([a-z])\u0001/g,(x,k)=>{ const p=F['abcdefghij'.indexOf(k)]; return p&&!/\.\./.test(p)?`<img class="q-fig${/_tree\.png$/.test(p)?' q-fig-w':''}" src="${esc(p)}" alt="চিত্র">`:''; }); };
 
 const ICONS = {
   monitor:'<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/>',
@@ -4541,7 +4541,7 @@ function qmLayout(host,o,answers,d,maxPages){
 }
 /* পাতা সাজানোর আগে সব চিত্র লোড — না হলে ছবির উচ্চতা শূন্য ধরে মাপা হয় আর পরে ছবি পাতার নিচে কেটে যায় */
 const QM_IMG_OK=new Set();
-function qmPreImgs(o,answers,d){ const srcs=new Set(); qmBlocks(o,answers,d).forEach(h=>String(h).replace(/<img class="q-fig" src="([^"]+)"/g,(x,u)=>srcs.add(u.replace(/&amp;/g,'&'))));
+function qmPreImgs(o,answers,d){ const srcs=new Set(); qmBlocks(o,answers,d).forEach(h=>String(h).replace(/<img class="q-fig[^"]*" src="([^"]+)"/g,(x,u)=>srcs.add(u.replace(/&amp;/g,'&'))));
   const need=[...srcs].filter(u=>!QM_IMG_OK.has(u)); if(!need.length) return Promise.resolve(false);
   return Promise.all(need.map(u=>new Promise(r=>{ const im=new Image(); im.onload=im.onerror=()=>{ QM_IMG_OK.add(u); (im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(r); }; im.src=u; }))).then(()=>true); }
 function qmFillPreview(el){

@@ -1,4 +1,4 @@
-# এসএসসি উচ্চতর গণিত ২০২৬ লিখিত (ঢাকা, ময়মনসিংহ, রাজশাহী) — সমাধান ও উদ্দীপকের চিত্র → www/qimg/<id>_*.png
+# এসএসসি উচ্চতর গণিত ২০২৬ লিখিত (ঢাকা, ময়মনসিংহ, রাজশাহী, দিনাজপুর, কুমিল্লা, চট্টগ্রাম) — সমাধান ও উদ্দীপকের চিত্র → www/qimg/<id>_*.png
 # জ্যামিতি: matplotlib (ইংরেজি লেবেল), সম্ভাবনার ট্রি: SVG কালপুরুষ ফন্টে Chromium দিয়ে। সাদা-কালো।
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt, numpy as np, math, os
@@ -129,6 +129,98 @@ def _():
     lab(ax, P, 'α', .17, -.12, 9); lab(ax, R, 'R', -.12, 0); lab(ax, Q, 'Q', 0, -.13); lab(ax, P, 'P', -.12, .1); lab(ax, (3.1, 0), 'X', .13, 0); lab(ax, Z, 'Z', .1, .07)
     lab(ax, (P + R)/2, 'y', -.08, .14); lab(ax, (P + Q)/2, 'x', .12, 0)
     save(f, 'rj26h_c6s')
+# ================= দিনাজপুর =================
+@fig('dn26h_c5')   # সামান্তরিক PQRS, কর্ণ QS ও y-অক্ষে A
+def _():
+    f, ax = new(3.0, 3.0); axes(ax, -7, 7.5, -8, 6.5, 1); P, Q, R, S = V(-3, 4), V(-5, -6), V(3, -6), V(5, 4); A = V(0, -1)
+    poly(ax, [P, Q, R, S]); L(ax, V(-6.5, -7.5), V(6.5, 5.5), .9, (0, (4, 3))); L(ax, P, V(-4.25, 9), .9, (0, (1, 2)))
+    for p, s, dx, dy in ((P, 'P(−3, 4)', -2.0, .8), (Q, 'Q(−5, −6)', -1.0, -.6), (R, 'R(3, −6)', 1.0, -.6), (S, 'S(5, 4)', 2.6, .9), (A, 'A(0, −1)', 2.8, -1.0)): dot(ax, p); lab(ax, p, s, dx, dy, 8, False)
+    save(f, 'dn26h_c5')
+def _trap(ax, P, Q, R, S, names='PQRS'):
+    poly(ax, [P, Q, R, S])
+    for p, s, dx, dy in zip((P, Q, R, S), names, (-.14, -.14, .14, .14), (.1, -.1, -.1, .1)): lab(ax, p, s, dx, dy)
+@fig('dn26h_c6kh')   # চতুর্ভুজ PQRS (PS ∥ QR), বাহুর মধ্যবিন্দু X, Y, Z, M
+def _():
+    f, ax = new(2.8, 1.9); P, Q, R, S = V(.5, 1.6), V(0, 0), V(3, 0), V(2.1, 1.6); _trap(ax, P, Q, R, S)
+    X, Y, Z, M = (P + Q)/2, (Q + R)/2, (R + S)/2, (S + P)/2; poly(ax, [X, Y, Z, M], 1.2); L(ax, P, R, .8, (0, (4, 3)))
+    for p, s, dx, dy in ((X, 'X', -.15, 0), (Y, 'Y', 0, -.14), (Z, 'Z', .15, 0), (M, 'M', 0, .14)): dot(ax, p, 2.5); lab(ax, p, s, dx, dy)
+    save(f, 'dn26h_c6kh')
+@fig('dn26h_c6g')   # D, E: PQ ও SR এর মধ্যবিন্দু
+def _():
+    f, ax = new(2.8, 1.9); P, Q, R, S = V(.5, 1.6), V(0, 0), V(3, 0), V(2.1, 1.6); _trap(ax, P, Q, R, S); D, E = (P + Q)/2, (S + R)/2
+    L(ax, D, E, 1.6); arr(ax, D, E); arr(ax, P, S); arr(ax, Q, R)
+    for p, s, dx, dy in ((D, 'D', -.15, 0), (E, 'E', .15, 0)): dot(ax, p, 2.5); lab(ax, p, s, dx, dy)
+    save(f, 'dn26h_c6g')
+# ================= কুমিল্লা =================
+@fig('cu26h_c5s')   # উদ্দীপক (বইয়ের মতো)
+def _():
+    f, ax = new(2.0, 1.8); A, B, C = V(1, 1.7), V(.2, 0), V(1.8, 0); poly(ax, [A, B, C], 1.4)
+    lab(ax, A, 'A(1, 2)', 0, .15, 9, False); lab(ax, B, 'B(5, 6)', -.05, -.16, 9, False); lab(ax, C, 'C(k, 2k)', .1, -.16, 9, False)
+    save(f, 'cu26h_c5s')
+@fig('cu26h_c5kh')   # k = 7 ও k = −5 এর দুটি ত্রিভুজ
+def _():
+    f, ax = new(3.0, 3.6); axes(ax, -7, 9, -11.5, 15.5, 2); A, B = V(1, 2), V(5, 6); C1, C2 = V(7, 14), V(-5, -10)
+    L(ax, V(-6, -12), V(8, 16), .8, (0, (1, 2))); poly(ax, [A, B, C1], 1.6); poly(ax, [A, B, C2], 1.2)
+    for p, s, dx, dy in ((A, 'A(1, 2)', -3.2, 1.0), (B, 'B(5, 6)', 3.3, -.9), (C1, 'C(7, 14)', -3.5, .5), (C2, 'C(−5, −10)', 4.6, -.3)): dot(ax, p); lab(ax, p, s, dx, dy, 8, False)
+    lab(ax, (-5.6, -6.0), 'y = 2x', 0, 0, 8, False)
+    save(f, 'cu26h_c5kh')
+@fig('cu26h_c5g')   # AB এর লম্বদ্বিখণ্ডক x + y = 7
+def _():
+    f, ax = new(3.0, 2.9); axes(ax, -1, 9, -1, 9, 1); A, B, M = V(1, 2), V(5, 6), V(3, 4)
+    L(ax, A, B, 1.5); L(ax, V(-.5, 7.5), V(8, -1), 1.6); dot(ax, A); dot(ax, B); dot(ax, M); dot(ax, V(7, 0)); dot(ax, V(0, 7))
+    lab(ax, A, 'A(1, 2)', .9, -.2, 8, False); lab(ax, B, 'B(5, 6)', .4, .4, 8, False); lab(ax, V(7, 0), '(7, 0)', .1, -.5, 8, False); lab(ax, V(0, 7), '(0, 7)', -.85, .1, 8, False)
+    lab(ax, (5.9, 2.4), 'x + y = 7', .9, -.1, 8, False); lab(ax, M, 'P(x, y)', -1.4, .55, 8, False)
+    save(f, 'cu26h_c5g')
+def _derq(ax, mn=None, arrows=True):
+    D, E, Q, R = V(.55, 2), V(1.65, 2), V(0, 0), V(2.2, 0); poly(ax, [D, E, R, Q], 1.4); L(ax, Q, E, 1.1); L(ax, D, R, 1.1)
+    # কর্ণদ্বয়ের ছেদবিন্দু
+    import numpy.linalg as la; t = la.solve(np.array([E - Q, -(R - D)]).T, D - Q); P = Q + (E - Q)*t[0]
+    if arrows:
+        for a, b in ((Q, D), (Q, R), (D, E), (R, E)): arr(ax, a, b)
+    for p, s, dx, dy in ((D, 'D', -.08, .1), (E, 'E', .08, .1), (Q, 'Q', -.1, -.08), (R, 'R', .1, -.08), (P, 'P', 0, .13)): lab(ax, p, s, dx, dy)
+    return D, E, Q, R, P
+@fig('cu26h_c6s')   # উদ্দীপক (বইয়ের মতো)
+def _():
+    f, ax = new(2.0, 2.0); D, E, Q, R, P = _derq(ax); M, N = Q + (E - Q)*.42, R + (D - R)*.42
+    L(ax, M, N, 1.2); arr(ax, M, N, .6); lab(ax, M, 'M', -.13, 0); lab(ax, N, 'N', .13, 0)
+    save(f, 'cu26h_c6s')
+@fig('cu26h_c6kh')   # ΔPQR এ M, N যথাক্রমে PQ ও PR এর মধ্যবিন্দু
+def _():
+    f, ax = new(2.0, 2.0); D, E, Q, R, P = _derq(ax, arrows=False); M, N = (P + Q)/2, (P + R)/2
+    poly(ax, [P, Q, R], 2.0); L(ax, M, N, 1.6); arr(ax, M, N, .6); arr(ax, Q, R)
+    for p, s, dx, dy in ((M, 'M', -.13, 0), (N, 'N', .13, 0)): dot(ax, p, 2.5); lab(ax, p, s, dx, dy)
+    save(f, 'cu26h_c6kh')
+@fig('cu26h_c6g')   # M, N কর্ণ QE ও RD এর মধ্যবিন্দু
+def _():
+    f, ax = new(2.0, 2.0); D, E, Q, R, P = _derq(ax, arrows=False); M, N = (Q + E)/2, (R + D)/2
+    L(ax, M, N, 1.8); arr(ax, M, N, .6); arr(ax, Q, R); arr(ax, D, E)
+    for p, s, dx, dy in ((M, 'M', -.14, -.02), (N, 'N', .14, -.02)): dot(ax, p, 2.5); lab(ax, p, s, dx, dy)
+    save(f, 'cu26h_c6g')
+@fig('cu26h_c7s')   # উদ্দীপক (বইয়ের মতো)
+def _():
+    f, ax = new(2.0, 1.9); O, A, D = V(0, 0), V(1.0, 0), V(1.0, 1.0); Z = V(1.55, 1.55)
+    for b, t, dx, dy in ((V(1.9, 0), 'x', .1, 0), (V(0, 1.8), 'y', 0, .1)):
+        L(ax, O, b, 1.1); ax.annotate('', xy=b, xytext=b*.97, arrowprops=dict(arrowstyle='-|>', lw=1, color='k', mutation_scale=9)); lab(ax, b, t, dx, dy)
+    L(ax, O, Z, 1.3); ax.annotate('', xy=Z, xytext=Z*.97, arrowprops=dict(arrowstyle='-|>', lw=1, color='k', mutation_scale=9)); L(ax, D, A, 1.3)
+    ax.plot([.9, .9, 1.0], [0, .1, .1], color='k', lw=.9); tt = np.linspace(0, math.pi/4, 20); ax.plot(.22*np.cos(tt), .22*np.sin(tt), 'k', lw=.9)
+    lab(ax, O, 'O', -.1, -.06); lab(ax, A, 'A', 0, -.12); lab(ax, D, 'D', -.1, .1); lab(ax, Z, 'z', .1, 0); lab(ax, (.32, .14), 'θ', 0, 0, 9)
+    save(f, 'cu26h_c7s')
+# ================= চট্টগ্রাম =================
+@fig('ct26h_c5')   # সামান্তরিক PQRS, চতুর্থ চতুর্ভাগের অংশ ছায়া করা
+def _():
+    f, ax = new(3.2, 2.4); axes(ax, -12, 12.5, -7.5, 7.5, None); P, Q, R, S = V(-5, 5), V(-10, -5), V(5, -5), V(10, 5)
+    ax.fill([0, 7.5, 5, 0], [0, 0, -5, -5], facecolor='white', hatch='////', edgecolor='#555', lw=0, zorder=0)
+    poly(ax, [P, Q, R, S]); dot(ax, V(7.5, 0)); dot(ax, V(0, -5))
+    for p, s, dx, dy in ((P, 'P(−5, 5)', -.3, .9), (Q, 'Q(−10, −5)', -.2, -.9), (R, 'R(5, −5)', .6, -.9), (S, 'S(10, 5)', .3, .9), (V(7.5, 0), 'B(7.5, 0)', 3.0, -1.1), (V(0, -5), 'C(0, −5)', -3.0, -1.1)): dot(ax, p); lab(ax, p, s, dx, dy, 8, False)
+    save(f, 'ct26h_c5')
+@fig('ct26h_c6')   # ΔXYZ, মধ্যবিন্দু M, N, L
+def _():
+    f, ax = new(2.2, 1.9); X, Y, Z = V(.8, 1.7), V(0, 0), V(2.2, 0); M, N, Lp = (X + Y)/2, (Z + X)/2, (Y + Z)/2
+    poly(ax, [X, Y, Z], 1.5); L(ax, M, N, 1.3); arr(ax, M, N); arr(ax, Y, Z)
+    for a, b in ((X, Lp), (Y, N), (Z, M)): L(ax, a, b, .9, (0, (4, 3))); arr(ax, a, b, .5, 9)
+    for p, s, dx, dy in ((X, 'X', 0, .13), (Y, 'Y', -.12, -.06), (Z, 'Z', .12, -.06), (M, 'M', -.14, 0), (N, 'N', .14, .02), (Lp, 'L', 0, -.13)): lab(ax, p, s, dx, dy)
+    for p in (M, N, Lp): dot(ax, p, 2.5)
+    save(f, 'ct26h_c6')
 # ---------- সম্ভাবনার ট্রি (বাংলা লেবেল, Chromium) ----------
 def tree_svg(levels, leaf_txt, W=520, row=30, mark=None):
     """levels: প্রতিটি ধাপের শাখার নাম [('জোড়', '1/2'), …]; leaf_txt(path) → ডান দিকের লেখা; mark(path) → মোটা হলে True"""
@@ -151,9 +243,20 @@ def tree_svg(levels, leaf_txt, W=520, row=30, mark=None):
         o += f'<text x="{xs[-1] + 34}" y="{y + 4}" font-size="13"{" font-weight=bold" if b else ""}>{leaf_txt(p)}</text>'
     return f'<svg width="{W + 20}" height="{H}">{o}</svg>'
 TREES = {}
-TREES['dh26h_c8kh'] = tree_svg([[('জোড়', '1/2'), ('বিজোড়', '1/2')], [('H', '1/2'), ('T', '1/2')], [('H', '1/2'), ('T', '1/2')]],
-    lambda p: f"{['জোড়', 'বিজোড়'][p[0]]}, {'HT'[p[1]]}{'HT'[p[2]]} : 1/8" + (' ✔' if p[0] == 0 and 0 in p[1:] else ''), W=330, mark=lambda p: p[0] == 0 and 0 in p[1:])
-TREES['rj26h_c7kh'] = tree_svg([[('H', '1/2'), ('T', '1/2')]]*3, lambda p: ''.join('HT'[i] for i in p) + f" : 1/8 ({p.count(0)}H)", W=300, mark=lambda p: False)
+from fig_tree import N as TN, book_tree, FIT_JS
+def coins3(mark=lambda s: False):   # তিনটি মুদ্রা (বইয়ের উদাহরণের মতো)
+    return TN('প্রথম মুদ্রার পিঠ', [(a, None, TN('দ্বিতীয় মুদ্রার পিঠ', [(b, None, TN('তৃতীয় মুদ্রার পিঠ', [(c, None, TN(a + b + c, shape='circle', mark=mark(a + b + c))) for c in 'HT'])) for b in 'HT'])) for a in 'HT'])
+def two_stage(root, mid, a, b, leaf='oval', fav=None, sp=96):   # a, b: [(নাম, সম্ভাবনা)] — ধাপভিত্তিক সম্ভাবনা ট্রি
+    return book_tree(TN(root, [(n1, p1, TN(mid, [(n2, p2, TN(f'{n1}, {n2}' if leaf == 'oval' else leaf, shape='oval' if leaf == 'oval' else 'box', mark=bool(fav and fav(i, j))))
+                                                for j, (n2, p2) in enumerate(b)])) for i, (n1, p1) in enumerate(a)]), sp=sp, fw=1, inner_min=20, dy=84)
+# ঢাকা ৮(খ): ছক্কা (জোড়/বিজোড়) → দুটি মুদ্রা
+TREES['dh26h_c8kh_tree'] = book_tree(TN('ছক্কা', [(e, '1/2', TN('প্রথম মুদ্রা', [(h1, '1/2', TN('দ্বিতীয় মুদ্রা', [(h2, '1/2', TN(f'{h1}{h2}', shape='circle', mark=(e == 'জোড়' and 'H' in h1 + h2)))
+                                for h2 in 'HT'])) for h1 in 'HT'])) for e in ('জোড়', 'বিজোড়')]), sp=50, r=17, fw=1)
+TREES['rj26h_c7kh_tree'] = book_tree(coins3(), sp=52)
+TREES['dn26h_c8g_tree'] = book_tree(coins3(lambda s: s.count('H') <= 2), sp=52)
+TREES['cu26h_c8kh_tree'] = two_stage('দিনাজপুর', 'ঢাকা', [('বাসে', '3/5'), ('বাসে নয়', '2/5')], [('প্লেনে', '2/3'), ('প্লেনে নয়', '1/3')], leaf='বরিশাল', fav=lambda i, j: i == 1 and j == 0, sp=104)
+TREES['cu26h_c8g_tree'] = book_tree(TN('ছক্কা', [(str(d), None, TN('মুদ্রা', [(h, None, TN(f'{d}{h}', shape='circle', mark=(h == 'H' and d in (2, 3, 5)))) for h in 'HT'])) for d in range(1, 7)]), sp=37, r=15, fs=12, dy=90)
+TREES['ct26h_c8g_tree'] = two_stage('১ম ছক্কা', '২য় ছক্কা', [('জোড়', '3/6'), ('বিজোড়', '3/6')], [('মৌলিক', '3/6'), ('মৌলিক নয়', '3/6')], fav=lambda i, j: i == 0 and j == 0, sp=106)
 if __name__ == '__main__':
     for k, fn in FIG.items(): fn()
     from playwright.sync_api import sync_playwright
@@ -162,6 +265,6 @@ if __name__ == '__main__':
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(device_scale_factor=2)
         for k, s in TREES.items():
-            pg.set_content(f'<html><head><style>{css}</style></head><body><div class="w">{s}</div></body></html>'); pg.wait_for_timeout(300); pg.locator('.w').screenshot(path=OUT + k + '.png')
+            pg.set_content(f'<html><head><style>{css}</style></head><body><div class="w">{s}</div></body></html>'); pg.wait_for_timeout(300); pg.evaluate(FIT_JS); pg.locator('.w').screenshot(path=OUT + k + '.png')
         b.close()
     print('h26w figs', len(FIG) + len(TREES))
