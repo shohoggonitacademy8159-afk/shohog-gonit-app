@@ -119,5 +119,27 @@
    "(1)/(a) + (1)/(b) = √2 হলে, θ এর মান নির্ণয় কর, যেখানে θ সূক্ষ্মকোণ।"
   ],
   "a": "ক) বামপক্ষ = b√(a² − 1) = cosecθ √(sec²θ − 1) = cosecθ √(tan²θ) [sec²θ − 1 = tan²θ]\n= cosecθ × tanθ [θ সূক্ষ্মকোণ ধরে tanθ > 0] = (1/sinθ)(sinθ/cosθ) = 1/cosθ = secθ = a = ডানপক্ষ (দেখানো হলো)\nখ) a + c = x ⇒ secθ + tanθ = x … (i)\nআমরা জানি, sec²θ − tan²θ = 1 ⇒ (secθ + tanθ)(secθ − tanθ) = 1 ⇒ secθ − tanθ = 1/x … (ii)\n(i) + (ii): 2secθ = x + 1/x = (x² + 1)/x ⇒ secθ = (x² + 1)/(2x)\n(i) − (ii): 2tanθ = x − 1/x = (x² − 1)/x ⇒ tanθ = (x² − 1)/(2x)\nsinθ = (sinθ/cosθ) × cosθ = tanθ/secθ = ((x² − 1)/(2x)) ÷ ((x² + 1)/(2x))\n∴ sinθ = (x² − 1)/(x² + 1) (প্রমাণিত)\nগ) 1/a + 1/b = √2 ⇒ cosθ + sinθ = √2\nউভয়পক্ষ বর্গ করে: cos²θ + sin²θ + 2sinθcosθ = 2 ⇒ 1 + 2sinθcosθ = 2 ⇒ 2sinθcosθ = 1\n⇒ sin²θ + cos²θ − 2sinθcosθ = 0 ⇒ (sinθ − cosθ)² = 0 ⇒ sinθ = cosθ ⇒ tanθ = 1\n∴ θ = 45° [যাচাই: cos45° + sin45° = 1/√2 + 1/√2 = √2 ✓]"
+ },
+ {
+  "n": "ct25_7",
+  "ex": "বোর্ড",
+  "stem": "ΔABC-এ ∠A = 1 সমকোণ, sinB = (1)/(2) এবং (cosθ + 5)cosθ − sin²θ = P [চ. বো. '২৫]",
+  "p": [
+   "প্রমাণ কর যে, cotA√(1 − cos²A) = cosA",
+   "উদ্দীপকের আলোকে প্রমাণ কর যে, (1)/(2 − sin²C) + (1)/(2 + tan²C) = 1",
+   "P = 2 হলে সমীকরণটির সমাধান কর; যেখানে θ সূক্ষ্মকোণ।"
+  ],
+  "a": "ক) বামপক্ষ = cotA√(1 − cos²A) = cotA√(sin²A) [sin²A + cos²A = 1]\n= cotA × sinA [sinA ≥ 0 ধরে] = (cosA/sinA) × sinA = cosA = ডানপক্ষ (প্রমাণিত)\nখ) ΔABC তে ∠A = 90°, sinB = 1/2 ⇒ ∠B = 30°\n∴ ∠C = 180° − 90° − 30° = 60°\nsin²C = sin²60° = (√3/2)² = 3/4; tan²C = tan²60° = (√3)² = 3\nবামপক্ষ = 1/(2 − 3/4) + 1/(2 + 3) = 1/(5/4) + 1/5 = 4/5 + 1/5 = 1 = ডানপক্ষ (প্রমাণিত)\nগ) P = 2 ⇒ (cosθ + 5)cosθ − sin²θ = 2\n⇒ cos²θ + 5cosθ − (1 − cos²θ) − 2 = 0 ⇒ 2cos²θ + 5cosθ − 3 = 0\n⇒ 2cos²θ + 6cosθ − cosθ − 3 = 0 ⇒ 2cosθ(cosθ + 3) − 1(cosθ + 3) = 0 ⇒ (cosθ + 3)(2cosθ − 1) = 0\ncosθ = −3 অসম্ভব (−1 ≤ cosθ ≤ 1)\n∴ 2cosθ − 1 = 0 ⇒ cosθ = 1/2 = cos60° ⇒ θ = 60°"
+ },
+ {
+  "n": "je25_7",
+  "ex": "বোর্ড",
+  "stem": "cotA + cosA = X এবং cotA − cosA = Y [য. বো. '২৫]",
+  "p": [
+   "tan5a = cot5a হলে a এর মান নির্ণয় কর।",
+   "প্রমাণ কর যে, ((X² − Y²)/(4))² = XY",
+   "(X)/(Y) = (2 + √3)/(2 − √3) হলে (tan²A + (1)/(2)) এর মান নির্ণয় কর।"
+  ],
+  "a": "ক) tan5a = cot5a = tan(90° − 5a) [cotθ = tan(90° − θ)]\n⇒ 5a = 90° − 5a ⇒ 10a = 90° ⇒ a = 9°\nখ) X² − Y² = (X + Y)(X − Y) = (2cotA)(2cosA) = 4cotA cosA\n∴ বামপক্ষ = ((4cotA cosA)/4)² = cot²A cos²A\nডানপক্ষ = XY = (cotA + cosA)(cotA − cosA) = cot²A − cos²A = (cos²A)/(sin²A) − cos²A\n= cos²A(1/sin²A − 1) = cos²A × (1 − sin²A)/(sin²A) = cos²A × (cos²A)/(sin²A) = cos²A cot²A\n∴ বামপক্ষ = ডানপক্ষ (প্রমাণিত)\nগ) X/Y = (2 + √3)/(2 − √3) ⇒ (cotA + cosA)/(cotA − cosA) = (2 + √3)/(2 − √3)\nযোজন-বিয়োজন করে: (2cotA)/(2cosA) = ((2 + √3) + (2 − √3))/((2 + √3) − (2 − √3)) = 4/(2√3) = 2/√3\n⇒ cotA/cosA = 2/√3 ⇒ (cosA/sinA) × (1/cosA) = 2/√3 ⇒ 1/sinA = 2/√3 ⇒ sinA = √3/2 ⇒ A = 60°\n∴ tan²A + 1/2 = tan²60° + 1/2 = (√3)² + 1/2 = 3 + 1/2 = 7/2"
  }
 ]

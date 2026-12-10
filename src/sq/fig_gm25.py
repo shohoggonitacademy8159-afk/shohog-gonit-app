@@ -208,7 +208,7 @@ def _(ax):
     L(ax, V(-.5, 0), C + V(.6, 0), 1.0); L(ax, A, B, 2.2); L(ax, B, C, 2.2); dash(ax, B, V(0, 75 * s)); right(ax, A, 0, .18)
     angmark(ax, B, A, C, .55, '30°', rr=.85)
     names(ax, ((A, 'A', -.25, -.15), (B, 'B', -.28, 0), (C, 'C', .15, -.22), (V(0, 75 * s), 'D', -.28, 0)))
-def balloon(ax, a1, a2, d, nm=('P', 'Q', 'O', 'M'), lbl=None):
+def balloon(ax, a1, a2, d, nm=('P', 'Q', 'O', 'M'), lbl=None, hn=None):
     """P ও Q এর মাঝে M, M এর উপরে O; P থেকে উন্নতি a1, Q থেকে a2"""
     h = d / (1 / math.tan(math.radians(a1)) + 1 / math.tan(math.radians(a2))); x1 = h / math.tan(math.radians(a1))
     P, Q, M = V(0, 0), V(d, 0), V(x1, 0); O = V(x1, h); L(ax, P, Q, 1.6); L(ax, P, O, 1.6); L(ax, Q, O, 1.6); dash(ax, O, M); right(ax, M, 0, .18)
@@ -216,7 +216,8 @@ def balloon(ax, a1, a2, d, nm=('P', 'Q', 'O', 'M'), lbl=None):
     angmark(ax, P, Q, O, .55, f'{a1}°', rr=.95); angmark(ax, Q, O, P, .55, f'{a2}°', rr=.95)
     angmark(ax, O, P, O - V(1, 0), .45, f'{a1}°', fs=9, rr=.8); angmark(ax, O, O + V(1, 0), Q, .45, f'{a2}°', fs=9, rr=.8)
     names(ax, ((P, nm[0], -.2, -.2), (Q, nm[1], .2, -.2), (O, nm[2], 0, .25), (M, nm[3], 0, -.28)))
-    if lbl: lab(ax, mid(P, Q), 'PQ = ' + lbl, 0, -.7, 10, False)
+    if lbl: lab(ax, mid(P, Q), f'{nm[0]}{nm[1]} = ' + lbl, 0, -.7, 10, False)
+    if hn: lab(ax, O - V(1.2, 0), hn[0], -.2, .05); lab(ax, O + V(1.2, 0), hn[1], .2, .05)
 @fig('my25_8g')
 def _(ax): balloon(ax, 30, 60, 5.0, lbl='750 m')
 # ======================= রাজশাহী ২০২৫ =======================
