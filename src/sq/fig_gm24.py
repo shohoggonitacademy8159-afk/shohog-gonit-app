@@ -223,6 +223,165 @@ GRAPHS['my24_10g'] = dict(xs=[29, 35, 41, 47, 53, 59, 65], ys=[0, 3, 13, 31, 56,
                          xt=[29, 35, 41, 47, 53, 59, 65], yt=range(0, 76, 5), xlim=(27, 67), ylim=(0, 75))
 GRAPHS['my24_11g'] = dict(xs=[58, 63, 68, 73, 78, 83, 88, 93], ys=[0, 4, 5, 8, 6, 6, 1, 0], xlab='X: class mid-value (marks)', ylab='Y: frequency',
                          xt=[58, 63, 68, 73, 78, 83, 88, 93], yt=range(0, 11, 1), xlim=(55, 96), ylim=(0, 10))
+
+# ---------------- ধাপ ২ এর সাধারণ অঙ্কন ----------------
+def angle75(ax):
+    """75° কোণ: A তে লম্ব AQ (90°) ও 60° কোণ (AP) এঁকে এদের মাঝের 30° কোণকে সমদ্বিখণ্ডন"""
+    A = V(0, 0); B = V(3.2, 0); L(ax, V(-1.3, 0), B, 1.6); P1, P2 = V(-.9, 0), V(.9, 0); X = V(0, 2.1); mark(ax, P1, X, 14); mark(ax, P2, X, 14)
+    r = 1.3; arc(ax, A, r, -5, 100); M60 = U(60) * r; mark(ax, V(r, 0), M60, 20)
+    thin(ax, A, U(90) * 2.7); thin(ax, A, U(60) * 2.7)
+    Y = U(75) * 2.1; mark(ax, M60, Y, 14); mark(ax, U(90) * r, Y, 14); L(ax, A, U(75) * 3.1, 1.8)
+    angmark(ax, A, B, U(75), .55, '75°', fs=10, rr=.95)
+    names(ax, ((A, 'A', -.2, -.22), (B, 'B', .2, -.2), (U(60) * 2.7, 'P', .18, 0), (U(90) * 2.7, 'Q', -.2, .05), (U(75) * 3.1, 'C', .1, .2)))
+def eq_median(ax, nm=('A', 'B', 'C', 'D')):
+    s = 3.4; B, C = V(0, 0), V(s, 0); A = V(s / 2, s * math.sqrt(3) / 2); D = mid(B, C); poly(ax, [A, B, C]); L(ax, A, D, 1.4); right(ax, D, 0, .16)
+    for p, q in ((A, B), (A, C)): ticks(ax, p, q, 2)
+    ticks(ax, B, D, 1); ticks(ax, D, C, 1); angmark(ax, A, B, D, .5); angmark(ax, A, D, C, .6)
+    names(ax, ((A, nm[0], 0, .25), (B, nm[1], -.22, -.12), (C, nm[2], .22, -.12), (D, nm[3], 0, -.28)))
+def ext_tangent(ax):
+    """বহিঃস্থ P থেকে স্পর্শক: PO এর মধ্যবিন্দু M, M কেন্দ্রিক MO ব্যাসার্ধের বৃত্ত মূল বৃত্তকে T, T′ এ ছেদ করে"""
+    O = V(0, 0); r = 1.4; circ(ax, O, r); P = V(4.0, 0); L(ax, O, P, 1.0); M = mid(O, P); perp_bis(ax, O, P, .62, .3)
+    m = np.hypot(*(M - O)); arc(ax, M, m, 60, 300, .8); T = ix_circles(O, r, M, m, True); T2 = ix_circles(O, r, M, m, False)
+    L(ax, P, T + (T - P) * .35, 1.8); L(ax, P, T2 + (T2 - P) * .35, 1.8); dash(ax, O, T); right2(ax, T, O, P, .15); dot(ax, O); dot(ax, M)
+    names(ax, ((O, 'O', -.25, 0), (P, 'P', .25, 0), (M, 'M', .15, -.25), (T, 'T', 0, .27), (T2, "T'", 0, -.3)))
+def cyc4(ax, pts, nm, joins=(), marks=(), O=V(0, 0), r=1.9, extra=None):
+    circ(ax, O, r); P = [U(t) * r + O for t in pts]; poly(ax, P); dot(ax, O)
+    for i, j in joins: dash(ax, O if i < 0 else P[i], P[j])
+    for v, a, b, n in marks: angmark(ax, P[v], P[a], P[b], .38, n=n)
+    off = [U(t) * .28 for t in pts]
+    names(ax, tuple((p, s, o[0], o[1]) for p, s, o in zip(P, nm, off)) + ((O, 'O', .2, -.15),))
+    return P
+def para_side(ax, side, d1, d2, s=.7):
+    """বাহু AB = side, কর্ণ AC = d1, BD = d2: AB এর উপর ΔABO (AO = d1/2, BO = d2/2), AO ও BO বর্ধিত"""
+    A, B = V(0, 0), V(side * s, 0); O = ix_circles(A, d1 / 2 * s, B, d2 / 2 * s); C = 2 * O - A; D = 2 * O - B
+    mark(ax, A, O, 24); mark(ax, B, O, 24); mark(ax, O, C, 24); mark(ax, O, D, 24); dash(ax, A, C); dash(ax, B, D); poly(ax, [A, B, C, D]); dot(ax, O)
+    names(ax, ((A, 'A', -.22, -.15), (B, 'B', .22, -.15), (C, 'C', .22, .12), (D, 'D', -.22, .12), (O, 'O', 0, -.3)))
+    lab(ax, mid(A, B), f'{side:g}', 0, -.28, 10, False)
+# ======================= রাজশাহী ২০২৪ =======================
+@fig('rj24_4k')
+def _(ax): eq_median(ax)
+@fig('rj24_4kh')
+def _(ax): median_ext(ax, ('A', 'B', 'C', 'D', 'E'))
+@fig('rj24_5k')
+def _(ax): angle75(ax)
+@fig('rj24_5kh')
+def _(ax): perim_tri(ax, 11, 60, 45)
+@fig('rj24_5g')
+def _(ax): square_in(ax, 2.75, s=1.1)
+from fig_gm25 import _O6, _r6, _E6, _A6, _D6, _B6, _C6
+def _rj6(ax):
+    circ(ax, _O6, _r6); poly(ax, [_A6, _B6, _C6, _D6]); L(ax, _E6, _O6, 1.3); dot(ax, _O6)
+    for T in (_A6, _D6):
+        far = _E6 + (T - _E6) * 1.35; L(ax, _E6, far, 1.4); ax.annotate('', xy=far, xytext=_E6 + (T - _E6) * 1.3, arrowprops=dict(arrowstyle='-|>', color='k', lw=1, mutation_scale=10))
+    names(ax, ((_O6, 'O', .1, -.25), (_A6, 'A', -.1, .27), (_B6, 'B', .2, .15), (_C6, 'C', .22, -.15), (_D6, 'D', -.1, -.27), (_E6, 'E', -.25, 0)))
+@fig('rj24_6s')
+def _(ax): _rj6(ax)
+@fig('rj24_6k')
+def _(ax): ext_tangent(ax)
+@fig('rj24_6kh')
+def _(ax):
+    circ(ax, _O6, _r6); poly(ax, [_A6, _B6, _C6, _D6]); dash(ax, _O6, _A6); dash(ax, _O6, _C6); dot(ax, _O6)
+    angmark(ax, _B6, _A6, _C6, .3); angmark(ax, _D6, _A6, _C6, .3, n=2)
+    names(ax, ((_O6, 'O', .2, -.15), (_A6, 'A', -.1, .25), (_B6, 'B', .2, .15), (_C6, 'C', .22, -.15), (_D6, 'D', -.1, -.25)))
+@fig('rj24_6g')
+def _(ax):
+    circ(ax, _O6, _r6); M = V(_A6[0], 0)
+    L(ax, _E6, _A6, 1.8); L(ax, _E6, _D6, 1.8); L(ax, _A6, _D6, 1.6); L(ax, _E6, _O6, 1.4); dash(ax, _O6, _A6); dash(ax, _O6, _D6); dot(ax, _O6)
+    right2(ax, _A6, _O6, _E6, .16); right2(ax, _D6, _O6, _E6, .16); right2(ax, M, _A6, _O6, .13)
+    angmark(ax, _E6, _A6, M, .7, n=1); angmark(ax, _E6, M, _D6, .8, n=2)
+    names(ax, ((_O6, 'O', .2, .15), (_A6, 'A', -.1, .25), (_D6, 'D', -.1, -.27), (_E6, 'E', -.25, 0), (M, 'M', .2, .18)))
+@fig('rj24_7s')
+def _(ax):
+    s = 1.4; B, C, A = V(0, 0), V(math.sqrt(3) * s, 0), V(0, 1 * s); poly(ax, [A, B, C], 1.6); right(ax, B, 0, .15)
+    angmark(ax, A, B, C, .3, 'x+y', fs=8, rr=.55); angmark(ax, C, A, B, .45, 'x−y', fs=8, rr=.8)
+    names(ax, ((A, 'A', -.2, .1), (B, 'B', -.2, -.12), (C, 'C', .2, -.1))); lab(ax, mid(A, C), '2', .2, .15, 10, False); lab(ax, mid(B, C), '√3', 0, -.25, 10, False)
+@fig('rj24_8s')
+def _(ax):
+    s = .14; C = V(0, 0); A = V(0, 16 * s); B = V(-16 / math.sqrt(3) * s, 0); D = V(16 * math.sqrt(3) * s, 0)
+    L(ax, B, D, 1.6); L(ax, A, B, 1.6); L(ax, A, D, 1.6); L(ax, A, C, 1.4); right(ax, C, 0, .15); E, Fp = A - V(1.2, 0), A + V(4.6, 0); L(ax, E, Fp, 1.2)
+    angmark(ax, A, E, B, .45, '60°', fs=9, rr=.75); angmark(ax, A, D, Fp, .7, '30°', fs=9, rr=1.0)
+    names(ax, ((A, 'A', 0, .25), (B, 'B', -.2, -.1), (C, 'C', 0, -.27), (D, 'D', .22, -.05), (E, 'E', -.2, 0), (Fp, 'F', .2, 0)))
+GRAPHS['rj24_10g'] = dict(xs=[44, 50, 56, 62, 68, 74], ys=[0, 6, 15, 36, 52, 60], xlab='X: upper class limit (kg)', ylab='Y: cumulative frequency',
+                         xt=[44, 50, 56, 62, 68, 74], yt=range(0, 66, 5), xlim=(42, 76), ylim=(0, 65))
+GRAPHS['rj24_11g'] = dict(xs=[134.5, 144.5, 154.5, 164.5, 174.5, 184.5, 194.5], ys=[0, 7, 15, 48, 12, 8, 0], xlab='X: class mid-value (cm)', ylab='Y: frequency',
+                         xt=[134.5, 144.5, 154.5, 164.5, 174.5, 184.5, 194.5], yt=range(0, 55, 5), xlim=(130, 199), ylim=(0, 54))
+# ======================= দিনাজপুর ২০২৪ =======================
+@fig('dn24_4kh')   # সমদ্বিবাহু সমকোণী ΔABC (∠A = 90°), AE ⊥ BC, D অতিভুজের উপর
+def _(ax):
+    B, C = V(0, 0), V(4, 0); A = V(2, 2); E = V(2, 0); D = V(3.0, 0); poly(ax, [A, B, C]); dash(ax, A, E); L(ax, A, D, 1.3); right(ax, E, 0, .15); right2(ax, A, B, C, .18)
+    ticks(ax, A, B, 1); ticks(ax, A, C, 1)
+    names(ax, ((A, 'A', 0, .25), (B, 'B', -.22, -.1), (C, 'C', .22, -.1), (E, 'E', 0, -.27), (D, 'D', 0, -.27)))
+@fig('dn24_4g')
+def _(ax): mid_ext(ax, ('P', 'Q', 'R', 'M', 'N', 'K'))
+@fig('dn24_5k')
+def _(ax):
+    O = V(0, 0); r = 1.8; circ(ax, O, r); P, Q = U(200) * r, U(20) * r; C, D = U(115) * r, U(-30) * r
+    L(ax, P, Q, 1.8); L(ax, C, D, 1.8); dash(ax, O, C); dash(ax, O, D); dot(ax, O)
+    names(ax, ((O, 'O', -.05, -.3), (P, 'A', -.25, -.05), (Q, 'B', .25, .05), (C, 'C', -.1, .25), (D, 'D', .2, -.2)))
+@fig('dn24_5kh')
+def _(ax): cyc4(ax, [110, 200, 290, 10], 'PQRS', joins=((-1, 0), (-1, 2)), marks=((1, 0, 2, 1), (3, 0, 2, 2)))
+@fig('dn24_5g')
+def _(ax):
+    P = cyc4(ax, [110, 190, 240, 340], 'ABCD', O=V(0, 0)); L(ax, P[0], P[2], 1.3); L(ax, P[1], P[3], 1.3)
+    for p in P: dash(ax, V(0, 0), p)
+    E = _ix(P[0], P[2], P[1], P[3]); names(ax, ((E, 'E', .22, -.15),))
+    ax.texts[-2].set_text('M')
+@fig('dn24_6k')
+def _(ax): angle75(ax)
+@fig('dn24_6kh')
+def _(ax): rhombus_perim(ax, 3.75, 60, s=.8)
+@fig('dn24_6g')
+def _(ax): para_side(ax, 4.5, 5, 6.5)
+@fig('dn24_8s1')
+def _(ax):
+    s = .045; DC = 144 * (2 - math.sqrt(3)); DB = 72 - DC; B = V(0, 0); D = V(0, DB * s); A = V(0, 72 * s); C = V(-DC * .5 * s, 0)
+    L(ax, B, A, 1.6); L(ax, C, D, 1.6); L(ax, C, B, 1.6); right(ax, B, 90, .15); angmark(ax, D, C, B, .45, '30°', fs=9, rr=.75)
+    ax.plot([.25, .45, .25], [0, 72 * s / 2, 72 * s], color='k', lw=1); lab(ax, V(1.3, 72 * s / 2), '72 m', fs=10, it=False)
+    names(ax, ((A, 'A', -.22, 0), (B, 'B', .1, -.25), (C, 'C', -.2, -.05), (D, 'D', .22, .05)))
+@fig('dn24_8s2')
+def _(ax):
+    s = .022; h = 27 * (3 + math.sqrt(3)); Q = V(0, 0); P = V(0, h * s); S = V(-h * s, 0); R = V(-h / math.sqrt(3) * s, 0)
+    L(ax, S, Q, 1.6); L(ax, Q, P, 1.6); L(ax, S, P, 1.6); L(ax, R, P, 1.6); right(ax, Q, 90, .15)
+    angmark(ax, S, Q, P, .5, '45°', fs=9, rr=.8); angmark(ax, R, Q, P, .4, '60°', fs=9, rr=.68)
+    names(ax, ((P, 'P', .2, .05), (Q, 'Q', .2, -.1), (R, 'R', 0, -.27), (S, 'S', -.2, -.05))); lab(ax, mid(S, R), '54 m', 0, -.3, 10, False)
+GRAPHS['dn24_10g'] = dict(xs=[65, 70, 75, 80, 85, 90, 95], ys=[0, 4, 10, 19, 32, 39, 44], xlab='X: upper class limit', ylab='Y: cumulative frequency',
+                         xt=[65, 70, 75, 80, 85, 90, 95], yt=range(0, 50, 5), xlim=(63, 97), ylim=(0, 48))
+GRAPHS['dn24_11g'] = dict(xs=[42, 47, 52, 57, 62, 67, 72, 77], ys=[0, 6, 9, 17, 12, 10, 6, 0], xlab='X: class mid-value (kg)', ylab='Y: frequency',
+                         xt=[42, 47, 52, 57, 62, 67, 72, 77], yt=range(0, 20, 2), xlim=(39, 80), ylim=(0, 19))
+# ======================= কুমিল্লা ২০২৪ =======================
+@fig('cu24_4k')
+def _(ax): tangent_at(ax, 2.0, '3.5 cm')
+@fig('cu24_4kh')
+def _(ax): tri_sum(ax, 4 * .8, 60, 7 * .8, nm=('A', 'B', 'C', 'D', 'X', 'Y'))
+@fig('cu24_4g')
+def _(ax): rhombus_perim(ax, 2.75, 60, s=1.0)
+_A5, _B5, _C5 = V(1.6, 2.6), V(0, 0), V(3.0, 0)
+@fig('cu24_5s')
+def _(ax): poly(ax, [_A5, _B5, _C5], 1.6); names(ax, ((_A5, 'A', 0, .25), (_B5, 'B', -.22, -.1), (_C5, 'C', .22, -.1)))
+@fig('cu24_5kh')
+def _(ax): mid_ext(ax, ('A', 'B', 'C', 'M', 'N', 'K'), A=_A5, B=_B5, C=_C5)
+@fig('cu24_5g')
+def _(ax):
+    c, b = np.hypot(*(_A5 - _B5)), np.hypot(*(_A5 - _C5)); P = _B5 + (_C5 - _B5) * c / (b + c); poly(ax, [_A5, _B5, _C5]); L(ax, _A5, P, 1.4)
+    angmark(ax, _A5, _B5, P, .5); angmark(ax, _A5, P, _C5, .6); angmark(ax, P, _C5, _A5, .3, '1', fs=9, rr=.5); angmark(ax, P, _A5, _B5, .3, '2', fs=9, rr=.5)
+    names(ax, ((_A5, 'A', 0, .25), (_B5, 'B', -.22, -.12), (_C5, 'C', .22, -.12), (P, 'P', 0, -.28)))
+_cu6 = [95, 215, 280, 340]
+@fig('cu24_6s')
+def _(ax): cyc4(ax, _cu6, 'DEFG')
+@fig('cu24_6kh')
+def _(ax): cyc4(ax, _cu6, 'DEFG', joins=((-1, 1), (-1, 3)), marks=((0, 1, 3, 1), (2, 1, 3, 2)))
+@fig('cu24_6g')
+def _(ax):
+    P = cyc4(ax, _cu6, 'DEFG', joins=((-1, 0), (-1, 1), (-1, 2), (-1, 3))); L(ax, P[0], P[2], 1.3); L(ax, P[1], P[3], 1.3)
+    T = _ix(P[0], P[2], P[1], P[3]); dot(ax, T); names(ax, ((T, 'T', .22, .12),))
+@fig('cu24_8kh')
+def _(ax): tree_break(ax, 20, 20 * math.sqrt(3), 30, total=60, s=.05, lbl='20√3 m')
+@fig('cu24_8g')
+def _(ax): two_obs(ax, 20 * (math.sqrt(3) + 1), 30, 45, s=.04, nm=('A', 'C', 'D', 'B'), lbl='40 m')
+GRAPHS['cu24_10g'] = dict(xs=[40, 50, 60, 70, 80, 90, 100], ys=[0, 6, 16, 34, 42, 47, 50], xlab='X: upper class limit', ylab='Y: cumulative frequency',
+                         xt=[40, 50, 60, 70, 80, 90, 100], yt=range(0, 56, 5), xlim=(37, 103), ylim=(0, 55))
+GRAPHS['cu24_11g'] = dict(xs=[37, 42, 47, 52, 57, 62, 67, 72], ys=[0, 6, 10, 12, 20, 8, 4, 0], xlab='X: class mid-value (kg)', ylab='Y: frequency',
+                         xt=[37, 42, 47, 52, 57, 62, 67, 72], yt=range(0, 23, 2), xlim=(34, 75), ylim=(0, 22))
 if __name__ == '__main__':
     import sys
     only = sys.argv[1:]

@@ -2,7 +2,7 @@
 # চালাও: python3 src/sq/bq_build.py   (নতুন বোর্ডের প্রশ্ন: gen_bq_<বোর্ড><সাল>.py বানিয়ে নিচের তালিকায় যোগ করো)
 import json, os, sys, glob, importlib
 here=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,here)
-PAPERS=['gen_bq_my25','gen_bq_dn25','gen_bq_sy25','gen_bq_dh26','gen_bq_my26','gen_bq_rj26','gen_bq_dn26','gen_bq_cu26','gen_bq_ct26','gen_bq_sy26','gen_bq_je26','gen_bq_dh26h','gen_bq_p5mt1','gen_bq_ba26h','gen_bq_je26h','gen_bq_ct26h','gen_bq_sy26h','gen_bq_cu26h','gen_bq_dn26h','gen_bq_my26h','gen_bq_rj26h','gen_bq_dh25','gen_bq_rj25','gen_bq_ct25','gen_bq_je25','gen_bq_cu25','gen_bq_dh24','gen_bq_my24']
+PAPERS=['gen_bq_my25','gen_bq_dn25','gen_bq_sy25','gen_bq_dh26','gen_bq_my26','gen_bq_rj26','gen_bq_dn26','gen_bq_cu26','gen_bq_ct26','gen_bq_sy26','gen_bq_je26','gen_bq_dh26h','gen_bq_p5mt1','gen_bq_ba26h','gen_bq_je26h','gen_bq_ct26h','gen_bq_sy26h','gen_bq_cu26h','gen_bq_dn26h','gen_bq_my26h','gen_bq_rj26h','gen_bq_dh25','gen_bq_rj25','gen_bq_ct25','gen_bq_je25','gen_bq_cu25','gen_bq_dh24','gen_bq_my24','gen_bq_rj24','gen_bq_dn24','gen_bq_cu24']
 # যেসব সেটের লিখিত অংশ পরে যোগ হয়েছে (MCQ আগে থেকে ছিল): তাদের লিখিত প্রশ্ন অধ্যায়ের একদম শেষে, এই ক্রমে — আগের নম্বর বদলায় না
 WLATE=['gen_bq_dn26h','gen_bq_cu26h','gen_bq_ct26h','gen_bq_sy26h','gen_bq_je26h','gen_bq_ba26h']
 by={}; sby={}; mby={}; SETS=[]; _late={}
@@ -28,7 +28,7 @@ for (cid,ch),items in sby.items():
 ext=os.path.join(os.path.dirname(here),'mcq','ext')
 for f in glob.glob(os.path.join(ext,'L3_*.json')): os.remove(f)
 for (cid,ch),items in mby.items(): json.dump(items,open(os.path.join(ext,f'L3_{cid}_{ch}.json'),'w'),ensure_ascii=False,indent=1)
-_LS=['dh25','my25','rj25','ct25','je25','cu25','dh24','my24']   # ২০২৫ সাধারণ গণিতের সেট তালিকার শেষে (আগের সেটগুলোর ক্রম অপরিবর্তিত)
+_LS=['dh25','my25','rj25','ct25','je25','cu25','dh24','my24','rj24','dn24','cu24']   # ২০২৫ সাধারণ গণিতের সেট তালিকার শেষে (আগের সেটগুলোর ক্রম অপরিবর্তিত)
 SETS.sort(key=lambda s_:_LS.index(s_['id'])+1 if s_['id'] in _LS else 0)
 json.dump(SETS,open(os.path.join(here,'qb_sets.json'),'w'),ensure_ascii=False,indent=1)
 for (cid,ch),items in by.items():
