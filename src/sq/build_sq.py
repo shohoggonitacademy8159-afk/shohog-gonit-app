@@ -18,7 +18,7 @@ CQ['c10']['4']=[x for x in _src if x.get('n') not in MOVE_C10_4]
 _h9=CQ.setdefault('c10h',{}).get('9',[]); _isb=lambda x:('c10h','9',x.get('n')) in CQB_IDS   # বোর্ড প্রশ্ন সরানো প্রশ্নগুলোর পরে — আগের নম্বর বদলায় না
 CQ['c10h']['9']=[x for x in _h9 if not _isb(x)]+[dict(x,n='g4'+x['n'],ex=EXMAP.get(x.get('ex'),x.get('ex'))) for x in _mv]+[x for x in _h9 if _isb(x)]
 # পরে যোগ হওয়া বোর্ড সেটের সৃজনশীল প্রশ্ন অধ্যায়ের একদম শেষে (অধ্যায়ে বোর্ড প্রশ্নের পরে অন্য প্রশ্ন থাকলেও আগের নম্বর বদলায় না)
-BQ_LATE=('dh25_','rj25_','ct25_','je25_','cu25_','dh24q_','my24_','rj24_','dn24_','cu24_','ct24_','sy24_','je24_','ba24_','ba25_')
+BQ_LATE=('dh25_','rj25_','ct25_','je25_','cu25_','dh24q_','my24_','rj24_','dn24_','cu24_','ct24_','sy24_','je24_','ba24_','ba25_','ba23_','dn23_','je23_')
 _late=lambda x: str(x.get('n','')).startswith(BQ_LATE)
 for _c in CQ.values():
     for _k,_v in _c.items(): _c[_k]=[x for x in _v if not _late(x)]+[x for x in _v if _late(x)]
