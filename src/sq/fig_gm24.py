@@ -603,6 +603,59 @@ GRAPHS['ba24_10g'] = dict(xs=[34, 39, 44, 49, 54, 59, 64, 69], ys=[0, 2, 5, 10, 
                          xt=[34, 39, 44, 49, 54, 59, 64, 69], yt=range(0, 34, 3), xlim=(32, 71), ylim=(0, 33))
 GRAPHS['ba24_11g'] = dict(xs=[24.5, 34.5, 44.5, 54.5, 64.5, 74.5, 84.5, 94.5], ys=[0, 4, 5, 7, 12, 8, 4, 0], xlab='X: class mid-value (kg)', ylab='Y: frequency',
                          xt=[24.5, 34.5, 44.5, 54.5, 64.5, 74.5, 84.5, 94.5], yt=range(0, 15, 2), xlim=(20, 99), ylim=(0, 14))
+
+# ======================= বরিশাল ২০২৫ =======================
+@fig('ba25_4kh')
+def _(ax): perim_tri(ax, 10, 55, 65, s=.5)
+@fig('ba25_4g')
+def _(ax): para_diag(ax, 5 * .7, 7 * .7, 50)
+_Q5, _R5, _P5 = V(0, 0), V(1.6, 0), V(0, 1.6 * math.sqrt(3))
+@fig('ba25_5kh')    # RQ কে S পর্যন্ত বর্ধিত, QS = QR
+def _(ax):
+    S = V(-1.6, 0); poly(ax, [_P5, _Q5, _R5]); L(ax, _Q5, S, 1.3); dash(ax, _P5, S); right(ax, _Q5, 0, .16); ticks(ax, S, _Q5, 1); ticks(ax, _Q5, _R5, 1)
+    angmark(ax, _P5, _Q5, _R5, .5, '30°', fs=8, rr=.8); angmark(ax, _R5, _P5, _Q5, .35, '60°', fs=8, rr=.6)
+    names(ax, ((_P5, 'P', 0, .25), (_Q5, 'Q', 0, -.27), (_R5, 'R', .22, -.1), (S, 'S', -.22, -.1)))
+@fig('ba25_5g')     # QT কে S পর্যন্ত বর্ধিত, TS = QT
+def _(ax):
+    T = mid(_P5, _R5); S = 2 * T - _Q5; poly(ax, [_P5, _Q5, _R5]); L(ax, _Q5, T, 1.3); dash(ax, T, S); dash(ax, _P5, S); right(ax, _Q5, 0, .16)
+    ticks(ax, _P5, T, 2); ticks(ax, T, _R5, 2); ticks(ax, _Q5, T, 1); ticks(ax, T, S, 1)
+    names(ax, ((_P5, 'P', -.2, .1), (_Q5, 'Q', -.15, -.25), (_R5, 'R', .22, -.1), (T, 'T', .25, .05), (S, 'S', .22, .1)))
+_Ob5, _rb5 = V(0, 0), 1.8
+_A5b, _D5b, _C5b, _B5b = U(60) * _rb5, U(0) * _rb5, U(260) * _rb5, U(200) * _rb5
+_M5b = _ix(_A5b, _C5b, _B5b, _D5b)
+def _ba6(ax):
+    circ(ax, _Ob5, _rb5); L(ax, _A5b, _C5b, 1.6); L(ax, _B5b, _D5b, 1.6); dot(ax, _Ob5); dot(ax, _M5b)
+    names(ax, ((_Ob5, 'O', -.1, .25), (_A5b, 'A', .2, .15), (_D5b, 'D', .27, 0), (_C5b, 'C', 0, -.27), (_B5b, 'B', -.27, 0), (_M5b, 'M', .3, -.18)))
+@fig('ba25_6s')
+def _(ax): _ba6(ax)
+@fig('ba25_6kh')
+def _(ax):
+    _ba6(ax); dash(ax, _A5b, _B5b); angmark(ax, _B5b, _A5b, _M5b, .45); angmark(ax, _A5b, _M5b, _B5b, .45)
+@fig('ba25_6g')
+def _(ax):
+    _ba6(ax); L(ax, _B5b, _C5b, 1.2); 
+    for p in (_A5b, _B5b, _C5b, _D5b): dash(ax, _Ob5, p)
+@fig('ba25_7s')
+def _(ax):
+    Q, R, P = V(0, 0), V(1.6, 0), V(0, 1.6 * math.sqrt(3)); poly(ax, [P, Q, R], 1.6); right(ax, Q, 0, .15)
+    angmark(ax, P, Q, R, .55, 'α−β', fs=8, rr=.95); angmark(ax, R, P, Q, .4, 'α+β', fs=8, rr=.8)
+    names(ax, ((P, 'P', 0, .25), (Q, 'Q', -.2, -.12), (R, 'R', .22, -.1))); lab(ax, mid(P, Q), '2√3', -.4, 0, 10, False); lab(ax, mid(Q, R), '2', 0, -.27, 10, False)
+@fig('ba25_9s1')
+def _(ax):
+    from matplotlib.patches import Circle, Rectangle
+    s = .3; r = 5 * s; ax.add_patch(Circle((0, 0), r, facecolor='none', edgecolor='k', lw=1.6, hatch='////'))
+    ax.add_patch(Rectangle((-4 * s, -3 * s), 8 * s, 6 * s, facecolor='white', edgecolor='k', lw=1.6)); dot(ax, V(0, 0))
+    lab(ax, V(0, 3 * s - .25), '8 m', fs=10, it=False); lab(ax, V(-4 * s + .35, 0), '6 m', fs=10, it=False)
+@fig('ba25_9s2')
+def _(ax):
+    from matplotlib.patches import Ellipse
+    w, h = 1.4, 3.0; ax.add_patch(Ellipse((0, h), 2 * w, .6, facecolor='none', edgecolor='k', lw=1.6)); ax.add_patch(Ellipse((0, 0), 2 * w, .6, facecolor='none', edgecolor='k', lw=1.6))
+    L(ax, V(-w, 0), V(-w, h), 1.6); L(ax, V(w, 0), V(w, h), 1.6); L(ax, V(w + .3, 0), V(w + .3, h), .9)
+    lab(ax, V(0, h / 2), '2262 cm³', fs=10, it=False); lab(ax, V(w + .9, h / 2), '20 cm', fs=10, it=False)
+GRAPHS['ba25_10g'] = dict(xs=[15.5, 25.5, 35.5, 45.5, 55.5, 65.5, 75.5], ys=[0, 6, 12, 20, 10, 2, 0], xlab='X: class mid-value (age)', ylab='Y: frequency',
+                         xt=[15.5, 25.5, 35.5, 45.5, 55.5, 65.5, 75.5], yt=range(0, 23, 2), xlim=(10, 80), ylim=(0, 22))
+GRAPHS['ba25_11g'] = dict(xs=[49, 59, 69, 79, 89, 99], ys=[0, 3, 9, 18, 27, 30], xlab='X: upper class limit', ylab='Y: cumulative frequency',
+                         xt=[49, 59, 69, 79, 89, 99], yt=range(0, 34, 3), xlim=(46, 102), ylim=(0, 33))
 if __name__ == '__main__':
     import sys
     only = sys.argv[1:]
