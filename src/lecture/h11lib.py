@@ -187,3 +187,27 @@ def dot_txt(a3, b3):
     return ' + '.join(f'{P(a3[i])}·{P(b3[i])}' for i in range(len(a3))).replace('+ −', '− ') + f' = {N(a3.dot(b3))}'
 def norm_txt(a3):
     a3 = M(a3); return f'√({" + ".join(P(t) + "²" for t in a3)}) = {N(a3.norm())}'
+# ---------- স্থানাঙ্ক জ্যামিতি ----------
+def pt(p_): return '(' + ', '.join(N(t) for t in p_) + ')'
+def dist_txt(A_, B_, nm=''):
+    dx, dy = sp.nsimplify(B_[0] - A_[0]), sp.nsimplify(B_[1] - A_[1]); d_ = sp.sqrt(dx ** 2 + dy ** 2)
+    return f'{nm}√(({N(B_[0])} − {P(A_[0])})² + ({N(B_[1])} − {P(A_[1])})²) = √({P(dx)}² + {P(dy)}²) = √{N(dx ** 2 + dy ** 2)}' + ('' if d_ == sp.sqrt(dx ** 2 + dy ** 2) and sp.sqrt(dx ** 2 + dy ** 2).is_Pow else f' = {N(d_)}'), d_
+def area_steps(pts):
+    """বহুভুজের ক্ষেত্রফল: ½|x₁y₂ − x₂y₁ + …| (শীর্ষগুলো ক্রমানুসারে)"""
+    n_ = len(pts); terms = [pts[i][0] * pts[(i + 1) % n_][1] - pts[(i + 1) % n_][0] * pts[i][1] for i in range(n_)]
+    ex_ = ' + '.join(f'({P(pts[i][0])}·{P(pts[(i + 1) % n_][1])} − {P(pts[(i + 1) % n_][0])}·{P(pts[i][1])})' for i in range(n_))
+    s_ = sum(terms); A_ = sp.Abs(sp.nsimplify(s_)) / 2
+    return [f'ক্ষেত্রফল $= \\f{{1}}{{2}}|{ex_}|$', f'$= \\f{{1}}{{2}}|{" + ".join(P(t) for t in terms).replace("+ −", "− ")}| = \\f{{1}}{{2}}|{N(s_)}| = {N(A_)}$ বর্গ একক'], A_
+def coord(draw, wmm=62, cap='', lim=(-1, 6, -1, 5), size=(3.2, 2.6), grid=True):
+    def d_(ax):
+        x0, x1, y0, y1 = lim
+        if grid:
+            for gx in range(int(x0), int(x1) + 1): ax.plot([gx, gx], [y0, y1], color='#e4e4e4', lw=0.5, zorder=0)
+            for gy in range(int(y0), int(y1) + 1): ax.plot([x0, x1], [gy, gy], color='#e4e4e4', lw=0.5, zorder=0)
+        arrow(ax, (x0, 0), (x1, 0), lw=1, head=0.08); arrow(ax, (0, y0), (0, y1), lw=1, head=0.08)
+        lab(ax, (x1, 0), 'X', 0, -0.35, fs=9); lab(ax, (0, y1), 'Y', -0.3, 0, fs=9); lab(ax, (0, 0), 'O', -0.25, -0.3, fs=9)
+        draw(ax); ax.set_xlim(x0 - 0.3, x1 + 0.3); ax.set_ylim(y0 - 0.3, y1 + 0.3)
+    fig(d_, wmm, cap, size)
+def dot(ax, p_, t_='', dx=0.3, dy=0.3, fs=9):
+    ax.plot(p_[0], p_[1], 'ko', ms=3.2, zorder=5)
+    if t_: lab(ax, p_, t_, dx, dy, fs)
