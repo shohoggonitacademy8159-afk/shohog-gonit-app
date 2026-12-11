@@ -104,6 +104,8 @@ def app_mcq(ch, ex, n=6, src='L2'):
 def mathify(t):
     """অ্যাপের প্রশ্নের লেখা: ইংরেজি/গণিত অংশ $…$ এ মুড়ে দেওয়া (বাংলা বাদে)"""
     t = app2mk(t)
+    t = t.replace('î', '\\h{i}').replace('ĵ', '\\h{j}').replace('k̂', '\\h{k}')
+    t = _re.sub(r'([A-Za-z]+)\u20d7', lambda m_: '\\v{' + m_.group(1) + '}', t)
     mo_ = _re.match(r'^((?:i{1,3}|iv)\. )', t)
     if mo_: return mo_.group(1) + mathify(t[len(mo_.group(1)):])
     if _re.fullmatch(r'(?:i{1,3}|iv)(?:, (?:i{1,3}|iv))* ও (?:i{1,3}|iv)', t.strip()): return t
@@ -142,3 +144,46 @@ def done(code, title):
     ch = int(code[:-1])
     foot = f'অংকবাড়ি+ · HSC উচ্চতর গণিত ১ম পত্র · অনুশীলনী {exname(code)}: {title}'
     render_h11.run(B, f'lecture-h11-{code}', foot)
+
+# ---------- ভেক্টর ----------
+def V(s_): return '\\v{' + s_ + '}'
+UI, UJ, UK = '\\h{i}', '\\h{j}', '\\h{k}'
+def vf(v, units=None):
+    """ভেক্টর (তালিকা/Matrix) → 3\\h{i} − 4\\h{j} + 2\\h{k}"""
+    v = list(v); units = units or [UI, UJ, UK][:len(v)]
+    o = ''
+    for c_, u_ in zip(v, units):
+        c_ = sp.nsimplify(c_)
+        if c_ == 0: continue
+        neg = c_.could_extract_minus_sign(); a_ = -c_ if neg else c_
+        t_ = '' if a_ == 1 else (N(a_) if (a_.is_Atom or a_.is_Rational) else f'({N(a_)})')
+        o += (' − ' if neg else ' + ') if o else ('−' if neg else '')
+        o += t_ + u_
+    return o or '0'
+
+# ---------- চিত্র (matplotlib, সাদা-কালো) ----------
+import matplotlib; matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+FIGN = [0]
+def fig(draw, wmm=70, cap='', size=(3.2, 2.4)):
+    """draw(ax): ax এ আঁকো; PNG বানিয়ে শীটে বসায়"""
+    FIGN[0] += 1
+    f_, ax = plt.subplots(figsize=size, dpi=220); ax.set_aspect('equal'); ax.axis('off')
+    draw(ax)
+    pth = f'/tmp/h11fig_{os.getpid()}_{FIGN[0]}.png'; f_.savefig(pth, bbox_inches='tight', pad_inches=0.04, facecolor='white'); plt.close(f_)
+    B.append(('img', pth, wmm, cap))
+def arrow(ax, p, q, lw=1.6, ls='-', col='black', head=0.14):
+    ax.annotate('', xy=q, xytext=p, arrowprops=dict(arrowstyle=f'-|>,head_length={head*3},head_width={head*1.6}', lw=lw, ls=ls, color=col, shrinkA=0, shrinkB=0))
+def lab(ax, p, t, dx=0, dy=0, fs=11):
+    ax.text(p[0] + dx, p[1] + dy, t, fontsize=fs, ha='center', va='center', family='serif', style='italic')
+def cross_steps(a3, b3, na='\\v{a}', nb='\\v{b}'):
+    a3, b3 = M(a3), M(b3); c3 = a3.cross(b3)
+    e = lambda i, j: f'{P(a3[i])}·{P(b3[j])} − {P(a3[j])}·{P(b3[i])}'
+    return [f'${na} × {nb} = \\d{{{UI}, {UJ}, {UK}; {", ".join(N(t) for t in a3)}; {", ".join(N(t) for t in b3)}}}$',
+            f'$= {UI}({e(1, 2)}) − {UJ}({e(0, 2)}) + {UK}({e(0, 1)})$',
+            f'$= {vf(c3)}$'], c3
+def dot_txt(a3, b3):
+    a3, b3 = M(a3), M(b3)
+    return ' + '.join(f'{P(a3[i])}·{P(b3[i])}' for i in range(len(a3))).replace('+ −', '− ') + f' = {N(a3.dot(b3))}'
+def norm_txt(a3):
+    a3 = M(a3); return f'√({" + ".join(P(t) + "²" for t in a3)}) = {N(a3.norm())}'

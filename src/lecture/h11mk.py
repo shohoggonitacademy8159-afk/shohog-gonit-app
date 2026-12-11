@@ -4,7 +4,8 @@ import re, html as _h
 
 SUP = dict(zip('⁰¹²³⁴⁵⁶⁷⁸⁹⁻ᵀⁱʲⁿᵏ⁺', '0123456789−Tijnk+'))
 SUB = dict(zip('₀₁₂₃₄₅₆₇₈₉ᵢⱼ', '0123456789ij'))
-UPRIGHT = {'adj', 'det', 'Det', 'tr', 'Tr'}
+FNSPLIT = re.compile(r'(cosec|cos|sin|tan|cot|sec|log|ln)')
+UPRIGHT = {'adj', 'det', 'Det', 'tr', 'Tr', 'sin', 'cos', 'tan', 'cot', 'sec', 'cosec', 'log', 'ln', 'lim', 'max', 'min', 'arg', 'cm', 'km', 'kg'}
 
 # ---------- পার্সার ----------
 def _brace(s, i):
@@ -32,6 +33,9 @@ def pmath(s):
             if buf: out.append(('mt', buf)); buf = ''
             j = _brace(s, i + 2); k = _brace(s, j + 1)
             out.append(('f', pmath(s[i + 3:j]), pmath(s[j + 2:k]))); i = k + 1
+        elif s.startswith('\\v{', i) or s.startswith('\\h{', i):
+            if buf: out.append(('mt', buf)); buf = ''
+            j = _brace(s, i + 2); out.append(('acc', s[i + 1], pmath(s[i + 3:j]))); i = j + 1
         elif s.startswith('\\m{', i) or s.startswith('\\d{', i):
             if buf: out.append(('mt', buf)); buf = ''
             j = _brace(s, i + 2); body = s[i + 3:j]
@@ -59,7 +63,8 @@ def _mt_html(t):
     t = _h.escape(t, quote=False)
     def it(mo):
         w = mo.group(0)
-        return w if w in UPRIGHT else ''.join(f'<i>{c}</i>' for c in w)
+        if w in UPRIGHT: return w
+        return ''.join(p_ if p_ in UPRIGHT else ''.join(f'<i>{c}</i>' for c in p_) for p_ in FNSPLIT.split(w) if p_)
     t = re.sub(r'(?<![&A-Za-z])[A-Za-z]+(?![A-Za-z;])', it, t)
     return _supsub_html(t)
 def _mh(nodes):
@@ -67,6 +72,7 @@ def _mh(nodes):
     for n in nodes:
         if n[0] == 'mt': o += _mt_html(n[1])
         elif n[0] == 'f': o += f'<span class="fr"><span>{_mh(n[1])}</span><span>{_mh(n[2])}</span></span>'
+        elif n[0] == 'acc': o += f'<span class="acc {"av" if n[1] == "v" else "ah"}"><span class="ak">{"→" if n[1] == "v" else "^"}</span><span>{_mh(n[2])}</span></span>'
         else:
             k, rows = n[1], n[2]
             cells = ''.join(f'<span>{_mh(c)}</span>' for r in rows for c in r)
@@ -89,6 +95,9 @@ MX_CSS = '''
 .mx.d::before,.mx.d::after{flex:0 0 0;border-width:0 0 0 1.3px}
 .mx .fr{font-size:.95em}
 .dl{margin:3px 0 3px 10px}
+.acc{display:inline-block;text-align:center;line-height:1.05;vertical-align:baseline}
+.acc .ak{display:block;font-size:.7em;line-height:.62;height:.62em;font-style:normal;overflow:visible}
+.acc.ah .ak{font-size:.72em;line-height:.7;height:.5em}
 '''
 
 # ---------- DOCX (OMML) ----------
@@ -116,7 +125,9 @@ def _mt_runs(t, b=False, sz=None, color=None):
     o = ''
     for mo in re.finditer(r'[A-Za-z]+|[^A-Za-z]+', t):
         w = mo.group(0)
-        o += _runs_text(w, b=b, it=bool(re.match('[A-Za-z]', w)) and w not in UPRIGHT, sz=sz, color=color)
+        if not re.match('[A-Za-z]', w) or w in UPRIGHT: o += _runs_text(w, b=b, it=False, sz=sz, color=color); continue
+        for p_ in FNSPLIT.split(w):
+            if p_: o += _runs_text(p_, b=b, it=p_ not in UPRIGHT, sz=sz, color=color)
     return o
 def _mr(t, it=False, sz=None, b=False):
     pr = f'<w:rFonts w:ascii="{FONT}" w:hAnsi="{FONT}" w:cs="{FONT}"/>' + ('<w:b/>' if b else '') + ('<w:i/>' if it else '') + (f'<w:sz w:val="{sz}"/><w:szCs w:val="{sz}"/>' if sz else '')
@@ -124,7 +135,10 @@ def _mr(t, it=False, sz=None, b=False):
 def _om_plain(t, sz, b):
     o = ''
     for mo in re.finditer(r'[A-Za-z]+|[^A-Za-z]+', t):
-        w = mo.group(0); o += _mr(w, it=bool(re.match('[A-Za-z]', w)) and w not in UPRIGHT, sz=sz, b=b)
+        w = mo.group(0)
+        if not re.match('[A-Za-z]', w) or w in UPRIGHT: o += _mr(w, it=False, sz=sz, b=b); continue
+        for p_ in FNSPLIT.split(w):
+            if p_: o += _mr(p_, it=p_ not in UPRIGHT, sz=sz, b=b)
     return o
 def _om_text(t, sz, b):
     """সমীকরণের ভেতরে বন্ধনী ( ) কে Word-এর নিজস্ব বন্ধনী (m:d) বানাই — LibreOffice-এও ঠিক দেখায়"""
@@ -145,6 +159,7 @@ def _om(nodes, sz, b=False):
     o = ''
     for n in nodes:
         if n[0] == 'mt': o += _om_text(n[1], sz, b)
+        elif n[0] == 'acc': o += f'<m:acc><m:accPr><m:chr m:val="{"⃗" if n[1] == "v" else "̂"}"/></m:accPr><m:e>{_om(n[2], sz, b)}</m:e></m:acc>'
         elif n[0] == 'f': o += f'<m:f><m:num>{_om(n[1], sz, b) or _mr(" ", sz=sz)}</m:num><m:den>{_om(n[2], sz, b) or _mr(" ", sz=sz)}</m:den></m:f>'
         else:
             k, rows = n[1], n[2]; nc = len(rows[0])

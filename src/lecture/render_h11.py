@@ -53,6 +53,10 @@ table.t td.l{text-align:left}
             H.append(f'<div class="mcq"><b>{bn(n)}.</b> {to_html(q)}<div class="op{w2}">' + ''.join(f'<span>{c}) {to_html(o)}</span>' for c, o in zip('কখগঘ', ops)) + '</div></div>')
         elif t == 'key':
             H.append('<div class="box y"><div class="bt">উত্তরমালা</div><div class="key">' + ''.join(f'<div>{bn(i + 1)}. {k}</div>' for i, k in enumerate(blk[1])) + '</div></div>')
+        elif t == 'img':
+            _, path, wmm, cap = blk
+            import base64 as _b64
+            H.append(f'<div style="text-align:center;margin:6px 0;break-inside:avoid"><img src="data:image/png;base64,{_b64.b64encode(open(path, "rb").read()).decode()}" style="width:{wmm}mm"><div style="font-size:11pt">{to_html(cap)}</div></div>')
         elif t == 'two':
             H.append('<div class="row2">' + ''.join(f'<div><div class="box {kd}"><div class="bt">{ti}</div><ul>' + ''.join(f'<li>{to_html(x)}</li>' for x in it) + '</ul></div></div>' for ti, it, kd in blk[1:]) + '</div>')
     return f'<!doctype html><html lang="bn"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(H)}</body></html>'
@@ -147,6 +151,10 @@ def docx_body(B):
             while len(cells) % cols: cells.append(cellxml([], ws[0]))
             X.append(P(wr('উত্তরমালা', b=True, sz=25), before=160, after=60, keep=True))
             X.append(tablexml([cells[i:i + cols] for i in range(0, len(cells), cols)], ws))
+        elif t == 'img':
+            _, path, wmm, cap = blk
+            X.append(f'__IMG__{path}|{wmm}')
+            if cap: X.append(P(R(cap, sz=21), jc='center', before=0, after=80))
         elif t == 'two':
             cs = []
             for ti, it, kd in blk[1:]:
@@ -179,6 +187,10 @@ def build_docx(B, out, foot, logo_png):
         if xml == '__LOGO__':
             p_ = d.add_paragraph(); p_.alignment = WD_ALIGN_PARAGRAPH.CENTER; p_.paragraph_format.space_before = Pt(90)
             p_.add_run().add_picture(logo_png, width=Mm(45)); body.remove(p_._p); sectPr.addprevious(p_._p); continue
+        if xml.startswith('__IMG__'):
+            path, wmm = xml[7:].rsplit('|', 1)
+            p_ = d.add_paragraph(); p_.alignment = WD_ALIGN_PARAGRAPH.CENTER; p_.paragraph_format.keep_with_next = True
+            p_.add_run().add_picture(path, width=Mm(float(wmm))); body.remove(p_._p); sectPr.addprevious(p_._p); continue
         el = parse_xml(f'<w:body {NS}>{xml}</w:body>')
         for ch in list(el): sectPr.addprevious(ch)
     # জলছাপ (প্রতি পাতায়) ও পাদটীকা
