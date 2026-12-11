@@ -176,6 +176,95 @@ GRAPHS['je23_10g'] = dict(xs=[17, 22, 27, 32, 37, 42, 47], ys=[0, 5, 7, 11, 4, 6
 GRAPHS['je23_11g'] = dict(xs=[50, 60, 70, 80, 90, 100], ys=[0, 4, 10, 19, 26, 36], xlab='X: upper class limit (marks)', ylab='Y: cumulative frequency',
                          xt=[50, 60, 70, 80, 90, 100], yt=range(0, 41, 4), xlim=(47, 103), ylim=(0, 40))
 
+# ======================= রাজশাহী ২০২৩ =======================
+def rhombus_ang(ax, a, deg, s=.8):
+    """রম্বস: বাহু a, একটি কোণ deg (A তে), অঙ্কনের চাপসহ"""
+    a = a * s; A = V(0, 0); B = V(a, 0); D = U(deg) * a; C = B + D; L(ax, V(-.4, 0), B + V(.5, 0), .9)
+    thin(ax, A, U(deg) * (a + .5)); arc(ax, A, .7, -5, deg + 10); mark(ax, A, D, 26); mark(ax, B, C, 22); mark(ax, D, C, 22); poly(ax, [A, B, C, D])
+    angmark(ax, A, B, D, .45, f'{deg}°', rr=.85)
+    names(ax, ((A, 'A', -.25, -.2), (B, 'B', .2, -.25), (C, 'C', .25, .1), (D, 'D', -.25, .1)))
+@fig('rj23_4k')
+def _(ax): rhombus_ang(ax, 4, 60)
+@fig('rj23_4kh')
+def _(ax): tri_sum(ax, 4, 60, 7, nm=('A', 'B', 'C', 'D', 'X', 'Y'))
+@fig('rj23_4g')
+def _(ax): para_diag(ax, 7 * .7, 5 * .7, 60)
+@fig('rj23_5k')
+def _(ax):
+    O = V(0, 0); r = 1.7; circ(ax, O, r); A, B, C = U(90) * r, U(210) * r, U(330) * r; poly(ax, [A, B, C]); L(ax, O, A, 1.2); L(ax, O, B, 1.2); dot(ax, O)
+    angmark(ax, O, A, B, .3, '120°', fs=8, rr=.62); angmark(ax, C, A, B, .45, '60°', fs=9, rr=.8)
+    names(ax, ((A, 'A', 0, .26), (B, 'B', -.25, -.12), (C, 'C', .25, -.12), (O, 'O', .25, .05)))
+@fig('rj23_5kh')
+def _(ax): circum_eq(ax, 4 * .8)
+@fig('rj23_5g')
+def _(ax): tangents2(ax, ('P', 'M', 'N'))
+_r6r = 1.8; _S6r, _P6r, _R6r, _Q6r = U(110) * _r6r, U(200) * _r6r, U(-20) * _r6r, U(270) * _r6r
+def _rj6(ax, op=True):
+    O = V(0, 0); circ(ax, O, _r6r); poly(ax, [_S6r, _P6r, _Q6r, _R6r]); L(ax, _S6r, _Q6r, 1.5); dot(ax, O)
+    if op: L(ax, O, _P6r, 1.2); L(ax, O, _R6r, 1.2)
+    names(ax, ((O, 'O', .2, .22), (_S6r, 'S', -.05, .27), (_P6r, 'P', -.27, -.05), (_R6r, 'R', .27, -.05), (_Q6r, 'Q', 0, -.28)))
+@fig('rj23_6s')
+def _(ax): _rj6(ax)
+@fig('rj23_6k')
+def _(ax):
+    O = V(0, 0); circ(ax, O, _r6r); S, Q = U(90) * _r6r, U(270) * _r6r; P = U(200) * _r6r; L(ax, S, Q, 1.5); L(ax, S, P, 1.8); L(ax, P, Q, 1.8); dot(ax, O)
+    right2(ax, P, S, Q, .16); names(ax, ((O, 'O', .25, 0), (S, 'S', 0, .27), (P, 'P', -.27, -.05), (Q, 'Q', 0, -.28)))
+@fig('rj23_6kh')
+def _(ax): _rj6(ax); angmark(ax, V(0, 0), _P6r, _R6r, .3, '1', fs=8, rr=.5)
+@fig('rj23_6g')
+def _(ax):
+    _rj6(ax); dash(ax, V(0, 0), _Q6r); angmark(ax, _S6r, _P6r, _Q6r, .55, n=1); angmark(ax, _S6r, _Q6r, _R6r, .62, n=2)
+    angmark(ax, V(0, 0), _P6r, _Q6r, .28, n=1); angmark(ax, V(0, 0), _Q6r, _R6r, .33, n=2)
+GRAPHS['rj23_10g'] = dict(xs=[26.5, 32.5, 38.5, 44.5, 50.5, 56.5, 62.5, 68.5], ys=[0, 3, 10, 18, 25, 8, 6, 0], xlab='X: class mid-value (seconds)', ylab='Y: frequency',
+                         xt=[26.5, 32.5, 38.5, 44.5, 50.5, 56.5, 62.5, 68.5], yt=range(0, 29, 4), xlim=(23, 72), ylim=(0, 28))
+GRAPHS['rj23_11g'] = dict(xs=[30, 40, 50, 60, 70, 80, 90], ys=[0, 2, 10, 20, 40, 56, 60], xlab='X: upper class limit (kg)', ylab='Y: cumulative frequency',
+                         xt=[30, 40, 50, 60, 70, 80, 90], yt=range(0, 66, 6), xlim=(27, 93), ylim=(0, 65))
+
+# ======================= সিলেট ২০২৩ =======================
+def ext_tangent2(ax, r, d, nm=('O', 'F', 'M', 'T', "T'"), s=.55, lbl=None):
+    """বহিঃস্থ বিন্দু থেকে স্পর্শক: OF এর মধ্যবিন্দু M, M কেন্দ্রিক MO ব্যাসার্ধের বৃত্ত মূল বৃত্তকে T, T′ এ ছেদ করে"""
+    O = V(0, 0); r *= s; P = V(d * s, 0); circ(ax, O, r); L(ax, O, P, 1.0); M = mid(O, P); perp_bis(ax, O, P, .62, .3)
+    m = np.hypot(*(M - O)); arc(ax, M, m, 50, 310, .8); T = ix_circles(O, r, M, m, True); T2 = ix_circles(O, r, M, m, False)
+    L(ax, P, T + (T - P) * .35, 1.8); L(ax, P, T2 + (T2 - P) * .35, 1.8); dash(ax, O, T); dash(ax, O, T2); right2(ax, T, O, P, .15); dot(ax, O); dot(ax, M)
+    names(ax, ((O, nm[0], -.25, .1), (P, nm[1], .25, 0), (M, nm[2], .15, -.25), (T, nm[3], 0, .27), (T2, nm[4], 0, -.3)))
+    if lbl: lab(ax, mid(O, P), lbl, -.5, .2, 9, False)
+_r5s = 1.8; _Q5s, _P5s, _N5s, _M5s = U(160) * _r5s, U(60) * _r5s, U(195) * _r5s, U(-35) * _r5s
+def _sy5(ax, extra=False):
+    C = V(0, 0); circ(ax, C, _r5s); L(ax, _Q5s, _P5s, 1.8); L(ax, _N5s, _M5s, 1.8); A, B = mid(_Q5s, _P5s), mid(_N5s, _M5s)
+    L(ax, C, A, 1.2); L(ax, C, B, 1.2); right2(ax, A, _P5s, C, .15); right2(ax, B, _M5s, C, .15); dot(ax, C)
+    if extra: dash(ax, C, _P5s); dash(ax, C, _M5s)
+    names(ax, ((C, 'C', .25, 0), (_Q5s, 'Q', -.25, .05), (_P5s, 'P', .15, .22), (_N5s, 'N', -.27, 0), (_M5s, 'M', .2, -.2), (A, 'A', -.05, .27), (B, 'B', 0, -.27)))
+@fig('sy23_4kh')
+def _(ax): tri_diff(ax, 4, 30, 3)
+@fig('sy23_4g')
+def _(ax): para_diag(ax, 4, 6, 30)
+@fig('sy23_5s')
+def _(ax): _sy5(ax)
+@fig('sy23_5k')
+def _(ax): semicircle(ax)
+@fig('sy23_5kh')
+def _(ax): _sy5(ax, True)
+@fig('sy23_5g')
+def _(ax): tangents2(ax, ('E', 'P', 'M'), on='C')
+@fig('sy23_6k')
+def _(ax): square(ax, 3)
+@fig('sy23_6kh')
+def _(ax): ext_tangent2(ax, 2.5, 7, lbl='7 cm')
+@fig('sy23_6g')
+def _(ax): s = .6; incircle(ax, V(0, 5 * s), V(0, 0), V(5 * s, 0), nm=('D', 'B', 'C'))
+@fig('sy23_9s')
+def _(ax):
+    from matplotlib.patches import Ellipse, Arc
+    w, h = 8 * .4, 6 * .4; A, D, C, B = V(0, h), V(w, h), V(w, 0), V(0, 0)
+    ax.add_patch(Ellipse((0, h / 2), .7, h, facecolor='none', edgecolor='k', lw=1.5)); ax.add_patch(Ellipse((w, h / 2), .7, h, facecolor='none', edgecolor='k', lw=1.5))
+    L(ax, A, D, 1.5); L(ax, B, C, 1.5); L(ax, A, C, 1.2); L(ax, B, D, 1.2); L(ax, A, B, .9); L(ax, D, C, .9); O = mid(A, C); dot(ax, O)
+    names(ax, ((A, 'A', -.1, .25), (D, 'D', .1, .25), (C, 'C', .1, -.27), (B, 'B', -.1, -.27), (O, 'O', 0, -.25)))
+    lab(ax, mid(A, D), '8 cm', 0, .25, 10, False); lab(ax, mid(D, C), '6 cm', .65, 0, 10, False)
+GRAPHS['sy23_10g'] = dict(xs=[44, 49, 54, 59, 64, 69, 74], ys=[0, 5, 13, 19, 23, 27, 30], xlab='X: upper class limit (marks)', ylab='Y: cumulative frequency',
+                         xt=[44, 49, 54, 59, 64, 69, 74], yt=range(0, 34, 3), xlim=(41, 77), ylim=(0, 33))
+GRAPHS['sy23_11g'] = dict(xs=[25.5, 35.5, 45.5, 55.5, 65.5, 75.5, 85.5, 95.5], ys=[0, 6, 8, 13, 10, 8, 5, 0], xlab='X: class mid-value (kg)', ylab='Y: frequency',
+                         xt=[25.5, 35.5, 45.5, 55.5, 65.5, 75.5, 85.5, 95.5], yt=range(0, 16, 2), xlim=(20, 101), ylim=(0, 15))
+
 if __name__ == '__main__':
     import sys
     only = sys.argv[1:]
