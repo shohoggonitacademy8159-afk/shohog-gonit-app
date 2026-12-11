@@ -404,7 +404,9 @@ def write(cid, D, n_ch):
     for ch, L in D.items():
         assert len(L) == 15, (cid, ch, len(L))
         for q, a in L: assert B in q, (cid, ch, q)
-        items = [{'n': f'sf{i + 1}', 'q': q, 'a': a, 'k': 'শূন্যস্থান'} for i, (q, a) in enumerate(L)]
+        items = [{'n': f'sf{i + 1}', 'q': q, 'a': a, 'k': 'শূন্যস্থান'} for i, (q, a) in enumerate(L)] + EXTRA.get(cid, {}).get(ch, [])
         json.dump(items, open(os.path.join(here, f'{cid}_{ch}.json'), 'w'), ensure_ascii=False, indent=0)
+import p5s_tf
+EXTRA = {'p5s': p5s_tf.items()}   # বিজ্ঞানের সত্য-মিথ্যা (শূন্যস্থানের পরে)
 write('p5', M, 10); write('p5s', S, 13)
 print('ok', sum(map(len, M.values())), sum(map(len, S.values())))
