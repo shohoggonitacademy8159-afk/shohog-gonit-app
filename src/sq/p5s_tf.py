@@ -274,7 +274,8 @@ def items():
         out[ch] = it
     assert sorted(out) == list(range(1, 14))
     return out
-# বামপাশ-ডানপাশ (মিলকরণ): অধ্যায় → সেটের তালিকা; প্রতিটি সেট (বামপাশ ৫টি, ডানপাশ ৬টি [একটি অতিরিক্ত], সঠিক মিল: বামের ক্রমে ডানের নম্বর)
+# বামপাশ-ডানপাশ (মিলকরণ): অধ্যায় → সেটের তালিকা; প্রতিটি সেট (বামপাশ ৫টি, ডানপাশ, সঠিক মিল: বামের ক্রমে ডানের নম্বর)
+# নিয়ম (ব্যবহারকারীর নির্দেশ ২০২৬-১২-১১): নতুন সেটে ডানপাশে ২টি অতিরিক্ত, অর্থাৎ ৭টি। অধ্যায় ১ এর প্রথম ২টি সেট আগের নিয়মে (১টি অতিরিক্ত)।
 MATCH = {
 1: [
  (["মাছ", "উট", "শ্বেত ভালুক", "কেঁচো", "শাপলা"],
@@ -290,10 +291,13 @@ def match_items():
     for ch, L in MATCH.items():
         it = []
         for i, (left, right, key) in enumerate(L):
-            assert len(left) == 5 and len(right) == 6 and sorted(key) == sorted(set(key)) and all(1 <= k <= 6 for k in key)
-            rows = '\n'.join(f"{'কখগঘঙ'[j]}) {left[j]} | {'১২৩৪৫৬'[j]}) {right[j]}" for j in range(5)) + f"\n— | ৬) {right[5]}"
+            nL, nR = len(left), len(right); ex = [k for k in range(1, nR + 1) if k not in key]
+            assert nL == 5 and nR in (6, 7) and len(set(key)) == nL and all(1 <= k <= nR for k in key)
+            assert nR == 7 or (ch, i) in {(1, 0), (1, 1)}, (ch, i, 'নতুন সেটে ডানপাশে ২টি অতিরিক্ত রাখুন')
+            D, L5 = '১২৩৪৫৬৭', 'কখগঘঙ'
+            rows = '\n'.join(f"{L5[j]}) {left[j]} | {D[j]}) {right[j]}" for j in range(nL)) + ''.join(f"\n— | {D[j]}) {right[j]}" for j in range(nL, nR))
             q = f"বামপাশের সাথে ডানপাশ মিল কর:\nবামপাশ | ডানপাশ\n{rows}"
-            a = '\n'.join(f"{'কখগঘঙ'[j]}) {left[j]} → {'১২৩৪৫৬'[key[j] - 1]}) {right[key[j] - 1]}" for j in range(5)) + f"\n[ডানপাশের {'১২৩৪৫৬'[[k for k in range(1, 7) if k not in key][0] - 1]} নম্বরটি অতিরিক্ত]"
+            a = '\n'.join(f"{L5[j]}) {left[j]} → {D[key[j] - 1]}) {right[key[j] - 1]}" for j in range(nL)) + f"\n[ডানপাশের {' ও '.join(D[k - 1] for k in ex)} নম্বর{'টি' if len(ex) == 1 else ''} অতিরিক্ত]"
             it.append({'n': f'mt{i + 1}', 'q': q, 'a': a, 'k': 'বামপাশ-ডানপাশ'})
         out[ch] = it
     return out
