@@ -144,6 +144,8 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .mx::before,.mx::after{content:'';flex:0 0 auto;border:1.6px solid currentColor}
 .mx-m::before{width:5px;border-right:0}.mx-m::after{width:5px;border-left:0}
 .mx-d::before{border-width:0 0 0 1.6px}.mx-d::after{border-width:0 1.6px 0 0}
+.mx-w{font-size:.84em}.mx-w .mx-g{column-gap:.75em}
+.mx{max-width:100%;overflow-x:auto;overflow-y:hidden}.qp-page .mx{max-width:none;overflow:visible}
 .mx-g{display:inline-grid;column-gap:1em;row-gap:1px;padding:1px 7px;justify-items:center;align-items:center;white-space:nowrap}
 .opt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;text-align:left;font-size:17px}
 .opt:hover:not(:disabled){border-color:var(--accent)}
@@ -1501,7 +1503,8 @@ const logBase=s=>String(s).replace(/log([₀₁₂₃₄₅₆₇₈₉ₐₑₒ
 function mxHTML(s){ return supHTML(frHTML(statTable(mxSemi(texConv(logBase(s)))))).replace(/\n/g,'<br>').replace(MX_DET,'|$1|').replace(MX_RE,(m,o,body,c)=>{ if(o==='['?c!==']':c!=='|') return m;
   const rows=body.match(new RegExp(MX_R,'g')).map(r=>r.trim().slice(1,-1).split(',').map(x=>x.trim())), n=rows[0].length;
   if(rows.some(r=>r.length!==n)||(o==='|'&&(rows.length<2||n<2))||(rows.length<2&&n<2)) return m;
-  return `<span class="mx ${o==='['?'mx-m':'mx-d'}" role="math" aria-label="${o==='['?'ম্যাট্রিক্স':'নির্ণায়ক'}"><span class="mx-g" style="grid-template-columns:repeat(${n},auto)">${rows.flat().map(x=>`<span>${x}</span>`).join('')}</span></span>`; }); }
+  const w=n>=3&&rows.flat().some(x=>x.length>11)?' mx-w':'';
+  return `<span class="mx ${o==='['?'mx-m':'mx-d'}${w}" role="math" aria-label="${o==='['?'ম্যাট্রিক্স':'নির্ণায়ক'}"><span class="mx-g" style="grid-template-columns:repeat(${n},auto)">${rows.flat().map(x=>`<span>${x}</span>`).join('')}</span></span>`; }); }
 /* প্রশ্নের লেখায় চিত্র: [[চিত্র:qimg/নাম.png]] (অ্যাপের qimg/ ফোল্ডারের ছবি; PDF-এও আসে) */
 const mq=s=>{ const F=[]; s=String(s==null?'':s).replace(/\[\[চিত্র:([\w.\/-]+\.(?:png|jpg|svg))\]\]/g,(x,p)=>(F.push(p),`\u0001${'abcdefghij'[F.length-1]||'z'}\u0001`));
   return mxHTML(esc(s)).replace(/(\d)\u0307/g,'<span class="rdot">$1</span>').replace(/([A-Z]{1,2}|[a-z0-9])\u20D7/g,'<span class="vec">$1</span>').replace(/\u0001([a-z])\u0001/g,(x,k)=>{ const p=F['abcdefghij'.indexOf(k)]; return p&&!/\.\./.test(p)?`<img class="q-fig${/_tree\.png$/.test(p)?' q-fig-w':''}" src="${esc(p)}" alt="চিত্র">`:''; }); };

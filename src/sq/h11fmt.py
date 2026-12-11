@@ -42,11 +42,8 @@ def mul_txt(A, B, nm='', show=True):
     rows = []
     for i in range(A.rows):
         rows.append([' + '.join(f'{ps(A[i,k])}·{ps(B[k,j])}' for k in range(A.cols)).replace('+ −', '− ') for j in range(B.cols)])
-    if A.rows * B.cols <= 4 and A.cols <= 2:
-        return (nm + ' = ' if nm else '') + '[' + ', '.join('(' + ', '.join(r) + ')' for r in rows) + ']\n= ' + fm(C)
-    BN = '১২৩৪৫'
-    lines = [f'{BN[i]}ম সারি: ' .replace('১ম', '১ম').replace('২ম', '২য়').replace('৩ম', '৩য়') + '; '.join(r) + ' → ' + ', '.join(s(C[i, j]) for j in range(C.cols)) for i, r in enumerate(rows)]
-    return (nm + ' = ' if nm else '') + fm(C) + ', যেখানে সারি × কলাম গুণ করে:\n' + '\n'.join(lines)
+    if B.cols >= 3: rows = [[x.replace(' + ', '+').replace(' − ', '−') for x in r] for r in rows]   # চওড়া হলে ফাঁক ছাড়া
+    return (nm + ' = ' if nm else '') + '[' + ', '.join('(' + ', '.join(r) + ')' for r in rows) + ']\n= ' + fm(C)
 def cof(A):
     n = A.rows; return M(n, n, lambda i, j: A.cofactor(i, j))
 def inv_txt(A, nm='A', show_cof=True):
@@ -80,3 +77,11 @@ def cramer_txt(A, b, vs=('x', 'y', 'z')):
     out.append('ক্রেমারের নিয়মে: ' + ', '.join(f'{v} = D{sym.get(v, v)}/D = {s(vals[i] * D)}/{s(D)} = {s(vals[i])}' for i, v in enumerate(vs[:n])))
     out.append('∴ নির্ণেয় সমাধান: (' + ', '.join(vs[:n]) + ') = (' + ', '.join(s(v) for v in vals) + ')')
     return '\n'.join(out), vals
+def vand_txt(u, v, w, pre='= '):
+    """|[(1, 1, 1), (u, v, w), (u², v², w²)]| এর মান, প্রতিটি ধাপে পুরো নির্ণায়কসহ"""
+    return (f"C₂ → C₂ − C₁, C₃ → C₃ − C₁ করে পাই,\n"
+            f"{pre}|[(1, 0, 0), ({u}, {v} − {u}, {w} − {u}), ({u}², {v}² − {u}², {w}² − {u}²)]|\n"
+            f"২য় কলাম থেকে ({v} − {u}) ও ৩য় কলাম থেকে ({w} − {u}) সাধারণ নিই:\n"
+            f"= ({v} − {u})({w} − {u})|[(1, 0, 0), ({u}, 1, 1), ({u}², {v} + {u}, {w} + {u})]|\n"
+            f"১ম সারি বরাবর বিস্তার: = ({v} − {u})({w} − {u}){{({w} + {u}) − ({v} + {u})}} = ({v} − {u})({w} − {u})({w} − {v})\n"
+            f"= ({u} − {v})({v} − {w})({w} − {u})")
