@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Word ফাইল ডাউনলোড · অংকবাড়ি+</title>
+<style>
+body{font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f4f4f4;color:#111}
+.c{background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.08);padding:26px 22px;max-width:380px;width:calc(100% - 32px);text-align:center}
+h1{font-size:20px;margin:0 0 6px}p{margin:8px 0;color:#444;line-height:1.6}
+a.b{display:inline-block;margin-top:10px;background:#222;color:#fff;text-decoration:none;padding:10px 22px;border-radius:999px;font-weight:700}
+.e{color:#b00020}
+</style>
+</head>
+<body>
+<!-- লেকচার শীটের Word ফাইল: অ্যাপ এই পাতা খোলে #<নাম>.<চাবি> সহ (চাবি # এর পরে থাকে, তাই সার্ভারে যায় না)।
+     পাতাটি pdf/docx/<নাম>.bin নামিয়ে AES-GCM এ খুলে .docx হিসেবে সংরক্ষণ করায়। -->
+<div class="c"><h1>📝 Word ফাইল</h1><p id="m">ফাইল তৈরি হচ্ছে…</p><div id="x"></div></div>
+<script>
+(async()=>{
+  const m=document.getElementById('m'), x=document.getElementById('x');
+  const fail=t=>{ m.className='e'; m.textContent=t; };
+  try{
+    const h=decodeURIComponent(location.hash.slice(1)), i=h.lastIndexOf('.');
+    const name=h.slice(0,i), key=h.slice(i+1);
+    if(!/^[A-Za-z0-9._-]+$/.test(name)||!/^[0-9a-f]{64}$/.test(key)) return fail('লিংকটি সঠিক নয়। অ্যাপ থেকে আবার চেষ্টা করুন।');
+    let r; try{ r=await fetch('pdf/docx/'+name+'.bin',{cache:'no-cache'}); }catch(e){ return fail('ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।'); }
+    if(!r.ok) return fail('ফাইলটি পাওয়া যায়নি।');
+    const buf=new Uint8Array(await r.arrayBuffer());
+    const k=await crypto.subtle.importKey('raw',new Uint8Array(key.match(/../g).map(v=>parseInt(v,16))),'AES-GCM',false,['decrypt']);
+    let plain; try{ plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},k,buf.slice(12)); }catch(e){ return fail('ডাউনলোডের অনুমতি বদলে গেছে। অ্যাপ থেকে আবার চেষ্টা করুন।'); }
+    const url=URL.createObjectURL(new Blob([plain],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    const fn='onkobari-'+name.replace(/^lecture-/,'')+'.docx';
+    const a=document.createElement('a'); a.href=url; a.download=fn; a.className='b'; a.textContent='আবার ডাউনলোড করুন';
+    x.appendChild(a); a.click();
+    m.textContent='ডাউনলোড শুরু হয়েছে ('+fn+')। ফোনের Download ফোল্ডারে পাবেন; Word বা WPS Office দিয়ে খুলুন।';
+  }catch(e){ fail('এই ব্রাউজারে হচ্ছে না। Chrome দিয়ে আবার চেষ্টা করুন।'); }
+})();
+</script>
+</body>
+</html>

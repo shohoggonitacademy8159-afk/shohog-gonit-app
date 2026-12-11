@@ -62,6 +62,11 @@ service cloud.firestore {
         && request.resource.data.nm is string && request.resource.data.nm.size() <= 60 && id.size() <= 40;
       allow read, update, delete: if isAdmin();
     }
+    // লেকচার শীটের Word ফাইলের চাবি: অ্যাডমিন কোনো শীটে Word ডাউনলোড চালু করলে লেখেন, বন্ধ করলে মোছেন; সবাই পড়তে পারে
+    match /docxkey/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
     // শিক্ষার্থীর অ্যাকাউন্ট: নিজের ডকুমেন্ট শুধু নিজে পড়বে/লিখবে (ফলাফল, প্যাকেজ, অগ্রগতি ও কোন ফোনে লগইন আছে); অ্যাডমিন দেখতে পারবেন
     match /users/{uid} {
       allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());

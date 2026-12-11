@@ -73,6 +73,7 @@ def _mh(nodes):
             o += f'<span class="mx {"b" if k == "m" else "d"}"><span class="g" style="grid-template-columns:repeat({len(rows[0])},auto)">{cells}</span></span>'
     return o
 def to_html(s):
+    if '\n' in s: return '<br>'.join(to_html(z) for z in s.split('\n'))
     o = ''
     for n in parse(s):
         if n[0] == 't':
@@ -153,6 +154,7 @@ def _om(nodes, sz, b=False):
                   f'<m:mcJc m:val="center"/></m:mcPr></m:mc></m:mcs></m:mPr>{mrs}</m:m></m:e></m:d>').replace('<m:mPr><m:mcs>', '<m:mPr><m:cGpRule m:val="3"/><m:cGp m:val="10"/><m:mcs>')
     return o
 def to_runs(s, b=False, sz=None, color=None):
+    if '\n' in s: return '<w:r><w:br/></w:r>'.join(to_runs(z, b, sz, color) for z in s.split('\n'))
     o = ''
     for n in parse(s):
         if n[0] == 't': o += _runs_text(n[1], b=b or n[2], sz=sz, color=color)
