@@ -48,5 +48,25 @@
   "a": "The old man exclaimed with sorrow that he had lost his only son. I asked him how it had happened. He replied that his son had died in a road accident. I prayed that Allah might give him patience.",
   "mk": "5",
   "mv": 5
+ },
+ {
+  "n": "e6",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Rewrite the following passage changing the form of speech.\n\"Where are you going, Rafi?\" asked his father. \"I am going to the library,\" said Rafi. \"Come back before evening,\" said his father. \"Yes, I will,\" replied Rafi.",
+  "p": [],
+  "a": "Rafi's father asked him where he was going. Rafi replied that he was going to the library. His father told him to come back before evening. Rafi replied in the affirmative and said that he would.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e7",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Rewrite the following passage changing the form of speech.\n\"Do you like mangoes?\" said Mitu to her friend. \"Yes, I like them very much,\" said her friend. \"Let's buy some from the market,\" said Mitu. \"What a good idea!\" said her friend.",
+  "p": [],
+  "a": "Mitu asked her friend if she liked mangoes. Her friend replied in the affirmative and said that she liked them very much. Mitu proposed to her that they should buy some from the market. Her friend exclaimed that it was a very good idea.",
+  "mk": "5",
+  "mv": 5
  }
 ]

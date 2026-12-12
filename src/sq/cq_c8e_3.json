@@ -98,5 +98,45 @@
   "a": "(a) are (b) use (c) make (d) help (e) saves\nExtra words: sing, fly",
   "mk": "1 × 5 = 5",
   "mv": 5
+ },
+ {
+  "n": "e11",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Complete the following text with suitable verbs in the box with their right form.\n[[box: be | play | keep | help | become]]\nGames and sports (a) ___ very important for students. They (b) ___ us physically fit. Students who (c) ___ games regularly can concentrate on their studies. Sports also (d) ___ us to build good character. Many players have (e) ___ famous all over the world.",
+  "p": [],
+  "a": "(a) are (b) keep (c) play (d) help (e) become",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e12",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Complete the following text with suitable verbs in the box with their right form.\n[[box: wake | read | go | return | say]]\nEvery day I (a) ___ up at dawn. After (b) ___ my prayers, I study for two hours. Then I (c) ___ to school at 9 a.m. Yesterday I (d) ___ home late because of a traffic jam. Now I (e) ___ a story book.",
+  "p": [],
+  "a": "(a) wake (b) saying (c) go (d) returned (e) am reading",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e13",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Complete the following text with suitable verbs in the box with their right form.\n[[box: cause | cut | pollute | protect | plant]]\nToday our environment (a) ___ in many ways. Smoke from mills and factories (b) ___ air pollution. People are (c) ___ down trees randomly. We should (d) ___ more trees. Only then can we (e) ___ our environment.",
+  "p": [],
+  "a": "(a) is being polluted (or is polluted) (b) causes (c) cutting (d) plant (e) protect",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e14",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Complete the following text with suitable verbs in the box with their right form.\n[[box: work | know | teach | be | love]]\nOur headmaster (a) ___ a kind man. He (b) ___ us English. All the students (c) ___ him very much. He (d) ___ each of us by name. He has (e) ___ in this school for twenty years.",
+  "p": [],
+  "a": "(a) is (b) teaches (c) love (d) knows (e) worked (or been working)",
+  "mk": "1 × 5 = 5",
+  "mv": 5
  }
 ]
