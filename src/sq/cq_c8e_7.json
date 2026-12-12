@@ -1,0 +1,52 @@
+[
+ {
+  "n": "e1",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe teacher said to the boys, \"Why are you late today?\" One of them replied, \"Sir, we missed the bus.\" The teacher said, \"Don't be late again.\" The boys said, \"We are sorry, sir.\"",
+  "p": [],
+  "a": "The teacher asked the boys why they were late that day. One of them respectfully replied that they had missed the bus. The teacher told them not to be late again. The boys respectfully said that they were sorry.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e2",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Rewrite the following passage changing the form of speech.\nRina said to her mother, \"Mother, I want to go to the fair.\" Her mother said, \"You can go with your brother.\" Rina said, \"Thank you, mother. You are very kind.\"",
+  "p": [],
+  "a": "Rina told her mother that she wanted to go to the fair. Her mother said that she could go with her brother. Rina thanked her mother and told her that she was very kind.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e3",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Rewrite the following passage changing the form of speech.\nKarim said to me, \"Will you come to my birthday party tomorrow?\" I said, \"Yes, I will.\" He said, \"Please bring your sister with you.\"",
+  "p": [],
+  "a": "Karim asked me if I would go to his birthday party the next day. I replied in the affirmative. He requested me to take my sister with me.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e4",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Rewrite the following passage changing the form of speech.\n\"What a beautiful place this is!\" said Nila. Her friend said, \"Let's take some photos here.\" Nila said, \"That's a good idea.\"",
+  "p": [],
+  "a": "Nila exclaimed with joy that that was a very beautiful place. Her friend proposed to her that they should take some photos there. Nila agreed, saying that it was a good idea.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e5",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe old man said, \"Alas! I have lost my only son.\" I said to him, \"How did it happen?\" He replied, \"He died in a road accident.\" I said, \"May Allah give you patience.\"",
+  "p": [],
+  "a": "The old man exclaimed with sorrow that he had lost his only son. I asked him how it had happened. He replied that his son had died in a road accident. I prayed that Allah might give him patience.",
+  "mk": "5",
+  "mv": 5
+ }
+]

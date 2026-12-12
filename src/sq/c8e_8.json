@@ -1,0 +1,92 @@
+[
+ {
+  "n": 1,
+  "q": "He is too weak to walk. (Make it complex)",
+  "a": "He is so weak that he cannot walk.",
+  "lv": "সহজ"
+ },
+ {
+  "n": 2,
+  "q": "She sings a song. (Make it passive)",
+  "a": "A song is sung by her.",
+  "lv": "সহজ"
+ },
+ {
+  "n": 3,
+  "q": "It is a very beautiful flower. (Make it exclamatory)",
+  "a": "What a beautiful flower it is!",
+  "lv": "সহজ"
+ },
+ {
+  "n": 4,
+  "q": "He always speaks the truth. (Make it negative)",
+  "a": "He never tells a lie.",
+  "lv": "সহজ"
+ },
+ {
+  "n": 5,
+  "q": "Close the door. (Make it passive)",
+  "a": "Let the door be closed.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 6,
+  "q": "Everybody knows him. (Make it passive)",
+  "a": "He is known to everybody.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 7,
+  "q": "Who does not know Kazi Nazrul Islam? (Make it assertive)",
+  "a": "Everybody knows Kazi Nazrul Islam.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 8,
+  "q": "Rahim is the best boy in the class. (Make it positive)",
+  "a": "No other boy in the class is as good as Rahim.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 9,
+  "q": "Only Allah can help us. (Make it negative)",
+  "a": "None but Allah can help us.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 10,
+  "q": "If you work hard, you will succeed. (Make it simple)",
+  "a": "By working hard, you will succeed.",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 11,
+  "q": "He is poor but honest. (Make it simple)",
+  "a": "In spite of being poor, he is honest.",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 12,
+  "q": "As soon as he saw the police, he ran away. (Make it negative)",
+  "a": "No sooner had he seen the police than he ran away.",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 13,
+  "q": "Iron is more useful than any other metal. (Make it superlative)",
+  "a": "Iron is the most useful of all metals.",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 14,
+  "q": "He confessed his guilt. (Make it complex)",
+  "a": "He confessed that he was guilty.",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 15,
+  "q": "I know the man. He is a doctor. (Join into a complex sentence)",
+  "a": "I know the man who is a doctor.",
+  "lv": "কঠিন"
+ }
+]

@@ -1,0 +1,62 @@
+[
+ {
+  "n": 1,
+  "q": "Use capital letters and punctuation marks: dhaka is the capital of bangladesh",
+  "a": "Dhaka is the capital of Bangladesh.",
+  "lv": "সহজ"
+ },
+ {
+  "n": 2,
+  "q": "Use capital letters and punctuation marks: what a lovely bird it is",
+  "a": "What a lovely bird it is!",
+  "lv": "সহজ"
+ },
+ {
+  "n": 3,
+  "q": "Use capital letters and punctuation marks: he said i am tired",
+  "a": "He said, \"I am tired.\"",
+  "lv": "সহজ"
+ },
+ {
+  "n": 4,
+  "q": "Use capital letters and punctuation marks: mr khan teaches english at our school",
+  "a": "Mr. Khan teaches English at our school.",
+  "lv": "সহজ"
+ },
+ {
+  "n": 5,
+  "q": "Use capital letters and punctuation marks: where do you live asked the man",
+  "a": "\"Where do you live?\" asked the man.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 6,
+  "q": "Use capital letters and punctuation marks: i bought rice fish vegetables and fruits",
+  "a": "I bought rice, fish, vegetables and fruits.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 7,
+  "q": "Use capital letters and punctuation marks: we celebrate victory day on 16 december",
+  "a": "We celebrate Victory Day on 16 December.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 8,
+  "q": "Use capital letters and punctuation marks: the padma the meghna and the jamuna are big rivers",
+  "a": "The Padma, the Meghna and the Jamuna are big rivers.",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 9,
+  "q": "Use capital letters and punctuation marks: alas he is no more",
+  "a": "Alas! He is no more.",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 10,
+  "q": "Use capital letters and punctuation marks: rahim is a good boy isnt he",
+  "a": "Rahim is a good boy, isn't he?",
+  "lv": "কঠিন"
+ }
+]

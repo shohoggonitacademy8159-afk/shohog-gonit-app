@@ -1,0 +1,52 @@
+[
+ {
+  "n": "e1",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Make five sentences from the substitution table.\n[[table: He | lived | him with books and money. ;; His father | helped | a day labourer. ;; There | was | very meritorious. ;; His teachers | could not | bear his educational expenses. ;;  |  | a poor boy in a village.]]",
+  "p": [],
+  "a": "1. There lived a poor boy in a village.\n2. He was very meritorious.\n3. His father was a day labourer.\n4. His father could not bear his educational expenses.\n5. His teachers helped him with books and money.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e2",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Make five sentences from the substitution table.\n[[table: A liar | is | by everybody. ;; He | is loved | a lie. ;; Honesty | should be | the best policy. ;; An honest man | never tells | honest in all our activities. ;; We | is hated | by all.]]",
+  "p": [],
+  "a": "1. Honesty is the best policy.\n2. An honest man is loved by all.\n3. He never tells a lie.\n4. A liar is hated by everybody.\n5. We should be honest in all our activities.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e3",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Make five sentences from the substitution table.\n[[table: Our school | read | here. ;; About a thousand students | always remain | excellent. ;; It | was established | very sincere. ;; The results | stands | in 1950. ;; The teachers | are | on the bank of a river.]]",
+  "p": [],
+  "a": "1. Our school stands on the bank of a river.\n2. It was established in 1950.\n3. About a thousand students read here.\n4. The teachers are very sincere.\n5. The results always remain excellent.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e4",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Make five sentences from the substitution table.\n[[table: People | connects | the south-western districts with the capital. ;; It | was opened | to Dhaka within a few hours. ;; The Padma Bridge | can now travel | the longest bridge in Bangladesh. ;; The bridge | is | communication much easier. ;;  | has made | to traffic in June 2022.]]",
+  "p": [],
+  "a": "1. The Padma Bridge is the longest bridge in Bangladesh.\n2. It was opened to traffic in June 2022.\n3. It connects the south-western districts with the capital.\n4. People can now travel to Dhaka within a few hours.\n5. The bridge has made communication much easier.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e5",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Make five sentences from the substitution table.\n[[table: But too much use of it | has given | us many wonderful things. ;; Science | is | one of them. ;; The mobile phone | can talk | many things through the internet. ;; We | may cause | to anyone at any time. ;; Students | can learn | harm to our health.]]",
+  "p": [],
+  "a": "1. Science has given us many wonderful things.\n2. The mobile phone is one of them.\n3. We can talk to anyone at any time.\n4. Students can learn many things through the internet.\n5. But too much use of it may cause harm to our health.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ }
+]

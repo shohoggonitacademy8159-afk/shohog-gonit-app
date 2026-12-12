@@ -1,0 +1,52 @@
+[
+ {
+  "n": "e1",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\ndo you know who wrote the national anthem of bangladesh asked rina i replied rabindranath tagore wrote it",
+  "p": [],
+  "a": "\"Do you know who wrote the national anthem of Bangladesh?\" asked Rina. I replied, \"Rabindranath Tagore wrote it.\"",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e2",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nthe teacher said to the students what is the capital of japan rafi stood up and said tokyo is the capital of japan sir",
+  "p": [],
+  "a": "The teacher said to the students, \"What is the capital of Japan?\" Rafi stood up and said, \"Tokyo is the capital of Japan, sir.\"",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e3",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nwhat a beautiful sight it is said nila let us take a photo her mother said yes but be careful",
+  "p": [],
+  "a": "\"What a beautiful sight it is!\" said Nila. \"Let us take a photo.\" Her mother said, \"Yes, but be careful.\"",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e4",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nmy friend karim lives in sylhet he likes to visit tea gardens jaflong and ratargul he said to me will you come with me next friday",
+  "p": [],
+  "a": "My friend Karim lives in Sylhet. He likes to visit tea gardens, Jaflong and Ratargul. He said to me, \"Will you come with me next Friday?\"",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e5",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nalas said the old man i have lost everything in the flood can you help me i said why not",
+  "p": [],
+  "a": "\"Alas!\" said the old man. \"I have lost everything in the flood. Can you help me?\" I said, \"Why not?\"",
+  "mk": "5",
+  "mv": 5
+ }
+]

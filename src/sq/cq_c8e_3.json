@@ -5,7 +5,9 @@
   "lv": "সহজ",
   "stem": "Complete the passage with the right forms of the verbs in brackets.\nOnce a fox (a) ___ (see) a bunch of grapes hanging from a vine. He (b) ___ (be) very hungry. He (c) ___ (jump) to reach the grapes, but he (d) ___ (fail). He (e) ___ (try) again and again. At last he (f) ___ (give) up and said, \"The grapes (g) ___ (be) sour.\" Those who (h) ___ (fail) to get something often (i) ___ (pretend) that they never (j) ___ (want) it.",
   "p": [],
-  "a": "(a) saw (b) was (c) jumped (d) failed (e) tried\n(f) gave (g) are (h) fail (i) pretend (j) wanted"
+  "a": "(a) saw (b) was (c) jumped (d) failed (e) tried\n(f) gave (g) are (h) fail (i) pretend (j) wanted",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
  },
  {
   "n": "e2",
@@ -13,7 +15,9 @@
   "lv": "সহজ",
   "stem": "Complete the passage with the right forms of the verbs in brackets.\nI (a) ___ (be) a student of class eight. I (b) ___ (read) in a high school. Every day I (c) ___ (get) up early in the morning. I (d) ___ (say) my prayers and then (e) ___ (study) for two hours. Yesterday I (f) ___ (go) to school late because it (g) ___ (rain) heavily. I (h) ___ (not do) that again. Now I (i) ___ (write) this paragraph. I (j) ___ (finish) it soon.",
   "p": [],
-  "a": "(a) am (b) read (c) get (d) say (e) study\n(f) went (g) was raining (or rained) (h) will not do (i) am writing (j) will finish"
+  "a": "(a) am (b) read (c) get (d) say (e) study\n(f) went (g) was raining (or rained) (h) will not do (i) am writing (j) will finish",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
  },
  {
   "n": "e3",
@@ -21,7 +25,9 @@
   "lv": "মধ্যম",
   "stem": "Complete the passage with the right forms of the verbs in brackets.\nBangladesh (a) ___ (be) a land of rivers. Many rivers (b) ___ (flow) through the country. In the past people (c) ___ (travel) mainly by boat. Now many bridges (d) ___ (build) over the rivers. The Padma Bridge (e) ___ (open) in 2022. Since then, it (f) ___ (make) communication easy. People of the south-west (g) ___ (benefit) greatly. If more bridges (h) ___ (build), the economy (i) ___ (grow) faster. We all (j) ___ (hope) for a better future.",
   "p": [],
-  "a": "(a) is (b) flow (c) travelled (d) have been built (e) was opened\n(f) has made (g) have benefited (h) are built (i) will grow (j) hope"
+  "a": "(a) is (b) flow (c) travelled (d) have been built (e) was opened\n(f) has made (g) have benefited (h) are built (i) will grow (j) hope",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
  },
  {
   "n": "e4",
@@ -29,7 +35,9 @@
   "lv": "মধ্যম",
   "stem": "Complete the passage with the right forms of the verbs in brackets.\nIt (a) ___ (be) a rainy day today. It (b) ___ (rain) since morning. The roads (c) ___ (become) muddy. The children (d) ___ (not go) to school today. They (e) ___ (play) indoors now. Their mother (f) ___ (cook) khichuri for them in the kitchen. Khichuri (g) ___ (taste) very good on a rainy day. They (h) ___ (enjoy) the day very much. Rainy days (i) ___ (have) their own charm. I wish it (j) ___ (rain) every day!",
   "p": [],
-  "a": "(a) is (b) has been raining (c) have become (d) have not gone (or did not go) (e) are playing\n(f) is cooking (g) tastes (h) are enjoying (i) have (j) rained"
+  "a": "(a) is (b) has been raining (c) have become (d) have not gone (or did not go) (e) are playing\n(f) is cooking (g) tastes (h) are enjoying (i) have (j) rained",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
  },
  {
   "n": "e5",
@@ -37,6 +45,58 @@
   "lv": "কঠিন",
   "stem": "Complete the passage with the right forms of the verbs in brackets.\nMr. Hasan (a) ___ (be) a farmer. He (b) ___ (work) hard from morning till evening. Last year he (c) ___ (grow) rice and vegetables on his land. He (d) ___ (sell) them at a good price. With the money he (e) ___ (buy) a cow. Now he (f) ___ (get) milk every day. He (g) ___ (send) his son to school next year. A farmer like him (h) ___ (deserve) respect. Without farmers, we (i) ___ (not get) food. So we should (j) ___ (honour) them.",
   "p": [],
-  "a": "(a) is (b) works (c) grew (d) sold (e) bought\n(f) gets (g) will send (h) deserves (i) would not get (j) honour"
+  "a": "(a) is (b) works (c) grew (d) sold (e) bought\n(f) gets (g) will send (h) deserves (i) would not get (j) honour",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e6",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Complete the following text with suitable verbs from the box in their right forms. There are two extra verbs that you do not need to use.\n[[box: stand | help | sing | fulfil | make | sell | feel | get | study | live | want | be]]\nRahim (a) ___ a poor boy. He (b) ___ in a village with his parents. Every morning he (c) ___ up early and (d) ___ his father in the field. Last year he (e) ___ first in the annual examination. His teachers (f) ___ very happy with his result. Now he (g) ___ hard to become a doctor. He (h) ___ to serve the poor people of his village. If he (i) ___ his dream, it (j) ___ his parents proud.",
+  "p": [],
+  "a": "(a) is (b) lives (c) gets (d) helps (e) stood\n(f) felt (g) is studying (or studies) (h) wants (i) fulfils (j) will make\nExtra words: sing, sell",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e7",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Complete the following text with suitable verbs from the box in their right forms. There are two extra verbs that you do not need to use.\n[[box: see | remember | break | live | swim | visit | return | fly | make | arrive | welcome | go]]\nYesterday I (a) ___ my grandparents' village. I (b) ___ there by bus with my parents. When we (c) ___, my grandmother (d) ___ us with a smile. She (e) ___ many delicious cakes for us. In the afternoon, I (f) ___ in the pond with my cousins. I had never (g) ___ such a beautiful evening before. We (h) ___ to Dhaka tomorrow. I wish I (i) ___ there for ever. I (j) ___ that day for a long time.",
+  "p": [],
+  "a": "(a) visited (b) went (c) arrived (d) welcomed (e) had made (or made)\n(f) swam (g) seen (h) will return (or are returning) (i) could live (or lived) (j) will remember\nExtra words: fly, break",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e8",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Complete the following text with suitable verbs from the box in their right forms. There are two extra verbs that you do not need to use.\n[[box: grow | be | write | eat | sleep | contain | keep]]\nVegetables (a) ___ very important for our health. They (b) ___ many vitamins and minerals. We should (c) ___ vegetables every day. Farmers (d) ___ different kinds of vegetables in winter. Fresh vegetables (e) ___ us healthy and strong.",
+  "p": [],
+  "a": "(a) are (b) contain (c) eat (d) grow (e) keep\nExtra words: sleep, write",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e9",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Complete the following text with suitable verbs from the box in their right forms. There are two extra verbs that you do not need to use.\n[[box: rain | sell | take | start | borrow | reach | be]]\nYesterday we (a) ___ for Cox's Bazar early in the morning. It (b) ___ heavily on the way. We (c) ___ there in the evening. The next day, we (d) ___ a lot of photos on the sea beach. The trip (e) ___ really enjoyable.",
+  "p": [],
+  "a": "(a) started (b) was raining (or rained) (c) reached (d) took (e) was\nExtra words: sell, borrow",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e10",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Complete the following text with suitable verbs from the box in their right forms. There are two extra verbs that you do not need to use.\n[[box: help | fly | be | sing | use | make | save]]\nComputers (a) ___ an important part of modern life. People (b) ___ computers in offices, banks and schools. Computers (c) ___ our work easy and fast. They also (d) ___ us to store a lot of information. Using a computer (e) ___ our time and labour.",
+  "p": [],
+  "a": "(a) are (b) use (c) make (d) help (e) saves\nExtra words: sing, fly",
+  "mk": "1 × 5 = 5",
+  "mv": 5
  }
 ]

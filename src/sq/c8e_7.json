@@ -1,0 +1,74 @@
+[
+ {
+  "n": 1,
+  "q": "Change the narration: He said, \"I am ill.\"",
+  "a": "He said that he was ill.",
+  "lv": "সহজ"
+ },
+ {
+  "n": 2,
+  "q": "Change the narration: She said to me, \"Where do you live?\"",
+  "a": "She asked me where I lived.",
+  "lv": "সহজ"
+ },
+ {
+  "n": 3,
+  "q": "Change the narration: Father said to me, \"Do your homework.\"",
+  "a": "Father told me to do my homework.",
+  "lv": "সহজ"
+ },
+ {
+  "n": 4,
+  "q": "Change the narration: He said to me, \"Do you know her?\"",
+  "a": "He asked me if I knew her.",
+  "lv": "সহজ"
+ },
+ {
+  "n": 5,
+  "q": "Change the narration: The teacher said, \"The earth moves round the sun.\"",
+  "a": "The teacher said that the earth moves round the sun. (A universal truth keeps its tense.)",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 6,
+  "q": "Change the narration: Mother said to me, \"Don't go out in the rain.\"",
+  "a": "Mother told me not to go out in the rain.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 7,
+  "q": "Change the narration: She said, \"I will go to Dhaka tomorrow.\"",
+  "a": "She said that she would go to Dhaka the next day.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 8,
+  "q": "Change the narration: They said, \"We have finished the work.\"",
+  "a": "They said that they had finished the work.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 9,
+  "q": "Change the narration: He said, \"Alas! I am undone.\"",
+  "a": "He exclaimed with sorrow that he was undone.",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 10,
+  "q": "Change the narration: He said to me, \"Let us play football.\"",
+  "a": "He proposed to me that we should play football.",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 11,
+  "q": "Change the narration: The beggar said to me, \"Please give me some money.\"",
+  "a": "The beggar requested me to give him some money.",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 12,
+  "q": "What do \"now\", \"today\" and \"tomorrow\" become in indirect speech?",
+  "a": "now → then, today → that day, tomorrow → the next day",
+  "lv": "কঠিন"
+ }
+]
