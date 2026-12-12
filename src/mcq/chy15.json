@@ -1,0 +1,262 @@
+[
+ {
+  "q": "The passive form of \"I write a letter.\" is —",
+  "o": [
+   "A letter has written by me.",
+   "A letter is being written by me.",
+   "A letter is written by me.",
+   "A letter was written by me."
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "সহজ",
+  "n": 1
+ },
+ {
+  "q": "The passive form of \"He played football.\" is —",
+  "o": [
+   "Football was being played by him.",
+   "Football was played by him.",
+   "Football had played by him.",
+   "Football is played by him."
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "সহজ",
+  "n": 2
+ },
+ {
+  "q": "The passive form of \"They will help us.\" is —",
+  "o": [
+   "We will be helped by them.",
+   "We will helped by them.",
+   "We are helped by them.",
+   "We would help by them."
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "সহজ",
+  "n": 3
+ },
+ {
+  "q": "\"She is singing a song.\" — Passive:",
+  "o": [
+   "A song has been sung by her.",
+   "A song is being sung by her.",
+   "A song was being sung by her.",
+   "A song is sung by her."
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "সহজ",
+  "n": 4
+ },
+ {
+  "q": "\"They have finished the work.\" — Passive:",
+  "o": [
+   "The work has been finished by them.",
+   "The work had been finished by them.",
+   "The work is finished by them.",
+   "The work has finished by them."
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "সহজ",
+  "n": 5
+ },
+ {
+  "q": "In the passive voice, the main verb is used in the — form.",
+  "o": [
+   "past participle",
+   "infinitive",
+   "base",
+   "present participle"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "সহজ",
+  "n": 6
+ },
+ {
+  "q": "Which sentence cannot be changed into the passive voice?",
+  "o": [
+   "He sleeps.",
+   "He eats rice.",
+   "He writes a letter.",
+   "He sings a song."
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "সহজ",
+  "n": 7
+ },
+ {
+  "q": "\"Shut the door.\" — Passive:",
+  "o": [
+   "Let the door be shut.",
+   "The door is shut.",
+   "Let shut the door.",
+   "Shut the door be."
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 8
+ },
+ {
+  "q": "\"Who did this?\" — Passive:",
+  "o": [
+   "Who was done this?",
+   "By whom was this done?",
+   "Who was this done?",
+   "By whom this was done?"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 9
+ },
+ {
+  "q": "\"Everybody knows him.\" — Passive:",
+  "o": [
+   "He is known to everybody.",
+   "He known to everybody.",
+   "He is knowing to everybody.",
+   "He was known to everybody."
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 10
+ },
+ {
+  "q": "\"Water fills the jar.\" — Passive:",
+  "o": [
+   "The jar was filled with water.",
+   "The jar is filled with water.",
+   "The jar is filled by the water.",
+   "The jar is filling with water."
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 11
+ },
+ {
+  "q": "\"You must do it.\" — Passive:",
+  "o": [
+   "It must have done by you.",
+   "It must be done by you.",
+   "It must be do by you.",
+   "It must done by you."
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 12
+ },
+ {
+  "q": "\"Did he call you?\" — Passive:",
+  "o": [
+   "Did you called by him?",
+   "Are you called by him?",
+   "Was you called by him?",
+   "Were you called by him?"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 13
+ },
+ {
+  "q": "\"I am reading a book.\" — Passive:",
+  "o": [
+   "A book was being read by me.",
+   "A book is being read by me.",
+   "A book has been read by me.",
+   "A book is read by me."
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 14
+ },
+ {
+  "q": "\"The news shocked us.\" — Passive:",
+  "o": [
+   "We are shocked at the news.",
+   "We were shocking at the news.",
+   "We was shocked at the news.",
+   "We were shocked at the news."
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 15
+ },
+ {
+  "q": "\"He gave me a pen.\" — Passive:",
+  "o": [
+   "I was given a pen by him.",
+   "I was giving a pen by him.",
+   "I am given a pen by him.",
+   "I was gave a pen by him."
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 16
+ },
+ {
+  "q": "\"Please help me.\" — Passive:",
+  "o": [
+   "You are request to help me.",
+   "Please be help me.",
+   "You are requested to help me.",
+   "Me is helped by you."
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 17
+ },
+ {
+  "q": "\"The cat was killed by the dog.\" — Active:",
+  "o": [
+   "The dog has killed the cat.",
+   "The dog killed the cat.",
+   "The cat killed the dog.",
+   "The dog kills the cat."
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 18
+ },
+ {
+  "q": "\"Let the work be done.\" — Active:",
+  "o": [
+   "Do the work.",
+   "Let do the work.",
+   "The work do.",
+   "Did the work."
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 19
+ },
+ {
+  "q": "\"What do you want?\" — Passive:",
+  "o": [
+   "What are you wanted?",
+   "What was wanted by you?",
+   "What is wanted by you?",
+   "What is want by you?"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 20
+ }
+]

@@ -1,0 +1,92 @@
+[
+ {
+  "n": 1,
+  "q": "Change the voice: The cat killed the rat.",
+  "a": "The rat was killed by the cat.",
+  "lv": "সহজ"
+ },
+ {
+  "n": 2,
+  "q": "Change the voice: I am drawing a picture.",
+  "a": "A picture is being drawn by me.",
+  "lv": "সহজ"
+ },
+ {
+  "n": 3,
+  "q": "Change the voice: They have built a bridge.",
+  "a": "A bridge has been built by them.",
+  "lv": "সহজ"
+ },
+ {
+  "n": 4,
+  "q": "Change the voice: Mother will make a cake.",
+  "a": "A cake will be made by Mother.",
+  "lv": "সহজ"
+ },
+ {
+  "n": 5,
+  "q": "Change the voice: Who broke the window?",
+  "a": "By whom was the window broken?",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 6,
+  "q": "Change the voice: Open the window.",
+  "a": "Let the window be opened.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 7,
+  "q": "Change the voice: Everybody loves flowers.",
+  "a": "Flowers are loved by everybody.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 8,
+  "q": "Change the voice: I know her.",
+  "a": "She is known to me.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 9,
+  "q": "Change the voice: Smoke filled the room.",
+  "a": "The room was filled with smoke.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 10,
+  "q": "Change the voice: The rat was killed by the cat.",
+  "a": "The cat killed the rat.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 11,
+  "q": "Change the voice: The letter will be posted by me.",
+  "a": "I will post the letter.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 12,
+  "q": "Change the voice: Let the door be closed.",
+  "a": "Close the door.",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 13,
+  "q": "What is voice? How many kinds of voice are there?",
+  "a": "Voice is the form of a verb that shows whether the subject does the action or receives it. There are two kinds: active voice and passive voice.",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 14,
+  "q": "Why can't \"He sleeps.\" be changed into the passive voice?",
+  "a": "Because \"sleep\" is an intransitive verb. It has no object, so the sentence cannot be changed into the passive voice.",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 15,
+  "q": "Write the rule for changing an imperative sentence into the passive voice with an example.",
+  "a": "Let + object + be + past participle of the verb. Example: Shut the door. → Let the door be shut.",
+  "lv": "কঠিন"
+ }
+]
