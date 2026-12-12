@@ -2,8 +2,8 @@
 মার্কআপ: **মোটা**, $গণিত$; গণিতের ভেতরে \\f{লব}{হর}, \\m{a, b; c, d} (ম্যাট্রিক্স), \\d{a, b; c, d} (নির্ণায়ক)।"""
 import re, html as _h
 
-SUP = dict(zip('⁰¹²³⁴⁵⁶⁷⁸⁹⁻ᵀⁱʲⁿᵏ⁺', '0123456789−Tijnk+'))
-SUB = dict(zip('₀₁₂₃₄₅₆₇₈₉ᵢⱼ', '0123456789ij'))
+SUP = dict(zip('⁰¹²³⁴⁵⁶⁷⁸⁹⁻ᵀᵗⁱʲⁿᵏ⁺ᐟˣʰˢᶠ⁽⁾ᵍᵃᵐ', '0123456789−Ttijnk+/xhsf()gam'))
+SUB = dict(zip('₀₁₂₃₄₅₆₇₈₉ᵢⱼₙₘₓᵣₚₐ', '0123456789ijnmxrpa'))
 FNSPLIT = re.compile(r'(cosec|cos|sin|tan|cot|sec|log|ln)')
 UPRIGHT = {'adj', 'det', 'Det', 'tr', 'Tr', 'sin', 'cos', 'tan', 'cot', 'sec', 'cosec', 'log', 'ln', 'lim', 'max', 'min', 'arg', 'cm', 'km', 'kg'}
 
@@ -33,6 +33,9 @@ def pmath(s):
             if buf: out.append(('mt', buf)); buf = ''
             j = _brace(s, i + 2); k = _brace(s, j + 1)
             out.append(('f', pmath(s[i + 3:j]), pmath(s[j + 2:k]))); i = k + 1
+        elif s.startswith('\\L{', i):
+            if buf: out.append(('mt', buf)); buf = ''
+            j = _brace(s, i + 2); out.append(('lim', pmath(s[i + 3:j]))); i = j + 1
         elif s.startswith('\\v{', i) or s.startswith('\\h{', i):
             if buf: out.append(('mt', buf)); buf = ''
             j = _brace(s, i + 2); out.append(('acc', s[i + 1], pmath(s[i + 3:j]))); i = j + 1
@@ -57,6 +60,7 @@ def parse(s):
 
 # ---------- HTML ----------
 def _supsub_html(t):
+    t = t.replace('′', '<span class="pr">′</span>').replace('″', '<span class="pr">″</span>')
     t = re.sub('[' + ''.join(SUP) + ']+', lambda mo: '<sup>' + ''.join(SUP[c] for c in mo.group(0)) + '</sup>', t)
     return re.sub('[' + ''.join(SUB) + ']+', lambda mo: '<sub>' + ''.join(SUB[c] for c in mo.group(0)) + '</sub>', t)
 def _mt_html(t):
@@ -72,6 +76,7 @@ def _mh(nodes):
     for n in nodes:
         if n[0] == 'mt': o += _mt_html(n[1])
         elif n[0] == 'f': o += f'<span class="fr"><span>{_mh(n[1])}</span><span>{_mh(n[2])}</span></span>'
+        elif n[0] == 'lim': o += f'<span class="lim"><span class="lt">lim</span><span class="lb">{_mh(n[1])}</span></span>'
         elif n[0] == 'acc': o += f'<span class="acc {"av" if n[1] == "v" else "ah"}"><span class="ak">{"→" if n[1] == "v" else "^"}</span><span>{_mh(n[2])}</span></span>'
         else:
             k, rows = n[1], n[2]
@@ -95,6 +100,10 @@ MX_CSS = '''
 .mx.d::before,.mx.d::after{flex:0 0 0;border-width:0 0 0 1.3px}
 .mx .fr{font-size:.95em}
 .dl{margin:3px 0 3px 10px}
+.pr{font-style:normal;margin-left:.14em}
+.lim{display:inline-table;text-align:center;margin-right:2px}
+.lim .lt{display:table-row;line-height:1.1}
+.lim .lb{display:table-row;font-size:.62em;line-height:1.1}
 .acc{display:inline-block;text-align:center;line-height:1.05;vertical-align:baseline}
 .acc .ak{display:block;font-size:.7em;line-height:.62;height:.62em;font-style:normal;overflow:visible}
 .acc.ah .ak{font-size:.72em;line-height:.7;height:.5em}
@@ -159,6 +168,7 @@ def _om(nodes, sz, b=False):
     o = ''
     for n in nodes:
         if n[0] == 'mt': o += _om_text(n[1], sz, b)
+        elif n[0] == 'lim': o += f'<m:func><m:fName><m:limLow><m:e>{_mr("lim", sz=sz, b=b)}</m:e><m:lim>{_om(n[1], sz, b)}</m:lim></m:limLow></m:fName><m:e>{_mr(" ", sz=sz)}</m:e></m:func>'
         elif n[0] == 'acc': o += f'<m:acc><m:accPr><m:chr m:val="{"⃗" if n[1] == "v" else "̂"}"/></m:accPr><m:e>{_om(n[2], sz, b)}</m:e></m:acc>'
         elif n[0] == 'f': o += f'<m:f><m:num>{_om(n[1], sz, b) or _mr(" ", sz=sz)}</m:num><m:den>{_om(n[2], sz, b) or _mr(" ", sz=sz)}</m:den></m:f>'
         else:

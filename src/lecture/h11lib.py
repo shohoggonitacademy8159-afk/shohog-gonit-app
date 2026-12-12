@@ -211,3 +211,6 @@ def coord(draw, wmm=62, cap='', lim=(-1, 6, -1, 5), size=(3.2, 2.6), grid=True):
 def dot(ax, p_, t_='', dx=0.3, dy=0.3, fs=9):
     ax.plot(p_[0], p_[1], 'ko', ms=3.2, zorder=5)
     if t_: lab(ax, p_, t_, dx, dy, fs)
+# ---------- অন্তরীকরণ ----------
+DX = '\\\\f{d}{dx}'
+DYDX = '\\\\f{dy}{dx}'
