@@ -1,0 +1,74 @@
+[
+ {
+  "n": 1,
+  "q": "Identify the part of speech of the underlined word: He runs [[u:fast]].",
+  "a": "adverb",
+  "lv": "সহজ"
+ },
+ {
+  "n": 2,
+  "q": "Identify the part of speech of the underlined word: This is a [[u:fast]] train.",
+  "a": "adjective",
+  "lv": "সহজ"
+ },
+ {
+  "n": 3,
+  "q": "Identify the part of speech of the underlined word: Muslims [[u:fast]] during Ramadan.",
+  "a": "verb",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 4,
+  "q": "Identify the part of speech of the underlined word: She is a [[u:beautiful]] girl.",
+  "a": "adjective",
+  "lv": "সহজ"
+ },
+ {
+  "n": 5,
+  "q": "Identify the part of speech of the underlined word: We went there [[u:by]] bus.",
+  "a": "preposition",
+  "lv": "সহজ"
+ },
+ {
+  "n": 6,
+  "q": "Identify the part of speech of the underlined word: [[u:Hurrah]]! We have won the match.",
+  "a": "interjection",
+  "lv": "সহজ"
+ },
+ {
+  "n": 7,
+  "q": "Identify the part of speech of the underlined word: I like tea [[u:but]] he likes coffee.",
+  "a": "conjunction",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 8,
+  "q": "Identify the part of speech of the underlined word: [[u:Honesty]] is a great virtue.",
+  "a": "noun",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 9,
+  "q": "Identify the part of speech of the underlined word: [[u:They]] are playing football.",
+  "a": "pronoun",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 10,
+  "q": "Identify the part of speech of the underlined word: He walked [[u:slowly]].",
+  "a": "adverb",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 11,
+  "q": "Identify the part of speech of the underlined word: [[u:Reading]] is a good habit.",
+  "a": "noun (gerund)",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 12,
+  "q": "Name the eight parts of speech.",
+  "a": "Noun, pronoun, adjective, verb, adverb, preposition, conjunction and interjection.",
+  "lv": "কঠিন"
+ }
+]
