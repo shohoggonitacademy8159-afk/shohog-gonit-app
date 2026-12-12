@@ -88,5 +88,53 @@
   "q": "I know the man. He is a doctor. (Join into a complex sentence)",
   "a": "I know the man who is a doctor.",
   "lv": "কঠিন"
+ },
+ {
+  "n": 16,
+  "q": "How do we change an affirmative assertive sentence into an interrogative sentence? Give an example.",
+  "a": "We make it a negative interrogative sentence. Example: He is honest. → Isn't he honest?",
+  "lv": "সহজ"
+ },
+ {
+  "n": 17,
+  "q": "How do we change a negative assertive sentence into an interrogative sentence? Give an example.",
+  "a": "We make it an affirmative interrogative sentence. Example: Nobody can do it. → Who can do it?",
+  "lv": "সহজ"
+ },
+ {
+  "n": 18,
+  "q": "What is the negative form of \"always\", \"only\" and \"everybody\"?",
+  "a": "always → never; only → none but / nothing but; everybody → there is nobody who … not",
+  "lv": "সহজ"
+ },
+ {
+  "n": 19,
+  "q": "What is the affirmative form of \"No sooner had … than\"? Give an example.",
+  "a": "As soon as. Example: No sooner had he come than it rained. → As soon as he came, it rained.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 20,
+  "q": "Which words are used to begin exclamatory sentences?",
+  "a": "What, How, Alas, Hurrah, Bravo, Oh, Would that, etc.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 21,
+  "q": "How is \"What a/an + adjective + noun …!\" changed into an assertive sentence? Give an example.",
+  "a": "It becomes \"Subject + verb + a/an + very + adjective + noun.\" Example: What a nice bird it is! → It is a very nice bird.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 22,
+  "q": "How is \"Would that …!\" changed into an assertive sentence?",
+  "a": "\"Would that\" becomes \"I wish\". Example: Would that I were a king! → I wish I were a king.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 23,
+  "q": "What is an optative sentence? Change \"May you be happy.\" into an assertive sentence.",
+  "a": "A sentence that expresses a wish or prayer is an optative sentence. Assertive: I wish that you may be happy.",
+  "lv": "কঠিন"
  }
 ]

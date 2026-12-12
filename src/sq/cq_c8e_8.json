@@ -218,5 +218,155 @@
   "a": "(a) I had written a letter.\n(b) May you succeed in life.\n(c) Work hard.\n(d) Respect your teachers.\n(e) He was absent from school yesterday.",
   "mk": "1 × 5 = 5",
   "mv": 5
+ },
+ {
+  "n": "e23",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the following assertive sentences into interrogative sentences without changing the meaning.\n(a) He is a good boy.\n(b) Everybody loves flowers.\n(c) Nobody can do it.\n(d) Honesty is the best policy.\n(e) You can solve the problem.",
+  "p": [],
+  "a": "(a) Isn't he a good boy?\n(b) Who doesn't love flowers?\n(c) Who can do it?\n(d) Isn't honesty the best policy?\n(e) Can't you solve the problem?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e24",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the following assertive sentences into interrogative sentences without changing the meaning.\n(a) Nobody trusts a liar.\n(b) Everyone wants to be happy.\n(c) There is no use of crying over spilt milk.\n(d) It does not matter if you fail once.\n(e) I never insulted him.",
+  "p": [],
+  "a": "(a) Who trusts a liar?\n(b) Who does not want to be happy?\n(c) What is the use of crying over spilt milk?\n(d) What does it matter if you fail once?\n(e) Did I ever insult him?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e25",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the following interrogative sentences into assertive sentences without changing the meaning.\n(a) Isn't he an honest man?\n(b) Who doesn't know Rabindranath Tagore?\n(c) Who can trust a liar?\n(d) Do you not love your parents?\n(e) Is there anyone who does not love flowers?",
+  "p": [],
+  "a": "(a) He is an honest man.\n(b) Everybody knows Rabindranath Tagore.\n(c) Nobody can trust a liar.\n(d) You love your parents.\n(e) Everyone loves flowers.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e26",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the following interrogative sentences into assertive sentences without changing the meaning.\n(a) What is the use of reading without understanding?\n(b) Did he ever tell a lie?\n(c) Why waste time?\n(d) Who does not want to live happily?\n(e) Shall I ever forget those days?",
+  "p": [],
+  "a": "(a) There is no use of reading without understanding.\n(b) He never told a lie.\n(c) It is useless to waste time.\n(d) Everyone wants to live happily.\n(e) I shall never forget those days.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e27",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the following affirmative sentences into negative sentences without changing the meaning.\n(a) He is always punctual.\n(b) Only Allah can help us.\n(c) Everybody loves his country.\n(d) He is honest.\n(e) I shall remember you.",
+  "p": [],
+  "a": "(a) He is never late.\n(b) None but Allah can help us.\n(c) There is nobody who does not love his country.\n(d) He is not dishonest.\n(e) I shall not forget you.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e28",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the following affirmative sentences into negative sentences without changing the meaning.\n(a) As soon as he saw the police, he ran away.\n(b) He is too weak to walk.\n(c) Only a fool can do this.\n(d) He is greater than his brother.\n(e) Every mother loves her child.",
+  "p": [],
+  "a": "(a) No sooner had he seen the police than he ran away.\n(b) He is so weak that he cannot walk.\n(c) None but a fool can do this.\n(d) His brother is not as great as he.\n(e) There is no mother who does not love her child.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e29",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the following negative sentences into affirmative sentences without changing the meaning.\n(a) He is not rich.\n(b) Nobody likes a liar.\n(c) He never tells a lie.\n(d) I shall not forget you.\n(e) The boy is not present today.",
+  "p": [],
+  "a": "(a) He is poor.\n(b) Everybody dislikes a liar.\n(c) He always speaks the truth.\n(d) I shall remember you.\n(e) The boy is absent today.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e30",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the following negative sentences into affirmative sentences without changing the meaning.\n(a) No sooner had the bell rung than the students went out.\n(b) None but the brave deserves the fair.\n(c) There is no man but loves his country.\n(d) He cannot but laugh.\n(e) Not a single student was absent.",
+  "p": [],
+  "a": "(a) As soon as the bell rang, the students went out.\n(b) Only the brave deserve the fair.\n(c) Every man loves his country.\n(d) He must laugh.\n(e) All the students were present.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e31",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the following assertive sentences into exclamatory sentences without changing the meaning.\n(a) It is a very beautiful flower.\n(b) The scene is very charming.\n(c) It is very sad that he has failed.\n(d) It is a matter of great joy that we have won the match.\n(e) He is a very clever boy.",
+  "p": [],
+  "a": "(a) What a beautiful flower it is!\n(b) How charming the scene is!\n(c) Alas! He has failed.\n(d) Hurrah! We have won the match.\n(e) What a clever boy he is!",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e32",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the following assertive sentences into exclamatory sentences without changing the meaning.\n(a) I wish I were a bird.\n(b) The night is very dark.\n(c) It was a very foolish act.\n(d) The man runs very fast.\n(e) I wish I could fly.",
+  "p": [],
+  "a": "(a) Would that I were a bird!\n(b) How dark the night is!\n(c) What a foolish act it was!\n(d) How fast the man runs!\n(e) Would that I could fly!",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e33",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the following exclamatory sentences into assertive sentences without changing the meaning.\n(a) What a lovely garden it is!\n(b) How beautiful the moon is!\n(c) Alas! I am undone.\n(d) Hurrah! We have won the game.\n(e) How sweetly the bird sings!",
+  "p": [],
+  "a": "(a) It is a very lovely garden.\n(b) The moon is very beautiful.\n(c) It is a matter of sorrow that I am undone.\n(d) It is a matter of joy that we have won the game.\n(e) The bird sings very sweetly.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e34",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the following exclamatory sentences into assertive sentences without changing the meaning.\n(a) Would that I were young again!\n(b) What a pity it is!\n(c) How fortunate you are!\n(d) What a wonderful sight it was!\n(e) Bravo! You have done well.",
+  "p": [],
+  "a": "(a) I wish I were young again.\n(b) It is a great pity.\n(c) You are very fortunate.\n(d) It was a very wonderful sight.\n(e) It is a matter of praise that you have done well.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e35",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the following sentences as directed in the brackets.\n(a) Shut the door. (Make it assertive)\n(b) Please give me a glass of water. (Make it assertive)\n(c) Never tell a lie. (Make it assertive)\n(d) You should respect your elders. (Make it imperative)\n(e) You must not smoke. (Make it imperative)",
+  "p": [],
+  "a": "(a) You are ordered to shut the door.\n(b) I request you to give me a glass of water.\n(c) You should never tell a lie.\n(d) Respect your elders.\n(e) Do not smoke.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e36",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the following sentences as directed in the brackets.\n(a) May Allah bless you. (Make it assertive)\n(b) May you live long. (Make it assertive)\n(c) I wish that you may prosper in life. (Make it optative)\n(d) We pray that our country may prosper. (Make it optative)\n(e) Long live Bangladesh. (Make it assertive)",
+  "p": [],
+  "a": "(a) I pray that Allah may bless you.\n(b) I wish that you may live long.\n(c) May you prosper in life.\n(d) May our country prosper.\n(e) We wish that Bangladesh may live long.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e37",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the following sentences as directed in the brackets.\n(a) Everybody wants peace. (Make it interrogative)\n(b) Can anyone deny the value of time? (Make it assertive)\n(c) He was always attentive in class. (Make it negative)\n(d) Nobody could solve the problem. (Make it affirmative)\n(e) It is a very nice day. (Make it exclamatory)",
+  "p": [],
+  "a": "(a) Who does not want peace?\n(b) No one can deny the value of time.\n(c) He was never inattentive in class.\n(d) Everybody failed to solve the problem.\n(e) What a nice day it is!",
+  "mk": "1 × 5 = 5",
+  "mv": 5
  }
 ]
