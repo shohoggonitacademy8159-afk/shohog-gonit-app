@@ -1,0 +1,22 @@
+#! Topic 16: Degree Change
+## -
+e|"Rahim is the tallest boy in the class." — Positive:|No other boy in the class is as tall as Rahim.|No other boy in the class is taller than Rahim.|Rahim is taller than any other boy in the class.|Rahim is as tall as any other boy in the class.
+e|"Iron is the most useful metal." — Comparative:|Iron is more useful than any other metal.|Iron is more useful than all metal.|Iron is most useful than any other metal.|No other metal is as useful as iron.
+e|The comparative form of "good" is —|better|gooder|best|more good
+e|The superlative form of "bad" is —|worst|baddest|worse|most bad
+e|"Gold is more valuable than silver." — Positive:|Silver is not as valuable as gold.|Gold is not as valuable as silver.|Silver is as valuable as gold.|Silver is more valuable than gold.
+e|Which sentence is in the comparative degree?|He is taller than his brother.|He is tall.|He is the tallest boy.|He is as tall as his brother.
+e|"Very few boys are as clever as Rafi." — Superlative:|Rafi is one of the cleverest boys.|Rafi is the cleverest boy.|Rafi is cleverer than any other boy.|Rafi is one of the cleverer boys.
+m|"No other girl is as beautiful as Nila." — Superlative:|Nila is the most beautiful girl.|Nila is the more beautiful girl.|Nila is the beautifulest girl.|Nila is most beautiful than all girls.
+m|"Dhaka is one of the most crowded cities." — Comparative:|Dhaka is more crowded than most other cities.|Dhaka is more crowded than any other city.|Dhaka is the most crowded city.|Very few cities are as crowded as Dhaka.
+m|"Karim is older than Rahim." — Positive:|Rahim is not as old as Karim.|Karim is not as old as Rahim.|Rahim is as old as Karim.|Rahim is older than Karim.
+m|"Health is better than wealth." — Positive:|Wealth is not as good as health.|Wealth is not as better as health.|Health is as good as wealth.|Wealth is better than health.
+m|In the comparative degree, "than any other" is followed by a — noun.|singular|plural|collective|proper
+m|"The rose is the sweetest of all flowers." — Comparative:|The rose is sweeter than any other flower.|The rose is sweeter than any other flowers.|The rose is sweetest than any flower.|The rose is more sweet than all flower.
+m|The superlative form of "little" is —|least|less|littlest|lesser
+m|"Shakespeare is greater than most other dramatists." — Superlative:|Shakespeare is one of the greatest dramatists.|Shakespeare is the greatest dramatist.|Shakespeare is greatest than all dramatists.|Shakespeare is one of the greater dramatists.
+h|"No other metal is so useful as iron." — Comparative:|Iron is more useful than any other metal.|Iron is more useful than other metal.|Iron is as useful as any other metal.|Iron is the more useful metal.
+h|"This is the worst road in the town." — Comparative:|This road is worse than any other road in the town.|This road is badder than any other road in the town.|This road is worst than any other road in the town.|This road is more bad than other road in the town.
+h|Which sentence is correct?|He is the best boy in the class.|He is the most best boy in the class.|He is more better than me.|He is best than all boys in the class.
+h|"Very few poets are as great as Nazrul." — Comparative:|Nazrul is greater than most other poets.|Nazrul is greater than any other poet.|Nazrul is the greatest poet.|Nazrul is one of the greater poets.
+h|"Mitu is not so tall as her sister." — Comparative:|Her sister is taller than Mitu.|Mitu is taller than her sister.|Her sister is not taller than Mitu.|Mitu is as tall as her sister.

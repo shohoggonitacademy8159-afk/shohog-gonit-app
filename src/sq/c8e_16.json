@@ -1,0 +1,92 @@
+[
+ {
+  "n": 1,
+  "q": "Write the comparative and superlative forms of good, bad and much.",
+  "a": "good – better – best; bad – worse – worst; much – more – most",
+  "lv": "সহজ"
+ },
+ {
+  "n": 2,
+  "q": "He is the best student in the class. (Make it positive)",
+  "a": "No other student in the class is as good as he.",
+  "lv": "সহজ"
+ },
+ {
+  "n": 3,
+  "q": "Dhaka is bigger than any other city in Bangladesh. (Make it superlative)",
+  "a": "Dhaka is the biggest city in Bangladesh.",
+  "lv": "সহজ"
+ },
+ {
+  "n": 4,
+  "q": "No other animal is as faithful as the dog. (Make it comparative)",
+  "a": "The dog is more faithful than any other animal.",
+  "lv": "সহজ"
+ },
+ {
+  "n": 5,
+  "q": "Rafi is cleverer than Rahim. (Make it positive)",
+  "a": "Rahim is not as clever as Rafi.",
+  "lv": "সহজ"
+ },
+ {
+  "n": 6,
+  "q": "Very few countries are as rich as Japan. (Make it superlative)",
+  "a": "Japan is one of the richest countries.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 7,
+  "q": "The Padma is one of the biggest rivers of Bangladesh. (Make it comparative)",
+  "a": "The Padma is bigger than most other rivers of Bangladesh.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 8,
+  "q": "Sumi is not as wise as Rumi. (Make it comparative)",
+  "a": "Rumi is wiser than Sumi.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 9,
+  "q": "This is the most interesting story I have ever read. (Make it positive)",
+  "a": "I have never read any other story as interesting as this.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 10,
+  "q": "Milk is more nutritious than any other food. (Make it superlative)",
+  "a": "Milk is the most nutritious food.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 11,
+  "q": "Correct the sentence: He is more taller than his brother.",
+  "a": "He is taller than his brother.",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 12,
+  "q": "Correct the sentence: Rahim is better than any boy in the class.",
+  "a": "Rahim is better than any other boy in the class.",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 13,
+  "q": "Correct the sentence: She is the most cleverest girl.",
+  "a": "She is the cleverest girl.",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 14,
+  "q": "What is degree? How many degrees of comparison are there?",
+  "a": "Degree is the form of an adjective or adverb that shows comparison. There are three degrees: positive, comparative and superlative.",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 15,
+  "q": "When do we use \"one of the\" with the superlative degree? Give an example.",
+  "a": "We use \"one of the + superlative + plural noun\" when someone or something is among the best of a group. Example: Dhaka is one of the most crowded cities in the world.",
+  "lv": "কঠিন"
+ }
+]

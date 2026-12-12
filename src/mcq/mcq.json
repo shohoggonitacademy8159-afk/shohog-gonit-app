@@ -557801,6 +557801,530 @@
     "lv": "কঠিন",
     "n": 20
    }
+  ],
+  "16": [
+   {
+    "q": "\"Rahim is the tallest boy in the class.\" — Positive:",
+    "o": [
+     "No other boy in the class is as tall as Rahim.",
+     "No other boy in the class is taller than Rahim.",
+     "Rahim is as tall as any other boy in the class.",
+     "Rahim is taller than any other boy in the class."
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "সহজ",
+    "n": 1
+   },
+   {
+    "q": "\"Iron is the most useful metal.\" — Comparative:",
+    "o": [
+     "No other metal is as useful as iron.",
+     "Iron is more useful than any other metal.",
+     "Iron is most useful than any other metal.",
+     "Iron is more useful than all metal."
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "সহজ",
+    "n": 2
+   },
+   {
+    "q": "The comparative form of \"good\" is —",
+    "o": [
+     "better",
+     "best",
+     "more good",
+     "gooder"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "সহজ",
+    "n": 3
+   },
+   {
+    "q": "The superlative form of \"bad\" is —",
+    "o": [
+     "worst",
+     "most bad",
+     "worse",
+     "baddest"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "সহজ",
+    "n": 4
+   },
+   {
+    "q": "\"Gold is more valuable than silver.\" — Positive:",
+    "o": [
+     "Gold is not as valuable as silver.",
+     "Silver is not as valuable as gold.",
+     "Silver is more valuable than gold.",
+     "Silver is as valuable as gold."
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "সহজ",
+    "n": 5
+   },
+   {
+    "q": "Which sentence is in the comparative degree?",
+    "o": [
+     "He is tall.",
+     "He is as tall as his brother.",
+     "He is taller than his brother.",
+     "He is the tallest boy."
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "সহজ",
+    "n": 6
+   },
+   {
+    "q": "\"Very few boys are as clever as Rafi.\" — Superlative:",
+    "o": [
+     "Rafi is cleverer than any other boy.",
+     "Rafi is one of the cleverer boys.",
+     "Rafi is one of the cleverest boys.",
+     "Rafi is the cleverest boy."
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "সহজ",
+    "n": 7
+   },
+   {
+    "q": "\"No other girl is as beautiful as Nila.\" — Superlative:",
+    "o": [
+     "Nila is the most beautiful girl.",
+     "Nila is the beautifulest girl.",
+     "Nila is the more beautiful girl.",
+     "Nila is most beautiful than all girls."
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 8
+   },
+   {
+    "q": "\"Dhaka is one of the most crowded cities.\" — Comparative:",
+    "o": [
+     "Dhaka is the most crowded city.",
+     "Dhaka is more crowded than any other city.",
+     "Dhaka is more crowded than most other cities.",
+     "Very few cities are as crowded as Dhaka."
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 9
+   },
+   {
+    "q": "\"Karim is older than Rahim.\" — Positive:",
+    "o": [
+     "Rahim is as old as Karim.",
+     "Rahim is not as old as Karim.",
+     "Rahim is older than Karim.",
+     "Karim is not as old as Rahim."
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 10
+   },
+   {
+    "q": "\"Health is better than wealth.\" — Positive:",
+    "o": [
+     "Wealth is better than health.",
+     "Health is as good as wealth.",
+     "Wealth is not as better as health.",
+     "Wealth is not as good as health."
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 11
+   },
+   {
+    "q": "In the comparative degree, \"than any other\" is followed by a — noun.",
+    "o": [
+     "plural",
+     "proper",
+     "singular",
+     "collective"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 12
+   },
+   {
+    "q": "\"The rose is the sweetest of all flowers.\" — Comparative:",
+    "o": [
+     "The rose is sweeter than any other flowers.",
+     "The rose is more sweet than all flower.",
+     "The rose is sweetest than any flower.",
+     "The rose is sweeter than any other flower."
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 13
+   },
+   {
+    "q": "The superlative form of \"little\" is —",
+    "o": [
+     "lesser",
+     "least",
+     "less",
+     "littlest"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 14
+   },
+   {
+    "q": "\"Shakespeare is greater than most other dramatists.\" — Superlative:",
+    "o": [
+     "Shakespeare is the greatest dramatist.",
+     "Shakespeare is greatest than all dramatists.",
+     "Shakespeare is one of the greater dramatists.",
+     "Shakespeare is one of the greatest dramatists."
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 15
+   },
+   {
+    "q": "\"No other metal is so useful as iron.\" — Comparative:",
+    "o": [
+     "Iron is more useful than other metal.",
+     "Iron is as useful as any other metal.",
+     "Iron is more useful than any other metal.",
+     "Iron is the more useful metal."
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 16
+   },
+   {
+    "q": "\"This is the worst road in the town.\" — Comparative:",
+    "o": [
+     "This road is more bad than other road in the town.",
+     "This road is worse than any other road in the town.",
+     "This road is worst than any other road in the town.",
+     "This road is badder than any other road in the town."
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 17
+   },
+   {
+    "q": "Which sentence is correct?",
+    "o": [
+     "He is best than all boys in the class.",
+     "He is more better than me.",
+     "He is the most best boy in the class.",
+     "He is the best boy in the class."
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 18
+   },
+   {
+    "q": "\"Very few poets are as great as Nazrul.\" — Comparative:",
+    "o": [
+     "Nazrul is one of the greater poets.",
+     "Nazrul is greater than any other poet.",
+     "Nazrul is the greatest poet.",
+     "Nazrul is greater than most other poets."
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 19
+   },
+   {
+    "q": "\"Mitu is not so tall as her sister.\" — Comparative:",
+    "o": [
+     "Mitu is as tall as her sister.",
+     "Her sister is not taller than Mitu.",
+     "Her sister is taller than Mitu.",
+     "Mitu is taller than her sister."
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 20
+   }
+  ],
+  "17": [
+   {
+    "q": "He said, \"I am ill.\" — Indirect:",
+    "o": [
+     "He said that I was ill.",
+     "He said that he was ill.",
+     "He said that he is ill.",
+     "He said that he will be ill."
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "সহজ",
+    "n": 1
+   },
+   {
+    "q": "She said to me, \"Where do you live?\" — Indirect:",
+    "o": [
+     "She asked me where I lived.",
+     "She told me where I lived.",
+     "She asked me where did I live.",
+     "She asked me where do I live."
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "সহজ",
+    "n": 2
+   },
+   {
+    "q": "Mother said to me, \"Don't go out.\" — Indirect:",
+    "o": [
+     "Mother said me not to go out.",
+     "Mother told me don't go out.",
+     "Mother told me to not going out.",
+     "Mother told me not to go out."
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "সহজ",
+    "n": 3
+   },
+   {
+    "q": "In indirect speech, \"now\" changes into —",
+    "o": [
+     "there",
+     "soon",
+     "that",
+     "then"
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "সহজ",
+    "n": 4
+   },
+   {
+    "q": "In indirect speech, \"tomorrow\" changes into —",
+    "o": [
+     "the next day",
+     "today",
+     "the day before",
+     "yesterday"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "সহজ",
+    "n": 5
+   },
+   {
+    "q": "He said, \"I will go.\" — Indirect:",
+    "o": [
+     "He said that I would go.",
+     "He said that he goes.",
+     "He said that he will go.",
+     "He said that he would go."
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "সহজ",
+    "n": 6
+   },
+   {
+    "q": "In indirect speech, \"yesterday\" changes into —",
+    "o": [
+     "that day",
+     "the following day",
+     "the next day",
+     "the day before"
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "সহজ",
+    "n": 7
+   },
+   {
+    "q": "He said to me, \"Are you ready?\" — Indirect:",
+    "o": [
+     "He asked me if I was ready.",
+     "He asked me was I ready.",
+     "He told me if I was ready.",
+     "He asked me if I am ready."
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 8
+   },
+   {
+    "q": "The teacher said, \"The earth is round.\" — Indirect:",
+    "o": [
+     "The teacher said that the earth is round.",
+     "The teacher said the earth had been round.",
+     "The teacher said that the earth was round.",
+     "The teacher told that the earth is round."
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 9
+   },
+   {
+    "q": "He said, \"Alas! I have failed.\" — Indirect:",
+    "o": [
+     "He exclaimed with sorrow that he has failed.",
+     "He said alas that he failed.",
+     "He exclaimed with joy that he had failed.",
+     "He exclaimed with sorrow that he had failed."
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 10
+   },
+   {
+    "q": "She said to me, \"Please help me.\" — Indirect:",
+    "o": [
+     "She requested me to help me.",
+     "She requested me that help her.",
+     "She requested me to help her.",
+     "She ordered me to help her."
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 11
+   },
+   {
+    "q": "He said to me, \"Let us play.\" — Indirect:",
+    "o": [
+     "He proposed to me that we should play.",
+     "He proposed to me that they should play.",
+     "He told me to let us play.",
+     "He proposed to me that let us play."
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 12
+   },
+   {
+    "q": "Mother said to me, \"May you live long.\" — Indirect:",
+    "o": [
+     "Mother wished that you might live long.",
+     "Mother prayed that I may live long.",
+     "Mother told me to live long.",
+     "Mother prayed that I might live long."
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 13
+   },
+   {
+    "q": "In indirect speech, \"this\" changes into —",
+    "o": [
+     "these",
+     "that",
+     "it",
+     "those"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 14
+   },
+   {
+    "q": "She said, \"I saw a snake.\" — Indirect:",
+    "o": [
+     "She said that she had seen a snake.",
+     "She said that she sees a snake.",
+     "She said that she has seen a snake.",
+     "She said that she will see a snake."
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 15
+   },
+   {
+    "q": "He said, \"I must go.\" — Indirect:",
+    "o": [
+     "He said that he musted go.",
+     "He said that he had to go.",
+     "He said that he has to went.",
+     "He said that he must had go."
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 16
+   },
+   {
+    "q": "He said to me, \"Thank you.\" — Indirect:",
+    "o": [
+     "He told me thanks.",
+     "He thanked me.",
+     "He thanked to me.",
+     "He said me thank you."
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 17
+   },
+   {
+    "q": "She asked me if I was busy. — Direct:",
+    "o": [
+     "She said to me, \"Are you busy?\"",
+     "She said, \"Are I busy?\"",
+     "She said to me, \"Is I busy?\"",
+     "She said to me, \"Was you busy?\""
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 18
+   },
+   {
+    "q": "The boys said, \"Hurrah! We have won.\" — Indirect:",
+    "o": [
+     "The boys exclaimed with joy that they had won.",
+     "The boys exclaimed with sorrow that they had won.",
+     "The boys exclaimed with joy that we had won.",
+     "The boys said hurrah that they won."
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 19
+   },
+   {
+    "q": "He said to me, \"Have you done the work?\" — Indirect:",
+    "o": [
+     "He asked me if I had done the work.",
+     "He told me if I had done the work.",
+     "He asked me had I done the work.",
+     "He asked me if I have done the work."
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 20
+   }
   ]
  }
 }

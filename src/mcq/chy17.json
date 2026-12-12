@@ -1,0 +1,262 @@
+[
+ {
+  "q": "He said, \"I am ill.\" — Indirect:",
+  "o": [
+   "He said that I was ill.",
+   "He said that he was ill.",
+   "He said that he is ill.",
+   "He said that he will be ill."
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "সহজ",
+  "n": 1
+ },
+ {
+  "q": "She said to me, \"Where do you live?\" — Indirect:",
+  "o": [
+   "She asked me where I lived.",
+   "She told me where I lived.",
+   "She asked me where did I live.",
+   "She asked me where do I live."
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "সহজ",
+  "n": 2
+ },
+ {
+  "q": "Mother said to me, \"Don't go out.\" — Indirect:",
+  "o": [
+   "Mother said me not to go out.",
+   "Mother told me don't go out.",
+   "Mother told me to not going out.",
+   "Mother told me not to go out."
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "সহজ",
+  "n": 3
+ },
+ {
+  "q": "In indirect speech, \"now\" changes into —",
+  "o": [
+   "there",
+   "soon",
+   "that",
+   "then"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "সহজ",
+  "n": 4
+ },
+ {
+  "q": "In indirect speech, \"tomorrow\" changes into —",
+  "o": [
+   "the next day",
+   "today",
+   "the day before",
+   "yesterday"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "সহজ",
+  "n": 5
+ },
+ {
+  "q": "He said, \"I will go.\" — Indirect:",
+  "o": [
+   "He said that I would go.",
+   "He said that he goes.",
+   "He said that he will go.",
+   "He said that he would go."
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "সহজ",
+  "n": 6
+ },
+ {
+  "q": "In indirect speech, \"yesterday\" changes into —",
+  "o": [
+   "that day",
+   "the following day",
+   "the next day",
+   "the day before"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "সহজ",
+  "n": 7
+ },
+ {
+  "q": "He said to me, \"Are you ready?\" — Indirect:",
+  "o": [
+   "He asked me if I was ready.",
+   "He asked me was I ready.",
+   "He told me if I was ready.",
+   "He asked me if I am ready."
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 8
+ },
+ {
+  "q": "The teacher said, \"The earth is round.\" — Indirect:",
+  "o": [
+   "The teacher said that the earth is round.",
+   "The teacher said the earth had been round.",
+   "The teacher said that the earth was round.",
+   "The teacher told that the earth is round."
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 9
+ },
+ {
+  "q": "He said, \"Alas! I have failed.\" — Indirect:",
+  "o": [
+   "He exclaimed with sorrow that he has failed.",
+   "He said alas that he failed.",
+   "He exclaimed with joy that he had failed.",
+   "He exclaimed with sorrow that he had failed."
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 10
+ },
+ {
+  "q": "She said to me, \"Please help me.\" — Indirect:",
+  "o": [
+   "She requested me to help me.",
+   "She requested me that help her.",
+   "She requested me to help her.",
+   "She ordered me to help her."
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 11
+ },
+ {
+  "q": "He said to me, \"Let us play.\" — Indirect:",
+  "o": [
+   "He proposed to me that we should play.",
+   "He proposed to me that they should play.",
+   "He told me to let us play.",
+   "He proposed to me that let us play."
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 12
+ },
+ {
+  "q": "Mother said to me, \"May you live long.\" — Indirect:",
+  "o": [
+   "Mother wished that you might live long.",
+   "Mother prayed that I may live long.",
+   "Mother told me to live long.",
+   "Mother prayed that I might live long."
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 13
+ },
+ {
+  "q": "In indirect speech, \"this\" changes into —",
+  "o": [
+   "these",
+   "that",
+   "it",
+   "those"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 14
+ },
+ {
+  "q": "She said, \"I saw a snake.\" — Indirect:",
+  "o": [
+   "She said that she had seen a snake.",
+   "She said that she sees a snake.",
+   "She said that she has seen a snake.",
+   "She said that she will see a snake."
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 15
+ },
+ {
+  "q": "He said, \"I must go.\" — Indirect:",
+  "o": [
+   "He said that he musted go.",
+   "He said that he had to go.",
+   "He said that he has to went.",
+   "He said that he must had go."
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 16
+ },
+ {
+  "q": "He said to me, \"Thank you.\" — Indirect:",
+  "o": [
+   "He told me thanks.",
+   "He thanked me.",
+   "He thanked to me.",
+   "He said me thank you."
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 17
+ },
+ {
+  "q": "She asked me if I was busy. — Direct:",
+  "o": [
+   "She said to me, \"Are you busy?\"",
+   "She said, \"Are I busy?\"",
+   "She said to me, \"Is I busy?\"",
+   "She said to me, \"Was you busy?\""
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 18
+ },
+ {
+  "q": "The boys said, \"Hurrah! We have won.\" — Indirect:",
+  "o": [
+   "The boys exclaimed with joy that they had won.",
+   "The boys exclaimed with sorrow that they had won.",
+   "The boys exclaimed with joy that we had won.",
+   "The boys said hurrah that they won."
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 19
+ },
+ {
+  "q": "He said to me, \"Have you done the work?\" — Indirect:",
+  "o": [
+   "He asked me if I had done the work.",
+   "He told me if I had done the work.",
+   "He asked me had I done the work.",
+   "He asked me if I have done the work."
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 20
+ }
+]

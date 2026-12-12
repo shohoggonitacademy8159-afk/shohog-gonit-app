@@ -1,0 +1,92 @@
+[
+ {
+  "n": 1,
+  "q": "He said to me, \"I know you.\" (Make it indirect)",
+  "a": "He told me that he knew me.",
+  "lv": "সহজ"
+ },
+ {
+  "n": 2,
+  "q": "She said, \"I am writing a letter.\" (Make it indirect)",
+  "a": "She said that she was writing a letter.",
+  "lv": "সহজ"
+ },
+ {
+  "n": 3,
+  "q": "The boy said, \"I have lost my pen.\" (Make it indirect)",
+  "a": "The boy said that he had lost his pen.",
+  "lv": "সহজ"
+ },
+ {
+  "n": 4,
+  "q": "He said to her, \"Where are you going?\" (Make it indirect)",
+  "a": "He asked her where she was going.",
+  "lv": "সহজ"
+ },
+ {
+  "n": 5,
+  "q": "Father said to me, \"Did you go to school?\" (Make it indirect)",
+  "a": "Father asked me if I had gone to school.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 6,
+  "q": "The teacher said to the students, \"Do not make a noise.\" (Make it indirect)",
+  "a": "The teacher told the students not to make a noise.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 7,
+  "q": "He said to me, \"Please lend me your book.\" (Make it indirect)",
+  "a": "He requested me to lend him my book.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 8,
+  "q": "She said, \"What a lovely bird!\" (Make it indirect)",
+  "a": "She exclaimed with wonder that it was a very lovely bird.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 9,
+  "q": "Grandmother said to me, \"May you be successful.\" (Make it indirect)",
+  "a": "Grandmother wished that I might be successful.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 10,
+  "q": "He said, \"I will finish it tomorrow.\" (Make it indirect)",
+  "a": "He said that he would finish it the next day.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 11,
+  "q": "Rahim said, \"Two and two make four.\" (Make it indirect)",
+  "a": "Rahim said that two and two make four. (A universal truth keeps its tense.)",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 12,
+  "q": "He asked me what I wanted. (Make it direct)",
+  "a": "He said to me, \"What do you want?\"",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 13,
+  "q": "Write the changes of these words in indirect speech: now, here, today, tomorrow, this.",
+  "a": "now → then, here → there, today → that day, tomorrow → the next day, this → that",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 14,
+  "q": "Which reporting verbs are used for imperative sentences in indirect speech?",
+  "a": "told, ordered, requested, advised or forbade, according to the meaning of the sentence.",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 15,
+  "q": "What is the rule for changing a sentence with \"Let us\" into indirect speech?",
+  "a": "\"Let us\" changes into \"proposed (or suggested) to … that we/they should …\". Example: He said to me, \"Let us go.\" → He proposed to me that we should go.",
+  "lv": "কঠিন"
+ }
+]

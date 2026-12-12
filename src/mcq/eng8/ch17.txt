@@ -1,0 +1,22 @@
+#! Topic 17: Narration (Sentences)
+## -
+e|He said, "I am ill." — Indirect:|He said that he was ill.|He said that I was ill.|He said that he is ill.|He said that he will be ill.
+e|She said to me, "Where do you live?" — Indirect:|She asked me where I lived.|She asked me where do I live.|She told me where I lived.|She asked me where did I live.
+e|Mother said to me, "Don't go out." — Indirect:|Mother told me not to go out.|Mother told me don't go out.|Mother said me not to go out.|Mother told me to not going out.
+e|In indirect speech, "now" changes into —|then|that|soon|there
+e|In indirect speech, "tomorrow" changes into —|the next day|the day before|today|yesterday
+e|He said, "I will go." — Indirect:|He said that he would go.|He said that he will go.|He said that I would go.|He said that he goes.
+e|In indirect speech, "yesterday" changes into —|the day before|the next day|that day|the following day
+m|He said to me, "Are you ready?" — Indirect:|He asked me if I was ready.|He asked me if I am ready.|He told me if I was ready.|He asked me was I ready.
+m|The teacher said, "The earth is round." — Indirect:|The teacher said that the earth is round.|The teacher said that the earth was round.|The teacher told that the earth is round.|The teacher said the earth had been round.
+m|He said, "Alas! I have failed." — Indirect:|He exclaimed with sorrow that he had failed.|He exclaimed with joy that he had failed.|He said alas that he failed.|He exclaimed with sorrow that he has failed.
+m|She said to me, "Please help me." — Indirect:|She requested me to help her.|She requested me to help me.|She ordered me to help her.|She requested me that help her.
+m|He said to me, "Let us play." — Indirect:|He proposed to me that we should play.|He proposed to me that let us play.|He told me to let us play.|He proposed to me that they should play.
+m|Mother said to me, "May you live long." — Indirect:|Mother prayed that I might live long.|Mother prayed that I may live long.|Mother told me to live long.|Mother wished that you might live long.
+m|In indirect speech, "this" changes into —|that|these|those|it
+m|She said, "I saw a snake." — Indirect:|She said that she had seen a snake.|She said that she has seen a snake.|She said that she sees a snake.|She said that she will see a snake.
+h|He said, "I must go." — Indirect:|He said that he had to go.|He said that he must had go.|He said that he musted go.|He said that he has to went.
+h|He said to me, "Thank you." — Indirect:|He thanked me.|He said me thank you.|He told me thanks.|He thanked to me.
+h|She asked me if I was busy. — Direct:|She said to me, "Are you busy?"|She said to me, "Is I busy?"|She said, "Are I busy?"|She said to me, "Was you busy?"
+h|The boys said, "Hurrah! We have won." — Indirect:|The boys exclaimed with joy that they had won.|The boys exclaimed with sorrow that they had won.|The boys said hurrah that they won.|The boys exclaimed with joy that we had won.
+h|He said to me, "Have you done the work?" — Indirect:|He asked me if I had done the work.|He asked me if I have done the work.|He asked me had I done the work.|He told me if I had done the work.
