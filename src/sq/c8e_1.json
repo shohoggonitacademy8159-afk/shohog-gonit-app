@@ -1,0 +1,92 @@
+[
+ {
+  "n": 1,
+  "q": "Fill in the blank with a suitable article: She is ___ unmarried woman.",
+  "a": "an",
+  "lv": "সহজ"
+ },
+ {
+  "n": 2,
+  "q": "Fill in the blank with a suitable article: He is ___ one-legged man.",
+  "a": "a",
+  "lv": "সহজ"
+ },
+ {
+  "n": 3,
+  "q": "Fill in the blank with a suitable article: I need ___ hour to finish the work.",
+  "a": "an",
+  "lv": "সহজ"
+ },
+ {
+  "n": 4,
+  "q": "Fill in the blank with a suitable article: What ___ idea!",
+  "a": "an",
+  "lv": "সহজ"
+ },
+ {
+  "n": 5,
+  "q": "Fill in the blank with a suitable article: He is ___ tallest boy in our class.",
+  "a": "the",
+  "lv": "সহজ"
+ },
+ {
+  "n": 6,
+  "q": "Fill in the blank with a suitable article (use × if no article is needed): ___ English is an international language.",
+  "a": "× (no article; names of languages take no article)",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 7,
+  "q": "Fill in the blank with a suitable article: The moon moves round ___ earth.",
+  "a": "the",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 8,
+  "q": "Fill in the blank with a suitable article: He went to ___ hospital to see his sick friend.",
+  "a": "the (he went there as a visitor, not as a patient)",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 9,
+  "q": "Why do we use \"an\" before \"honest\"?",
+  "a": "Because the \"h\" in \"honest\" is silent. The word begins with a vowel sound, so \"an\" is used: an honest man.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 10,
+  "q": "Why do we use \"a\" before \"university\"?",
+  "a": "Because \"university\" begins with the consonant sound /j/ (yu), so \"a\" is used: a university.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 11,
+  "q": "Correct the sentence: He is a M.A.",
+  "a": "He is an M.A. (\"M\" is pronounced \"em\", which begins with a vowel sound.)",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 12,
+  "q": "Correct the sentence: The gold is a precious metal.",
+  "a": "Gold is a precious metal. (No article is used before a material noun in a general sense.)",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 13,
+  "q": "Correct the sentence: She plays the cricket every afternoon.",
+  "a": "She plays cricket every afternoon. (No article is used before the names of games.)",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 14,
+  "q": "Correct the sentence: Sun rises in the east.",
+  "a": "The sun rises in the east. (\"The\" is used before a unique thing.)",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 15,
+  "q": "Write two uses of the definite article \"the\" with examples.",
+  "a": "1. Before something unique: the sun, the sky.\n2. Before superlative degree: the best student. (Also before rivers, seas and mountain ranges: the Padma, the Himalayas.)",
+  "lv": "কঠিন"
+ }
+]

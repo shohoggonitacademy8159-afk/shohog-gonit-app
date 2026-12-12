@@ -1,0 +1,32 @@
+#! Topic 3: Right Form of Verbs
+## -
+e|My brother is a student. He (go) to school every day.|goes|go|going|went
+e|Look! The baby (sleep).|is sleeping|sleeps|slept|sleep
+e|I (see) him yesterday.|saw|see|have seen|seen
+e|Don't make a noise. He (write) a letter now.|is writing|writes|wrote|write
+e|The earth (move) round the sun.|moves|moved|is moving|move
+e|They (play) football last Friday.|played|play|have played|are playing
+e|She has just (finish) her homework.|finished|finish|finishing|finishes
+e|We (go) to Cox's Bazar next week.|will go|went|go|have gone
+e|Honesty (be) the best policy.|is|are|was|be
+e|Can you (help) me?|help|helped|helping|helps
+m|If I were a bird, I (fly) in the sky.|would fly|will fly|fly|flew
+m|If it rains, we (not go) out.|will not go|would not go|did not go|not going
+m|He talks as if he (be) a king.|were|is|was being|be
+m|It is time we (change) our habits.|changed|change|will change|have changed
+m|I have been (wait) for you for an hour.|waiting|waited|wait|to wait
+m|The train had left before we (reach) the station.|reached|reach|had reached|have reached
+m|He walked fast lest he (miss) the bus.|should miss|would miss|missed|will miss
+m|The letter (write) by him yesterday.|was written|wrote|is written|has written
+m|I wish I (know) the answer.|knew|know|have known|will know
+m|Every student (have) a dictionary.|has|have|are having|having
+h|One of the boys (be) absent today.|is|are|were|be
+h|Neither he nor I (be) guilty.|am|is|are|be
+h|He is used to (work) at night.|working|work|worked|works
+h|Would you mind (open) the window?|opening|to open|open|opened
+h|I saw him (cross) the road.|cross|crossed|to cross|crosses
+h|Let him (go).|go|goes|to go|went
+h|The news (be) very good.|is|are|were|have
+h|Had I known it, I (tell) you.|would have told|would tell|will tell|told
+h|No sooner had he reached the station than the train (leave).|left|leaves|had left|has left
+h|It is ten years since he (die).|died|dies|has died|had died

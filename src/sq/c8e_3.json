@@ -1,0 +1,92 @@
+[
+ {
+  "n": 1,
+  "q": "Use the right form of the verb: The sun (rise) in the east.",
+  "a": "rises",
+  "lv": "সহজ"
+ },
+ {
+  "n": 2,
+  "q": "Use the right form of the verb: Look! He (read) a book.",
+  "a": "is reading",
+  "lv": "সহজ"
+ },
+ {
+  "n": 3,
+  "q": "Use the right form of the verb: I (visit) Cox's Bazar last year.",
+  "a": "visited",
+  "lv": "সহজ"
+ },
+ {
+  "n": 4,
+  "q": "Use the right form of the verb: If you work hard, you (succeed).",
+  "a": "will succeed",
+  "lv": "সহজ"
+ },
+ {
+  "n": 5,
+  "q": "Use the right form of the verb: He is fond of (swim).",
+  "a": "swimming",
+  "lv": "সহজ"
+ },
+ {
+  "n": 6,
+  "q": "Use the right form of the verb: She (live) in Dhaka since 2015.",
+  "a": "has been living (or has lived)",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 7,
+  "q": "Use the right form of the verb: I wish I (be) a bird.",
+  "a": "were",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 8,
+  "q": "Use the right form of the verb: The thief (catch) by the police yesterday.",
+  "a": "was caught",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 9,
+  "q": "Use the right form of the verb: It is high time we (start) the work.",
+  "a": "started",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 10,
+  "q": "Use the right form of the verb: I am looking forward to (see) you.",
+  "a": "seeing",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 11,
+  "q": "Correct the sentence: He go to school every day.",
+  "a": "He goes to school every day. (Third person singular subject takes \"-s/-es\" in the present simple.)",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 12,
+  "q": "Correct the sentence: I have seen him yesterday.",
+  "a": "I saw him yesterday. (A past time word like \"yesterday\" takes the past simple, not the present perfect.)",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 13,
+  "q": "Correct the sentence: Each of the boys have a pen.",
+  "a": "Each of the boys has a pen. (\"Each of\" takes a singular verb.)",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 14,
+  "q": "Use the right form of the verb: Had I money, I (buy) a car.",
+  "a": "would buy",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 15,
+  "q": "Which tense is used with \"just\" and \"already\"? Give an example.",
+  "a": "The present perfect tense: I have just finished my homework. / He has already left.",
+  "lv": "কঠিন"
+ }
+]

@@ -1,0 +1,392 @@
+[
+ {
+  "q": "What ___ beautiful bird it is!",
+  "o": [
+   "the",
+   "a",
+   "an",
+   "no article"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "সহজ",
+  "n": 1
+ },
+ {
+  "q": "He is ___ honest man.",
+  "o": [
+   "no article",
+   "an",
+   "the",
+   "a"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "সহজ",
+  "n": 2
+ },
+ {
+  "q": "I have ___ one-taka coin.",
+  "o": [
+   "no article",
+   "the",
+   "a",
+   "an"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "সহজ",
+  "n": 3
+ },
+ {
+  "q": "She is ___ European lady.",
+  "o": [
+   "no article",
+   "an",
+   "the",
+   "a"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "সহজ",
+  "n": 4
+ },
+ {
+  "q": "___ sun gives us light and heat.",
+  "o": [
+   "A",
+   "An",
+   "no article",
+   "The"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "সহজ",
+  "n": 5
+ },
+ {
+  "q": "___ Padma is a mighty river.",
+  "o": [
+   "A",
+   "The",
+   "An",
+   "no article"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "সহজ",
+  "n": 6
+ },
+ {
+  "q": "Rahim is ___ M.A. in English.",
+  "o": [
+   "the",
+   "a",
+   "an",
+   "no article"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "সহজ",
+  "n": 7
+ },
+ {
+  "q": "Once upon ___ time, there lived a king.",
+  "o": [
+   "the",
+   "no article",
+   "a",
+   "an"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "সহজ",
+  "n": 8
+ },
+ {
+  "q": "My uncle is ___ engineer.",
+  "o": [
+   "the",
+   "no article",
+   "an",
+   "a"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "সহজ",
+  "n": 9
+ },
+ {
+  "q": "It is ___ useful book.",
+  "o": [
+   "no article",
+   "the",
+   "a",
+   "an"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "সহজ",
+  "n": 10
+ },
+ {
+  "q": "___ Bangladesh is a small country.",
+  "o": [
+   "no article",
+   "An",
+   "The",
+   "A"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 11
+ },
+ {
+  "q": "We go to ___ bed at ten every night.",
+  "o": [
+   "an",
+   "no article",
+   "the",
+   "a"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 12
+ },
+ {
+  "q": "Mount Everest is ___ highest peak in the world.",
+  "o": [
+   "a",
+   "an",
+   "no article",
+   "the"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 13
+ },
+ {
+  "q": "___ Quran is the holy book of the Muslims.",
+  "o": [
+   "The",
+   "no article",
+   "An",
+   "A"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 14
+ },
+ {
+  "q": "He is ___ best student in the class.",
+  "o": [
+   "the",
+   "a",
+   "an",
+   "no article"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 15
+ },
+ {
+  "q": "The boy has ___ ear for music.",
+  "o": [
+   "an",
+   "the",
+   "no article",
+   "a"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 16
+ },
+ {
+  "q": "___ rich should help the poor.",
+  "o": [
+   "The",
+   "A",
+   "An",
+   "no article"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 17
+ },
+ {
+  "q": "Rice is sold at sixty taka ___ kilogram.",
+  "o": [
+   "a",
+   "no article",
+   "the",
+   "an"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 18
+ },
+ {
+  "q": "This is ___ university of high standard.",
+  "o": [
+   "the",
+   "a",
+   "an",
+   "no article"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 19
+ },
+ {
+  "q": "My father reads ___ Daily Star every morning.",
+  "o": [
+   "an",
+   "the",
+   "a",
+   "no article"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 20
+ },
+ {
+  "q": "___ honesty is the best policy.",
+  "o": [
+   "The",
+   "An",
+   "A",
+   "no article"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 21
+ },
+ {
+  "q": "She plays ___ guitar beautifully.",
+  "o": [
+   "no article",
+   "a",
+   "the",
+   "an"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 22
+ },
+ {
+  "q": "He was ___ first to come to the meeting.",
+  "o": [
+   "a",
+   "no article",
+   "the",
+   "an"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 23
+ },
+ {
+  "q": "It was ___ unique experience for me.",
+  "o": [
+   "the",
+   "a",
+   "no article",
+   "an"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 24
+ },
+ {
+  "q": "He returned after ___ hour.",
+  "o": [
+   "no article",
+   "a",
+   "the",
+   "an"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 25
+ },
+ {
+  "q": "Karim is ___ SSC examinee.",
+  "o": [
+   "the",
+   "an",
+   "a",
+   "no article"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 26
+ },
+ {
+  "q": "He is ___ one-eyed man.",
+  "o": [
+   "the",
+   "a",
+   "an",
+   "no article"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 27
+ },
+ {
+  "q": "Gold is ___ precious metal.",
+  "o": [
+   "no article",
+   "an",
+   "a",
+   "the"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 28
+ },
+ {
+  "q": "She is ___ youngest of the three sisters.",
+  "o": [
+   "an",
+   "a",
+   "no article",
+   "the"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 29
+ },
+ {
+  "q": "___ Himalayas are the highest mountains in the world.",
+  "o": [
+   "The",
+   "An",
+   "A",
+   "no article"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 30
+ }
+]

@@ -1,0 +1,392 @@
+[
+ {
+  "q": "The book is ___ the table.",
+  "o": [
+   "on",
+   "by",
+   "at",
+   "in"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "সহজ",
+  "n": 1
+ },
+ {
+  "q": "He was born ___ 2012.",
+  "o": [
+   "on",
+   "at",
+   "in",
+   "by"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "সহজ",
+  "n": 2
+ },
+ {
+  "q": "She was born ___ 5 May.",
+  "o": [
+   "at",
+   "in",
+   "on",
+   "for"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "সহজ",
+  "n": 3
+ },
+ {
+  "q": "I will meet you ___ 10 a.m.",
+  "o": [
+   "at",
+   "on",
+   "in",
+   "by"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "সহজ",
+  "n": 4
+ },
+ {
+  "q": "He is good ___ English.",
+  "o": [
+   "with",
+   "on",
+   "in",
+   "at"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "সহজ",
+  "n": 5
+ },
+ {
+  "q": "She is fond ___ music.",
+  "o": [
+   "with",
+   "in",
+   "at",
+   "of"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "সহজ",
+  "n": 6
+ },
+ {
+  "q": "He is afraid ___ dogs.",
+  "o": [
+   "with",
+   "of",
+   "at",
+   "from"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "সহজ",
+  "n": 7
+ },
+ {
+  "q": "We go to school ___ bus.",
+  "o": [
+   "in",
+   "by",
+   "on",
+   "with"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "সহজ",
+  "n": 8
+ },
+ {
+  "q": "He has been ill ___ Monday.",
+  "o": [
+   "since",
+   "from",
+   "at",
+   "for"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "সহজ",
+  "n": 9
+ },
+ {
+  "q": "The room is full ___ smoke.",
+  "o": [
+   "by",
+   "of",
+   "in",
+   "with"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "সহজ",
+  "n": 10
+ },
+ {
+  "q": "He has been living here ___ five years.",
+  "o": [
+   "since",
+   "at",
+   "for",
+   "from"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 11
+ },
+ {
+  "q": "I prefer tea ___ coffee.",
+  "o": [
+   "over",
+   "from",
+   "to",
+   "than"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 12
+ },
+ {
+  "q": "He died ___ cholera.",
+  "o": [
+   "of",
+   "by",
+   "with",
+   "from"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 13
+ },
+ {
+  "q": "He is senior ___ me by two years.",
+  "o": [
+   "than",
+   "from",
+   "of",
+   "to"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 14
+ },
+ {
+  "q": "She congratulated me ___ my success.",
+  "o": [
+   "at",
+   "on",
+   "for",
+   "with"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 15
+ },
+ {
+  "q": "He is married ___ a doctor.",
+  "o": [
+   "by",
+   "to",
+   "at",
+   "with"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 16
+ },
+ {
+  "q": "Divide the cake ___ the two brothers.",
+  "o": [
+   "between",
+   "with",
+   "in",
+   "among"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 17
+ },
+ {
+  "q": "Distribute the sweets ___ the students.",
+  "o": [
+   "at",
+   "into",
+   "between",
+   "among"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 18
+ },
+ {
+  "q": "He is accused ___ theft.",
+  "o": [
+   "of",
+   "in",
+   "with",
+   "for"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 19
+ },
+ {
+  "q": "She is proud ___ her son.",
+  "o": [
+   "at",
+   "with",
+   "of",
+   "for"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 20
+ },
+ {
+  "q": "He insisted ___ going there.",
+  "o": [
+   "for",
+   "on",
+   "in",
+   "at"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 21
+ },
+ {
+  "q": "The boy jumped ___ the river.",
+  "o": [
+   "on",
+   "in",
+   "into",
+   "at"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 22
+ },
+ {
+  "q": "Water consists ___ hydrogen and oxygen.",
+  "o": [
+   "from",
+   "with",
+   "of",
+   "in"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 23
+ },
+ {
+  "q": "He was absent ___ the class yesterday.",
+  "o": [
+   "of",
+   "from",
+   "in",
+   "at"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 24
+ },
+ {
+  "q": "Cut the paper ___ a pair of scissors.",
+  "o": [
+   "of",
+   "with",
+   "from",
+   "by"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 25
+ },
+ {
+  "q": "We should abide ___ the law.",
+  "o": [
+   "at",
+   "with",
+   "by",
+   "in"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 26
+ },
+ {
+  "q": "The man is blind ___ one eye.",
+  "o": [
+   "of",
+   "from",
+   "at",
+   "in"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 27
+ },
+ {
+  "q": "The thief was sent ___ jail.",
+  "o": [
+   "in",
+   "to",
+   "on",
+   "at"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 28
+ },
+ {
+  "q": "I am looking forward ___ meeting you.",
+  "o": [
+   "for",
+   "at",
+   "in",
+   "to"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 29
+ },
+ {
+  "q": "He is junior ___ me.",
+  "o": [
+   "than",
+   "from",
+   "of",
+   "to"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 30
+ }
+]

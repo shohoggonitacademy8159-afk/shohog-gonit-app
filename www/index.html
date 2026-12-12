@@ -251,6 +251,9 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .qp-col{overflow:hidden;min-width:0}.qp-col:not(:first-child){border-left:1px solid #bbb;padding-left:14px}.qp-col:not(:last-child){padding-right:14px}
 .qp-foot{height:22px;text-align:center;font-size:11px;color:#666;border-top:1px solid #ccc;padding-top:4px;font-family:'Hind Siliguri',sans-serif}
 .qp-foot{position:relative}.qp-mark{position:absolute;right:0;top:4px;font-size:10px;color:#999;letter-spacing:.02em}
+.qp-page.qp-en .qp-q,.qp-page.qp-en .qp-ans,.qp-page.qp-en .qp-akey,.qp-page.qp-en .qp-sec,.qp-page.qp-en .qp-meta,.qp-page.qp-en .qp-info{font-family:'Times New Roman','Noto Serif','Liberation Serif',Georgia,var(--qff)}
+.qp-page.qp-en .qp-q{text-align:justify;hyphens:auto}
+.q-bl{display:inline-block;width:2.6em;border-bottom:1px solid currentColor;margin:0 .15em;vertical-align:-.15em}
 .qp-head{text-align:center;border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:10px}
 .qp-brand{font-size:13px;color:#444;font-weight:600}.qp-head h1{font-size:1.47em;margin:4px 0 6px;color:#111;line-height:1.3}
 .qp-inst{font-size:1.75em;font-weight:700;line-height:1.25;color:#111}.qp-inst2{font-size:.9em;color:#333;margin-top:1px}.qp-inst~h1{font-size:1.27em}
@@ -1509,6 +1512,12 @@ function mxHTML(s){ return supHTML(frHTML(statTable(mxSemi(texConv(logBase(s))))
 const mq=s=>{ const F=[]; s=String(s==null?'':s).replace(/\[\[চিত্র:([\w.\/-]+\.(?:png|jpg|svg))\]\]/g,(x,p)=>(F.push(p),`\u0001${'abcdefghij'[F.length-1]||'z'}\u0001`));
   return mxHTML(esc(s)).replace(/(\d)\u0307/g,'<span class="rdot">$1</span>').replace(/([A-Z]{1,2}|[a-z0-9])\u20D7/g,'<span class="vec">$1</span>').replace(/\u0001([a-z])\u0001/g,(x,k)=>{ const p=F['abcdefghij'.indexOf(k)]; return p&&!/\.\./.test(p)?`<img class="q-fig${/_tree\.png$/.test(p)?' q-fig-w':''}" src="${esc(p)}" alt="চিত্র">`:''; }); };
 
+/* ইংরেজি বিষয়ের লেখা: গণিতের রূপান্তর (ভগ্নাংশ, ঘাত, সারণি, ম্যাট্রিক্স) ছাড়া — শুধু লাইন ভাঙা ও চিত্র */
+const mqBase=mq;
+const mqEn=s=>{ const F=[]; s=String(s==null?'':s).replace(/\[\[চিত্র:([\w.\/-]+\.(?:png|jpg|svg))\]\]/g,(x,p)=>(F.push(p),`\u0001${'abcdefghij'[F.length-1]||'z'}\u0001`));
+  return esc(s).replace(/_{3,}/g,'<span class="q-bl"></span>').replace(/\n/g,'<br>').replace(/\u0001([a-z])\u0001/g,(x,k)=>{ const p=F['abcdefghij'.indexOf(k)]; return p&&!/\.\./.test(p)?`<img class="q-fig" src="${esc(p)}" alt="figure">`:''; }); };
+const QM_EN=cid=>!!(COURSES[cid]&&COURSES[cid].lang==='en');
+
 const ICONS = {
   monitor:'<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/>',
   download:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/>',
@@ -1604,6 +1613,9 @@ const COURSES = {
   c9h:{name:'নবম শ্রেণি', sub:'এসএসসি ২৮', exs:{1:['1.1','1.2'],3:['3.1','3.2'],5:['5.1','5.2','5.3','5.4','5.5','5.6','5.7'],6:['6.1','6.2','6.3'],8:['8.1','8.2','8.3'],9:['9.1','9.2'],10:['10.1','10.2'],11:['11.1','11.2','11.3','11.4']}, content:true, subj:'উচ্চতর গণিত', art:'hmCompass', t:'purple', chapters:['সেট ও ফাংশন','বীজগাণিতিক রাশি','জ্যামিতি','জ্যামিতিক অঙ্কন','সমীকরণ','অসমতা','অসীম ধারা','ত্রিকোণমিতি','সূচকীয় ও লগারিদমীয় ফাংশন','দ্বিপদী বিস্তৃতি','স্থানাঙ্ক জ্যামিতি','সমতলীয় ভেক্টর','ঘন জ্যামিতি','সম্ভাবনা']},
   c10h:{name:'দশম শ্রেণি', sub:'এসএসসি ২৭', exs:{1:['1.1','1.2'],3:['3.1','3.2'],5:['5.1','5.2','5.3','5.4','5.5','5.6','5.7'],6:['6.1','6.2','6.3'],8:['8.1','8.2','8.3'],9:['9.1','9.2'],10:['10.1','10.2'],11:['11.1','11.2','11.3','11.4']}, content:true, subj:'উচ্চতর গণিত', art:'hmGraph', t:'rose', chapters:['সেট ও ফাংশন','বীজগাণিতিক রাশি','জ্যামিতি','জ্যামিতিক অঙ্কন','সমীকরণ','অসমতা','অসীম ধারা','ত্রিকোণমিতি','সূচকীয় ও লগারিদমীয় ফাংশন','দ্বিপদী বিস্তৃতি','স্থানাঙ্ক জ্যামিতি','সমতলীয় ভেক্টর','ঘন জ্যামিতি','সম্ভাবনা']},
   c8s:{name:'৮ম শ্রেণি', subj:'বিজ্ঞান', unitWord:'পাঠ', exs:{"1":["1.1","1.2","1.3","1.4"],"2":["2.1","2.2","2.3","2.4","2.5","2.6"],"3":["3.1","3.2","3.3","3.4","3.5","3.6","3.7"],"4":["4.1","4.2","4.3","4.4","4.5"],"5":["5.1","5.2","5.3","5.4","5.5"],"6":["6.1","6.2","6.3","6.4","6.5"],"7":["7.1","7.2","7.3","7.4","7.5","7.6"],"8":["8.1","8.2","8.3","8.4","8.5","8.6","8.7"],"9":["9.1","9.2","9.3","9.4","9.5","9.6","9.7"],"10":["10.1","10.2","10.3","10.4"],"11":["11.1","11.2","11.3","11.4","11.5","11.6"],"12":["12.1","12.2","12.3","12.4","12.5","12.6"],"13":["13.1","13.2","13.3","13.4","13.5","13.6","13.7"],"14":["14.1","14.2","14.3","14.4","14.5","14.6"]}, lessons:{"1.1":["পাঠ ১","প্রাণিজগতের শ্রেণিবিন্যাস"],"1.2":["পাঠ ২–৫","অমেরুদণ্ডী প্রাণীর শ্রেণিবিন্যাস"],"1.3":["পাঠ ৬–৮","মেরুদণ্ডী প্রাণীর শ্রেণিবিন্যাস"],"1.4":["পাঠ ৯","শ্রেণিবিন্যাসের প্রয়োজনীয়তা"],"2.1":["পাঠ ১","কোষ বিভাজনের প্রকারভেদ"],"2.2":["পাঠ ২","মাইটোসিস কোষ বিভাজন পদ্ধতি"],"2.3":["পাঠ ৩","প্রো-মেটাফেজ, মেটাফেজ, অ্যানাফেজ ও টেলোফেজ"],"2.4":["পাঠ ৪","টেলোফেজ ধাপ"],"2.5":["পাঠ ৫ ও ৬","মিয়োসিস"],"2.6":["পাঠ ৭–৯","বংশগতি নির্ধারণে ক্রোমোজোম, DNA ও RNA-এর ভূমিকা"],"3.1":["পাঠ ১ ও ২","ব্যাপন"],"3.2":["পাঠ ৩","অভিস্রবণ"],"3.3":["পাঠ ৪","অভিস্রবণের গুরুত্ব"],"3.4":["পাঠ ৫","উদ্ভিদের পানি ও খনিজ লবণ শোষণ"],"3.5":["পাঠ ৬","প্রস্বেদন"],"3.6":["পাঠ ৭","প্রস্বেদনের গুরুত্ব"],"3.7":["পাঠ ৮–১০","পানি ও খনিজ লবণের পরিবহন"],"4.1":["পাঠ ১–৩","প্রজনন বা জনন"],"4.2":["পাঠ ৪","যৌন জনন"],"4.3":["পাঠ ৫ ও ৬","পরাগায়ন"],"4.4":["পাঠ ৭ ও ৮","নিষিক্তকরণ ও ফলের উৎপত্তি"],"4.5":["পাঠ ৯ ও ১০","বীজের গঠন ও অঙ্কুরোদগম"],"5.1":["পাঠ ১–৩","উদ্ভিদে সমন্বয়"],"5.2":["পাঠ ৪ ও ৫","স্নায়ুতন্ত্র"],"5.3":["পাঠ ৬ ও ৭","মস্তিষ্ক"],"5.4":["পাঠ ৮–১০","মেরুরজ্জু"],"5.5":["পাঠ ১১ ও ১২","রেচনতন্ত্র"],"6.1":["পাঠ ১–৩","পরমাণুর ধারণার বিকাশ ও গঠন"],"6.2":["পাঠ ৪–৬","পারমাণবিক সংখ্যা, ভরসংখ্যা ও আইসোটোপ"],"6.3":["পাঠ ৭ ও ৮","আইসোটোপের ধর্ম ও ব্যবহার"],"6.4":["পাঠ ৯–১১","পরমাণুতে ইলেকট্রন বিন্যাস"],"6.5":["পাঠ ১২ ও ১৩","ইলেকট্রন বিন্যাস ও মৌলের ধর্ম"],"7.1":["পাঠ ১","মহাকর্ষ"],"7.2":["পাঠ ২ ও ৩","অভিকর্ষ ও অভিকর্ষজ ত্বরণ"],"7.3":["পাঠ ৪","ভর ও ওজন"],"7.4":["পাঠ ৫","ভর ও ওজনের সম্পর্ক"],"7.5":["পাঠ ৬","পৃথিবীর বিভিন্ন স্থানে অভিকর্ষজ ত্বরণ ও বস্তুর ওজন"],"7.6":["পাঠ ৭ ও ৮","লিফটে ও মহাশূন্যে ওজনের তারতম্য: ওজনহীনতা"],"8.1":["পাঠ ১ ও ২","প্রতীক, সংকেত ও যোজনী"],"8.2":["পাঠ ৩ ও ৪","রাসায়নিক সমীকরণ"],"8.3":["পাঠ ৫","সংযোজন বিক্রিয়া"],"8.4":["পাঠ ৬ ও ৭","দহন বিক্রিয়া"],"8.5":["পাঠ ৮ ও ৯","প্রতিস্থাপন বিক্রিয়া"],"8.6":["পাঠ ১০ ও ১১","রাসায়নিক বিক্রিয়ায় তাপশক্তির রূপান্তর"],"8.7":["পাঠ ১২–১৪","শুষ্ক কোষ"],"9.1":["পাঠ ১","তড়িৎ প্রবাহ"],"9.2":["পাঠ ২ ও ৩","তড়িৎ প্রবাহের প্রকারভেদ"],"9.3":["পাঠ ৪ ও ৫","রোধ"],"9.4":["পাঠ ৬–৮","তড়িৎ বর্তনী"],"9.5":["পাঠ ৯ ও ১০","অ্যামিটার ও ভোল্টমিটার"],"9.6":["পাঠ ১১","ফিউজ"],"9.7":["পাঠ ১২","বিদ্যুতের কার্যকর ব্যবহার ও অপচয় রোধে সচেতনতা"],"10.1":["পাঠ ১–৪","অম্ল, ক্ষারক ও নির্দেশক"],"10.2":["পাঠ ৫ ও ৬","এসিড ও ক্ষারকের ব্যবহার"],"10.3":["পাঠ ৭–১০","এসিড ও ক্ষারের কিছু গুরুত্বপূর্ণ বৈশিষ্ট্য"],"10.4":["পাঠ ১১–১৩","অম্ল, ক্ষার ও লবণ শনাক্তকরণ"],"11.1":["পাঠ ১","আলোর প্রতিসরণ"],"11.2":["পাঠ ২ ও ৩","আলোর প্রতিসরণের নিয়ম"],"11.3":["পাঠ ৪ ও ৫","প্রতিসরণের বাস্তব প্রয়োগ"],"11.4":["পাঠ ৬ ও ৭","পূর্ণ অভ্যন্তরীণ প্রতিফলন ও সংকট কোণ"],"11.5":["পাঠ ৮","অপটিক্যাল ফাইবার ও ম্যাগনিফাইং গ্লাস"],"11.6":["পাঠ ৯ ও ১০","মানব চক্ষু"],"12.1":["পাঠ ১","মহাকাশ"],"12.2":["পাঠ ২","মহাবিশ্ব"],"12.3":["পাঠ ৩","প্রাকৃতিক গ্রহ ও উপগ্রহ"],"12.4":["পাঠ ৪","কৃত্রিম উপগ্রহ ও এর ইতিহাস"],"12.5":["পাঠ ৫","কৃত্রিম উপগ্রহের কক্ষপথে চলা"],"12.6":["পাঠ ৬ ও ৭","কৃত্রিম উপগ্রহের ব্যবহার ও গুরুত্ব"],"13.1":["পাঠ ১","পুষ্টি, পুষ্টিমান ও খাদ্য উপাদান"],"13.2":["পাঠ ২ ও ৩","শর্করা ও শ্বেতসার"],"13.3":["পাঠ ৪ ও ৫","স্নেহ পদার্থ"],"13.4":["পাঠ ৬","খাদ্যপ্রাণ বা ভিটামিন"],"13.5":["পাঠ ৭","ভিটামিন ‘সি’"],"13.6":["পাঠ ৮","খনিজ লবণ"],"13.7":["পাঠ ৯","অভাবজনিত রোগ"],"14.1":["পাঠ ১","বাস্তুতন্ত্র"],"14.2":["পাঠ ২","বাস্তুতন্ত্রের উপাদান"],"14.3":["পাঠ ৩–৫","বাস্তুতন্ত্রের প্রকারভেদ"],"14.4":["পাঠ ৬ ও ৭","খাদ্যশৃঙ্খল ও খাদ্যজাল"],"14.5":["পাঠ ৮ ও ৯","বাস্তুতন্ত্রে শক্তিপ্রবাহ"],"14.6":["পাঠ ১০","পরিবেশের ভারসাম্য রক্ষায় বাস্তুতন্ত্রের ভূমিকা"]}, art:'flask', t:'green', content:true, chapters:['প্রাণিজগতের শ্রেণিবিন্যাস','জীবের বৃদ্ধি ও বংশগতি','ব্যাপন, অভিস্রবণ ও প্রস্বেদন','উদ্ভিদের বংশবৃদ্ধি','সমন্বয় ও নিঃসরণ','পরমাণুর গঠন','পৃথিবী ও মহাকর্ষ','রাসায়নিক বিক্রিয়া','বর্তনী ও চলবিদ্যুৎ','অম্ল, ক্ষারক ও লবণ','আলো','মহাকাশ ও উপগ্রহ','খাদ্য ও পুষ্টি','পরিবেশ ও বাস্তুতন্ত্র']},
+  /* ৮ম শ্রেণি ইংরেজি ২য় পত্র (Grammar): আপাতত শুধু কাস্টম প্রশ্ন তৈরিতে (qmOnly) — offer/content নেই বলে শিক্ষার্থী ট্যাব ও প্যাকেজে দেখায় না।
+     নতুন Topic সবসময় শেষে যোগ হবে (আগের অধ্যায় নম্বর বদলাবে না)। প্রশ্ন: src/mcq/eng8/chN.txt, src/sq/c8e_N.json, src/sq/cq_c8e_N.json */
+  c8e:{name:'৮ম শ্রেণি', subj:'ইংরেজি ২য় পত্র', lang:'en', qmOnly:true, unitWord:'Topic', exs:{}, art:'book', t:'blue', chapters:['Articles','Prepositions','Right Form of Verbs']},
   jb:{name:'জুনিয়র বৃত্তি গণিত', sub:'স্পেশাল ব্যাচ', art:'target', t:'yellow', chapters:['বৃত্তি পরীক্ষার সিলেবাস','অধ্যায়ভিত্তিক অনুশীলন','মানসাঙ্ক ও শর্টকাট','মডেল টেস্ট','বিগত বছরের প্রশ্ন']},
   h11:{name:'একাদশ শ্রেণি', sub:'এইচএসসি ২৮', exs:{1:['1.A','1.B'],2:['2.A','2.B','2.C'],3:['3.A','3.B','3.C','3.D','3.E','3.F','3.G'],4:['4.A','4.B'],5:['5.A','5.B'],6:['6.A','6.B','6.C'],7:['7.A','7.B','7.C','7.D','7.E','7.F','7.G'],9:['9.A','9.B','9.C','9.D','9.E','9.F','9.G','9.H','9.I'],10:['10.A','10.B','10.C','10.D','10.E','10.F','10.G']}, content:true, subj:'উচ্চতর গণিত ১ম পত্র', art:'gradM', t:'purple', chapters:['ম্যাট্রিক্স ও নির্ণায়ক','ভেক্টর','সরলরেখা','বৃত্ত','বিন্যাস ও সমাবেশ','ত্রিকোণমিতিক অনুপাত','সংযুক্ত ও যৌগিক কোণ','ফাংশন ও লেখচিত্র','অন্তরীকরণ','যোগজীকরণ']},
   h12:{name:'দ্বাদশ শ্রেণি', sub:'এইচএসসি ২৭', exs:{1:['1.A','1.B'],3:['3.A','3.B'],5:['5.A','5.B'],6:['6.A','6.B','6.C'],7:['7.A','7.B'],8:['8.A','8.B','8.C'],9:['9.A','9.B','9.C','9.D'],10:['10.A','10.B']}, content:true, subj:'উচ্চতর গণিত ২য় পত্র', art:'gradF', t:'amber', chapters:['বাস্তব সংখ্যা ও অসমতা','যোগাশ্রয়ী প্রোগ্রাম','জটিল সংখ্যা','বহুপদী ও বহুপদী সমীকরণ','দ্বিপদী বিস্তৃতি','কণিক','বিপরীত ত্রিকোণমিতিক ফাংশন','স্থিতিবিদ্যা','সমতলে বস্তুকণার গতি','বিস্তার পরিমাপ ও সম্ভাবনা']},
@@ -3832,7 +3844,12 @@ function vPc(){
    ৪) অনুমোদনের পর প্রশ্নপত্র ও উত্তরপত্র PDF (pdfgen.js — html2canvas + jsPDF; বাংলা ও গণিত লেখা অ্যাপের মতোই)
    অর্ডারগুলো শিক্ষার্থীর অ্যাকাউন্টে থাকে (S.qorders) — "আমার তৈরি প্রশ্ন" থেকে যেকোনো সময় আবার ডাউনলোড। */
 const QM_T={m:['বহুনির্বাচনি (MCQ)','MCQ'],s:['সংক্ষিপ্ত প্রশ্ন','সংক্ষিপ্ত'],c:['সৃজনশীল প্রশ্ন','সৃজনশীল']};
+const QM_T_EN={m:QM_T.m,s:QM_T.s,c:['Grammar Task (passage)','Grammar Task']};   /* ইংরেজি: সৃজনশীলের জায়গায় passage-ভিত্তিক grammar task */
+const qmTL=(cid,t,i)=>(QM_EN(cid)?QM_T_EN:QM_T)[t][i];
 const QM_MARK={m:1,s:2,c:10};
+const QM_MARK_EN={m:1,s:1,c:5};   /* ইংরেজি: Grammar task (১০টি ফাঁকা × ০.৫) = ৫ */
+const qmIsEn=o=>!!(o&&o.items&&o.items.length&&o.items.every(k=>QM_EN(String(k).split('|')[1])));
+const qmMk=(k,t)=>(QM_EN(String(k).split('|')[1])?QM_MARK_EN:QM_MARK)[t];
 const qmCfg=()=>{ const r=SYL.paycfg||{}, p=(v,d)=>{ const x=Math.round(parseFloat(v)*100); return isFinite(x)&&x>=0?x:d; };
   const o=offPct(), f=x=>Math.round(x*(100-o)/100);
   return {m:f(p(r.qmM,50)),s:f(p(r.qmS,50)),c:f(p(r.qmC,200)),off:o,disc:Math.min(90,Math.max(0,+r.qmDisc||0)),min:Math.max(0,Math.round(+r.qmMin||0))}; };
@@ -3913,13 +3930,13 @@ const WA_SVG='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor
 const tk=p=>{ const s=(p/100).toFixed(2); return bn(s.endsWith('.00')?s.slice(0,-3):s); };   // পয়সা → "১৩.৫০"
 const qmKey=(t,cid,ch,n)=>`${t}|${cid}|${ch}|${n}`;
 /* কাস্টম প্রশ্নে শ্রেণি সাজানো: এসএসসি ও এইচএসসি গ্রুপ; নবম-দশম একই প্রশ্নব্যাংক, তাই দশম আলাদা দেখানো হয় না */
-const QM_GRP=[['৫ম শ্রেণি',[['p5','গণিত'],['p5s','বিজ্ঞান']]],['৬ষ্ঠ শ্রেণি',[['c6','গণিত'],['c6s','বিজ্ঞান']]],['৭ম শ্রেণি',[['c7','গণিত'],['c7s','বিজ্ঞান']]],['৮ম শ্রেণি',[['c8','গণিত'],['c8s','বিজ্ঞান']]],['এসএসসি',[['c9','সাধারণ গণিত'],['c9h','উচ্চতর গণিত']]],['এইচএসসি',[['h11','উচ্চতর গণিত ১ম পত্র'],['h12','উচ্চতর গণিত ২য় পত্র']]]];
+const QM_GRP=[['৫ম শ্রেণি',[['p5','গণিত'],['p5s','বিজ্ঞান']]],['৬ষ্ঠ শ্রেণি',[['c6','গণিত'],['c6s','বিজ্ঞান']]],['৭ম শ্রেণি',[['c7','গণিত'],['c7s','বিজ্ঞান']]],['৮ম শ্রেণি',[['c8','গণিত'],['c8s','বিজ্ঞান'],['c8e','ইংরেজি ২য় পত্র']]],['এসএসসি',[['c9','সাধারণ গণিত'],['c9h','উচ্চতর গণিত']]],['এইচএসসি',[['h11','উচ্চতর গণিত ১ম পত্র'],['h12','উচ্চতর গণিত ২য় পত্র']]]];
 const QM_HIDE={c10:'c9',c10h:'c9h'};
 const qmCid=cid=>QM_HIDE[cid]||cid;
 function qmLbl(cid){ for(const [g,l] of QM_GRP){ const x=l.find(y=>y[0]===cid); if(x) return {cls:g,subj:x[1]}; } const c=COURSES[cid]||{}; return {cls:c.name||'',subj:c.subj||''}; }
 const QM_GKEY={'৫ম শ্রেণি':'g5','৬ষ্ঠ শ্রেণি':'g6','৭ম শ্রেণি':'g7','৮ম শ্রেণি':'g8','এসএসসি':'ssc','এইচএসসি':'hsc'};
 const qmGrpOf=cid=>{ const g=QM_GRP.find(([,l])=>l.some(x=>x[0]===cid)); return g?g:null; };
-function qmAvail(k){ const ids=OFFER_IDS(); return ids.includes(k)||Object.keys(QM_HIDE).some(x=>QM_HIDE[x]===k&&ids.includes(x)); }
+function qmAvail(k){ const ids=OFFER_IDS(); return ids.includes(k)||!!(COURSES[k]&&COURSES[k].qmOnly)||Object.keys(QM_HIDE).some(x=>QM_HIDE[x]===k&&ids.includes(x)); }
 function qmLevelSel(cur){ const ids=OFFER_IDS(), g=qmGrpOf(cur), opt=(v,l,on)=>`<option value="${v}" ${on?'selected':''}>${esc(l)}</option>`;
   const grp=QM_GRP.filter(([,l])=>l.some(([k])=>qmAvail(k))).map(([n])=>opt(QM_GKEY[n],n,g&&g[0]===n)).join('');
   const inG=new Set(QM_GRP.flatMap(([,l])=>l.map(x=>x[0])));
@@ -3969,7 +3986,7 @@ function qmCalc(keys){
   const disc=hasPkg&&cfg.disc?Math.round(rest*cfg.disc/100):0;
   const net=rest-disc, bal=CAN_EDIT?0:qwBal(), useBal=net>0&&bal>=net;
   const pay=useBal?0:net>0?Math.max(cfg.min,Math.ceil(net/100)):0;
-  return {useBal,bal,subOn,cov,covMS:covM+covS,covC,c,sub,disc,net,pay,cfg,marks:c.m*QM_MARK.m+c.s*QM_MARK.s+c.c*QM_MARK.c,n:keys.length};
+  return {useBal,bal,subOn,cov,covMS:covM+covS,covC,c,sub,disc,net,pay,cfg,marks:keys.reduce((s,k)=>s+qmMk(k,k[0]),0),n:keys.length};
 }
 const qmOrders=()=>Object.values(S.qorders||{}).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
 const qmPaid=o=>o&&(o.status==='paid'||o.free);
@@ -4068,7 +4085,7 @@ function qmAutoPanel(m,chs){
     <div class="qm-auto-chs">${chs.map((n,j)=>{ const ch=j+1, ex=A.chs[ch]?qmChExs(m.cid,ch):[];
       return `<div class="qm-auto-ch${A.chs[ch]?' on':''}"><label class="qm-chk"><input type="checkbox" data-qmautoch="${ch}" ${A.chs[ch]?'checked':''}><span>${bn(ch)}. ${esc(n)}</span></label>${ex.length?`<select class="input qm-sel qm-auto-ex" data-qmautoex="${ch}" aria-label="অধ্যায় ${bn(ch)} এর অনুশীলনী"><option value="">সব অনুশীলনী</option>${ex.map(x=>`<option value="${esc(x)}" ${A.exs[ch]===x?'selected':''}>${x==='সমন্বিত'||x==='বোর্ড'?x:'অনুশীলনী '+bn(exName(x))}</option>`).join('')}</select>`:''}</div>`; }).join('')}</div>
     <div class="qm-lab">কয়টি প্রশ্ন লাগবে</div>
-    <div class="qm-auto-n">${['m','s','c'].map(t=>`<label><span>${QM_T[t][1]}</span><input class="input" inputmode="numeric" maxlength="3" data-qman="${t}" value="${esc(A.n[t])}"><small>পাওয়া যাবে ${bn(av[t])}টি</small></label>`).join('')}</div>
+    <div class="qm-auto-n">${['m','s','c'].map(t=>`<label><span>${qmTL(m.cid,t,1)}</span><input class="input" inputmode="numeric" maxlength="3" data-qman="${t}" value="${esc(A.n[t])}"><small>পাওয়া যাবে ${bn(av[t])}টি</small></label>`).join('')}</div>
     <label class="qm-dl"><span class="qm-lab">কঠিনতা</span><select class="input qm-sel" data-qmautolv>${Object.entries(QM_ALV).map(([k,[l]])=>`<option value="${k}" ${A.lv===k?'selected':''}>${l}</option>`).join('')}</select></label>
     <div class="error" role="alert">${esc(A.err||'')}</div>
     <button class="btn" data-qmautogo style="width:100%">⚡ প্রশ্নপত্র তৈরি করুন</button>
@@ -4103,6 +4120,7 @@ function qmLecture(m,chs){
 }
 function vQm(){
   const m=qmInit(); if(m.step==='paper') return vQmPaper(); if(m.step==='pay') return vQmPay(); if(m.step==='sub') return vQmSub(); if(m.step==='wallet') return vQmWallet(); if(m.step==='orders') return vQmOrders();
+  const mq=QM_EN(m.cid)?mqEn:mqBase;   /* ইংরেজি বিষয়ে গণিতের রূপান্তর বন্ধ */
   const ids=OFFER_IDS(), c=COURSES[m.cid]||COURSES[ids[0]], chs=c.chapters||[];
   const qmP0=qmPool(m.cid,m.ch,m.t), exs=((c.exs||{})[m.ch]||[]).concat(['সমন্বিত','বোর্ড'].filter(k=>qmP0.some(x=>x.ex===k))); if(m.ex&&!exs.includes(m.ex)) m.ex='';
   const byEx=a=>m.ex?a.filter(x=>x.ex===m.ex):a, ownDoc=SYL[`${m.t==='s'?'sq':'cq'}_${m.cid}_${m.ch}`];
@@ -4140,7 +4158,7 @@ function vQm(){
     </div>
     <div class="qm-lab2">প্রশ্নের ধরন বাছাই করুন</div>
     <div class="qm-types" role="tablist">${['m','s','c'].map(t=>{ const n=byEx(qmPool(m.cid,m.ch,t)).length, k=m.order.filter(x=>x[0]===t).length;
-      return `<button class="qm-type" role="tab" aria-selected="${m.t===t}" data-qmt="${t}"><b>${QM_T[t][1]}</b><span>${bn(n)}টি প্রশ্ন · ৳${tk(qmCfg()[t])}/টি</span>${k?`<i>✓ ${bn(k)}টি বাছাই</i>`:''}</button>`; }).join('')}</div>
+      return `<button class="qm-type" role="tab" aria-selected="${m.t===t}" data-qmt="${t}"><b>${qmTL(m.cid,t,1)}</b><span>${bn(n)}টি প্রশ্ন · ৳${tk(qmCfg()[t])}/টি</span>${k?`<i>✓ ${bn(k)}টি বাছাই</i>`:''}</button>`; }).join('')}</div>
     ${qmKindBar(m,pool0)}
     ${impN?`<div class="qm-imp"><div><b>📤 এই অধ্যায়ের অ্যাপের ${bn(impN)}টি ${m.t==='s'?'সংক্ষিপ্ত':'সৃজনশীল'} প্রশ্ন এখনো ফায়ারবেসে নেই</b><small>তুললে এগুলো ফায়ারবেস থেকে আসবে, আর আপনি মুছতে বা বদলাতে পারবেন।${QM_TWIN[m.cid]?' নবম ও দশম দুই শ্রেণিতেই উঠবে।':''}</small></div><button class="btn" data-qmimport="1" ${S.qmImpBusy?'disabled':''}>${S.qmImpBusy?'তোলা হচ্ছে…':'ফায়ারবেসে তুলুন'}</button></div>`:''}
     ${CAN_EDIT&&m.t!=='m'?qmAdminAdd(m):''}
@@ -4150,7 +4168,7 @@ function vQm(){
     ${list.length?`<p class="muted" style="margin:0;font-size:13.5px">${bn(list.length)}টি প্রশ্ন · পাতা ${bn(m.page+1)}/${bn(pages)}</p>
       <div class="qm-list">${shown.map(card).join('')}</div>
       ${pages>1?`<div class="qm-pager"><button class="btn ghost" data-qmpg="-1" ${m.page?'':'disabled'}>← আগের</button><button class="btn ghost" data-qmpg="1" ${m.page<pages-1?'':'disabled'}>পরের →</button></div>`:''}`
-      :`<div class="empty">${m.t==='m'?'এই অধ্যায়ে প্রশ্ন নেই।':`এই অধ্যায়ে এখনো ${kOn?kCur:QM_T[m.t][0]} যোগ করা হয়নি।${CAN_EDIT?' উপরের ঘরে যোগ করুন।':' শীঘ্রই যোগ হবে।'}`}</div>`}
+      :`<div class="empty">${m.t==='m'?'এই অধ্যায়ে প্রশ্ন নেই।':`এই অধ্যায়ে এখনো ${kOn?kCur:qmTL(m.cid,m.t,0)} যোগ করা হয়নি।${CAN_EDIT?' উপরের ঘরে যোগ করুন।':' শীঘ্রই যোগ হবে।'}`}</div>`}
     <div style="height:96px"></div>
     ${qmCart(calc,'paper')}
     ${S.qmCmt?qmCmtModal(m):''}
@@ -4568,7 +4586,7 @@ function qmPrevOrder(oid){
 function qmLayout(host,o,answers,d,maxPages){
   const pages=[]; let cols=[],ci=0;
   const wmFs=d.wm?Math.max(44,Math.min(130,Math.round(1250/Math.max(4,[...d.wm].length)))):0;
-  const newPage=()=>{ const p=document.createElement('div'); p.className='qp-page';
+  const EN=qmIsEn(o); const newPage=()=>{ const p=document.createElement('div'); p.className='qp-page'+(EN?' qp-en':'');
     p.style.setProperty('--qfs',d.fs+'px'); p.style.setProperty('--qff',QM_FONTS[d.font][1]); p.style.setProperty('--qc',d.cols); p.style.setProperty('--akc',[0,6,3,2][d.cols]);
     p.innerHTML=`<div class="qp-body"><div class="qp-top"></div><div class="qp-cols">${'<div class="qp-col"></div>'.repeat(d.cols)}</div></div><div class="qp-foot"></div>${d.wm?`<div class="qp-wm" aria-hidden="true"><span style="font-size:${wmFs}px">${esc(d.wm)}</span></div>`:''}`;
     host.appendChild(p); pages.push(p); cols=[...p.querySelectorAll('.qp-col')]; ci=0; };
@@ -4718,7 +4736,7 @@ function vQmOrders(){
 }
 /* ---------- অ্যাডমিন: সংক্ষিপ্ত ও সৃজনশীল প্রশ্ন যোগ ---------- */
 /* অ্যাডমিন: যেকোনো প্রশ্ন সম্পাদনা (যোগ করার বিন্যাসেই লেখা) */
-const qmEditText=(x,t)=>t==='s'?`প্রশ্ন: ${x.q||''}\nউত্তর: ${x.a||''}`:`উদ্দীপক: ${x.stem||''}\n${(x.p||[]).map((p,j)=>`${'কখগ'[j]}) ${p}`).join('\n')}\nউত্তর: ${x.a||''}`;
+const qmEditText=(x,t)=>t==='c'&&x.k==='বড় প্রশ্ন'?`প্রশ্ন: ${x.stem||''}\nউত্তর: ${x.a||''}`:t==='s'?`প্রশ্ন: ${x.q||''}\nউত্তর: ${x.a||''}`:`উদ্দীপক: ${x.stem||''}\n${(x.p||[]).map((p,j)=>`${'কখগ'[j]}) ${p}`).join('\n')}\nউত্তর: ${x.a||''}`;
 function qmEditBox(m,x){
   return `<div class="nb-form qm-adm qm-editbox"><b>✏️ প্রশ্ন সম্পাদনা</b>
     <p class="muted" style="font-size:12.5px;margin:4px 0">উদ্দীপক/প্রশ্নে একাধিক লাইন রাখা যায়; শুধু প্রশ্নের ভেতরে ফাঁকা লাইন রাখবেন না।</p>
@@ -4742,7 +4760,7 @@ async function qmWriteItem(m,n,item){
 }
 async function qmEditSave(){
   const m=qmInit(), n=m.editN, old=qmPool(m.cid,m.ch,m.t).find(x=>String(x.n)===String(n)); if(!old) return;
-  const {out,errs}=qmParse(m.editTxt,m.t);
+  const big=m.t==='c'&&old.k==='বড় প্রশ্ন', r0=qmParse(m.editTxt,big?'s':m.t), errs=r0.errs, out=big?r0.out.map(x=>({stem:x.q,p:[],a:x.a,k:'বড় প্রশ্ন'})):r0.out;   /* বড় প্রশ্ন (ক/খ/গ ছাড়া): প্রশ্ন + উত্তর */
   if(errs.length||out.length!==1){ m.editErr=errs.join('; ')||'একটি প্রশ্নই রাখুন (মাঝে ফাঁকা লাইন নয়)।'; render(); return; }
   const item=Object.assign({n:old.n},old.ex?{ex:old.ex}:{},old.lv?{lv:old.lv}:{},out[0],{ed:1});   /* ed: অ্যাডমিনের সম্পাদনা — অ্যাপের নতুন সংস্করণ এটাকে বদলাবে না */
   try{ await qmWriteItem(m,n,item); m.editN=''; m.editTxt=''; m.editErr=''; toast('সংরক্ষিত হয়েছে'); }
@@ -4758,8 +4776,8 @@ function qmKindBar(m,pool){ if(!qmHasKinds(m.cid)||m.t==='m') return ''; const c
   return `<div class="qm-kinds" role="tablist">${QM_KINDS[m.t].map(k=>{ const n=pool.filter(x=>qmKindOf(x,m.t)===k).length;
     return `<button type="button" class="qm-kind${k===cur?' on':''}" role="tab" aria-selected="${k===cur}" data-qmk="${esc(k)}">${esc(k)}<small>${bn(n)}</small></button>`; }).join('')}</div>`; }
 function qmAdminAdd(m){
-  const s=m.t==='s'||(qmHasKinds(m.cid)&&qmKind(m)==='বড় প্রশ্ন');
-  return `<details class="nb-form qm-adm"><summary><b>＋ ${qmHasKinds(m.cid)&&m.t!=='m'?qmKind(m):QM_T[m.t][0]} যোগ করুন (অ্যাডমিন)</b></summary>
+  const s=m.t==='s'||(qmHasKinds(m.cid)&&qmKind(m)==='বড় প্রশ্ন')||(QM_EN(m.cid)&&m.t==='c');
+  return `<details class="nb-form qm-adm"><summary><b>＋ ${qmHasKinds(m.cid)&&m.t!=='m'?qmKind(m):qmTL(m.cid,m.t,0)} যোগ করুন (অ্যাডমিন)</b></summary>
     <p class="muted" style="font-size:13px;margin:6px 0">প্রতিটি প্রশ্নের মাঝে একটি ফাঁকা লাইন রাখুন। ${s?'বিন্যাস: <code>প্রশ্ন: …</code> এবং ঐচ্ছিক <code>উত্তর: …</code>':'বিন্যাস: <code>উদ্দীপক: …</code>, তারপর <code>ক) … খ) … গ) …</code> আলাদা লাইনে (মান ক = ২, খ = ৪, গ = ৪), ঐচ্ছিক <code>উত্তর: …</code>'}</p>
     <textarea class="input area" rows="7" data-qmf="adm" placeholder="${s?'প্রশ্ন: 2x + 3 = 11 হলে x এর মান কত?\nউত্তর: 2x = 8, তাই x = 4':'উদ্দীপক: একটি ত্রিভুজের বাহুগুলো 5, 12 ও 13 সে.মি.।\nক) ত্রিভুজটির পরিসীমা নির্ণয় কর।\nখ) দেখাও যে ত্রিভুজটি সমকোণী।\nগ) ক্ষেত্রফল নির্ণয় কর।\nউত্তর: ক) 30 সে.মি. …'}">${esc(m.adm||'')}</textarea>
     <div class="error" role="alert">${esc(m.admErr||'')}</div>
@@ -4784,12 +4802,12 @@ function qmParse(text,t){
   return {out,errs};
 }
 async function qmAdminSave(){
-  const m=qmInit(), kd=qmHasKinds(m.cid)&&m.t!=='m'?qmKind(m):'', big=kd==='বড় প্রশ্ন', {out:o0,errs}=qmParse(m.adm,big?'s':m.t);
+  const m=qmInit(), kd=qmHasKinds(m.cid)&&m.t!=='m'?qmKind(m):'', big=kd==='বড় প্রশ্ন'||(QM_EN(m.cid)&&m.t==='c'), {out:o0,errs}=qmParse(m.adm,big?'s':m.t);
   const out=big?o0.map(x=>({stem:x.q,p:[],a:x.a})):o0;   /* বড় প্রশ্ন: ক/খ/গ অংশ ছাড়া একটি প্রশ্ন ও উত্তর */
   if(errs.length||!out.length){ m.admErr=errs.join('; ')||'কোনো প্রশ্ন পাওয়া যায়নি।'; render(); return; }
   const id=`${m.t==='s'?'sq':'cq'}_${m.cid}_${m.ch}`, cur=SYL[id]&&Array.isArray(SYL[id].items)?SYL[id].items:[];
   let next=cur.reduce((x,y)=>Math.max(x,+y.n||0),0);
-  const items=cur.concat(out.map(x=>Object.assign({n:++next},m.ex?{ex:m.ex}:{},kd&&kd!==QM_KINDS[m.t][0]?{k:kd}:{},x)));
+  const items=cur.concat(out.map(x=>Object.assign({n:++next},m.ex?{ex:m.ex}:{},kd&&kd!==QM_KINDS[m.t][0]?{k:kd}:big?{k:'বড় প্রশ্ন'}:{},x)));
   try{ await DB.collection('syllabus').doc(id).set(Object.assign({type:m.t==='s'?'sqset':'cqset',course:m.cid,ch:+m.ch,items,updatedAt:new Date().toISOString()},SYL[id]&&SYL[id].fromApp?{fromApp:true,imp:[...qmImpSet(SYL[id])]}:{}));
     m.adm=''; m.admErr=''; toast(`${bn(out.length)}টি প্রশ্ন যোগ হয়েছে`); }
   catch(e){ m.admErr='সংরক্ষণ করা যায়নি (ডকুমেন্ট খুব বড় হলে অধ্যায় ভাগ করে দিন)।'; }
@@ -4814,25 +4832,28 @@ function qmAnsChunks(a){ const out=[]; let cur=[];
   flush(); return out; }
 function qmBlocks(o,answers,d){
   d=d||qmDef(); const items=o.items.map(k=>Object.assign(qmItem(k),{_k:k})).filter(x=>!x.missing), PM=o.perm||{}, by=t=>items.filter(x=>x.t===t), B=[];
+  const EN=qmIsEn(o), mq=EN?mqEn:mqBase, LB=EN?'abcd':'কখগঘ', nb=EN?(v=>String(v)):bn;   /* ইংরেজি প্রশ্নপত্র: ইংরেজি শিরোনাম ও নম্বর, গণিতের রূপান্তর বন্ধ */
   const bt=v=>d.bt===0?String(v||'').replace(QM_BT_RE,''):v;   /* বোর্ড প্রশ্নের [ম. বো. '২৫] ধরনের চিহ্ন বাদ দেওয়ার অপশন */
   const plain=h=>String(h).replace(/<[^>]+>/g,'').replace(/&[a-z#0-9]+;/gi,'x').trim();
   const ocOf=os=>{ if(d.oc) return d.oc; const wide=os.some(h=>/class="(mx|stbl)/.test(h)), L=Math.max(0,...os.map(h=>[...plain(h)].length));
     if(d.cols===1) return wide?2:L<=14?4:2; if(d.cols===2) return wide?1:L<=6?4:L<=16?2:1; return !wide&&L<=9?2:1; };
   const lg=d.lg!==0&&S.qmLogo?S.qmLogo:'';
-  const head=`<div class="qp-head${lg||o.setLbl?' qp-head-x':''}">${lg?`<img class="qp-logo" src="${lg}" alt="">`:''}${o.setLbl?`<div class="qp-set">সেট<b>${o.setLbl}</b></div>`:''}${d.inst?`<div class="qp-inst">${esc(d.inst)}</div>${d.inst2?`<div class="qp-inst2">${esc(d.inst2)}</div>`:''}`:`<div class="qp-brand">সহগ গণিত একাডেমি · অংকবাড়ি</div>${d.inst2?`<div class="qp-inst2">${esc(d.inst2)}</div>`:''}`}<h1>${esc(o.title)}${answers?' — উত্তরপত্র':''}</h1>
-    <div class="qp-meta"><span>শ্রেণি: ${esc(o.cls)}</span><span>বিষয়: ${esc(o.subj)}</span>${answers?'':`<span>সময়: ${bn(o.time)} মিনিট</span><span>পূর্ণমান: ${bn(o.marks)}</span>`}</div>
-    ${answers?'':`<div class="qp-info"><span>নাম: ……………………………</span><span>রোল: …………</span></div>`}</div>`;
+  const head=`<div class="qp-head${lg||o.setLbl?' qp-head-x':''}">${lg?`<img class="qp-logo" src="${lg}" alt="">`:''}${o.setLbl?`<div class="qp-set">সেট<b>${o.setLbl}</b></div>`:''}${d.inst?`<div class="qp-inst">${esc(d.inst)}</div>${d.inst2?`<div class="qp-inst2">${esc(d.inst2)}</div>`:''}`:`<div class="qp-brand">সহগ গণিত একাডেমি · অংকবাড়ি</div>${d.inst2?`<div class="qp-inst2">${esc(d.inst2)}</div>`:''}`}<h1>${esc(o.title)}${answers?(EN?' — Answers':' — উত্তরপত্র'):''}</h1>
+    ${EN?`<div class="qp-meta"><span>Class: ${esc(String(o.cls).replace('৮ম শ্রেণি','Eight'))}</span><span>Subject: ${esc(String(o.subj).replace('ইংরেজি ২য় পত্র','English 2nd Paper'))}</span>${answers?'':`<span>Time: ${o.time} minutes</span><span>Full Marks: ${o.marks}</span>`}</div>
+    ${answers?'':`<div class="qp-info"><span>Name: ……………………………</span><span>Roll: …………</span></div>`}`:`<div class="qp-meta"><span>শ্রেণি: ${esc(o.cls)}</span><span>বিষয়: ${esc(o.subj)}</span>${answers?'':`<span>সময়: ${bn(o.time)} মিনিট</span><span>পূর্ণমান: ${bn(o.marks)}</span>`}</div>
+    ${answers?'':`<div class="qp-info"><span>নাম: ……………………………</span><span>রোল: …………</span></div>`}`}</div>`;
   B.push(head);
-  let no=0; const sec=(t,label,mk)=>{ const L=by(t); if(!L.length) return; no=0; B.push(`<h2 class="qp-sec">${label} <small>(${answers?'উত্তর':`প্রতিটি ${bn(mk)} নম্বর`})</small></h2>`);
-    if(answers&&t==='m'){ B.push(`<div class="qp-akey">${L.map((x,i)=>`<span><b>${bn(no+i+1)}.</b> ${'কখগঘ'[PM[x._k]?PM[x._k].indexOf(x.a):x.a]||'—'}</span>`).join('')}</div>`);
-      L.forEach((x,i)=>{ if(x.e) B.push(`<div class="qp-q"><b>${bn(no+i+1)}.</b> ${mq(x.e)}</div>`); }); no+=L.length; return; }
+  let no=0; const sec=(t,label,mk)=>{ const L=by(t); if(!L.length) return; no=0; B.push(EN?`<h2 class="qp-sec">${label} <small>(${answers?'Answers':`${mk} × ${L.length} = ${mk*L.length}`})</small></h2>`:`<h2 class="qp-sec">${label} <small>(${answers?'উত্তর':`প্রতিটি ${bn(mk)} নম্বর`})</small></h2>`);
+    if(answers&&t==='m'){ B.push(`<div class="qp-akey">${L.map((x,i)=>`<span><b>${nb(no+i+1)}.</b> ${LB[PM[x._k]?PM[x._k].indexOf(x.a):x.a]||'—'}</span>`).join('')}</div>`);
+      L.forEach((x,i)=>{ if(x.e) B.push(`<div class="qp-q"><b>${nb(no+i+1)}.</b> ${mq(x.e)}</div>`); }); no+=L.length; return; }
     L.forEach(x=>{ no++;
-      if(t==='m'){ const os=(PM[x._k]?PM[x._k].map(j=>(x.o||[])[j]):(x.o||[])).map(mq); B.push(`<div class="qp-q"><div><b>${bn(no)}.</b> ${mq(bt(x.q))}</div><div class="qp-opts oc${ocOf(os)}">${os.map((op,j)=>`<span>${'কখগঘ'[j]}) ${op}</span>`).join('')}</div></div>`); }
-      else if(t==='s') B.push(`<div class="qp-q"><b>${bn(no)}.</b> ${mq(bt(x.q))}${answers?`<div class="qp-ans">${x.a?mq(x.a):'<i>উত্তর দেওয়া নেই</i>'}</div>`:''}</div>`);
-      else B.push(`<div class="qp-q qp-cq"><div><b>${bn(no)}.</b> ${mq(bt(x.stem))}</div><div class="qp-parts">${(x.p||[]).map((p,j)=>`<div><span>${'কখগঘ'[j]})</span><span class="qp-pt">${mq(p)}</span><i>${bn(qmCqMarks(x)[j])}</i></div>`).join('')}</div>${answers&&!x.a?`<div class="qp-ans"><i>উত্তর দেওয়া নেই</i></div>`:''}</div>`);
-      if(answers&&x.a) qmAnsChunks(x.a).forEach((c,k)=>B.push(`<div class="qp-ans qp-ac${k?' qp-ac-n':''}">${mq(c)}</div>`));
+      if(t==='m'){ const os=(PM[x._k]?PM[x._k].map(j=>(x.o||[])[j]):(x.o||[])).map(mq); B.push(`<div class="qp-q"><div><b>${nb(no)}.</b> ${mq(bt(x.q))}</div><div class="qp-opts oc${ocOf(os)}">${os.map((op,j)=>`<span>${LB[j]}) ${op}</span>`).join('')}</div></div>`); }
+      else if(t==='s') B.push(`<div class="qp-q"><b>${nb(no)}.</b> ${mq(bt(x.q))}${answers?`<div class="qp-ans">${x.a?mq(x.a):'<i>উত্তর দেওয়া নেই</i>'}</div>`:''}</div>`);
+      else B.push(`<div class="qp-q qp-cq"><div><b>${nb(no)}.</b> ${mq(bt(x.stem))}</div><div class="qp-parts">${(x.p||[]).map((p,j)=>`<div><span>${LB[j]})</span><span class="qp-pt">${mq(p)}</span><i>${bn(qmCqMarks(x)[j])}</i></div>`).join('')}</div>${answers&&!x.a?`<div class="qp-ans"><i>উত্তর দেওয়া নেই</i></div>`:''}</div>`);
+      if(t==='c'&&answers&&x.a) qmAnsChunks(x.a).forEach((c,k)=>B.push(`<div class="qp-ans qp-ac${k?' qp-ac-n':''}">${mq(c)}</div>`));
     }); };
-  sec('m','বহুনির্বাচনি প্রশ্ন',QM_MARK.m); sec('s','সংক্ষিপ্ত প্রশ্ন',QM_MARK.s); sec('c','সৃজনশীল প্রশ্ন',QM_MARK.c);
+  if(EN){ sec('m','Multiple Choice Questions',QM_MARK_EN.m); sec('s','Short Questions',QM_MARK_EN.s); sec('c','Grammar Tasks',QM_MARK_EN.c); }
+  else { sec('m','বহুনির্বাচনি প্রশ্ন',QM_MARK.m); sec('s','সংক্ষিপ্ত প্রশ্ন',QM_MARK.s); sec('c','সৃজনশীল প্রশ্ন',QM_MARK.c); }
   return B;
 }
 async function qmMakePdf(id,answers){

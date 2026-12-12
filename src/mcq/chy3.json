@@ -1,0 +1,392 @@
+[
+ {
+  "q": "My brother is a student. He (go) to school every day.",
+  "o": [
+   "going",
+   "goes",
+   "went",
+   "go"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "সহজ",
+  "n": 1
+ },
+ {
+  "q": "Look! The baby (sleep).",
+  "o": [
+   "sleep",
+   "sleeps",
+   "is sleeping",
+   "slept"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "সহজ",
+  "n": 2
+ },
+ {
+  "q": "I (see) him yesterday.",
+  "o": [
+   "see",
+   "seen",
+   "saw",
+   "have seen"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "সহজ",
+  "n": 3
+ },
+ {
+  "q": "Don't make a noise. He (write) a letter now.",
+  "o": [
+   "wrote",
+   "is writing",
+   "writes",
+   "write"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "সহজ",
+  "n": 4
+ },
+ {
+  "q": "The earth (move) round the sun.",
+  "o": [
+   "moves",
+   "is moving",
+   "moved",
+   "move"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "সহজ",
+  "n": 5
+ },
+ {
+  "q": "They (play) football last Friday.",
+  "o": [
+   "are playing",
+   "play",
+   "have played",
+   "played"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "সহজ",
+  "n": 6
+ },
+ {
+  "q": "She has just (finish) her homework.",
+  "o": [
+   "finished",
+   "finishes",
+   "finish",
+   "finishing"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "সহজ",
+  "n": 7
+ },
+ {
+  "q": "We (go) to Cox's Bazar next week.",
+  "o": [
+   "went",
+   "go",
+   "will go",
+   "have gone"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "সহজ",
+  "n": 8
+ },
+ {
+  "q": "Honesty (be) the best policy.",
+  "o": [
+   "are",
+   "be",
+   "was",
+   "is"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "সহজ",
+  "n": 9
+ },
+ {
+  "q": "Can you (help) me?",
+  "o": [
+   "helping",
+   "help",
+   "helped",
+   "helps"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "সহজ",
+  "n": 10
+ },
+ {
+  "q": "If I were a bird, I (fly) in the sky.",
+  "o": [
+   "flew",
+   "will fly",
+   "would fly",
+   "fly"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 11
+ },
+ {
+  "q": "If it rains, we (not go) out.",
+  "o": [
+   "did not go",
+   "would not go",
+   "will not go",
+   "not going"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 12
+ },
+ {
+  "q": "He talks as if he (be) a king.",
+  "o": [
+   "was being",
+   "be",
+   "is",
+   "were"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 13
+ },
+ {
+  "q": "It is time we (change) our habits.",
+  "o": [
+   "have changed",
+   "change",
+   "will change",
+   "changed"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 14
+ },
+ {
+  "q": "I have been (wait) for you for an hour.",
+  "o": [
+   "to wait",
+   "waiting",
+   "wait",
+   "waited"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 15
+ },
+ {
+  "q": "The train had left before we (reach) the station.",
+  "o": [
+   "had reached",
+   "have reached",
+   "reach",
+   "reached"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 16
+ },
+ {
+  "q": "He walked fast lest he (miss) the bus.",
+  "o": [
+   "missed",
+   "would miss",
+   "will miss",
+   "should miss"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 17
+ },
+ {
+  "q": "The letter (write) by him yesterday.",
+  "o": [
+   "was written",
+   "wrote",
+   "is written",
+   "has written"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 18
+ },
+ {
+  "q": "I wish I (know) the answer.",
+  "o": [
+   "will know",
+   "have known",
+   "know",
+   "knew"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 19
+ },
+ {
+  "q": "Every student (have) a dictionary.",
+  "o": [
+   "has",
+   "are having",
+   "have",
+   "having"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "মধ্যম",
+  "n": 20
+ },
+ {
+  "q": "One of the boys (be) absent today.",
+  "o": [
+   "be",
+   "is",
+   "were",
+   "are"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 21
+ },
+ {
+  "q": "Neither he nor I (be) guilty.",
+  "o": [
+   "are",
+   "is",
+   "am",
+   "be"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 22
+ },
+ {
+  "q": "He is used to (work) at night.",
+  "o": [
+   "working",
+   "work",
+   "worked",
+   "works"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 23
+ },
+ {
+  "q": "Would you mind (open) the window?",
+  "o": [
+   "opened",
+   "opening",
+   "to open",
+   "open"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 24
+ },
+ {
+  "q": "I saw him (cross) the road.",
+  "o": [
+   "cross",
+   "crosses",
+   "to cross",
+   "crossed"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 25
+ },
+ {
+  "q": "Let him (go).",
+  "o": [
+   "went",
+   "to go",
+   "goes",
+   "go"
+  ],
+  "a": 3,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 26
+ },
+ {
+  "q": "The news (be) very good.",
+  "o": [
+   "were",
+   "is",
+   "have",
+   "are"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 27
+ },
+ {
+  "q": "Had I known it, I (tell) you.",
+  "o": [
+   "would tell",
+   "would have told",
+   "will tell",
+   "told"
+  ],
+  "a": 1,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 28
+ },
+ {
+  "q": "No sooner had he reached the station than the train (leave).",
+  "o": [
+   "had left",
+   "has left",
+   "left",
+   "leaves"
+  ],
+  "a": 2,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 29
+ },
+ {
+  "q": "It is ten years since he (die).",
+  "o": [
+   "died",
+   "had died",
+   "has died",
+   "dies"
+  ],
+  "a": 0,
+  "e": "",
+  "lv": "কঠিন",
+  "n": 30
+ }
+]

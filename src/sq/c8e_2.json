@@ -1,0 +1,92 @@
+[
+ {
+  "n": 1,
+  "q": "Fill in the blank with a suitable preposition: She was born ___ Dhaka.",
+  "a": "in",
+  "lv": "সহজ"
+ },
+ {
+  "n": 2,
+  "q": "Fill in the blank with a suitable preposition: This bag is made ___ leather.",
+  "a": "of",
+  "lv": "সহজ"
+ },
+ {
+  "n": 3,
+  "q": "Fill in the blank with a suitable preposition: Please wait ___ me here.",
+  "a": "for",
+  "lv": "সহজ"
+ },
+ {
+  "n": 4,
+  "q": "Fill in the blank with a suitable preposition: She is good ___ singing.",
+  "a": "at",
+  "lv": "সহজ"
+ },
+ {
+  "n": 5,
+  "q": "Fill in the blank with a suitable preposition: We should be kind ___ animals.",
+  "a": "to",
+  "lv": "সহজ"
+ },
+ {
+  "n": 6,
+  "q": "Fill in the blank with a suitable preposition: I have been waiting ___ morning.",
+  "a": "since",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 7,
+  "q": "Fill in the blank with a suitable preposition: He was angry ___ me.",
+  "a": "with",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 8,
+  "q": "Fill in the blank with a suitable preposition: He is suffering ___ fever.",
+  "a": "from",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 9,
+  "q": "Correct the sentence: He is senior than me.",
+  "a": "He is senior to me. (\"Senior\" and \"junior\" take \"to\", not \"than\".)",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 10,
+  "q": "Correct the sentence: She married with a doctor.",
+  "a": "She married a doctor. / She was married to a doctor.",
+  "lv": "মধ্যম"
+ },
+ {
+  "n": 11,
+  "q": "Correct the sentence: He has been ill since three days.",
+  "a": "He has been ill for three days. (\"For\" is used with a period of time, \"since\" with a point of time.)",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 12,
+  "q": "Correct the sentence: Divide the mangoes between the five boys.",
+  "a": "Divide the mangoes among the five boys. (\"Among\" is used for more than two.)",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 13,
+  "q": "What is the difference between \"in\" and \"into\"? Give examples.",
+  "a": "\"In\" shows position (rest): The fish is in the pond.\n\"Into\" shows movement from outside to inside: The boy jumped into the pond.",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 14,
+  "q": "What is the difference between \"since\" and \"for\"? Give examples.",
+  "a": "\"Since\" is used with a point of time: I have lived here since 2020.\n\"For\" is used with a period of time: I have lived here for five years.",
+  "lv": "কঠিন"
+ },
+ {
+  "n": 15,
+  "q": "Correct the sentence: He is good in English but weak at Mathematics.",
+  "a": "He is good at English but weak in Mathematics.",
+  "lv": "কঠিন"
+ }
+]

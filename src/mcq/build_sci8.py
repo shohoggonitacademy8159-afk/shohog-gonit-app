@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""বিজ্ঞান: sci8/chN.txt → chsN.json (৮ম, প্রতি পাঠে 30); sci6/chN.txt → chtN.json (৬ষ্ঠ, প্রতি পাঠে 40)
+"""বিজ্ঞান ও ইংরেজি (eng8/chN.txt → chyN.json, ৮ম শ্রেণি English grammar; প্রতি অধ্যায়ে সংখ্যা নির্দিষ্ট নয়): sci8/chN.txt → chsN.json (৮ম, প্রতি পাঠে 30); sci6/chN.txt → chtN.json (৬ষ্ঠ, প্রতি পাঠে 40)
 ব্যবহার: python3 build_sci8.py [sci6]
 ফরম্যাট: '## 1.1' দিয়ে পাঠ শুরু; প্রতিটি লাইন: স্তর|প্রশ্ন|সঠিক|ভুল১|ভুল২|ভুল৩  (স্তর: e/m/h)"""
 import json, random, pathlib, re, collections, sys
 SRC = sys.argv[1] if len(sys.argv) > 1 else 'sci8'
-PER, OUT = {'sci8': (30, 'chs'), 'sci6': (40, 'cht'), 'sci7': (40, 'chu'), 'sci5': (50, 'chx')}[SRC]
+PER, OUT = {'sci8': (30, 'chs'), 'sci6': (40, 'cht'), 'sci7': (40, 'chu'), 'sci5': (50, 'chx'), 'eng8': (None, 'chy')}[SRC]
 D = pathlib.Path(__file__).resolve().parent
 LV = {'e': 'সহজ', 'm': 'মধ্যম', 'h': 'কঠিন'}
-R = random.Random({'sci8': 8008, 'sci6': 6006, 'sci7': 7007, 'sci5': 5005}[SRC])
+R = random.Random({'sci8': 8008, 'sci6': 6006, 'sci7': 7007, 'sci5': 5005, 'eng8': 8118}[SRC])
 tot = 0
 for f in sorted((D / SRC).glob('ch*.txt'), key=lambda p: int(p.stem[2:])):
     ch = int(f.stem[2:]); items = []; ex = None; cnt = collections.Counter()
@@ -22,7 +22,7 @@ for f in sorted((D / SRC).glob('ch*.txt'), key=lambda p: int(p.stem[2:])):
         it = {'q': p[1], 'o': o, 'a': o.index(c), 'e': '', 'lv': LV[p[0]], 'ex': ex}
         if ex == '-': it.pop('ex')   # অধ্যায়ভিত্তিক (পাঠ নেই)
         items.append(it); cnt[ex] += 1
-    bad = {k: v for k, v in cnt.items() if v != PER}
+    bad = {k: v for k, v in cnt.items() if PER and v != PER}
     assert not bad, (f.name, bad)
     qs = [x['q'] + '|' + x['o'][x['a']] for x in items]; dup = [q for q, n in collections.Counter(qs).items() if n > 1]
     assert not dup, (f.name, dup)

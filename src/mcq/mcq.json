@@ -556362,5 +556362,1183 @@
     "n": 50
    }
   ]
+ },
+ "c8e": {
+  "1": [
+   {
+    "q": "What ___ beautiful bird it is!",
+    "o": [
+     "the",
+     "a",
+     "an",
+     "no article"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "সহজ",
+    "n": 1
+   },
+   {
+    "q": "He is ___ honest man.",
+    "o": [
+     "no article",
+     "an",
+     "the",
+     "a"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "সহজ",
+    "n": 2
+   },
+   {
+    "q": "I have ___ one-taka coin.",
+    "o": [
+     "no article",
+     "the",
+     "a",
+     "an"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "সহজ",
+    "n": 3
+   },
+   {
+    "q": "She is ___ European lady.",
+    "o": [
+     "no article",
+     "an",
+     "the",
+     "a"
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "সহজ",
+    "n": 4
+   },
+   {
+    "q": "___ sun gives us light and heat.",
+    "o": [
+     "A",
+     "An",
+     "no article",
+     "The"
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "সহজ",
+    "n": 5
+   },
+   {
+    "q": "___ Padma is a mighty river.",
+    "o": [
+     "A",
+     "The",
+     "An",
+     "no article"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "সহজ",
+    "n": 6
+   },
+   {
+    "q": "Rahim is ___ M.A. in English.",
+    "o": [
+     "the",
+     "a",
+     "an",
+     "no article"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "সহজ",
+    "n": 7
+   },
+   {
+    "q": "Once upon ___ time, there lived a king.",
+    "o": [
+     "the",
+     "no article",
+     "a",
+     "an"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "সহজ",
+    "n": 8
+   },
+   {
+    "q": "My uncle is ___ engineer.",
+    "o": [
+     "the",
+     "no article",
+     "an",
+     "a"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "সহজ",
+    "n": 9
+   },
+   {
+    "q": "It is ___ useful book.",
+    "o": [
+     "no article",
+     "the",
+     "a",
+     "an"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "সহজ",
+    "n": 10
+   },
+   {
+    "q": "___ Bangladesh is a small country.",
+    "o": [
+     "no article",
+     "An",
+     "The",
+     "A"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 11
+   },
+   {
+    "q": "We go to ___ bed at ten every night.",
+    "o": [
+     "an",
+     "no article",
+     "the",
+     "a"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 12
+   },
+   {
+    "q": "Mount Everest is ___ highest peak in the world.",
+    "o": [
+     "a",
+     "an",
+     "no article",
+     "the"
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 13
+   },
+   {
+    "q": "___ Quran is the holy book of the Muslims.",
+    "o": [
+     "The",
+     "no article",
+     "An",
+     "A"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 14
+   },
+   {
+    "q": "He is ___ best student in the class.",
+    "o": [
+     "the",
+     "a",
+     "an",
+     "no article"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 15
+   },
+   {
+    "q": "The boy has ___ ear for music.",
+    "o": [
+     "an",
+     "the",
+     "no article",
+     "a"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 16
+   },
+   {
+    "q": "___ rich should help the poor.",
+    "o": [
+     "The",
+     "A",
+     "An",
+     "no article"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 17
+   },
+   {
+    "q": "Rice is sold at sixty taka ___ kilogram.",
+    "o": [
+     "a",
+     "no article",
+     "the",
+     "an"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 18
+   },
+   {
+    "q": "This is ___ university of high standard.",
+    "o": [
+     "the",
+     "a",
+     "an",
+     "no article"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 19
+   },
+   {
+    "q": "My father reads ___ Daily Star every morning.",
+    "o": [
+     "an",
+     "the",
+     "a",
+     "no article"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 20
+   },
+   {
+    "q": "___ honesty is the best policy.",
+    "o": [
+     "The",
+     "An",
+     "A",
+     "no article"
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 21
+   },
+   {
+    "q": "She plays ___ guitar beautifully.",
+    "o": [
+     "no article",
+     "a",
+     "the",
+     "an"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 22
+   },
+   {
+    "q": "He was ___ first to come to the meeting.",
+    "o": [
+     "a",
+     "no article",
+     "the",
+     "an"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 23
+   },
+   {
+    "q": "It was ___ unique experience for me.",
+    "o": [
+     "the",
+     "a",
+     "no article",
+     "an"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 24
+   },
+   {
+    "q": "He returned after ___ hour.",
+    "o": [
+     "no article",
+     "a",
+     "the",
+     "an"
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 25
+   },
+   {
+    "q": "Karim is ___ SSC examinee.",
+    "o": [
+     "the",
+     "an",
+     "a",
+     "no article"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 26
+   },
+   {
+    "q": "He is ___ one-eyed man.",
+    "o": [
+     "the",
+     "a",
+     "an",
+     "no article"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 27
+   },
+   {
+    "q": "Gold is ___ precious metal.",
+    "o": [
+     "no article",
+     "an",
+     "a",
+     "the"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 28
+   },
+   {
+    "q": "She is ___ youngest of the three sisters.",
+    "o": [
+     "an",
+     "a",
+     "no article",
+     "the"
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 29
+   },
+   {
+    "q": "___ Himalayas are the highest mountains in the world.",
+    "o": [
+     "The",
+     "An",
+     "A",
+     "no article"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 30
+   }
+  ],
+  "2": [
+   {
+    "q": "The book is ___ the table.",
+    "o": [
+     "on",
+     "by",
+     "at",
+     "in"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "সহজ",
+    "n": 1
+   },
+   {
+    "q": "He was born ___ 2012.",
+    "o": [
+     "on",
+     "at",
+     "in",
+     "by"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "সহজ",
+    "n": 2
+   },
+   {
+    "q": "She was born ___ 5 May.",
+    "o": [
+     "at",
+     "in",
+     "on",
+     "for"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "সহজ",
+    "n": 3
+   },
+   {
+    "q": "I will meet you ___ 10 a.m.",
+    "o": [
+     "at",
+     "on",
+     "in",
+     "by"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "সহজ",
+    "n": 4
+   },
+   {
+    "q": "He is good ___ English.",
+    "o": [
+     "with",
+     "on",
+     "in",
+     "at"
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "সহজ",
+    "n": 5
+   },
+   {
+    "q": "She is fond ___ music.",
+    "o": [
+     "with",
+     "in",
+     "at",
+     "of"
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "সহজ",
+    "n": 6
+   },
+   {
+    "q": "He is afraid ___ dogs.",
+    "o": [
+     "with",
+     "of",
+     "at",
+     "from"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "সহজ",
+    "n": 7
+   },
+   {
+    "q": "We go to school ___ bus.",
+    "o": [
+     "in",
+     "by",
+     "on",
+     "with"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "সহজ",
+    "n": 8
+   },
+   {
+    "q": "He has been ill ___ Monday.",
+    "o": [
+     "since",
+     "from",
+     "at",
+     "for"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "সহজ",
+    "n": 9
+   },
+   {
+    "q": "The room is full ___ smoke.",
+    "o": [
+     "by",
+     "of",
+     "in",
+     "with"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "সহজ",
+    "n": 10
+   },
+   {
+    "q": "He has been living here ___ five years.",
+    "o": [
+     "since",
+     "at",
+     "for",
+     "from"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 11
+   },
+   {
+    "q": "I prefer tea ___ coffee.",
+    "o": [
+     "over",
+     "from",
+     "to",
+     "than"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 12
+   },
+   {
+    "q": "He died ___ cholera.",
+    "o": [
+     "of",
+     "by",
+     "with",
+     "from"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 13
+   },
+   {
+    "q": "He is senior ___ me by two years.",
+    "o": [
+     "than",
+     "from",
+     "of",
+     "to"
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 14
+   },
+   {
+    "q": "She congratulated me ___ my success.",
+    "o": [
+     "at",
+     "on",
+     "for",
+     "with"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 15
+   },
+   {
+    "q": "He is married ___ a doctor.",
+    "o": [
+     "by",
+     "to",
+     "at",
+     "with"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 16
+   },
+   {
+    "q": "Divide the cake ___ the two brothers.",
+    "o": [
+     "between",
+     "with",
+     "in",
+     "among"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 17
+   },
+   {
+    "q": "Distribute the sweets ___ the students.",
+    "o": [
+     "at",
+     "into",
+     "between",
+     "among"
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 18
+   },
+   {
+    "q": "He is accused ___ theft.",
+    "o": [
+     "of",
+     "in",
+     "with",
+     "for"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 19
+   },
+   {
+    "q": "She is proud ___ her son.",
+    "o": [
+     "at",
+     "with",
+     "of",
+     "for"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 20
+   },
+   {
+    "q": "He insisted ___ going there.",
+    "o": [
+     "for",
+     "on",
+     "in",
+     "at"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 21
+   },
+   {
+    "q": "The boy jumped ___ the river.",
+    "o": [
+     "on",
+     "in",
+     "into",
+     "at"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 22
+   },
+   {
+    "q": "Water consists ___ hydrogen and oxygen.",
+    "o": [
+     "from",
+     "with",
+     "of",
+     "in"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 23
+   },
+   {
+    "q": "He was absent ___ the class yesterday.",
+    "o": [
+     "of",
+     "from",
+     "in",
+     "at"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 24
+   },
+   {
+    "q": "Cut the paper ___ a pair of scissors.",
+    "o": [
+     "of",
+     "with",
+     "from",
+     "by"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 25
+   },
+   {
+    "q": "We should abide ___ the law.",
+    "o": [
+     "at",
+     "with",
+     "by",
+     "in"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 26
+   },
+   {
+    "q": "The man is blind ___ one eye.",
+    "o": [
+     "of",
+     "from",
+     "at",
+     "in"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 27
+   },
+   {
+    "q": "The thief was sent ___ jail.",
+    "o": [
+     "in",
+     "to",
+     "on",
+     "at"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 28
+   },
+   {
+    "q": "I am looking forward ___ meeting you.",
+    "o": [
+     "for",
+     "at",
+     "in",
+     "to"
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 29
+   },
+   {
+    "q": "He is junior ___ me.",
+    "o": [
+     "than",
+     "from",
+     "of",
+     "to"
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 30
+   }
+  ],
+  "3": [
+   {
+    "q": "My brother is a student. He (go) to school every day.",
+    "o": [
+     "going",
+     "goes",
+     "went",
+     "go"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "সহজ",
+    "n": 1
+   },
+   {
+    "q": "Look! The baby (sleep).",
+    "o": [
+     "sleep",
+     "sleeps",
+     "is sleeping",
+     "slept"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "সহজ",
+    "n": 2
+   },
+   {
+    "q": "I (see) him yesterday.",
+    "o": [
+     "see",
+     "seen",
+     "saw",
+     "have seen"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "সহজ",
+    "n": 3
+   },
+   {
+    "q": "Don't make a noise. He (write) a letter now.",
+    "o": [
+     "wrote",
+     "is writing",
+     "writes",
+     "write"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "সহজ",
+    "n": 4
+   },
+   {
+    "q": "The earth (move) round the sun.",
+    "o": [
+     "moves",
+     "is moving",
+     "moved",
+     "move"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "সহজ",
+    "n": 5
+   },
+   {
+    "q": "They (play) football last Friday.",
+    "o": [
+     "are playing",
+     "play",
+     "have played",
+     "played"
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "সহজ",
+    "n": 6
+   },
+   {
+    "q": "She has just (finish) her homework.",
+    "o": [
+     "finished",
+     "finishes",
+     "finish",
+     "finishing"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "সহজ",
+    "n": 7
+   },
+   {
+    "q": "We (go) to Cox's Bazar next week.",
+    "o": [
+     "went",
+     "go",
+     "will go",
+     "have gone"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "সহজ",
+    "n": 8
+   },
+   {
+    "q": "Honesty (be) the best policy.",
+    "o": [
+     "are",
+     "be",
+     "was",
+     "is"
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "সহজ",
+    "n": 9
+   },
+   {
+    "q": "Can you (help) me?",
+    "o": [
+     "helping",
+     "help",
+     "helped",
+     "helps"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "সহজ",
+    "n": 10
+   },
+   {
+    "q": "If I were a bird, I (fly) in the sky.",
+    "o": [
+     "flew",
+     "will fly",
+     "would fly",
+     "fly"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 11
+   },
+   {
+    "q": "If it rains, we (not go) out.",
+    "o": [
+     "did not go",
+     "would not go",
+     "will not go",
+     "not going"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 12
+   },
+   {
+    "q": "He talks as if he (be) a king.",
+    "o": [
+     "was being",
+     "be",
+     "is",
+     "were"
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 13
+   },
+   {
+    "q": "It is time we (change) our habits.",
+    "o": [
+     "have changed",
+     "change",
+     "will change",
+     "changed"
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 14
+   },
+   {
+    "q": "I have been (wait) for you for an hour.",
+    "o": [
+     "to wait",
+     "waiting",
+     "wait",
+     "waited"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 15
+   },
+   {
+    "q": "The train had left before we (reach) the station.",
+    "o": [
+     "had reached",
+     "have reached",
+     "reach",
+     "reached"
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 16
+   },
+   {
+    "q": "He walked fast lest he (miss) the bus.",
+    "o": [
+     "missed",
+     "would miss",
+     "will miss",
+     "should miss"
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 17
+   },
+   {
+    "q": "The letter (write) by him yesterday.",
+    "o": [
+     "was written",
+     "wrote",
+     "is written",
+     "has written"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 18
+   },
+   {
+    "q": "I wish I (know) the answer.",
+    "o": [
+     "will know",
+     "have known",
+     "know",
+     "knew"
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 19
+   },
+   {
+    "q": "Every student (have) a dictionary.",
+    "o": [
+     "has",
+     "are having",
+     "have",
+     "having"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "মধ্যম",
+    "n": 20
+   },
+   {
+    "q": "One of the boys (be) absent today.",
+    "o": [
+     "be",
+     "is",
+     "were",
+     "are"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 21
+   },
+   {
+    "q": "Neither he nor I (be) guilty.",
+    "o": [
+     "are",
+     "is",
+     "am",
+     "be"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 22
+   },
+   {
+    "q": "He is used to (work) at night.",
+    "o": [
+     "working",
+     "work",
+     "worked",
+     "works"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 23
+   },
+   {
+    "q": "Would you mind (open) the window?",
+    "o": [
+     "opened",
+     "opening",
+     "to open",
+     "open"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 24
+   },
+   {
+    "q": "I saw him (cross) the road.",
+    "o": [
+     "cross",
+     "crosses",
+     "to cross",
+     "crossed"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 25
+   },
+   {
+    "q": "Let him (go).",
+    "o": [
+     "went",
+     "to go",
+     "goes",
+     "go"
+    ],
+    "a": 3,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 26
+   },
+   {
+    "q": "The news (be) very good.",
+    "o": [
+     "were",
+     "is",
+     "have",
+     "are"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 27
+   },
+   {
+    "q": "Had I known it, I (tell) you.",
+    "o": [
+     "would tell",
+     "would have told",
+     "will tell",
+     "told"
+    ],
+    "a": 1,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 28
+   },
+   {
+    "q": "No sooner had he reached the station than the train (leave).",
+    "o": [
+     "had left",
+     "has left",
+     "left",
+     "leaves"
+    ],
+    "a": 2,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 29
+   },
+   {
+    "q": "It is ten years since he (die).",
+    "o": [
+     "died",
+     "had died",
+     "has died",
+     "dies"
+    ],
+    "a": 0,
+    "e": "",
+    "lv": "কঠিন",
+    "n": 30
+   }
+  ]
  }
 }

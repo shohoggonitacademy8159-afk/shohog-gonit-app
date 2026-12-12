@@ -1,0 +1,32 @@
+#! Topic 2: Prepositions
+## -
+e|The book is ___ the table.|on|in|at|by
+e|He was born ___ 2012.|in|on|at|by
+e|She was born ___ 5 May.|on|in|at|for
+e|I will meet you ___ 10 a.m.|at|in|on|by
+e|He is good ___ English.|at|in|on|with
+e|She is fond ___ music.|of|in|with|at
+e|He is afraid ___ dogs.|of|from|with|at
+e|We go to school ___ bus.|by|in|on|with
+e|He has been ill ___ Monday.|since|for|from|at
+e|The room is full ___ smoke.|of|with|by|in
+m|He has been living here ___ five years.|for|since|from|at
+m|I prefer tea ___ coffee.|to|than|over|from
+m|He died ___ cholera.|of|from|by|with
+m|He is senior ___ me by two years.|to|than|from|of
+m|She congratulated me ___ my success.|on|for|at|with
+m|He is married ___ a doctor.|to|with|by|at
+m|Divide the cake ___ the two brothers.|between|among|in|with
+m|Distribute the sweets ___ the students.|among|between|into|at
+m|He is accused ___ theft.|of|for|with|in
+m|She is proud ___ her son.|of|for|with|at
+h|He insisted ___ going there.|on|in|at|for
+h|The boy jumped ___ the river.|into|in|on|at
+h|Water consists ___ hydrogen and oxygen.|of|in|with|from
+h|He was absent ___ the class yesterday.|from|of|in|at
+h|Cut the paper ___ a pair of scissors.|with|by|from|of
+h|We should abide ___ the law.|by|with|in|at
+h|The man is blind ___ one eye.|of|in|at|from
+h|The thief was sent ___ jail.|to|in|at|on
+h|I am looking forward ___ meeting you.|to|for|at|in
+h|He is junior ___ me.|to|than|from|of

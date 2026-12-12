@@ -74,6 +74,10 @@ bank['c7s'] = {}   # ৭ম শ্রেণি বিজ্ঞান: প্র�
 for ch in range(1, 15):
     f = root / f'src/mcq/chu{ch}.json'
     if f.exists(): bank['c7s'][str(ch)] = json.loads(f.read_text(encoding='utf-8'))
+bank['c8e'] = {}   # ৮ম শ্রেণি ইংরেজি ২য় পত্র (grammar): eng8/*.txt → build_sci8.py eng8 → chyN.json; শুধু কাস্টম প্রশ্নে
+for ch in range(1, 20):
+    f = root / f'src/mcq/chy{ch}.json'
+    if f.exists(): bank['c8e'][str(ch)] = json.loads(f.read_text(encoding='utf-8'))
 bank['c7'] = {}   # ৭ম শ্রেণি গণিত: প্রতি অনুশীলনীতে 150টি, অনুশীলনী-বিহীন অধ্যায়ে 250টি (gen_v.py)
 for ch in range(1, 12):
     f = root / f'src/mcq/chv{ch}.json'

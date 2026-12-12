@@ -1,0 +1,32 @@
+#! ৮ম শ্রেণি English 2nd Paper — Topic 1: Articles. স্তর|প্রশ্ন|সঠিক|ভুল১|ভুল২|ভুল৩
+## -
+e|What ___ beautiful bird it is!|a|an|the|no article
+e|He is ___ honest man.|an|a|the|no article
+e|I have ___ one-taka coin.|a|an|the|no article
+e|She is ___ European lady.|a|an|the|no article
+e|___ sun gives us light and heat.|The|A|An|no article
+e|___ Padma is a mighty river.|The|A|An|no article
+e|Rahim is ___ M.A. in English.|an|a|the|no article
+e|Once upon ___ time, there lived a king.|a|an|the|no article
+e|My uncle is ___ engineer.|an|a|the|no article
+e|It is ___ useful book.|a|an|the|no article
+m|___ Bangladesh is a small country.|no article|The|A|An
+m|We go to ___ bed at ten every night.|no article|a|an|the
+m|Mount Everest is ___ highest peak in the world.|the|a|an|no article
+m|___ Quran is the holy book of the Muslims.|The|A|An|no article
+m|He is ___ best student in the class.|the|a|an|no article
+m|The boy has ___ ear for music.|an|a|the|no article
+m|___ rich should help the poor.|The|A|An|no article
+m|Rice is sold at sixty taka ___ kilogram.|a|an|the|no article
+m|This is ___ university of high standard.|a|an|the|no article
+m|My father reads ___ Daily Star every morning.|the|a|an|no article
+m|___ honesty is the best policy.|no article|The|An|A
+m|She plays ___ guitar beautifully.|the|a|an|no article
+h|He was ___ first to come to the meeting.|the|a|an|no article
+h|It was ___ unique experience for me.|a|an|the|no article
+h|He returned after ___ hour.|an|a|the|no article
+h|Karim is ___ SSC examinee.|an|a|the|no article
+h|He is ___ one-eyed man.|a|an|the|no article
+h|Gold is ___ precious metal.|a|an|the|no article
+h|She is ___ youngest of the three sisters.|the|a|an|no article
+h|___ Himalayas are the highest mountains in the world.|The|A|An|no article
