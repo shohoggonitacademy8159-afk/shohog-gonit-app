@@ -214,3 +214,11 @@ def dot(ax, p_, t_='', dx=0.3, dy=0.3, fs=9):
 # ---------- অন্তরীকরণ ----------
 DX = '\\\\f{d}{dx}'
 DYDX = '\\\\f{dy}{dx}'
+XI = sp.Symbol('x', positive=True)
+def chk_int(f_, F_):
+    """F_ এর অন্তরজ f_ কিনা (কয়েকটি বিন্দুতে সংখ্যাগত যাচাইও)"""
+    dd = sp.diff(F_, XI) - f_
+    if sp.simplify(dd) == 0: return True
+    for v in (0.3, 0.7, 1.3):
+        assert abs(complex(dd.subs(XI, v).evalf())) < 1e-9, (f_, F_, v)
+    return True
