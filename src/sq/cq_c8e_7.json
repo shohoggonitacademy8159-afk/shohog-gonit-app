@@ -68,5 +68,105 @@
   "a": "Mitu asked her friend if she liked mangoes. Her friend replied in the affirmative and said that she liked them very much. Mitu proposed to her that they should buy some from the market. Her friend exclaimed that it was a very good idea.",
   "mk": "5",
   "mv": 5
+ },
+ {
+  "n": "e8",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe teacher said to me, \"Why didn't you come to school yesterday?\" I said, \"Sir, I was ill.\" The teacher said, \"Bring an application tomorrow.\"",
+  "p": [],
+  "a": "The teacher asked me why I had not gone to school the day before. I respectfully replied that I had been ill. The teacher told me to take an application the next day.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e9",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Rewrite the following passage changing the form of speech.\nMother said to me, \"Have you finished your homework?\" I said, \"No, Mother, I have not.\" She said, \"Finish it before dinner.\"",
+  "p": [],
+  "a": "Mother asked me if I had finished my homework. I replied in the negative. She told me to finish it before dinner.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e10",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Rewrite the following passage changing the form of speech.\nFather said to me, \"Where are you going?\" I said, \"I am going to the market to buy some books.\" Father said, \"Come back soon.\"",
+  "p": [],
+  "a": "Father asked me where I was going. I replied that I was going to the market to buy some books. Father told me to come back soon.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e11",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Rewrite the following passage changing the form of speech.\n\"Alas! I have failed in the examination,\" said Rahim. His friend said, \"Don't be upset. Try again next year.\" Rahim said, \"Thank you for your advice.\"",
+  "p": [],
+  "a": "Rahim exclaimed with sorrow that he had failed in the examination. His friend told him not to be upset and advised him to try again the following year. Rahim thanked him for his advice.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e12",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe old man said to the boys, \"Do you know where the post office is?\" One of the boys said, \"Yes, it is near the bus stand.\" The old man said, \"May Allah bless you.\"",
+  "p": [],
+  "a": "The old man asked the boys if they knew where the post office was. One of the boys replied in the affirmative and said that it was near the bus stand. The old man prayed that Allah might bless him.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e13",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Rewrite the following passage changing the form of speech.\nRina said to Mina, \"Let's go for a walk.\" Mina said, \"It's a good idea. Wait for me.\" Rina said, \"Come quickly.\"",
+  "p": [],
+  "a": "Rina proposed to Mina that they should go for a walk. Mina said that it was a good idea and asked her to wait for her. Rina urged her to come quickly.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e14",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe captain said to the players, \"Play hard. Victory will be ours.\" The players said, \"We will try our best.\"",
+  "p": [],
+  "a": "The captain told the players to play hard and said that victory would be theirs. The players said that they would try their best.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e15",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe doctor said to the patient, \"How are you feeling now?\" The patient said, \"I am feeling better, doctor.\" The doctor said, \"Take your medicine regularly.\"",
+  "p": [],
+  "a": "The doctor asked the patient how he was feeling then. The patient replied that he was feeling better. The doctor advised him to take his medicine regularly.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e16",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Rewrite the following passage changing the form of speech.\n\"What a lovely garden!\" said the visitor. \"Who looks after it?\" The gardener said, \"I do, sir.\" The visitor said, \"You have done a great job.\"",
+  "p": [],
+  "a": "The visitor exclaimed with wonder that it was a very lovely garden and asked who looked after it. The gardener respectfully replied that he did. The visitor told him that he had done a great job.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e17",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe man said to me, \"Can you tell me the way to the station?\" I said, \"Certainly. Go straight and turn left.\" He said, \"Thank you very much.\"",
+  "p": [],
+  "a": "The man asked me if I could tell him the way to the station. I gladly agreed and told him to go straight and turn left. He thanked me heartily.",
+  "mk": "5",
+  "mv": 5
  }
 ]
