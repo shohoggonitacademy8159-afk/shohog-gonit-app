@@ -1,0 +1,12 @@
+[
+ {
+  "n": "e1",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Make five meaningful sentences from the following substitution table.\n[[stab: Trees ;; Farmers ;; People ;; We ;; Trees || give ;; plant ;; use ;; help ;; should || different types of trees. ;; us oxygen. ;; wood to make furniture. ;; protect and plant more trees. ;; to reduce air pollution.]]",
+  "p": [],
+  "a": "(a) Trees give us oxygen.\n(b) Farmers plant different types of trees.\n(c) People use wood to make furniture.\n(d) We should protect and plant more trees.\n(e) Trees help to reduce air pollution.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ }
+]
