@@ -148,5 +148,405 @@
   "a": "The Sundarbans is the largest mangrove forest in the world. It is the home of the Royal Bengal Tiger. \"Have you ever been there?\" asked my friend.",
   "mk": "0.5 × 10 = 5",
   "mv": 5
+ },
+ {
+  "n": "e16",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nwhere are you going rafiq asked his mother i am going to the market replied rafiq buy some vegetables for me said his mother",
+  "p": [],
+  "a": "\"Where are you going, Rafiq?\" asked his mother. \"I am going to the market,\" replied Rafiq. \"Buy some vegetables for me,\" said his mother.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e17",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\ndhaka is the capital of bangladesh it is situated on the bank of the buriganga it is a very old city have you ever visited lalbagh fort",
+  "p": [],
+  "a": "Dhaka is the capital of Bangladesh. It is situated on the bank of the Buriganga. It is a very old city. Have you ever visited Lalbagh Fort?",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e18",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nwhat a beautiful bird said mina look at its colourful feathers her brother said it is a kingfisher",
+  "p": [],
+  "a": "\"What a beautiful bird!\" said Mina. \"Look at its colourful feathers.\" Her brother said, \"It is a kingfisher.\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e19",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nkazi nazrul islam is our national poet he was born in 1899 at churulia he is known as the rebel poet have you read his poem bidrohi",
+  "p": [],
+  "a": "Kazi Nazrul Islam is our national poet. He was born in 1899 at Churulia. He is known as the Rebel Poet. Have you read his poem 'Bidrohi'?",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e20",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nthe teacher said open your books at page ten rana asked sir shall we read the poem yes read it aloud said the teacher",
+  "p": [],
+  "a": "The teacher said, \"Open your books at page ten.\" Rana asked, \"Sir, shall we read the poem?\" \"Yes, read it aloud,\" said the teacher.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e21",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nonce a lion was sleeping in a forest a little mouse ran over his body the lion woke up and caught the mouse please let me go cried the mouse",
+  "p": [],
+  "a": "Once a lion was sleeping in a forest. A little mouse ran over his body. The lion woke up and caught the mouse. \"Please let me go,\" cried the mouse.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e22",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nmy name is tania i read in class eight at mohammadpur girls school my father is a doctor and my mother is a teacher i have one brother and one sister",
+  "p": [],
+  "a": "My name is Tania. I read in class eight at Mohammadpur Girls' School. My father is a doctor, and my mother is a teacher. I have one brother and one sister.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e23",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\ndo you know who wrote gitanjali asked mr rahman yes sir rabindranath tagore wrote it answered sumon well done said mr rahman",
+  "p": [],
+  "a": "\"Do you know who wrote 'Gitanjali'?\" asked Mr Rahman. \"Yes, sir. Rabindranath Tagore wrote it,\" answered Sumon. \"Well done!\" said Mr Rahman.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e24",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nthe sundarbans is the largest mangrove forest in the world it is famous for the royal bengal tiger spotted deer and crocodiles many people depend on it for their living",
+  "p": [],
+  "a": "The Sundarbans is the largest mangrove forest in the world. It is famous for the Royal Bengal Tiger, spotted deer and crocodiles. Many people depend on it for their living.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e25",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nalas i have lost my purse said the old woman dont worry said karim i will help you find it",
+  "p": [],
+  "a": "\"Alas! I have lost my purse,\" said the old woman. \"Don't worry,\" said Karim. \"I will help you find it.\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e26",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nrina mina and tina are three sisters they live in rajshahi rina is a doctor mina is an engineer and tina is a student they love one another very much",
+  "p": [],
+  "a": "Rina, Mina and Tina are three sisters. They live in Rajshahi. Rina is a doctor, Mina is an engineer and Tina is a student. They love one another very much.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e27",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\ncan you tell me the way to the station asked a stranger i said go straight and then turn left thank you said the stranger",
+  "p": [],
+  "a": "\"Can you tell me the way to the station?\" asked a stranger. I said, \"Go straight and then turn left.\" \"Thank you,\" said the stranger.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e28",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nthe 21st february is our shaheed day on this day in 1952 salam barkat rafiq and jabbar laid down their lives for bangla we will never forget them",
+  "p": [],
+  "a": "The 21st February is our Shaheed Day. On this day in 1952, Salam, Barkat, Rafiq and Jabbar laid down their lives for Bangla. We will never forget them.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e29",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nhurrah we have won the match shouted the boys the headmaster said i am proud of you all keep it up",
+  "p": [],
+  "a": "\"Hurrah! We have won the match,\" shouted the boys. The headmaster said, \"I am proud of you all. Keep it up.\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e30",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nsabbir went to coxs bazar last winter he saw the sea for the first time how vast the sea is he said to his father his father smiled",
+  "p": [],
+  "a": "Sabbir went to Cox's Bazar last winter. He saw the sea for the first time. \"How vast the sea is!\" he said to his father. His father smiled.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e31",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nwhy are you crying my boy asked the old man the boy said i have lost my way i live in mirpur come with me said the old man",
+  "p": [],
+  "a": "\"Why are you crying, my boy?\" asked the old man. The boy said, \"I have lost my way. I live in Mirpur.\" \"Come with me,\" said the old man.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e32",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nthe cow is a domestic animal it gives us milk meat and leather we make butter ghee and cheese from milk isnt the cow a very useful animal",
+  "p": [],
+  "a": "The cow is a domestic animal. It gives us milk, meat and leather. We make butter, ghee and cheese from milk. Isn't the cow a very useful animal?",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e33",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\ngood morning sir said the students good morning my dear students replied the teacher today we will learn about punctuation",
+  "p": [],
+  "a": "\"Good morning, sir,\" said the students. \"Good morning, my dear students,\" replied the teacher. \"Today we will learn about punctuation.\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e34",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nmr karim is a farmer he lives in a village near bogura he grows rice jute wheat and vegetables he works hard from morning till evening",
+  "p": [],
+  "a": "Mr Karim is a farmer. He lives in a village near Bogura. He grows rice, jute, wheat and vegetables. He works hard from morning till evening.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e35",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nwill you go to the fair with me hasan asked jamal yes i will said hasan lets go after lunch",
+  "p": [],
+  "a": "\"Will you go to the fair with me, Hasan?\" asked Jamal. \"Yes, I will,\" said Hasan. \"Let's go after lunch.\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e36",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\npahela baishakh is the first day of the bangla year people wear new clothes eat panta-ilish and visit fairs ramna batamul becomes crowded on this day",
+  "p": [],
+  "a": "Pahela Baishakh is the first day of the Bangla year. People wear new clothes, eat panta-ilish and visit fairs. Ramna Batamul becomes crowded on this day.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e37",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nwhat is your name asked the headmaster my name is nadia replied the girl which class do you read in i read in class eight sir",
+  "p": [],
+  "a": "\"What is your name?\" asked the headmaster. \"My name is Nadia,\" replied the girl. \"Which class do you read in?\" \"I read in class eight, sir.\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e38",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nrabindranath tagore was born in kolkata in 1861 he wrote poems songs stories and novels in 1913 he won the nobel prize for gitanjali",
+  "p": [],
+  "a": "Rabindranath Tagore was born in Kolkata in 1861. He wrote poems, songs, stories and novels. In 1913, he won the Nobel Prize for 'Gitanjali'.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e39",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nmother may i go out to play asked rumi yes but come back before sunset said her mother i will mother replied rumi",
+  "p": [],
+  "a": "\"Mother, may I go out to play?\" asked Rumi. \"Yes, but come back before sunset,\" said her mother. \"I will, mother,\" replied Rumi.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e40",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nthe rainy season comes after summer it rains heavily and rivers and canals overflow roads become muddy dont you like the sound of rain on a tin roof",
+  "p": [],
+  "a": "The rainy season comes after summer. It rains heavily, and rivers and canals overflow. Roads become muddy. Don't you like the sound of rain on a tin roof?",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e41",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nstop dont cross the road now shouted the policeman the boy stopped at once thank you uncle he said",
+  "p": [],
+  "a": "\"Stop! Don't cross the road now,\" shouted the policeman. The boy stopped at once. \"Thank you, uncle,\" he said.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e42",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nbangladesh became independent on 16 december 1971 our freedom fighters fought bravely for nine months three million people sacrificed their lives we are proud of them",
+  "p": [],
+  "a": "Bangladesh became independent on 16 December 1971. Our freedom fighters fought bravely for nine months. Three million people sacrificed their lives. We are proud of them.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e43",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nwho broke the window asked the teacher angrily nobody answered at last kamal stood up and said sir i broke it by mistake i am sorry",
+  "p": [],
+  "a": "\"Who broke the window?\" asked the teacher angrily. Nobody answered. At last Kamal stood up and said, \"Sir, I broke it by mistake. I am sorry.\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e44",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nthe fox saw a bunch of grapes hanging from a vine he jumped again and again but he could not reach them at last he said the grapes are sour",
+  "p": [],
+  "a": "The fox saw a bunch of grapes hanging from a vine. He jumped again and again, but he could not reach them. At last he said, \"The grapes are sour.\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e45",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nhow are you rahim said selim i am fine and you asked rahim i am also fine replied selim",
+  "p": [],
+  "a": "\"How are you, Rahim?\" said Selim. \"I am fine. And you?\" asked Rahim. \"I am also fine,\" replied Selim.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e46",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nmr hasan is our english teacher he teaches us grammar composition and literature he is very kind and helpful all the students love him",
+  "p": [],
+  "a": "Mr Hasan is our English teacher. He teaches us grammar, composition and literature. He is very kind and helpful. All the students love him.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e47",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nwhat a lovely morning it is said nila let us go for a walk in the park her sister said wait let me put on my shoes",
+  "p": [],
+  "a": "\"What a lovely morning it is!\" said Nila. \"Let us go for a walk in the park.\" Her sister said, \"Wait! Let me put on my shoes.\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e48",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nour school library has more than five thousand books there are books on history science literature and religion we can borrow books on sundays and wednesdays",
+  "p": [],
+  "a": "Our school library has more than five thousand books. There are books on history, science, literature and religion. We can borrow books on Sundays and Wednesdays.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e49",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nare you a student of this school asked the visitor yes i am said jui can you take me to the headmasters room asked the visitor",
+  "p": [],
+  "a": "\"Are you a student of this school?\" asked the visitor. \"Yes, I am,\" said Jui. \"Can you take me to the headmaster's room?\" asked the visitor.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e50",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nthe padma bridge was opened on 25 june 2022 it is 6.15 kilometres long it has connected the south-western districts with dhaka isnt it a great achievement",
+  "p": [],
+  "a": "The Padma Bridge was opened on 25 June 2022. It is 6.15 kilometres long. It has connected the south-western districts with Dhaka. Isn't it a great achievement?",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e51",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\ngive me some water please said the thirsty traveller the farmers wife gave him a glass of water may allah bless you said the traveller",
+  "p": [],
+  "a": "\"Give me some water, please,\" said the thirsty traveller. The farmer's wife gave him a glass of water. \"May Allah bless you,\" said the traveller.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e52",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nonce there lived a greedy dog one day he got a piece of meat while crossing a bridge he saw his shadow in the water wow another dog with meat he thought",
+  "p": [],
+  "a": "Once there lived a greedy dog. One day he got a piece of meat. While crossing a bridge, he saw his shadow in the water. \"Wow! Another dog with meat!\" he thought.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e53",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nwhere did you go yesterday lima asked mitu i went to sonargaon with my parents replied lima what did you see there i saw the folk art museum",
+  "p": [],
+  "a": "\"Where did you go yesterday, Lima?\" asked Mitu. \"I went to Sonargaon with my parents,\" replied Lima. \"What did you see there?\" \"I saw the Folk Art Museum.\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e54",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\nhilsa is our national fish it is found in the padma the meghna and the bay of bengal bengalis love hilsa curry very much do you like hilsa",
+  "p": [],
+  "a": "Hilsa is our national fish. It is found in the Padma, the Meghna and the Bay of Bengal. Bengalis love hilsa curry very much. Do you like hilsa?",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e55",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use capital letters and punctuation marks as needed in the following passage.\ni wish i were a bird said rony why asked his mother then i could fly over the hills and rivers said rony",
+  "p": [],
+  "a": "\"I wish I were a bird,\" said Rony. \"Why?\" asked his mother. \"Then I could fly over the hills and rivers,\" said Rony.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
  }
 ]

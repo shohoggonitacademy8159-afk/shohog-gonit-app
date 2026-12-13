@@ -168,5 +168,405 @@
   "a": "The man asked me if I could tell him the way to the station. I gladly agreed and told him to go straight and turn left. He thanked me heartily.",
   "mk": "5",
   "mv": 5
+ },
+ {
+  "n": "e18",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Rewrite the following passage changing the form of speech.\nMother said to me, \"Where have you been all day?\" I said, \"I was at Rahim's house.\" She said, \"Don't go out without telling me.\" I said, \"I will never do it again.\"",
+  "p": [],
+  "a": "Mother asked me where I had been all day. I replied that I had been at Rahim's house. She told me not to go out without telling her. I promised that I would never do it again.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e19",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe teacher said to Rina, \"Have you done your homework?\" Rina said, \"No, sir. I was ill yesterday.\" The teacher said, \"Bring it tomorrow.\"",
+  "p": [],
+  "a": "The teacher asked Rina if she had done her homework. Rina respectfully replied in the negative and said that she had been ill the day before. The teacher told her to bring it the next day.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e20",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Rewrite the following passage changing the form of speech.\nKarim said to his friend, \"Will you go to the fair with me?\" His friend said, \"Yes, I will go.\" Karim said, \"Let's start now.\"",
+  "p": [],
+  "a": "Karim asked his friend if he would go to the fair with him. His friend replied in the affirmative and said that he would go. Karim proposed to him that they should start then.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e21",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe old man said, \"Alas! I have lost my only son.\" I said to him, \"Please don't be sad. Allah will help you.\"",
+  "p": [],
+  "a": "The old man exclaimed with sorrow that he had lost his only son. I requested him not to be sad and said that Allah would help him.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e22",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Rewrite the following passage changing the form of speech.\nFather said to me, \"Why are you so late?\" I said, \"There was a heavy traffic jam on the road.\" Father said, \"Start earlier from now on.\"",
+  "p": [],
+  "a": "Father asked me why I was so late. I replied that there had been a heavy traffic jam on the road. Father advised me to start earlier from then on.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e23",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Rewrite the following passage changing the form of speech.\n\"What a beautiful flower this is!\" said Shila. Her mother said, \"Don't pluck it. Let it remain on the plant.\"",
+  "p": [],
+  "a": "Shila exclaimed with joy that that was a very beautiful flower. Her mother told her not to pluck it and to let it remain on the plant.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e24",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe stranger said to me, \"Can you tell me where the post office is?\" I said, \"It is near the school.\" He said, \"Thank you.\"",
+  "p": [],
+  "a": "The stranger asked me if I could tell him where the post office was. I replied that it was near the school. He thanked me.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e25",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Rewrite the following passage changing the form of speech.\nRahim said to me, \"I have passed the exam.\" I said, \"Congratulations! What will you do now?\" He said, \"I want to get admitted to a college.\"",
+  "p": [],
+  "a": "Rahim told me that he had passed the exam. I congratulated him and asked him what he would do then. He replied that he wanted to get admitted to a college.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e26",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe doctor said to the patient, \"How are you feeling today?\" The patient said, \"I am feeling better.\" The doctor said, \"Take the medicine regularly.\"",
+  "p": [],
+  "a": "The doctor asked the patient how he was feeling that day. The patient replied that he was feeling better. The doctor advised him to take the medicine regularly.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e27",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Rewrite the following passage changing the form of speech.\nNila said to her mother, \"Mother, may I go to my friend's house?\" Her mother said, \"Yes, but come back before evening.\"",
+  "p": [],
+  "a": "Nila respectfully asked her mother if she might go to her friend's house. Her mother replied in the affirmative and told her to come back before evening.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e28",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Rewrite the following passage changing the form of speech.\n\"Good morning, sir,\" said Hasan to the headmaster. \"I need a leave for two days.\" The headmaster said, \"Why do you need leave?\" Hasan said, \"My sister's wedding is next week.\"",
+  "p": [],
+  "a": "Hasan wished the headmaster good morning and said that he needed a leave for two days. The headmaster asked him why he needed leave. Hasan replied that his sister's wedding was the next week.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e29",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe boy said, \"I am very hungry. Please give me some food.\" The woman said, \"Come in and sit down. I will give you rice.\"",
+  "p": [],
+  "a": "The boy said that he was very hungry and requested the woman to give him some food. The woman asked him to come in and sit down and said that she would give him rice.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e30",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Rewrite the following passage changing the form of speech.\nMy friend said to me, \"Have you seen the new film?\" I said, \"No, I haven't.\" He said, \"Let us see it tomorrow.\"",
+  "p": [],
+  "a": "My friend asked me if I had seen the new film. I replied in the negative. He proposed to me that we should see it the next day.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e31",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe captain said to the players, \"Play hard. We must win the match.\" The players said, \"We will try our best.\"",
+  "p": [],
+  "a": "The captain told the players to play hard and said that they must win the match. The players replied that they would try their best.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e32",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe farmer said to his sons, \"Do not quarrel among yourselves. United we stand, divided we fall.\" The sons said, \"We will remain united.\"",
+  "p": [],
+  "a": "The farmer told his sons not to quarrel among themselves and said that united they stood, divided they fell. The sons replied that they would remain united.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e33",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Rewrite the following passage changing the form of speech.\n\"Hurrah! We have won the match,\" said the boys. The headmaster said, \"I am proud of you all.\"",
+  "p": [],
+  "a": "The boys exclaimed with joy that they had won the match. The headmaster said that he was proud of them all.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e34",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Rewrite the following passage changing the form of speech.\nRina said to Mina, \"What are you doing now?\" Mina said, \"I am reading a story book.\" Rina said, \"Will you lend it to me after reading?\"",
+  "p": [],
+  "a": "Rina asked Mina what she was doing then. Mina replied that she was reading a story book. Rina asked her if she would lend it to her after reading.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e35",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe beggar said, \"I have not eaten anything for two days.\" I said, \"Take this money and buy some food.\"",
+  "p": [],
+  "a": "The beggar said that he had not eaten anything for two days. I told him to take that money and buy some food.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e36",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe teacher said, \"The earth moves round the sun.\" Rana asked, \"Sir, does the moon also move round the earth?\" The teacher said, \"Yes, it does.\"",
+  "p": [],
+  "a": "The teacher said that the earth moves round the sun. Rana respectfully asked him if the moon also moved round the earth. The teacher replied in the affirmative.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e37",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe mother said to her son, \"May you live long and be happy.\" The son said, \"Pray for me, mother.\"",
+  "p": [],
+  "a": "The mother prayed that her son might live long and be happy. The son requested his mother to pray for him.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e38",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Rewrite the following passage changing the form of speech.\n\"Where do you live?\" said the policeman to the boy. The boy said, \"I live in Mirpur.\" The policeman said, \"Come with me. I will take you home.\"",
+  "p": [],
+  "a": "The policeman asked the boy where he lived. The boy replied that he lived in Mirpur. The policeman told him to go with him and said that he would take him home.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e39",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Rewrite the following passage changing the form of speech.\n\"Alas! My pet bird has flown away,\" said the little girl. Her brother said, \"Don't cry. I will buy you another bird.\"",
+  "p": [],
+  "a": "The little girl exclaimed with sorrow that her pet bird had flown away. Her brother told her not to cry and said that he would buy her another bird.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e40",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Rewrite the following passage changing the form of speech.\nSumon said to me, \"Why didn't you come to school yesterday?\" I said, \"I had a bad headache.\" He said, \"Are you well now?\" I said, \"Yes, I am.\"",
+  "p": [],
+  "a": "Sumon asked me why I had not gone to school the day before. I replied that I had had a bad headache. He asked me if I was well then. I replied in the affirmative.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e41",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe guide said to the tourists, \"This is the Lalbagh Fort. It was built in the Mughal period. Please do not touch anything.\"",
+  "p": [],
+  "a": "The guide told the tourists that that was the Lalbagh Fort and that it had been built in the Mughal period. He requested them not to touch anything.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e42",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe shopkeeper said to the customer, \"What do you want?\" The customer said, \"I want a pen.\" The shopkeeper said, \"Which colour do you like?\" The customer said, \"Give me a blue one.\"",
+  "p": [],
+  "a": "The shopkeeper asked the customer what he wanted. The customer replied that he wanted a pen. The shopkeeper asked him which colour he liked. The customer told him to give him a blue one.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e43",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Rewrite the following passage changing the form of speech.\n\"What a hot day it is!\" said my brother. \"Let us go for a swim in the river.\" Mother said, \"Be careful in the water.\"",
+  "p": [],
+  "a": "My brother exclaimed that it was a very hot day and proposed that we should go for a swim in the river. Mother told us to be careful in the water.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e44",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Rewrite the following passage changing the form of speech.\nAnis said to his father, \"Father, I want to buy a bicycle.\" His father said, \"I will buy it for you if you do well in the exam.\"",
+  "p": [],
+  "a": "Anis told his father respectfully that he wanted to buy a bicycle. His father said that he would buy it for him if he did well in the exam.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e45",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe judge said to the man, \"Did you steal the money?\" The man said, \"No, sir. I am innocent.\" The judge said, \"Tell me the truth.\"",
+  "p": [],
+  "a": "The judge asked the man if he had stolen the money. The man respectfully replied in the negative and said that he was innocent. The judge ordered him to tell him the truth.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e46",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Rewrite the following passage changing the form of speech.\n\"Bravo! You have done a great job,\" said the coach to the player. The player said, \"Thank you, sir. I will try to do better.\"",
+  "p": [],
+  "a": "The coach applauded the player, saying that he had done a great job. The player thanked him respectfully and said that he would try to do better.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e47",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Rewrite the following passage changing the form of speech.\nMy grandmother said to me, \"Do you know the story of the thirsty crow?\" I said, \"No, I don't. Please tell me the story.\"",
+  "p": [],
+  "a": "My grandmother asked me if I knew the story of the thirsty crow. I replied in the negative and requested her to tell me the story.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e48",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe headmaster said to the students, \"Tomorrow is a holiday. The school will remain closed.\" The students said, \"Hurrah! We will go on a picnic.\"",
+  "p": [],
+  "a": "The headmaster told the students that the next day was a holiday and the school would remain closed. The students exclaimed with joy that they would go on a picnic.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e49",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Rewrite the following passage changing the form of speech.\nKamal said to me, \"Can you lend me your dictionary?\" I said, \"Certainly. But return it tomorrow.\" He said, \"I will return it in time.\"",
+  "p": [],
+  "a": "Kamal asked me if I could lend him my dictionary. I gladly agreed but told him to return it the next day. He said that he would return it in time.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e50",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe traveller said to the boy, \"How far is the station from here?\" The boy said, \"It is about two kilometres away.\" The traveller said, \"Can I get a rickshaw here?\"",
+  "p": [],
+  "a": "The traveller asked the boy how far the station was from there. The boy replied that it was about two kilometres away. The traveller asked him if he could get a rickshaw there.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e51",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Rewrite the following passage changing the form of speech.\n\"I wish I were a bird,\" said Toma. \"Then I could fly anywhere.\" Her friend said, \"What a strange wish you have!\"",
+  "p": [],
+  "a": "Toma wished that she were a bird and said that then she could fly anywhere. Her friend exclaimed that she had a very strange wish.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e52",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe officer said to the clerk, \"Why haven't you finished the work?\" The clerk said, \"Sir, I was busy with another file.\" The officer said, \"Finish it by today.\"",
+  "p": [],
+  "a": "The officer asked the clerk why he had not finished the work. The clerk respectfully replied that he had been busy with another file. The officer ordered him to finish it by that day.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e53",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Rewrite the following passage changing the form of speech.\nRafi said, \"My brother is ill. I must call a doctor.\" His uncle said, \"Don't worry. I will call the doctor.\"",
+  "p": [],
+  "a": "Rafi said that his brother was ill and that he must call a doctor. His uncle told him not to worry and said that he would call the doctor.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e54",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe teacher said to the class, \"Who can answer this question?\" Tania said, \"I can, sir.\" The teacher said, \"Come to the board and write it.\"",
+  "p": [],
+  "a": "The teacher asked the class who could answer that question. Tania respectfully replied that she could. The teacher told her to go to the board and write it.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e55",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe fox said to the crow, \"How sweet your voice is! Will you sing a song for me?\" The foolish crow began to sing.",
+  "p": [],
+  "a": "The fox exclaimed that the crow's voice was very sweet and asked her if she would sing a song for him. The foolish crow began to sing.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e56",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Rewrite the following passage changing the form of speech.\nLima said to her teacher, \"Madam, I could not understand the lesson. Will you explain it again?\" The teacher said, \"Of course. Listen carefully.\"",
+  "p": [],
+  "a": "Lima respectfully told her teacher that she could not understand the lesson and asked her if she would explain it again. The teacher agreed and told her to listen carefully.",
+  "mk": "5",
+  "mv": 5
+ },
+ {
+  "n": "e57",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Rewrite the following passage changing the form of speech.\nThe man said to his wife, \"I am going to Chattogram today. I will come back on Friday.\" His wife said, \"May you have a safe journey.\"",
+  "p": [],
+  "a": "The man told his wife that he was going to Chattogram that day and that he would come back on Friday. His wife wished that he might have a safe journey.",
+  "mk": "5",
+  "mv": 5
  }
 ]
