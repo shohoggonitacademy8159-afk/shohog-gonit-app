@@ -4759,7 +4759,7 @@ function vQmOrders(){
 }
 /* ---------- অ্যাডমিন: সংক্ষিপ্ত ও সৃজনশীল প্রশ্ন যোগ ---------- */
 /* অ্যাডমিন: যেকোনো প্রশ্ন সম্পাদনা (যোগ করার বিন্যাসেই লেখা) */
-const qmEditText=(x,t)=>t==='c'&&x.k==='বড় প্রশ্ন'?`প্রশ্ন: ${x.stem||''}\nউত্তর: ${x.a||''}`:t==='s'?`প্রশ্ন: ${x.q||''}\nউত্তর: ${x.a||''}`:`উদ্দীপক: ${x.stem||''}\n${(x.p||[]).map((p,j)=>`${'কখগ'[j]}) ${p}`).join('\n')}\nউত্তর: ${x.a||''}`;
+const qmEditText=(x,t)=>t==='c'&&x.k==='বড় প্রশ্ন'?`প্রশ্ন: ${x.stem||''}\nউত্তর: ${x.a||''}`:t==='s'?`প্রশ্ন: ${x.q||''}\nউত্তর: ${x.a||''}`:`উদ্দীপক: ${x.stem||''}\n${(x.p||[]).map((p,j)=>`${'কখগঘ'[j]}) ${p}`).join('\n')}\nউত্তর: ${x.a||''}`;
 function qmEditBox(m,x){
   return `<div class="nb-form qm-adm qm-editbox"><b>✏️ প্রশ্ন সম্পাদনা</b>
     <p class="muted" style="font-size:12.5px;margin:4px 0">উদ্দীপক/প্রশ্নে একাধিক লাইন রাখা যায়; শুধু প্রশ্নের ভেতরে ফাঁকা লাইন রাখবেন না।</p>
@@ -4819,9 +4819,9 @@ function qmParse(text,t){
       q.push(l.replace(/^(প্রশ্ন|উদ্দীপক)\s*[:：]\s*/,'')); });
     const qt=q.join('\n').trim();
     if(!qt) return errs.push(`${bn(i+1)} নম্বরে প্রশ্ন/উদ্দীপক নেই`);
-    if(t==='c'&&parts[3]) return errs.push(`${bn(i+1)} নম্বরে ঘ অংশ আছে — সৃজনশীলে ক, খ, গ তিনটি অংশ হয়`);
-    if(t==='c'&&[0,1,2].some(k=>!parts[k])) return errs.push(`${bn(i+1)} নম্বরে ক, খ, গ — তিনটি অংশ লাগবে`);
-    out.push(t==='s'?{q:qt.slice(0,1500),a:ans.join('\n').slice(0,3000)}:{stem:qt.slice(0,3000),p:parts.slice(0,3).map(x=>x.slice(0,600)),a:ans.join('\n').slice(0,6000)}); });
+    const np=t==='c'&&parts[3]?4:3;   /* গণিত: ক-গ (৩ অংশ); বিজ্ঞান: ক-ঘ (৪ অংশ) */
+    if(t==='c'&&[0,1,2,3].slice(0,np).some(k=>!parts[k])) return errs.push(np===4?`${bn(i+1)} নম্বরে ক, খ, গ, ঘ — চারটি অংশ লাগবে`:`${bn(i+1)} নম্বরে ক, খ, গ — তিনটি অংশ লাগবে`);
+    out.push(t==='s'?{q:qt.slice(0,1500),a:ans.join('\n').slice(0,3000)}:{stem:qt.slice(0,3000),p:parts.slice(0,np).map(x=>x.slice(0,600)),a:ans.join('\n').slice(0,6000)}); });
   return {out,errs};
 }
 async function qmAdminSave(){
