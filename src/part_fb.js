@@ -5,7 +5,7 @@ setTimeout(function(){
     if(!(window.SohogDB&&window.SohogDB.init(window.SOHOG_FIREBASE))){ clearTimeout(timer); RSTATE='off'; softRender(); return; }
     DB=window.SohogDB;
     DB.onAuth(async u=>{
-      ADMIN_USER=u;
+      ADMIN_USER=u; AUTH_KNOWN=true; AUTH_HAS=!!u;
       if(!u){ CAN_EDIT=false; acctSignedOut(); return; }
       // শিক্ষার্থীরাও এখন লগইন করে, তাই অ্যাডমিন কিনা সার্ভারের Rules দিয়ে যাচাই (admin/check শুধু অ্যাডমিন পড়তে পারেন)।
       // ইন্টারনেট না থাকলে আগের বার যে ইমেইল অ্যাডমিন ছিল সেটি ধরে নেওয়া হয়।

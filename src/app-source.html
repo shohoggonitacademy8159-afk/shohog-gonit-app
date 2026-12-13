@@ -3670,7 +3670,7 @@ function sendPendingResults(){ Object.keys(S.exams||{}).forEach(sendResult); }
      আগের ফোন এই পরিবর্তন দেখে নিজে থেকেই লগ আউট হয়ে যায়।
    • নাম, ফলাফল, প্রিয়, প্যাকেজ ইত্যাদি users/{uid}.blob-এ থাকে, তাই আবার লগইন করলে সব ফিরে আসে। */
 const PHONE_DOMAIN='phone.sohog.app';
-let AUTHBUSY=false, ACCT_UNSUB=null, CLOUD_T=null, AUTH_KNOWN=false;
+let AUTHBUSY=false, ACCT_UNSUB=null, CLOUD_T=null, AUTH_KNOWN=false, AUTH_HAS=false;   /* AUTH_HAS: Firebase-এ কেউ লগইন আছে (অ্যাডমিন কিনা যাচাই শেষ হওয়ার আগেও) */
 const normPhone=v=>{ const d=en(String(v||'')).replace(/[\s-]/g,'').replace(/^\+?88/,''); return /^01[3-9]\d{8}$/.test(d)?d:''; };
 const isEmail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(v||'').trim());
 const ACCT_KEYS=['sp','exams','retakes','fav','favx','results','done','enrolled','pays','qorders','qwlog','qwmeta','lecb'];
@@ -5169,7 +5169,8 @@ async function acctForgot(){
   }catch(e){ au.busy=false; au.err=/user-not-found/.test((e&&e.code)||'')?'এই তথ্যে কোনো অ্যাকাউন্ট নেই।':authErr((e&&e.code)||''); render(); }
 }
 /* রেজিস্ট্রেশন/লগইন দরকার কি না: সার্ভারের সাথে যুক্ত অ্যাপে, অ্যাডমিন নয়, অ্যাকাউন্ট নেই */
-const needAuth=()=>!!DB&&!!DB.signUp&&RSTATE!=='off'&&!CAN_EDIT&&!S.uid&&S.view!=='adminLogin';
+/* লগইন পাতা শুধু তখনই, যখন নিশ্চিত যে কেউ লগইন নেই: আগে লগইন থাকলে (শিক্ষার্থীর uid বা অ্যাডমিনের ইমেইল সংরক্ষিত) অ্যাপ খোলার সময় Firebase-এর উত্তর আসা পর্যন্ত, আর Firebase-এ লগইন থাকলে অ্যাডমিন-যাচাইয়ের সময়ও লগইন পাতা দেখাবে না — লগ আউট না করা পর্যন্ত আর আসে না */
+const needAuth=()=>!!DB&&!!DB.signUp&&RSTATE!=='off'&&!CAN_EDIT&&!S.uid&&!AUTH_HAS&&(AUTH_KNOWN||!S.adminEmail)&&S.view!=='adminLogin';
 function vAuth(){
   const au=S.au||(S.au={mode:'register'}), reg=au.mode==='register', fg=au.mode==='forgot';
   const pw=(id,lab,ac)=>`<div class="field"><label for="${id}">${lab}</label><div class="au-pw"><input class="input" id="${id}" type="${au.show?'text':'password'}" autocomplete="${ac}" minlength="6"><button type="button" data-aushow>${au.show?'লুকাও':'দেখাও'}</button></div></div>`;
