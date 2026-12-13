@@ -98,5 +98,405 @@
   "a": "(a) The Padma Bridge is longer than any other bridge in Bangladesh.\n(b) No other natural sea beach in the world is as long as that of Cox's Bazar.\n(c) The mango is one of the tastiest fruits.\n(d) Very few animals are as beautiful as the Royal Bengal Tiger.\n(e) Bangladesh is dearer to us than any other country.",
   "mk": "1 × 5 = 5",
   "mv": 5
+ },
+ {
+  "n": "e11",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Rafi is the tallest boy in the class. (Make it positive)\n(b) Rahim is taller than Karim. (Make it positive)\n(c) No other boy in the class is as tall as Rahim. (Make it superlative)\n(d) Karim is as tall as Rahim. (Make it comparative)\n(e) This tree is taller than any other tree in the garden. (Make it positive)",
+  "p": [],
+  "a": "(a) No other boy in the class is as tall as Rafi.\n(b) Karim is not as tall as Rahim.\n(c) Rahim is the tallest boy in the class.\n(d) Rahim is not taller than Karim.\n(e) No other tree in the garden is as tall as this tree.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e12",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Dhaka is the biggest city in Bangladesh. (Make it positive)\n(b) Platinum is more valuable than gold. (Make it positive)\n(c) No other city in the world is as old as Damascus. (Make it superlative)\n(d) Rina is not as tall as Mina. (Make it comparative)\n(e) Hilsa is one of the tastiest fish. (Make it comparative)",
+  "p": [],
+  "a": "(a) No other city in Bangladesh is as big as Dhaka.\n(b) Gold is not as valuable as platinum.\n(c) Damascus is the oldest city in the world.\n(d) Mina is taller than Rina.\n(e) Hilsa is tastier than most other fish.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e13",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) The Nile is the longest river in the world. (Make it positive)\n(b) The sun is bigger than the moon. (Make it positive)\n(c) No other bird is as fast as the falcon. (Make it superlative)\n(d) Brass is not as precious as silver. (Make it comparative)\n(e) The cow is more useful than any other domestic animal. (Make it positive)",
+  "p": [],
+  "a": "(a) No other river in the world is as long as the Nile.\n(b) The moon is not as big as the sun.\n(c) The falcon is the fastest bird.\n(d) Silver is more precious than brass.\n(e) No other domestic animal is as useful as the cow.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e14",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Copper is the most useful metal for wires. (Make it positive)\n(b) Iron is more useful than gold. (Make it positive)\n(c) No other animal is as faithful as the dog. (Make it comparative)\n(d) A bicycle is not as fast as a motorbike. (Make it comparative)\n(e) Bangla is one of the richest languages in the world. (Make it positive)",
+  "p": [],
+  "a": "(a) No other metal is as useful for wires as copper.\n(b) Gold is not as useful as iron.\n(c) The dog is more faithful than any other animal.\n(d) A motorbike is faster than a bicycle.\n(e) Very few languages in the world are as rich as Bangla.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e15",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) She is the best singer in our school. (Make it positive)\n(b) An elephant is stronger than a horse. (Make it positive)\n(c) No other girl in the class is as beautiful as Mitu. (Make it superlative)\n(d) A goat is not as big as a cow. (Make it comparative)\n(e) Rana is the most obedient son of his parents. (Make it comparative)",
+  "p": [],
+  "a": "(a) No other singer in our school is as good as she.\n(b) A horse is not as strong as an elephant.\n(c) Mitu is the most beautiful girl in the class.\n(d) A cow is bigger than a goat.\n(e) Rana is more obedient than any other son of his parents.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e16",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Keokradong is one of the highest peaks in Bangladesh. (Make it comparative)\n(b) Knowledge is better than wealth. (Make it positive)\n(c) No other season is as pleasant as spring. (Make it comparative)\n(d) Wealth is not as valuable as health. (Make it comparative)\n(e) Patience is one of the greatest virtues. (Make it comparative)",
+  "p": [],
+  "a": "(a) Keokradong is higher than most other peaks in Bangladesh.\n(b) Wealth is not as good as knowledge.\n(c) Spring is more pleasant than any other season.\n(d) Health is more valuable than wealth.\n(e) Patience is greater than most other virtues.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e17",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) The rose is the most beautiful flower in the garden. (Make it comparative)\n(b) Rina is more beautiful than Mina. (Make it positive)\n(c) No other flower is as sweet as the rose. (Make it superlative)\n(d) Rangpur is not as old as Dhaka. (Make it comparative)\n(e) The Shaheed Minar is dearer to us than most other monuments. (Make it superlative)",
+  "p": [],
+  "a": "(a) The rose is more beautiful than any other flower in the garden.\n(b) Mina is not as beautiful as Rina.\n(c) The rose is the sweetest flower.\n(d) Dhaka is older than Rangpur.\n(e) The Shaheed Minar is one of the dearest monuments to us.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e18",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Karim is the cleverest boy in the class. (Make it comparative)\n(b) Dhaka is larger than Khulna. (Make it positive)\n(c) No other student is as attentive as Nila. (Make it comparative)\n(d) A parrot is not as clever as a crow. (Make it comparative)\n(e) Sylhet is the rainiest district in Bangladesh. (Make it positive)",
+  "p": [],
+  "a": "(a) Karim is cleverer than any other boy in the class.\n(b) Khulna is not as large as Dhaka.\n(c) Nila is more attentive than any other student.\n(d) A crow is cleverer than a parrot.\n(e) No other district in Bangladesh is as rainy as Sylhet.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e19",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) The lion is the strongest animal in the forest. (Make it comparative)\n(b) The Padma is wider than the Karnaphuli. (Make it positive)\n(c) No other river in Asia is as long as the Yangtze. (Make it superlative)\n(d) A tortoise does not walk as fast as a hare. (Make it comparative)\n(e) Mr Rahim is richer than any other man in the town. (Make it superlative)",
+  "p": [],
+  "a": "(a) The lion is stronger than any other animal in the forest.\n(b) The Karnaphuli is not as wide as the Padma.\n(c) The Yangtze is the longest river in Asia.\n(d) A hare walks faster than a tortoise.\n(e) Mr Rahim is the richest man in the town.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e20",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) January is the coldest month of the year. (Make it comparative)\n(b) A dog is more faithful than a cat. (Make it positive)\n(c) No other boy in the class is as polite as Sajid. (Make it comparative)\n(d) Lemon is not as sweet as orange. (Make it comparative)\n(e) Reading is one of the best hobbies. (Make it positive)",
+  "p": [],
+  "a": "(a) January is colder than any other month of the year.\n(b) A cat is not as faithful as a dog.\n(c) Sajid is more polite than any other boy in the class.\n(d) Orange is sweeter than lemon.\n(e) Very few hobbies are as good as reading.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e21",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Health is the most precious thing. (Make it positive)\n(b) Kamal is older than his sister. (Make it positive)\n(c) No other gift is as precious as life. (Make it superlative)\n(d) My pen is not as good as yours. (Make it comparative)\n(e) The elephant is the largest of all land animals. (Make it comparative)",
+  "p": [],
+  "a": "(a) No other thing is as precious as health.\n(b) His sister is not as old as Kamal.\n(c) Life is the most precious gift.\n(d) Your pen is better than mine.\n(e) The elephant is larger than any other land animal.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e22",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) The Padma is the widest river in Bangladesh. (Make it positive)\n(b) Summer is hotter than spring. (Make it positive)\n(c) No other man in the village is as honest as Mr Hasan. (Make it comparative)\n(d) Autumn is not as rainy as the monsoon. (Make it comparative)\n(e) Tania is more punctual than most other students. (Make it superlative)",
+  "p": [],
+  "a": "(a) No other river in Bangladesh is as wide as the Padma.\n(b) Spring is not as hot as summer.\n(c) Mr Hasan is more honest than any other man in the village.\n(d) The monsoon is rainier than autumn.\n(e) Tania is one of the most punctual students.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e23",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Rina is the most intelligent girl in the class. (Make it comparative)\n(b) Mango is sweeter than jackfruit. (Make it positive)\n(c) No other bird is as beautiful as the peacock. (Make it superlative)\n(d) Babu is not as intelligent as Sabbir. (Make it comparative)\n(e) The mango is the most delicious fruit. (Make it positive)",
+  "p": [],
+  "a": "(a) Rina is more intelligent than any other girl in the class.\n(b) Jackfruit is not as sweet as mango.\n(c) The peacock is the most beautiful bird.\n(d) Sabbir is more intelligent than Babu.\n(e) No other fruit is as delicious as the mango.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e24",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) The camel is the most patient animal in the desert. (Make it comparative)\n(b) A wolf is more ferocious than a fox. (Make it positive)\n(c) No other fruit is as tasty as the mango. (Make it comparative)\n(d) A fox is not as strong as a lion. (Make it comparative)\n(e) Father is the most respected person in our family. (Make it comparative)",
+  "p": [],
+  "a": "(a) The camel is more patient than any other animal in the desert.\n(b) A fox is not as ferocious as a wolf.\n(c) The mango is tastier than any other fruit.\n(d) A lion is stronger than a fox.\n(e) Father is more respected than any other person in our family.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e25",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Mr Karim is the richest man in the village. (Make it positive)\n(b) Raju is cleverer than any other boy in the class. (Make it superlative)\n(c) No other month is as cold as January. (Make it superlative)\n(d) Copper is not as costly as silver. (Make it comparative)\n(e) Our school is one of the oldest schools in the district. (Make it positive)",
+  "p": [],
+  "a": "(a) No other man in the village is as rich as Mr Karim.\n(b) Raju is the cleverest boy in the class.\n(c) January is the coldest month.\n(d) Silver is costlier than copper.\n(e) Very few schools in the district are as old as our school.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e26",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) June is the hottest month of the year. (Make it positive)\n(b) Mount Everest is higher than any other peak. (Make it superlative)\n(c) No other boy in the team runs as fast as Tanvir. (Make it comparative)\n(d) Rumi does not dance as well as Ruma. (Make it comparative)\n(e) Messi is one of the best footballers of all time. (Make it comparative)",
+  "p": [],
+  "a": "(a) No other month of the year is as hot as June.\n(b) Mount Everest is the highest peak.\n(c) Tanvir runs faster than any other boy in the team.\n(d) Ruma dances better than Rumi.\n(e) Messi is better than most other footballers of all time.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e27",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Sakib is the best player in the team. (Make it comparative)\n(b) The rose is more beautiful than any other flower. (Make it superlative)\n(c) No other forest is as large as the Amazon. (Make it superlative)\n(d) Your house is as big as mine. (Make it comparative)\n(e) The Royal Bengal Tiger is the most beautiful tiger. (Make it positive)",
+  "p": [],
+  "a": "(a) Sakib is better than any other player in the team.\n(b) The rose is the most beautiful flower.\n(c) The Amazon is the largest forest.\n(d) My house is not bigger than yours.\n(e) No other tiger is as beautiful as the Royal Bengal Tiger.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e28",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) The cheetah is the fastest animal. (Make it comparative)\n(b) Shila is better than any other student in the class. (Make it superlative)\n(c) No other person is as dear to me as my mother. (Make it comparative)\n(d) Iron is as useful as any other metal. (Make it comparative)\n(e) Shah Jahan was one of the richest Mughal emperors. (Make it positive)",
+  "p": [],
+  "a": "(a) The cheetah is faster than any other animal.\n(b) Shila is the best student in the class.\n(c) My mother is dearer to me than any other person.\n(d) Iron is not less useful than any other metal.\n(e) Very few Mughal emperors were as rich as Shah Jahan.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e29",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Time is the most valuable thing. (Make it positive)\n(b) Dhaka is busier than any other city in Bangladesh. (Make it superlative)\n(c) No other teacher is as kind as Mr Rahman. (Make it superlative)\n(d) Mina is as clever as her sister. (Make it comparative)\n(e) Diamond is harder than any other substance. (Make it superlative)",
+  "p": [],
+  "a": "(a) No other thing is as valuable as time.\n(b) Dhaka is the busiest city in Bangladesh.\n(c) Mr Rahman is the kindest teacher.\n(d) Her sister is not cleverer than Mina.\n(e) Diamond is the hardest substance.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e30",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Chattogram is the busiest port in Bangladesh. (Make it comparative)\n(b) The Amazon is wider than any other river. (Make it superlative)\n(c) No other place is as dear to me as my village. (Make it superlative)\n(d) The Karnaphuli is not as long as the Meghna. (Make it comparative)\n(e) Selim is not so strong as Kamal. (Make it comparative)",
+  "p": [],
+  "a": "(a) Chattogram is busier than any other port in Bangladesh.\n(b) The Amazon is the widest river.\n(c) My village is the dearest place to me.\n(d) The Meghna is longer than the Karnaphuli.\n(e) Kamal is stronger than Selim.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e31",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Gold is the most precious metal. (Make it comparative)\n(b) Lead is heavier than most other metals. (Make it superlative)\n(c) Very few cities are as crowded as Dhaka. (Make it superlative)\n(d) He is the best boy in the class. (Make it comparative)\n(e) The Buriganga is the most polluted river in Dhaka. (Make it comparative)",
+  "p": [],
+  "a": "(a) Gold is more precious than any other metal.\n(b) Lead is one of the heaviest metals.\n(c) Dhaka is one of the most crowded cities.\n(d) He is better than any other boy in the class.\n(e) The Buriganga is more polluted than any other river in Dhaka.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e32",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Hasan is the oldest of the three brothers. (Make it positive)\n(b) Kazi Nazrul Islam was more famous than most other poets of his time. (Make it superlative)\n(c) Very few poets are as great as Tagore. (Make it comparative)\n(d) She is the most popular teacher in our school. (Make it positive)\n(e) Nasrin is the most talented artist in our school. (Make it positive)",
+  "p": [],
+  "a": "(a) No other brother of the three is as old as Hasan.\n(b) Kazi Nazrul Islam was one of the most famous poets of his time.\n(c) Tagore is greater than most other poets.\n(d) No other teacher in our school is as popular as she.\n(e) No other artist in our school is as talented as Nasrin.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e33",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) The Bay of Bengal is the largest bay in the world. (Make it comparative)\n(b) Bangla is sweeter than most other languages. (Make it superlative)\n(c) Very few rivers are as wide as the Padma. (Make it superlative)\n(d) Barisal is one of the most beautiful districts. (Make it positive)\n(e) Winter is the driest season. (Make it comparative)",
+  "p": [],
+  "a": "(a) The Bay of Bengal is larger than any other bay in the world.\n(b) Bangla is one of the sweetest languages.\n(c) The Padma is one of the widest rivers.\n(d) Very few districts are as beautiful as Barisal.\n(e) Winter is drier than any other season.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e34",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) This is the best pen in the shop. (Make it positive)\n(b) The cow is more useful than most other animals. (Make it superlative)\n(c) Very few animals are as strong as the elephant. (Make it comparative)\n(d) Dhaka is larger than any other city in Bangladesh. (Make it positive)\n(e) Physics is one of the most difficult subjects. (Make it positive)",
+  "p": [],
+  "a": "(a) No other pen in the shop is as good as this.\n(b) The cow is one of the most useful animals.\n(c) The elephant is stronger than most other animals.\n(d) No other city in Bangladesh is as large as Dhaka.\n(e) Very few subjects are as difficult as physics.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e35",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) The mango is the sweetest fruit. (Make it comparative)\n(b) Sylhet is more beautiful than most other districts. (Make it superlative)\n(c) Very few boys are as clever as Rasel. (Make it superlative)\n(d) Rafiq is wiser than most other boys. (Make it positive)\n(e) The giraffe is taller than any other animal. (Make it superlative)",
+  "p": [],
+  "a": "(a) The mango is sweeter than any other fruit.\n(b) Sylhet is one of the most beautiful districts.\n(c) Rasel is one of the cleverest boys.\n(d) Very few boys are as wise as Rafiq.\n(e) The giraffe is the tallest animal.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e36",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Sundarbans is the largest mangrove forest in the world. (Make it positive)\n(b) Football is more popular than any other game in Brazil. (Make it superlative)\n(c) Very few games are as popular as football. (Make it comparative)\n(d) The tiger is one of the most dangerous animals. (Make it comparative)\n(e) Very few men are as generous as Haji Mohsin. (Make it superlative)",
+  "p": [],
+  "a": "(a) No other mangrove forest in the world is as large as the Sundarbans.\n(b) Football is the most popular game in Brazil.\n(c) Football is more popular than most other games.\n(d) The tiger is more dangerous than most other animals.\n(e) Haji Mohsin is one of the most generous men.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e37",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) The whale is the biggest animal in the sea. (Make it comparative)\n(b) Truth is stronger than any other weapon. (Make it superlative)\n(c) Very few fruits are as nutritious as the banana. (Make it superlative)\n(d) Nazrul was the most rebellious poet of his time. (Make it positive)\n(e) No other city is as clean as Singapore. (Make it superlative)",
+  "p": [],
+  "a": "(a) The whale is bigger than any other animal in the sea.\n(b) Truth is the strongest weapon.\n(c) The banana is one of the most nutritious fruits.\n(d) No other poet of his time was as rebellious as Nazrul.\n(e) Singapore is the cleanest city.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e38",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Mother is the dearest person to me. (Make it positive)\n(b) Cox's Bazar is more attractive than most other tourist spots. (Make it superlative)\n(c) Very few students are as regular as Rima. (Make it comparative)\n(d) No other student in our class is as tall as Imran. (Make it superlative)\n(e) Bread is not as tasty as rice to us. (Make it comparative)",
+  "p": [],
+  "a": "(a) No other person is as dear to me as mother.\n(b) Cox's Bazar is one of the most attractive tourist spots.\n(c) Rima is more regular than most other students.\n(d) Imran is the tallest student in our class.\n(e) Rice is tastier than bread to us.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e39",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Rumi is the most diligent student in the class. (Make it positive)\n(b) The Bangla New Year is more colourful than most other festivals. (Make it superlative)\n(c) Very few countries are as beautiful as Bangladesh. (Make it superlative)\n(d) Solomon was the wisest of all kings. (Make it comparative)\n(e) Our headmaster is the most experienced teacher in the school. (Make it comparative)",
+  "p": [],
+  "a": "(a) No other student in the class is as diligent as Rumi.\n(b) The Bangla New Year is one of the most colourful festivals.\n(c) Bangladesh is one of the most beautiful countries.\n(d) Solomon was wiser than any other king.\n(e) Our headmaster is more experienced than any other teacher in the school.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e40",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) The tiger is the most ferocious animal in the forest. (Make it comparative)\n(b) Rahim is stronger than any other boy in the team. (Make it superlative)\n(c) Very few scientists were as great as Newton. (Make it comparative)\n(d) Bangabandhu was one of the greatest leaders of the world. (Make it positive)\n(e) Jamal is not as brave as Kamal. (Make it comparative)",
+  "p": [],
+  "a": "(a) The tiger is more ferocious than any other animal in the forest.\n(b) Rahim is the strongest boy in the team.\n(c) Newton was greater than most other scientists.\n(d) Very few leaders of the world were as great as Bangabandhu.\n(e) Kamal is braver than Jamal.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e41",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Shafiq is the shortest boy in the group. (Make it positive)\n(b) Your bag is heavier than mine. (Make it positive)\n(c) Very few metals are as useful as iron. (Make it superlative)\n(d) This is the most interesting story I have ever read. (Make it comparative)\n(e) Very few insects are as hard-working as the ant. (Make it comparative)",
+  "p": [],
+  "a": "(a) No other boy in the group is as short as Shafiq.\n(b) My bag is not as heavy as yours.\n(c) Iron is one of the most useful metals.\n(d) This story is more interesting than any other story I have ever read.\n(e) The ant is more hard-working than most other insects.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e42",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) The Jamuna Bridge is one of the longest bridges in Bangladesh. (Make it positive)\n(b) Sumon runs faster than Babu. (Make it positive)\n(c) Very few flowers are as fragrant as the jasmine. (Make it comparative)\n(d) Mt. Everest is higher than all other peaks. (Make it positive)\n(e) The Shapla is one of the loveliest flowers. (Make it positive)",
+  "p": [],
+  "a": "(a) Very few bridges in Bangladesh are as long as the Jamuna Bridge.\n(b) Babu does not run as fast as Sumon.\n(c) The jasmine is more fragrant than most other flowers.\n(d) No other peak is as high as Mt. Everest.\n(e) Very few flowers are as lovely as the Shapla.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e43",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Shakespeare is one of the most famous writers in the world. (Make it positive)\n(b) He works harder than his brother. (Make it positive)\n(c) Very few players are as skilful as Messi. (Make it superlative)\n(d) Shakib is a better all-rounder than most other cricketers. (Make it superlative)\n(e) No other building in Dhaka is as tall as this one. (Make it superlative)",
+  "p": [],
+  "a": "(a) Very few writers in the world are as famous as Shakespeare.\n(b) His brother does not work as hard as he.\n(c) Messi is one of the most skilful players.\n(d) Shakib is one of the best all-rounders.\n(e) This is the tallest building in Dhaka.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e44",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Dhaka is one of the noisiest cities in the world. (Make it comparative)\n(b) Mitu sings better than Lipi. (Make it positive)\n(c) Very few birds sing as sweetly as the cuckoo. (Make it comparative)\n(d) The Sundarbans is more beautiful than most other forests. (Make it positive)\n(e) Rasel is more careful than most other drivers. (Make it positive)",
+  "p": [],
+  "a": "(a) Dhaka is noisier than most other cities in the world.\n(b) Lipi does not sing as well as Mitu.\n(c) The cuckoo sings more sweetly than most other birds.\n(d) Very few forests are as beautiful as the Sundarbans.\n(e) Very few drivers are as careful as Rasel.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e45",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Rabindranath is one of the greatest poets. (Make it comparative)\n(b) This road is narrower than that one. (Make it positive)\n(c) Very few men are as rich as Mr Alam. (Make it superlative)\n(d) Lipi is the youngest of the five sisters. (Make it comparative)\n(e) The sun is brighter than any other star in the sky. (Make it superlative)",
+  "p": [],
+  "a": "(a) Rabindranath is greater than most other poets.\n(b) That road is not as narrow as this one.\n(c) Mr Alam is one of the richest men.\n(d) Lipi is younger than any other sister of the five.\n(e) The sun is the brightest star in the sky.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e46",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Tea is one of the most popular drinks. (Make it positive)\n(b) Water is more necessary than food. (Make it positive)\n(c) Very few leaders were as great as Bangabandhu. (Make it comparative)\n(d) Our national flag is dearer to us than any other thing. (Make it superlative)\n(e) Lima writes better than any other girl in the class. (Make it positive)",
+  "p": [],
+  "a": "(a) Very few drinks are as popular as tea.\n(b) Food is not as necessary as water.\n(c) Bangabandhu was greater than most other leaders.\n(d) Our national flag is the dearest thing to us.\n(e) No other girl in the class writes as well as Lima.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e47",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Cricket is one of the most exciting games. (Make it comparative)\n(b) I am older than you. (Make it positive)\n(c) Very few virtues are as noble as patriotism. (Make it superlative)\n(d) Kamal is one of the most hard-working students. (Make it positive)\n(e) Our village is greener than most other villages. (Make it superlative)",
+  "p": [],
+  "a": "(a) Cricket is more exciting than most other games.\n(b) You are not as old as I.\n(c) Patriotism is one of the noblest virtues.\n(d) Very few students are as hard-working as Kamal.\n(e) Our village is one of the greenest villages.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e48",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) The Taj Mahal is one of the most beautiful buildings in the world. (Make it positive)\n(b) The Jamuna is longer than the Buriganga. (Make it positive)\n(c) Very few places are as quiet as our village. (Make it comparative)\n(d) The Pacific is the deepest ocean. (Make it positive)\n(e) Very few heroes are as brave as our freedom fighters. (Make it superlative)",
+  "p": [],
+  "a": "(a) Very few buildings in the world are as beautiful as the Taj Mahal.\n(b) The Buriganga is not as long as the Jamuna.\n(c) Our village is quieter than most other places.\n(d) No other ocean is as deep as the Pacific.\n(e) Our freedom fighters are among the bravest heroes.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e49",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Bangladesh is one of the most densely populated countries. (Make it comparative)\n(b) Light travels faster than sound. (Make it positive)\n(c) Very few buildings are as tall as this tower. (Make it superlative)\n(d) Shila sings more sweetly than any other girl. (Make it superlative)\n(e) Begum Rokeya is one of the greatest women reformers. (Make it comparative)",
+  "p": [],
+  "a": "(a) Bangladesh is more densely populated than most other countries.\n(b) Sound does not travel as fast as light.\n(c) This tower is one of the tallest buildings.\n(d) Shila sings the most sweetly of all the girls.\n(e) Begum Rokeya is greater than most other women reformers.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e50",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the degree of comparison of the following sentences as directed.\n(a) Honesty is one of the noblest virtues. (Make it positive)\n(b) A lion is braver than a fox. (Make it positive)\n(c) Very few drinks are as refreshing as green coconut water. (Make it comparative)\n(d) Rahman is one of the most honest officers. (Make it comparative)\n(e) Rony is the laziest boy in the class. (Make it positive)",
+  "p": [],
+  "a": "(a) Very few virtues are as noble as honesty.\n(b) A fox is not as brave as a lion.\n(c) Green coconut water is more refreshing than most other drinks.\n(d) Rahman is more honest than most other officers.\n(e) No other boy in the class is as lazy as Rony.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
  }
 ]

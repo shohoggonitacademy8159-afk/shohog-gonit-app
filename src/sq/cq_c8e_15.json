@@ -98,5 +98,405 @@
   "a": "(a) I write a letter.\n(b) The police caught the thief.\n(c) We will win the match.\n(d) They are building the house.\n(e) All know him.",
   "mk": "1 × 5 = 5",
   "mv": 5
+ },
+ {
+  "n": "e11",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the voice of the following sentences.\n(a) I read a book.\n(b) I will write a letter.\n(c) Do you know him?\n(d) You must finish the work today.\n(e) A poem is written by him. (Make it active)",
+  "p": [],
+  "a": "(a) A book is read by me.\n(b) A letter will be written by me.\n(c) Is he known to you?\n(d) The work must be finished by you today.\n(e) He writes a poem.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e12",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the voice of the following sentences.\n(a) She writes a poem.\n(b) They will help you.\n(c) Did he write the letter?\n(d) She can speak French.\n(e) The letter was posted by him. (Make it active)",
+  "p": [],
+  "a": "(a) A poem is written by her.\n(b) You will be helped by them.\n(c) Was the letter written by him?\n(d) French can be spoken by her.\n(e) He posted the letter.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e13",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the voice of the following sentences.\n(a) They make toys.\n(b) She will sing a song.\n(c) Does she cook rice?\n(d) We should help the poor.\n(e) The song is sung by her. (Make it active)",
+  "p": [],
+  "a": "(a) Toys are made by them.\n(b) A song will be sung by her.\n(c) Is rice cooked by her?\n(d) The poor should be helped by us.\n(e) She sings the song.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e14",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the voice of the following sentences.\n(a) He cleans the room.\n(b) We shall finish the work.\n(c) Will you help me?\n(d) I could not answer the question.\n(e) The match was won by our team. (Make it active)",
+  "p": [],
+  "a": "(a) The room is cleaned by him.\n(b) The work will be finished by us.\n(c) Shall I be helped by you?\n(d) The question could not be answered by me.\n(e) Our team won the match.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e15",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the voice of the following sentences.\n(a) We grow rice.\n(b) He will buy a bicycle.\n(c) Have you done the work?\n(d) You ought to respect elders.\n(e) The window was broken by the boys. (Make it active)",
+  "p": [],
+  "a": "(a) Rice is grown by us.\n(b) A bicycle will be bought by him.\n(c) Has the work been done by you?\n(d) Elders ought to be respected by you.\n(e) The boys broke the window.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e16",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the voice of the following sentences.\n(a) The cat drinks milk.\n(b) The teacher will praise you.\n(c) Did they win the match?\n(d) He might sell the house.\n(e) Rice is grown by farmers. (Make it active)",
+  "p": [],
+  "a": "(a) Milk is drunk by the cat.\n(b) You will be praised by the teacher.\n(c) Was the match won by them?\n(d) The house might be sold by him.\n(e) Farmers grow rice.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e17",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the voice of the following sentences.\n(a) My mother cooks food.\n(b) Rina will cook rice.\n(c) Do they play cricket?\n(d) The teacher gave him a prize.\n(e) The work will be done by me. (Make it active)",
+  "p": [],
+  "a": "(a) Food is cooked by my mother.\n(b) Rice will be cooked by Rina.\n(c) Is cricket played by them?\n(d) He was given a prize by the teacher. / A prize was given to him by the teacher.\n(e) I will do the work.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e18",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the voice of the following sentences.\n(a) Farmers plough the land.\n(b) They will open the shop.\n(c) Is he reading a book?\n(d) My uncle sent me a letter.\n(e) The thief was beaten by the people. (Make it active)",
+  "p": [],
+  "a": "(a) The land is ploughed by farmers.\n(b) The shop will be opened by them.\n(c) Is a book being read by him?\n(d) I was sent a letter by my uncle. / A letter was sent to me by my uncle.\n(e) The people beat the thief.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e19",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the voice of the following sentences.\n(a) The boy flies a kite.\n(b) I am reading a book.\n(c) Who wrote this poem?\n(d) She showed me a picture.\n(e) A house is being built by them. (Make it active)",
+  "p": [],
+  "a": "(a) A kite is flown by the boy.\n(b) A book is being read by me.\n(c) By whom was this poem written?\n(d) I was shown a picture by her.\n(e) They are building a house.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e20",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the voice of the following sentences.\n(a) Rina draws a picture.\n(b) She is writing a letter.\n(c) Who broke the glass?\n(d) They offered him a job.\n(e) The food was being cooked by mother. (Make it active)",
+  "p": [],
+  "a": "(a) A picture is drawn by Rina.\n(b) A letter is being written by her.\n(c) By whom was the glass broken?\n(d) He was offered a job by them.\n(e) Mother was cooking the food.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e21",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the voice of the following sentences.\n(a) The teacher teaches us.\n(b) They are playing football.\n(c) Who taught you English?\n(d) Everybody laughed at him.\n(e) The lesson has been learnt by him. (Make it active)",
+  "p": [],
+  "a": "(a) We are taught by the teacher.\n(b) Football is being played by them.\n(c) By whom were you taught English?\n(d) He was laughed at by everybody.\n(e) He has learnt the lesson.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e22",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the voice of the following sentences.\n(a) He tells a story.\n(b) He is eating rice.\n(c) What did you see?\n(d) The nurse looked after the patient.\n(e) The prize had been won by Rina. (Make it active)",
+  "p": [],
+  "a": "(a) A story is told by him.\n(b) Rice is being eaten by him.\n(c) What was seen by you?\n(d) The patient was looked after by the nurse.\n(e) Rina had won the prize.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e23",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the voice of the following sentences.\n(a) I know him.\n(b) The boys are flying kites.\n(c) What are you doing?\n(d) They put out the fire.\n(e) The sick should be helped by us. (Make it active)",
+  "p": [],
+  "a": "(a) He is known to me.\n(b) Kites are being flown by the boys.\n(c) What is being done by you?\n(d) The fire was put out by them.\n(e) We should help the sick.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e24",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Change the voice of the following sentences.\n(a) She buys a pen.\n(b) Mother is cooking food.\n(c) Why did he beat the dog?\n(d) We should take care of our health.\n(e) The problem can be solved by her. (Make it active)",
+  "p": [],
+  "a": "(a) A pen is bought by her.\n(b) Food is being cooked by mother.\n(c) Why was the dog beaten by him?\n(d) Our health should be taken care of by us.\n(e) She can solve the problem.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e25",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the voice of the following sentences.\n(a) They speak English.\n(b) We are watching a film.\n(c) When will you finish the work?\n(d) People speak highly of him.\n(e) The poet is known to all. (Make it active)",
+  "p": [],
+  "a": "(a) English is spoken by them.\n(b) A film is being watched by us.\n(c) When will the work be finished by you?\n(d) He is spoken highly of by people.\n(e) All know the poet.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e26",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the voice of the following sentences.\n(a) Karim opened the door.\n(b) The farmer was cutting the crops.\n(c) Where did you buy the pen?\n(d) The boys made fun of the old man.\n(e) I was pleased with his work. (Make it active)",
+  "p": [],
+  "a": "(a) The door was opened by Karim.\n(b) The crops were being cut by the farmer.\n(c) Where was the pen bought by you?\n(d) The old man was made fun of by the boys.\n(e) His work pleased me.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e27",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the voice of the following sentences.\n(a) The police caught the thief.\n(b) She was making tea.\n(c) Open the door.\n(d) The news surprised me.\n(e) The hall was filled with people. (Make it active)",
+  "p": [],
+  "a": "(a) The thief was caught by the police.\n(b) Tea was being made by her.\n(c) Let the door be opened.\n(d) I was surprised at the news.\n(e) People filled the hall.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e28",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the voice of the following sentences.\n(a) He broke the glass.\n(b) They were building a house.\n(c) Shut the window.\n(d) His behaviour pleased us.\n(e) Let the light be switched off. (Make it active)",
+  "p": [],
+  "a": "(a) The glass was broken by him.\n(b) A house was being built by them.\n(c) Let the window be shut.\n(d) We were pleased with his behaviour.\n(e) Switch off the light.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e29",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the voice of the following sentences.\n(a) She sang a song.\n(b) He was reading the newspaper.\n(c) Do the work.\n(d) The result satisfied her.\n(e) Let the flowers not be plucked. (Make it active)",
+  "p": [],
+  "a": "(a) A song was sung by her.\n(b) The newspaper was being read by him.\n(c) Let the work be done.\n(d) She was satisfied with the result.\n(e) Don't pluck the flowers.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e30",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the voice of the following sentences.\n(a) We won the match.\n(b) The workers were repairing the road.\n(c) Help the old man.\n(d) Water fills the bucket.\n(e) By whom was the cake eaten? (Make it active)",
+  "p": [],
+  "a": "(a) The match was won by us.\n(b) The road was being repaired by the workers.\n(c) Let the old man be helped.\n(d) The bucket is filled with water.\n(e) Who ate the cake?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e31",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the voice of the following sentences.\n(a) The storm destroyed the house.\n(b) I have done the work.\n(c) Bring a glass of water.\n(d) Smoke filled the room.\n(e) Was the letter written by you? (Make it active)",
+  "p": [],
+  "a": "(a) The house was destroyed by the storm.\n(b) The work has been done by me.\n(c) Let a glass of water be brought.\n(d) The room was filled with smoke.\n(e) Did you write the letter?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e32",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the voice of the following sentences.\n(a) Rahim wrote a letter.\n(b) She has finished her homework.\n(c) Learn the lesson.\n(d) His conduct annoyed me.\n(e) Is English spoken by them? (Make it active)",
+  "p": [],
+  "a": "(a) A letter was written by Rahim.\n(b) Her homework has been finished by her.\n(c) Let the lesson be learnt.\n(d) I was annoyed at his conduct.\n(e) Do they speak English?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e33",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the voice of the following sentences.\n(a) They built a bridge.\n(b) They have won the prize.\n(c) Close the book.\n(d) The book interests me.\n(e) What is being cooked by mother? (Make it active)",
+  "p": [],
+  "a": "(a) A bridge was built by them.\n(b) The prize has been won by them.\n(c) Let the book be closed.\n(d) I am interested in the book.\n(e) What is mother cooking?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e34",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the voice of the following sentences.\n(a) I saw a tiger.\n(b) He has broken the chair.\n(c) Post the letter.\n(d) The accident shocked us.\n(e) I was given a book by my father. (Make it active)",
+  "p": [],
+  "a": "(a) A tiger was seen by me.\n(b) The chair has been broken by him.\n(c) Let the letter be posted.\n(d) We were shocked at the accident.\n(e) My father gave me a book.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e35",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the voice of the following sentences.\n(a) The dog bit the boy.\n(b) We have seen the film.\n(c) Don't touch the wire.\n(d) Everybody knows the singer.\n(e) The garden is looked after by the gardener. (Make it active)",
+  "p": [],
+  "a": "(a) The boy was bitten by the dog.\n(b) The film has been seen by us.\n(c) Let the wire not be touched.\n(d) The singer is known to everybody.\n(e) The gardener looks after the garden.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e36",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the voice of the following sentences.\n(a) Columbus discovered America.\n(b) Rahim has written a story.\n(c) Do not waste water.\n(d) They call him a hero.\n(e) The baby is being taken care of by her. (Make it active)",
+  "p": [],
+  "a": "(a) America was discovered by Columbus.\n(b) A story has been written by Rahim.\n(c) Let water not be wasted.\n(d) He is called a hero by them.\n(e) She is taking care of the baby.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e37",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the voice of the following sentences.\n(a) He gave me a pen.\n(b) The cat has drunk the milk.\n(c) Don't insult the poor.\n(d) One should keep one's promise.\n(e) The bridge will have been completed by them. (Make it active)",
+  "p": [],
+  "a": "(a) I was given a pen by him.\n(b) The milk has been drunk by the cat.\n(c) Let the poor not be insulted.\n(d) Promises should be kept.\n(e) They will have completed the bridge.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e38",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Change the voice of the following sentences.\n(a) She lost her bag.\n(b) The girl has lost her pen.\n(c) Please help me.\n(d) People say that he is honest.\n(e) The tree was cut down by the woodcutter. (Make it active)",
+  "p": [],
+  "a": "(a) Her bag was lost by her.\n(b) Her pen has been lost by the girl.\n(c) You are requested to help me.\n(d) It is said that he is honest.\n(e) The woodcutter cut down the tree.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e39",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the voice of the following sentences.\n(a) The cat killed the rat.\n(b) They had left the village.\n(c) Please give me a book.\n(d) Somebody has stolen my watch.\n(e) The road is being repaired by the workers. (Make it active)",
+  "p": [],
+  "a": "(a) The rat was killed by the cat.\n(b) The village had been left by them.\n(c) You are requested to give me a book.\n(d) My watch has been stolen.\n(e) The workers are repairing the road.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e40",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the voice of the following sentences.\n(a) My father bought a car.\n(b) He had finished the work before I came.\n(c) Obey your parents.\n(d) They made him king.\n(e) The radio was invented by Marconi. (Make it active)",
+  "p": [],
+  "a": "(a) A car was bought by my father.\n(b) The work had been finished by him before I came.\n(c) Your parents should be obeyed.\n(d) He was made king by them.\n(e) Marconi invented the radio.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e41",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the voice of the following sentences.\n(a) They elected him captain.\n(b) She had cooked the food.\n(c) Love your country.\n(d) I need a pen.\n(e) The cake was made by my sister. (Make it active)",
+  "p": [],
+  "a": "(a) He was elected captain by them.\n(b) The food had been cooked by her.\n(c) Your country should be loved.\n(d) A pen is needed by me.\n(e) My sister made the cake.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e42",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the voice of the following sentences.\n(a) The boys made a noise.\n(b) The police had arrested the man.\n(c) Respect your teachers.\n(d) People grow tea in Sylhet.\n(e) The money was stolen by a thief. (Make it active)",
+  "p": [],
+  "a": "(a) A noise was made by the boys.\n(b) The man had been arrested by the police.\n(c) Your teachers should be respected.\n(d) Tea is grown in Sylhet.\n(e) A thief stole the money.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e43",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the voice of the following sentences.\n(a) Tagore wrote 'Gitanjali'.\n(b) I shall have done the work by tomorrow.\n(c) Let him do it.\n(d) The judge will hear the case tomorrow.\n(e) The exam will be taken by the teachers. (Make it active)",
+  "p": [],
+  "a": "(a) 'Gitanjali' was written by Tagore.\n(b) The work will have been done by me by tomorrow.\n(c) Let it be done by him.\n(d) The case will be heard by the judge tomorrow.\n(e) The teachers will take the exam.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e44",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the voice of the following sentences.\n(a) The farmer sold the cow.\n(b) They will have finished the job by evening.\n(c) Let them play the game.\n(d) Nobody saw him.\n(e) The rules must be obeyed by everyone. (Make it active)",
+  "p": [],
+  "a": "(a) The cow was sold by the farmer.\n(b) The job will have been finished by them by evening.\n(c) Let the game be played by them.\n(d) He was not seen by anybody.\n(e) Everyone must obey the rules.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e45",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the voice of the following sentences.\n(a) We planted trees.\n(b) He will have written the letter.\n(c) Let us sing a song.\n(d) He did not do the work.\n(e) The old man was laughed at by the boys. (Make it active)",
+  "p": [],
+  "a": "(a) Trees were planted by us.\n(b) The letter will have been written by him.\n(c) Let a song be sung by us.\n(d) The work was not done by him.\n(e) The boys laughed at the old man.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e46",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the voice of the following sentences.\n(a) She took the medicine.\n(b) She has sent me a gift.\n(c) Let me do the work.\n(d) She does not like tea.\n(e) The cow is milked by the milkman. (Make it active)",
+  "p": [],
+  "a": "(a) The medicine was taken by her.\n(b) I have been sent a gift by her.\n(c) Let the work be done by me.\n(d) Tea is not liked by her.\n(e) The milkman milks the cow.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e47",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the voice of the following sentences.\n(a) The teacher punished the boy.\n(b) They have taught us English.\n(c) You should do your duty.\n(d) They are not playing cricket.\n(e) The field has been ploughed by the farmer. (Make it active)",
+  "p": [],
+  "a": "(a) The boy was punished by the teacher.\n(b) We have been taught English by them.\n(c) Your duty should be done by you.\n(d) Cricket is not being played by them.\n(e) The farmer has ploughed the field.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e48",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the voice of the following sentences.\n(a) He drove the car.\n(b) The teacher has given us a task.\n(c) We must obey the rules.\n(d) We have not finished the work.\n(e) A new school was built by the government. (Make it active)",
+  "p": [],
+  "a": "(a) The car was driven by him.\n(b) We have been given a task by the teacher.\n(c) The rules must be obeyed by us.\n(d) The work has not been finished by us.\n(e) The government built a new school.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e49",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the voice of the following sentences.\n(a) They ate the mangoes.\n(b) We had invited him.\n(c) He can climb the tree.\n(d) The doctor examined the patient carefully.\n(e) Your shoes should be polished. (Make it active)",
+  "p": [],
+  "a": "(a) The mangoes were eaten by them.\n(b) He had been invited by us.\n(c) The tree can be climbed by him.\n(d) The patient was examined carefully by the doctor.\n(e) Polish your shoes.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e50",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Change the voice of the following sentences.\n(a) I forgot his name.\n(b) He will have bought the tickets.\n(c) They may help us.\n(d) Our team will win the trophy.\n(e) Football is played by boys all over the world. (Make it active)",
+  "p": [],
+  "a": "(a) His name was forgotten by me.\n(b) The tickets will have been bought by him.\n(c) We may be helped by them.\n(d) The trophy will be won by our team.\n(e) Boys all over the world play football.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
  }
 ]
