@@ -25,5 +25,8 @@ for _c in CQ.values():
 js=lambda o: json.dumps(o,ensure_ascii=False,separators=(',',':'))
 sys.path.insert(0,os.path.join(here,'..')); import encjs
 QB=json.load(open(os.path.join(here,'qb_sets.json'))) if os.path.exists(os.path.join(here,'qb_sets.json')) else []
-encjs.write(os.path.join(here,'..','..','www','sq.js'),{'SOHOG_SQ':SQ,'SOHOG_CQ':CQ,'SOHOG_QB':QB},'সংক্ষিপ্ত ও সৃজনশীল প্রশ্ন (src/sq/build_sq.py থেকে তৈরি)')
+import enx_build
+ENX,_enx_skip=enx_build.build()
+if _enx_skip: print('ENX skipped',len(_enx_skip))
+encjs.write(os.path.join(here,'..','..','www','sq.js'),{'SOHOG_SQ':SQ,'SOHOG_CQ':CQ,'SOHOG_QB':QB,'SOHOG_ENX':ENX},'সংক্ষিপ্ত ও সৃজনশীল প্রশ্ন (src/sq/build_sq.py থেকে তৈরি)')
 print('SQ',{k:sum(map(len,d.values())) for k,d in SQ.items()},'CQ',{k:{c:len(v) for c,v in d.items()} for k,d in CQ.items()})

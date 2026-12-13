@@ -587,6 +587,34 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .exam-bar .timer.low{color:var(--bad)}
 .eq{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:12px 14px;margin:0;display:flex;flex-direction:column;gap:8px}
 .eq legend{float:left;width:100%;padding:0;margin-bottom:4px;font-weight:600;font-size:16px;line-height:1.45}
+.enx{font-family:'Liberation Serif','Times New Roman',Georgia,serif;gap:10px}
+.enx-no-h{font-weight:700;font-size:16px}.enx-no-h small{font-weight:500;color:var(--muted);font-family:inherit}
+.enx-h{font-weight:700;font-size:15.5px;line-height:1.45}.enx-h small{color:var(--muted);font-weight:500}
+.enx-pass{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg)}.enx-pass summary{cursor:pointer;font-weight:600}
+.enx-pass p,.enx-text p{margin:6px 0;line-height:1.75;font-size:16px}
+.enx-box{display:flex;flex-wrap:wrap;gap:6px}.enx-box span{border:1.5px solid var(--fg);padding:3px 10px;border-radius:6px;font-size:15px}
+.enx-l{font-weight:700}
+.enx-in{font:inherit;font-size:16px;min-width:90px;width:9em;max-width:100%;padding:5px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
+.enx .enx-in{height:34px;min-height:0;line-height:1.2;padding:2px 8px;width:7.5em;vertical-align:baseline;box-sizing:border-box}
+.enx .enx-sel{height:36px;min-height:0;padding:2px 6px}
+.enx .enx-in.w{width:100%;margin-top:4px}.enx-in:focus,.enx-sel:focus,.enx-pt:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.enx-sel{font:inherit;font-size:15.5px;padding:5px 6px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);max-width:100%}
+.enx-q{line-height:1.6;font-size:16px}
+.enx-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.enx-opts.two{grid-template-columns:1fr 1fr;max-width:280px}
+.enx-opt{font:inherit;font-size:15px;text-align:left;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);min-height:42px;cursor:pointer}
+.enx-opt span{font-weight:700;margin-right:4px}.enx-opt.on{border-color:var(--accent);background:var(--accent-soft)}.enx-opt.right{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+.enx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.enx-grid label{display:flex;flex-direction:column;gap:4px;font-size:15px}
+.enx-tw{overflow-x:auto}.enx-tbl{border-collapse:collapse;width:100%;font-size:15px}.enx-tbl th,.enx-tbl td{border:1px solid var(--fg);padding:6px 8px;vertical-align:top;text-align:left}
+.enx-tbl.st td{padding:4px 8px}
+.enx-B{margin:0;padding-left:28px;font-size:15.5px;line-height:1.6}
+.enx-sents div{margin:3px 0;line-height:1.55;font-size:15.5px}
+.enx-ord{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.enx-ord label{display:flex;align-items:center;gap:6px;font-weight:700}
+.enx-sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.enx-sub .enx-sel{flex:1 1 140px}
+.enx-pt{font-family:inherit;font-size:16px;line-height:1.6;width:100%}
+.enx-ans{display:inline;padding:1px 6px;border-radius:6px;font-weight:600}.enx-ans.ok{background:color-mix(in srgb,var(--good) 18%,transparent)}.enx-ans.no{background:color-mix(in srgb,#e53935 15%,transparent)}
+.enx-ans small{font-weight:500;color:var(--good)}
+.enx-ok{color:var(--good);font-weight:700}.enx-no{color:#e53935;font-weight:700}
+.enx-key{border-left:3px solid var(--good);padding:6px 10px;background:var(--bg);border-radius:6px;font-size:15px;line-height:1.6}
 .eopt{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer}
 .eopt input{position:absolute;opacity:0;width:1px;height:1px}
 .eopt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
@@ -1623,10 +1651,20 @@ Object.assign(COURSES.c6s,{offer:COURSES.c6.offer, pkg:'c6', exam:COURSES.c6.exa
 /* ৭ম শ্রেণি: গণিত ও বিজ্ঞান একটি প্যাকেজে (ফি ৪৯ টাকা), ৬ষ্ঠ ও ৮ম শ্রেণির মতো */
 Object.assign(COURSES.c7,{offer:COURSES.c8.offer, exam:'৭ম শ্রেণির বার্ষিক', ptitle:'৭ম শ্রেণি গণিত ও বিজ্ঞান', bsubj:'গণিত ও বিজ্ঞান', bundle:['c7s'], banner:{badge:'Class 7', main:'গণিত ও বিজ্ঞান', sub:'প্রতি বিষয়ে সপ্তাহে ২ পরীক্ষা + রিভিশন'}});
 Object.assign(COURSES.c7s,{offer:COURSES.c7.offer, pkg:'c7', exam:COURSES.c7.exam});
+/* ইংরেজি (৬ষ্ঠ–৮ম): ১ম ও ২য় পত্র একই প্যাকেজে, মাসিক ৳৪৯; লাইভ ক্লাসসহ ৳৯৯ (পেমেন্টে course = '<id>+cls')।
+   অনলাইন পরীক্ষা শুধু Part A-র স্বয়ংক্রিয় নম্বরের অংশ (SOHOG_ENX); লিখিত অংশ নেই। ৭ম শ্রেণির ১ম পত্র এখনো যোগ হয়নি। */
+const EN_OFFER={price:49, clsPrice:99, perWeek:2, daily:{marks:20, mins:20}, friday:{marks:40, mins:40}};
+Object.assign(COURSES.c6e,{offer:EN_OFFER, exam:'৬ষ্ঠ শ্রেণির বার্ষিক', ptitle:'৬ষ্ঠ শ্রেণি ইংরেজি (১ম ও ২য় পত্র)', bsubj:'ইংরেজি ১ম ও ২য় পত্র', bundle:['c6e1'], banner:{badge:'Class 6', main:'English', sub:'১ম ও ২য় পত্র · প্রতি পত্রে সপ্তাহে ২ পরীক্ষা'}});
+Object.assign(COURSES.c6e1,{offer:EN_OFFER, pkg:'c6e', exam:COURSES.c6e.exam});
+Object.assign(COURSES.c7e,{offer:EN_OFFER, exam:'৭ম শ্রেণির বার্ষিক', ptitle:'৭ম শ্রেণি ইংরেজি', bsubj:'ইংরেজি', banner:{badge:'Class 7', main:'English', sub:'২য় পত্র (Grammar) · সপ্তাহে ২ পরীক্ষা'}});
+Object.assign(COURSES.c8e,{offer:EN_OFFER, exam:'৮ম শ্রেণির বার্ষিক', ptitle:'৮ম শ্রেণি ইংরেজি (১ম ও ২য় পত্র)', bsubj:'ইংরেজি ১ম ও ২য় পত্র', bundle:['c8e1'], banner:{badge:'Class 8', main:'English', sub:'১ম ও ২য় পত্র · প্রতি পত্রে সপ্তাহে ২ পরীক্ষা'}});
+Object.assign(COURSES.c8e1,{offer:EN_OFFER, pkg:'c8e', exam:COURSES.c8e.exam});
+const CLASS_EN={c6:'c6e',c7:'c7e',c8:'c8e'};
 /* ৫ম শ্রেণি (প্রাথমিক): গণিত ও বিজ্ঞান একটি কোর্সে, সম্পূর্ণ ফ্রী; বৃত্তি ও বার্ষিক পরীক্ষার প্রস্তুতি */
 Object.assign(COURSES.p5,{offer:{price:0, free:true, perWeek:2, daily:{marks:20, mins:15}, friday:{marks:50, mins:40}}, exam:'প্রাথমিক বৃত্তি ও বার্ষিক', ptitle:'৫ম শ্রেণি গণিত ও বিজ্ঞান', bsubj:'গণিত ও বিজ্ঞান', bundle:['p5s'], banner:{badge:'Class 5 · সম্পূর্ণ ফ্রী', main:'গণিত ও বিজ্ঞান', sub:'বৃত্তি ও বার্ষিক পরীক্ষার প্রস্তুতি'}});
 Object.assign(COURSES.p5s,{offer:COURSES.p5.offer, pkg:'p5', exam:COURSES.p5.exam});
-const pkgKey=cid=>(COURSES[cid]&&COURSES[cid].pkg)||cid;
+const pkgKey=cid=>{ cid=String(cid||'').replace(/\+cls$/,''); return (COURSES[cid]&&COURSES[cid].pkg)||cid; };
+const isClsPay=c=>/\+cls$/.test(String(c||''));
 const PKG_IDS=()=>Object.keys(COURSES).filter(k=>COURSES[k].offer&&!COURSES[k].pkg);
 Object.assign(COURSES.c9,{offer:{price:49, perWeek:2, daily:{marks:20, mins:15}, friday:{marks:50, mins:40}}, exam:'এসএসসি ২০২৮', ptitle:'এসএসসি ২০২৮ সাধারণ গণিত', banner:{badge:'SSC 28', main:'সাধারণ গণিত', sub:'সপ্তাহে ২ পরীক্ষা + রিভিশন'}});
 Object.assign(COURSES.c9h,{offer:{price:49, perWeek:2, daily:{marks:20, mins:15}, friday:{marks:50, mins:40}}, exam:'এসএসসি ২০২৮', ptitle:'এসএসসি ২০২৮ উচ্চতর গণিত', banner:{badge:'SSC 28', main:'উচ্চতর গণিত', sub:'সপ্তাহে ২ পরীক্ষা + রিভিশন'}});
@@ -1811,10 +1849,11 @@ function vHome(){
   /* হোমের কোর্স: ছোট, সাদা, বর্গাকার টাইল (প্রতি সারিতে ৩টি) */
   const LIVE_B='<span class="live-badge" aria-label="আজ লাইভ পরীক্ষা আছে"><i></i>লাইভ</span>';
   const sqTile=(id,kind)=>{ const c=COURSES[id], i=ti++, combo=kind==='combo';
-    const live=combo?bundleOf(id).some(liveToday):liveToday(id);
+    const enk=CLASS_EN[id]&&COURSES[CLASS_EN[id]].offer?CLASS_EN[id]:'';
+    const live=(combo?bundleOf(id).some(liveToday):liveToday(id))||(enk&&bundleOf(enk).some(liveToday));
     const arts=combo?bundleOf(id).map(k=>art(COURSES[k].art)).join(''):art(c.art);
     const attr=combo||HUB_CLASSES.includes(id)?`data-chub="${id}"`:`data-course="${id}"`;
-    const sub=(combo?(c.bsubj||c.subj):c.subj)||c.sub||'';
+    const sub=enk?'গণিত, বিজ্ঞান ও ইংরেজি':(combo?(c.bsubj||c.subj):c.subj)||c.sub||'';
     const fee=c.offer&&(combo||!c.pkg)?feeTag(c.offer):'';
     return `<button class="sqt t-${c.t}" style="--i:${i}" ${attr}>${live?LIVE_B:''}<span class="sqt-art${combo?' two':''}">${arts}</span><b>${c.name}</b>${sub?`<span class="sqt-sub">${esc(sub)}</span>`:''}${fee?`<span class="sqt-fee">${fee}</span>`:''}</button>`; };
   const sqPrime=()=>`<button class="sqt t-green" style="--i:${ti++}" data-primary>${liveToday('p5')||liveToday('p5s')?LIVE_B:''}<span class="sqt-art">${art('kids')}</span><b>পঞ্চম শ্রেণি</b><span class="sqt-sub">গণিত ও বিজ্ঞান</span><span class="sqt-fee ${S.joined?'ok':'free'}">${S.joined?'✓ যুক্ত হয়েছ':'সম্পূর্ণ ফ্রী'}</span></button>`;
@@ -1873,7 +1912,7 @@ function vWeekly(){
 }
 function offerCard(id,o){
   const c=COURSES[id], enrolled=!!(S.enrolled&&S.enrolled[id]);
-  const nq=c.chapters.reduce((n,_,i)=>n+bankFor(id,i+1).length,0);
+  const nq=c.chapters.reduce((n,_,i)=>n+(isEnx(id)?enxAll(id,i+1).length:bankFor(id,i+1).length),0);
   const nex=Object.values(c.exs||{}).reduce((n,a)=>n+a.length,0);
   const perks=[
     ['calendar',freqOf(o).perk],
@@ -1909,7 +1948,8 @@ function offerCard(id,o){
   </section>`;
 }
 /* পরীক্ষার হার: প্রতিদিন / সপ্তাহে n টি / মাসে n টি */
-function freqOf(o){
+function freqOf(o){ const f=freqOf0(o); if(o&&o===EN_OFFER) f.title=f.title.replace('MCQ এক্সাম','পরীক্ষা'); return f; }
+function freqOf0(o){
   if(o&&o.perWeek) return {chip:`সপ্তাহে ${bn(o.perWeek)}টি লাইভ পরীক্ষা`, n:o.perWeek, stat:'সাপ্তাহিক লাইভ পরীক্ষা', title:`সপ্তাহে ${bn(o.perWeek)}টি লাইভ MCQ এক্সাম`, desc:`রুটিন অনুযায়ী সপ্তাহে ${bn(o.perWeek)}টি লাইভ পরীক্ষা, প্রতিটি ${bn(o.daily.marks)} নম্বর, সময় ${bn(o.daily.mins)} মিনিট। রুটিনে দেওয়া অধ্যায়/অনুশীলনী থেকে প্রশ্ন আসে, পরীক্ষা সারাদিন খোলা থাকে।`, perk:`সপ্তাহে ${bn(o.perWeek)}টি লাইভ পরীক্ষা (${bn(o.daily.marks)} নম্বর, ${bn(o.daily.mins)} মিনিট), রুটিন অনুযায়ী`};
   if(o&&o.perMonth) return {chip:`মাসে ${bn(o.perMonth)}টি লাইভ পরীক্ষা`, n:o.perMonth, stat:'মাসিক লাইভ পরীক্ষা', title:`মাসে ${bn(o.perMonth)}টি লাইভ MCQ এক্সাম`, desc:`মাসে ${bn(o.perMonth)}টি লাইভ পরীক্ষা (মোটামুটি একদিন পরপর), প্রতিটি ${bn(o.daily.marks)} নম্বর, সময় ${bn(o.daily.mins)} মিনিট। রুটিনে দেওয়া অধ্যায়/অনুশীলনী থেকে প্রশ্ন আসে, পরীক্ষা সারাদিন খোলা থাকে।`, perk:`মাসে ${bn(o.perMonth)}টি লাইভ পরীক্ষা (${bn(o.daily.marks)} নম্বর, ${bn(o.daily.mins)} মিনিট), রুটিন অনুযায়ী`};
   return {chip:'প্রতিদিন লাইভ পরীক্ষা', n:6, stat:'দিন লাইভ পরীক্ষা', title:'ডেইলি লাইভ MCQ এক্সাম', desc:o?`শনি থেকে বৃহস্পতিবার প্রতিদিন ${bn(o.daily.marks)} নম্বরের লাইভ পরীক্ষা, সময় ${bn(o.daily.mins)} মিনিট। রুটিনে দেওয়া অধ্যায়/অনুশীলনী থেকে প্রশ্ন আসে, পরীক্ষা সারাদিন খোলা থাকে।`:'', perk:o?`শনি – বৃহস্পতিবার প্রতিদিন ${bn(o.daily.marks)} নম্বরের লাইভ পরীক্ষা (${bn(o.daily.mins)} মিনিট)`:''};
@@ -1935,7 +1975,7 @@ function courseBanner(id,size){
 }
 function bundleOf(id){ return [id].concat(COURSES[id].bundle||[]); }
 function bundleStats(id){ const mem=bundleOf(id);
-  return {mem, nch:mem.reduce((s,m)=>s+COURSES[m].chapters.length,0), nq:mem.reduce((s,m)=>s+COURSES[m].chapters.reduce((n,_,i)=>n+bankFor(m,i+1).length,0),0), nex:mem.reduce((s,m)=>s+Object.values(COURSES[m].exs||{}).reduce((n,a)=>n+a.length,0),0), uw:mem.length>1?'অনুশীলনী ও পাঠ':'অনুশীলনী'}; }
+  return {mem, nch:mem.reduce((s,m)=>s+COURSES[m].chapters.length,0), nq:mem.reduce((s,m)=>s+COURSES[m].chapters.reduce((n,_,i)=>n+(isEnx(m)?enxAll(m,i+1).length:bankFor(m,i+1).length),0),0), nex:mem.reduce((s,m)=>s+Object.values(COURSES[m].exs||{}).reduce((n,a)=>n+a.length,0),0), uw:mem.length>1?'অনুশীলনী ও পাঠ':'অনুশীলনী'}; }
 function pkgLinkCard(id){ const k=COURSES[id].pkg||id, p=COURSES[k];
   return `<article class="pcard"><span class="offer-tag" style="align-self:flex-start">কোর্সে অন্তর্ভুক্ত</span><b class="pc-title">${esc(COURSES[id].subj)}-এর লাইভ পরীক্ষা "${esc(ptitle(p))}" কোর্সের অন্তর্ভুক্ত। একই প্যাকেজে (মাসিক ৳${bn(p.offer.price)}) দুই বিষয়ের পরীক্ষা দেওয়া যাবে।</b><button class="btn" data-course="${k}">${esc(ptitle(p))} দেখো</button></article>`; }
 function courseFeatures(id){
@@ -1945,7 +1985,9 @@ function courseFeatures(id){
     ['#e0457b','calendar',(c.bundle?'প্রতি বিষয়ে ':'')+freqOf(o).title,(c.bundle?`${c.bsubj}: প্রতিটি বিষয়ে আলাদা রুটিন। `:'')+freqOf(o).desc],
     !o.friday?null:['#f08c1a','exam','শুক্রবার রিভিশন পরীক্ষা',`প্রতি শুক্রবার ${bn(o.friday.marks)} নম্বরের পরীক্ষা, সময় ${bn(o.friday.mins)} মিনিট। সিলেবাস পুরো সপ্তাহের পরীক্ষাগুলোর সিলেবাস, সাথে আলাদা মেধাতালিকা।`],
     ['#e53935','report','মাসিক পরীক্ষা ও মডেল টেস্ট','রুটিনের বাইরে মাসিক পরীক্ষা ও মডেল টেস্ট। নম্বর, সময় ও সিলেবাস প্রতিবার আলাদাভাবে ঘোষণা করা হয়।'],
-    ['#8e44ef','openbook','লেকচার শিট ও স্টাডি ম্যাটেরিয়াল',`অধ্যায় ও অনুশীলনীভিত্তিক নোট। প্রতিটি পরীক্ষার সিলেবাস অনুযায়ী নোট নিজে থেকে "স্টাডি ম্যাটেরিয়াল"-এ চলে আসে, পরীক্ষা দাও বোতামের ঠিক উপরে।`],
+    QM_EN(id)?['#8e44ef','openbook','Part A-র সব ধরনের প্রশ্ন','Gap filling, Right form of verbs, Substitution table, Narration, Changing sentences, Punctuation আর ১ম পত্রের Seen/Unseen passage (MCQ, শূন্যস্থান, টেবিল, True/False), Matching ও Rearranging — অ্যাপেই উত্তর লিখে বা বেছে পরীক্ষা, নম্বর নিজে থেকে।']:null,
+    QM_EN(id)&&o.clsPrice?['#e53935','play',`লাইভ ক্লাস (ক্লাসসহ প্যাকেজ ৳${bn(o.clsPrice)})`,'ক্লাসসহ প্যাকেজ নিলে লাইভ ক্লাস ও রেকর্ড ক্লাসের লিংক পাবে। শুধু পরীক্ষার প্যাকেজ ৳'+bn(o.price)+'।']:null,
+    QM_EN(id)?null:['#8e44ef','openbook','লেকচার শিট ও স্টাডি ম্যাটেরিয়াল',`অধ্যায় ও অনুশীলনীভিত্তিক নোট। প্রতিটি পরীক্ষার সিলেবাস অনুযায়ী নোট নিজে থেকে "স্টাডি ম্যাটেরিয়াল"-এ চলে আসে, পরীক্ষা দাও বোতামের ঠিক উপরে।`],
     ['#1e88e5','pencil',`${bn(nq)}+ প্রশ্নের প্রশ্নব্যাংক`,`${bn(bs.nch)}টি অধ্যায়${nex?` ও ${bn(nex)}টি ${bs.uw}`:''} জুড়ে সহজ, মধ্যম ও কঠিন প্রশ্ন। প্রতিটি শিক্ষার্থী এলোমেলোভাবে আলাদা প্রশ্ন পায়, তাই দেখাদেখির সুযোগ কম।`],
     ['#2e9e5b','check','ফলাফল পরের দিন সকাল ৬টায়','যেকোনো পরীক্ষার ফলাফল পরের দিন সকাল ৬টায় প্রকাশিত হবে। তখন নম্বর, প্রতিটি প্রশ্নের সঠিক উত্তর ও ব্যাখ্যা দেখা যাবে। উত্তর একবার দিলে আর বদলানো যায় না, তাই আসল পরীক্ষার অভ্যাস তৈরি হয়।'],
     ['#f2b705','medal','মেধাতালিকা','প্রতিটি পরীক্ষার মেধাতালিকা সবাই দেখতে পারে। প্রথমবার দেওয়া নম্বরে মেধাক্রম, সমান নম্বর হলে যে আগে জমা দিয়েছে সে উপরে।'],
@@ -1996,8 +2038,8 @@ function vCourseOffer(){
     ${sylCard(m)}`).join('')}
     ${id==='p5'?britiInfo():''}
     <div class="buybar">${o.free?`<div class="bb-price"><span>ফি</span><b>ফ্রী</b></div><span class="bb-free">✓ সবার জন্য উন্মুক্ত</span>`:pkgActive(id)||pendingPay(id)
-      ?pkgBadge(id)+(pkgActive(id)?`<button class="btn outline bb-btn" data-buy="${id}">নবায়ন</button>`:'')
-      :`<div class="bb-price"><span>মাসিক ফি</span><b>৳${bn(o.price)}</b></div><button class="btn bb-btn" data-buy="${id}">প্যাকেজ নাও</button>`}</div>
+      ?pkgBadge(id)+(pkgActive(id)?`<button class="btn outline bb-btn" data-buy="${id}" ${o.clsPrice&&clsUntil(id)>Date.now()?'data-buytier="1"':''}>নবায়ন</button>`:'')+(o.clsPrice&&pkgActive(id)&&clsUntil(id)<=Date.now()?`<button class="btn bb-btn" data-buy="${id}" data-buytier="1">🎥 ক্লাসসহ নাও</button>`:'')
+      :`<div class="bb-price"><span>মাসিক ফি</span><b>৳${bn(o.price)}${o.clsPrice?`<small style="font-size:13px;font-weight:600;color:var(--muted)"> · ক্লাসসহ ৳${bn(o.clsPrice)}</small>`:''}</b></div><button class="btn bb-btn" data-buy="${id}">প্যাকেজ নাও</button>`}</div>
   </div>`;
 }
 function vCourse(){
@@ -2076,13 +2118,17 @@ const freeLive=cid=>RSTATE==='ready'&&freeBatchExams(cid).some(e=>e.date===today
 const HUB_CLASSES=['c6','c7','c8','c9','c9h','c10','c10h','h11','h12'];
 function vCHub(){
   const cid=HUB_CLASSES.includes(S.chubCid)?S.chubCid:HUB_CLASSES[0], c=COURSES[cid];
-  return `<div class="screen">${backTop(`${c.name} ${c.bsubj||c.subj||''}`,'home')}
+  return `<div class="screen">${backTop(`${c.name} ${CLASS_EN[cid]&&COURSES[CLASS_EN[cid]].offer?'গণিত, বিজ্ঞান ও ইংরেজি':c.bsubj||c.subj||''}`,'home')}
     <p class="muted" style="margin:0">এই শ্রেণির কোর্স ও ফ্রী ব্যাচ। কার্ডে চাপ দিলে বিস্তারিত, রুটিন ও পরীক্ষা দেখা যাবে।</p>
     <div class="chub-list">
       ${c.offer?`<article class="pcard">${liveToday(cid)?'<span class="live-badge"><i></i>লাইভ</span>':''}
         <button class="pc-img" data-course="${cid}" aria-label="${esc(ptitle(c))}">${courseBanner(cid,'sm')}</button>
         <b class="pc-title">${esc(ptitle(c))}</b>
         <button class="pc-more" data-course="${cid}">বিস্তারিত দেখো</button></article>`:''}
+      ${CLASS_EN[cid]&&COURSES[CLASS_EN[cid]].offer?(k=>`<article class="pcard">${bundleOf(k).some(liveToday)?'<span class="live-badge"><i></i>লাইভ</span>':''}
+        <button class="pc-img" data-course="${k}" aria-label="${esc(ptitle(COURSES[k]))}">${courseBanner(k,'sm')}</button>
+        <b class="pc-title">${esc(ptitle(COURSES[k]))}</b>
+        <button class="pc-more" data-course="${k}">বিস্তারিত দেখো</button></article>`)(CLASS_EN[cid]):''}
       ${FREE_BATCH[cid]?freeCard(cid):''}
     </div>
     ${c.bundle&&CAN_EDIT?`<h2 class="xa-h">বই, অধ্যায় ও পাঠ <small class="muted" style="font-size:12.5px">(শুধু অ্যাডমিন দেখছেন)</small></h2><div class="subj-books">${bundleOf(cid).map((k,i)=>`<button class="sbook t-${COURSES[k].t}" style="--i:${i}" data-course="${k}" ${k===cid?'data-cview="1"':''}><span class="sb-art">${art(COURSES[k].art)}</span><span><b>${esc(COURSES[k].subj)}</b><small>${bn(COURSES[k].chapters.length)}টি অধ্যায় · ${COURSES[k].unitWord==='পাঠ'?'পাঠভিত্তিক':'অনুশীলনীভিত্তিক'}</small></span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>`).join('')}</div>`:''}
@@ -2264,7 +2310,12 @@ const payMethods=()=>{ const c=payCfg(); return PAYM.filter(([k])=>c[k]); };
 const DAYMS=86400000;
 /* প্যাকেজের মেয়াদ: শিক্ষার্থীর নিজের ফোনে রাখা তথ্যে নয় — সার্ভারে অ্যাডমিনের অনুমোদিত পেমেন্ট দেখে যাচাই (পেমেন্ট শুধু অ্যাডমিন অনুমোদন করতে পারেন) */
 let PAYV={}, PAYV_OK=false, PAYV_BUSY=false, PAYV_UID=null;
-function pkgUntil(cid){ cid=pkgKey(cid);
+/* লাইভ ক্লাসসহ প্যাকেজ (course '<id>+cls'): ক্লাসের লিংক শুধু এদের জন্য */
+function clsUntil(cid){ cid=pkgKey(cid);
+  if(PAYV_OK) return Object.values(PAYV).filter(v=>isClsPay(v.course)&&pkgKey(v.course)===cid).reduce((m,v)=>Math.max(m,v.until),0);
+  const e=S.enrolled&&S.enrolled[cid+'+cls'], p=e&&e.pay&&S.pays&&S.pays[e.pay];
+  return e&&e.until&&p&&p.status==='approved'?Math.min(+e.until,+p.until||0):0; }
+function pkgUntil(cid){ cid=pkgKey(cid); if(!PAYV_OK&&clsUntil(cid)>Date.now()) return clsUntil(cid);
   if(PAYV_OK) return Object.values(PAYV).filter(v=>pkgKey(v.course)===cid).reduce((m,v)=>Math.max(m,v.until),0);
   // যাচাইয়ের আগে (অ্যাপ খোলার প্রথম কয়েক সেকেন্ড/ইন্টারনেট নেই): শুধু আগে-অনুমোদিত পেমেন্টের সাথে যুক্ত মেয়াদ
   const e=S.enrolled&&S.enrolled[cid], p=e&&e.pay&&S.pays&&S.pays[e.pay];
@@ -2282,8 +2333,8 @@ setTimeout(()=>verifyPays(),3000);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verifyPays(true); });
 const pkgActive=cid=>pkgUntil(cid)>Date.now();
 const isFreeC=cid=>{ const k=pkgKey(cid); return !!(COURSES[k]&&COURSES[k].offer&&COURSES[k].offer.free); };
-const feeTag=(o,extra)=>o.free?'সম্পূর্ণ ফ্রী':`মাসিক ৳${bn(o.price)}${extra||''}`;
-const pendingPay=cid=>Object.values(S.pays||{}).some(p=>p.course===pkgKey(cid)&&p.status==='pending');
+const feeTag=(o,extra)=>o.free?'সম্পূর্ণ ফ্রী':`মাসিক ৳${bn(o.price)}${o.clsPrice?` · ক্লাসসহ ৳${bn(o.clsPrice)}`:extra||''}`;
+const pendingPay=cid=>Object.values(S.pays||{}).some(p=>pkgKey(p.course)===pkgKey(cid)&&!String(p.course).startsWith('qm')&&p.status==='pending');
 /* পেইড কোর্সের পরীক্ষায় প্যাকেজ লাগবে কি না (অ্যাডমিন সেটিং চালু থাকলে) */
 /* নিয়ম: প্যাকেজ ছাড়া পেইড কোর্সের দৈনিক/রিভিশন/বিশেষ পরীক্ষা (আবার দেওয়াসহ) দেওয়া যাবে না। ফ্রী ব্যাচের পরীক্ষা ও স্টাডি ম্যাটেরিয়াল সবার জন্য খোলা। */
 function needPay(e){ return !!(e&&e.kind!=='free'&&COURSES[e.course]&&COURSES[e.course].offer&&!isFreeC(e.course)&&!pkgActive(e.course)&&!CAN_EDIT); }
@@ -2306,12 +2357,13 @@ function pkgBadge(cid){
 function vBuy(){
   const cid=S.buyCid, c=COURSES[cid];
   if(!c||!c.offer) return `<div class="screen">${backTop('পেমেন্ট','play')}<div class="empty">কোর্সটি পাওয়া যায়নি।</div></div>`;
-  const ms=payMethods(), cfg=payCfg(), f=S.buy=S.buy&&S.buy.cid===cid?S.buy:{cid,m:(ms[0]||[''])[0],months:1,sender:'',trx:'',name:S.student?S.student.name:'',err:'',busy:false};
-  const amt=c.offer.price*f.months, num_=cfg[f.m]||'';
+  const ms=payMethods(), cfg=payCfg(), f=S.buy=S.buy&&S.buy.cid===cid?S.buy:{cid,m:(ms[0]||[''])[0],months:1,tier:S.buyTier?1:0,sender:'',trx:'',name:S.student?S.student.name:'',err:'',busy:false};
+  const ct=c.offer.clsPrice, unit=ct&&f.tier?ct:c.offer.price, amt=unit*f.months, num_=cfg[f.m]||'';
   return `<div class="screen pay">${backTop('প্যাকেজ নাও','course')}
-    <section class="pay-sum"><div><b>${esc(ptitle(c))}</b><span class="muted">মাসিক ফি ৳${bn(c.offer.price)} · প্রতি মাসে ${bn(cfg.days)} দিন</span></div>
+    <section class="pay-sum"><div><b>${esc(ptitle(c))}${ct&&f.tier?' · 🎥 লাইভ ক্লাসসহ':''}</b><span class="muted">মাসিক ফি ৳${bn(unit)} · প্রতি মাসে ${bn(cfg.days)} দিন</span></div>
       ${pkgActive(cid)?`<span class="chip" style="color:var(--good)">চালু · ${bnD(new Date(pkgUntil(cid))).split(',')[0]} পর্যন্ত</span>`:''}</section>
     ${!ms.length?`<div class="empty">পেমেন্ট নম্বর এখনো যোগ করা হয়নি। কিছুক্ষণ পর আবার চেষ্টা করো।</div>`:`
+    ${ct?`<div class="field"><label>কোন প্যাকেজ নেবে?</label><div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[[0,'শুধু পরীক্ষা',c.offer.price],[1,'লাইভ ক্লাসসহ',ct]].map(([v,l,pr])=>`<button class="seg-btn" aria-selected="${!!f.tier===!!v}" data-paytier="${v}" style="flex-direction:column;gap:0;line-height:1.3;padding:6px 2px"><b>${l}</b><small>৳${bn(pr)}/মাস</small></button>`).join('')}</div></div>`:''}
     <h3 class="pay-h"><span>১</span> কোন মাধ্যমে পাঠাবে?</h3>
     <div class="pay-ms">${ms.map(([k,l,col])=>`<button class="pay-m" style="--pc:${col}" aria-pressed="${f.m===k}" data-paym="${k}"><b>${l}</b><small>Send Money</small></button>`).join('')}</div>
     <div class="field"><label>কত মাসের ফি দেবে?</label><div class="seg" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[1,2,3].map(n=>`<button class="seg-btn" aria-selected="${f.months===n}" data-paymo="${n}">${bn(n)} মাস</button>`).join('')}</div></div>
@@ -2343,7 +2395,7 @@ async function sendPay(){
   if(!DB) return fail('ইন্টারনেট সংযোগ নেই। সংযোগ চালু করে আবার চেষ্টা করো।');
   f.busy=true; f.err=''; render();
   const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-  const r={course:f.cid,method:f.m,amount:c.offer.price*f.months,months:f.months,sender,trx,name:name.slice(0,60),roll:S.student&&S.student.roll?String(S.student.roll).slice(0,20):'',device:S.dev,at:new Date().toISOString(),status:'pending'};
+  const r={course:f.cid+(c.offer.clsPrice&&f.tier?'+cls':''),method:f.m,amount:(c.offer.clsPrice&&f.tier?c.offer.clsPrice:c.offer.price)*f.months,months:f.months,sender,trx,name:name.slice(0,60),roll:S.student&&S.student.roll?String(S.student.roll).slice(0,20):'',device:S.dev,at:new Date().toISOString(),status:'pending'};
   try{
     try{ await DB.collection('payments').doc(id).set(S.uid?Object.assign({uid:S.uid},r):r); }
     catch(e1){ if(!S.uid||!(e1&&e1.code==='permission_denied')) throw e1; await DB.collection('payments').doc(id).set(r); }   // পুরোনো Rules-এ uid নেই
@@ -2408,11 +2460,11 @@ function payPanel(){
     ${PAY_OK===false?`<div class="empty">পেমেন্ট তালিকা দেখা যাচ্ছে না। Firebase Rules-এ "payments" অংশটি যোগ করা হয়েছে কি না দেখুন।</div>`:''}
     <div class="pay-stat"><div><b>${bn(list.filter(p=>p.status==='pending').length)}</b><span>যাচাই বাকি</span></div><div><b>৳${bn(sum)}</b><span>এই মাসে অনুমোদিত</span></div></div>
     <div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[['pending','বাকি'],['approved','অনুমোদিত'],['rejected','বাতিল'],['all','সব']].map(([v,l])=>`<button class="seg-btn" aria-selected="${f===v}" data-payf2="${v}">${l} (${bn(list.filter(p=>v==='all'||p.status===v).length)})</button>`).join('')}</div>
-    ${shown.length?shown.map(p=>{ const c=COURSES[p.course], dup=trxCount[p.trx]>1;
+    ${shown.length?shown.map(p=>{ const c=COURSES[pkgKey(p.course)], dup=trxCount[p.trx]>1;
       return `<article class="xa-card"><div class="xa-top"><span class="xa-date">${fmtT(p.at)}</span><span class="xa-pill ${p.status==='approved'?'st-done':p.status==='rejected'?'st-miss':'st-sched'}">${p.status==='approved'?'অনুমোদিত':p.status==='rejected'?'বাতিল':'যাচাই বাকি'}</span></div>
         <h3 class="xa-title" style="font-size:17px">${esc(p.name||'')}${p.roll?' · রোল '+esc(p.roll):''}</h3>
         <div class="pay-rows">
-          <span>কোর্স</span><b>${c?esc(c.name+' '+(c.subj||'')):p.course==='qmw'?'💰 ব্যালেন্স রিচার্জ'+(qwBonus(p.amount)?` (বোনাস ৳${bn(qwBonus(p.amount))} সহ ব্যালেন্সে যাবে ৳${bn(+p.amount+qwBonus(p.amount))})`:''):p.course==='qms'?'⭐ কাস্টম প্রশ্ন সাবস্ক্রিপশন ('+qsName(+p.months||1)+')':String(p.course).startsWith('qm:')?'📝 কাস্টম প্রশ্নপত্র (অর্ডার '+esc(p.course.slice(3))+')':esc(p.course)}</b>
+          <span>কোর্স</span><b>${c?esc(ptitle(c))+(isClsPay(p.course)?' · 🎥 লাইভ ক্লাসসহ':''):p.course==='qmw'?'💰 ব্যালেন্স রিচার্জ'+(qwBonus(p.amount)?` (বোনাস ৳${bn(qwBonus(p.amount))} সহ ব্যালেন্সে যাবে ৳${bn(+p.amount+qwBonus(p.amount))})`:''):p.course==='qms'?'⭐ কাস্টম প্রশ্ন সাবস্ক্রিপশন ('+qsName(+p.months||1)+')':String(p.course).startsWith('qm:')?'📝 কাস্টম প্রশ্নপত্র (অর্ডার '+esc(p.course.slice(3))+')':esc(p.course)}</b>
           <span>মাধ্যম</span><b>${payName(p.method)} · ${bn(p.months||1)} মাস</b>
           <span>টাকা</span><b>৳${bn(p.amount)}</b>
           <span>পাঠানো নম্বর</span><b><a href="tel:${esc(p.sender)}">${esc(p.sender)}</a></b>
@@ -2462,9 +2514,9 @@ function vPay(){
   const act=PKG_IDS().filter(k=>pkgUntil(k));
   return `<div class="screen">${backTop('পেমেন্ট ও অর্ডার হিস্ট্রি','profile')}
     ${act.map(k=>{ const on=pkgActive(k); return `<section class="pay-sum"><div><b>${esc(ptitle(COURSES[k]))}</b><span class="muted">${on?`প্যাকেজ চালু · ${bnD(new Date(pkgUntil(k))).split(',')[0]} পর্যন্ত`:`মেয়াদ শেষ হয়েছে ${bnD(new Date(pkgUntil(k))).split(',')[0]}`}</span></div><button class="btn ${on?'outline':''}" data-buy="${k}">${on?'আগাম নবায়ন':'নবায়ন করো'}</button></section>`; }).join('')}
-    ${pays.length?`<h3 class="m-sec">পেমেন্টের তালিকা</h3>`+pays.map(p=>{ const c=COURSES[p.course];
+    ${pays.length?`<h3 class="m-sec">পেমেন্টের তালিকা</h3>`+pays.map(p=>{ const c=COURSES[pkgKey(p.course)];
       return `<article class="xa-card"><div class="xa-top"><span class="xa-date">${p.at?bnD(new Date(p.at)):''}</span><span class="xa-pill ${p.status==='approved'?'st-done':p.status==='rejected'?'st-miss':'st-sched'}">${p.status==='approved'?'অনুমোদিত':p.status==='rejected'?'বাতিল':'যাচাই হচ্ছে'}</span></div>
-        <h3 class="xa-title">${c?esc(ptitle(c)):p.course==='qmw'?'💰 ব্যালেন্স রিচার্জ':p.course==='qms'?'⭐ কাস্টম প্রশ্ন সাবস্ক্রিপশন':String(p.course).startsWith('qm:')?'📝 কাস্টম প্রশ্নপত্র':esc(p.course)}</h3>
+        <h3 class="xa-title">${c?esc(ptitle(c))+(isClsPay(p.course)?' · 🎥 লাইভ ক্লাসসহ':''):p.course==='qmw'?'💰 ব্যালেন্স রিচার্জ':p.course==='qms'?'⭐ কাস্টম প্রশ্ন সাবস্ক্রিপশন':String(p.course).startsWith('qm:')?'📝 কাস্টম প্রশ্নপত্র':esc(p.course)}</h3>
         <div class="pay-rows"><span>টাকা</span><b>৳${bn(p.amount)} · ${bn(p.months||1)} মাস</b><span>মাধ্যম</span><b>${payName(p.method)} · ${esc(p.sender)}</b><span>TrxID</span><b class="trx">${esc(p.trx)}</b>${p.until&&p.status==='approved'?`<span>চালু থাকবে</span><b>${bnD(new Date(p.until)).split(',')[0]} পর্যন্ত</b>`:''}</div>
         ${p.status==='pending'?`<p class="muted" style="margin:0;font-size:13.5px">শিক্ষক TrxID মিলিয়ে দেখছেন। অনুমোদন হলে প্যাকেজ নিজে থেকে চালু হবে।</p><button class="btn outline" data-paycheck>অবস্থা আবার দেখো</button>`
           :p.status==='rejected'?`<p class="muted" style="margin:0;font-size:13.5px">TrxID মেলেনি। ঠিক TrxID দিয়ে আবার জমা দাও বা "সমস্যা জানাও" থেকে যোগাযোগ করো।</p><button class="btn" data-buy="${esc(p.course)}">আবার জমা দাও</button>`:''}
@@ -3241,7 +3293,7 @@ function examAction(e){
   if(needPay(e)) return `<div class="pay-lock"><span>🔒 এই পরীক্ষা দিতে প্যাকেজ নিতে হবে। স্টাডি ম্যাটেরিয়াল সবার জন্য খোলা।</span><button class="btn" data-buy="${pkgKey(e.course)}">প্যাকেজ নাও · ৳${bn(COURSES[e.course].offer.price)}/মাস</button></div>`;
   const n=Math.min(e.marks,pool.length);
   const nRes=leaderRows(k).length;
-  return `<button class="btn" data-exstart="${k}">${e.date===today?'লাইভ পরীক্ষা দাও':'পরীক্ষা দাও (দেরিতে)'} · ${n}টি প্রশ্ন · ${e.mins} মিনিট</button>`;
+  return `<button class="btn" data-exstart="${k}">${e.date===today?'লাইভ পরীক্ষা দাও':'পরীক্ষা দাও (দেরিতে)'} · ${isEnx(e.course)?`প্রায় ${e.marks} নম্বর`:`${n}টি প্রশ্ন`} · ${e.mins} মিনিট</button>`;
 }
 function findExam(k){ return OFFER_IDS().flatMap(id=>examsFor(id).concat(freeExams(id))).find(e=>examKey(e)===k); }
 /* ===== পরীক্ষার প্রশ্ন বাছাই — একজন দক্ষ পরীক্ষকের নিয়মে =====
@@ -3278,15 +3330,16 @@ function startExam(k,again){
   if(!S.student){ return go('student',{pendingExam:k}); }
   if(S.examRun&&!S.examRun.done){ toast('আগে চলমান পরীক্ষাটি শেষ করো'); return go('exam'); }
   const pool=examPool(e);
-  const chs=new Set(pool.map(r=>r.ch)), qs=examPick(e.course,pool,Math.min(e.marks,pool.length),chs.size===1?2:1);
-  S.examRun={key:k,course:e.course,date:e.date,kind:e.kind,title:kindName(e)+' · '+fmtD(parseD(e.date)),
-    mins:e.mins,total:qs.length,qs,ans:{},start:Date.now(),late:e.date<todayISO(),done:false,again:!!again};
+  const chs=new Set(pool.map(r=>r.ch)), en=isEnx(e.course), qs=en?enxPick(e.course,pool,e.marks):examPick(e.course,pool,Math.min(e.marks,pool.length),chs.size===1?2:1);
+  S.examRun={key:k,course:e.course,date:e.date,kind:e.kind,title:kindName(e)+' · '+fmtD(parseD(e.date)),en,
+    mins:e.mins,total:en?enxTotal(e.course,qs):qs.length,qs,ans:{},start:Date.now(),late:e.date<todayISO(),done:false,again:!!again};
   if(again) S.examRun.title+=' · আবার';
   persist(); go('exam');
 }
 function submitExam(auto){
   const run=S.examRun; if(!run||run.done) return;
-  let score=0; run.qs.forEach((ref,i)=>{ const q=bankQ(run.course,ref); if(q&&run.ans[i]===q.a) score++; });
+  let score=0; if(isEnx(run.course)) run.qs.forEach((ref,i)=>{ const t=enxQ(run.course,ref); if(t) score+=enxScore(t,run.ans[i]).s; });
+  else run.qs.forEach((ref,i)=>{ const q=bankQ(run.course,ref); if(q&&run.ans[i]===q.a) score++; });
   if(run.qb){ S.qbDone=S.qbDone||{}; S.qbDone[run.qb]=Object.assign({},S.qbDone[run.qb]||{},{score,total:run.total,ans:run.ans,at:Date.now()}); S.examRun=null; S.exSubmitArmed=false; persist();
     const b=qbInit(); b.set=run.qb; go('qb'); toast(auto?'সময় শেষ, খাতা জমা হয়েছে':'খাতা জমা হয়েছে'); return; }
   run.done=true; run.score=score; run.end=Date.now();
@@ -3299,6 +3352,106 @@ function submitExam(auto){
   S.exams[run.key]={score,total:run.total,at:run.end,late:run.late,qs:run.qs,ans:run.ans,course:run.course,title:run.title,kind:run.kind};
   S.examView=run.key; S.examViewAgain=false; S.examRun=null; S.exSubmitArmed=false; persist(); sendResult(run.key);
   go('examResult'); toast(auto?'সময় শেষ, খাতা জমা হয়েছে':'খাতা জমা হয়েছে');
+}
+/* ===== ইংরেজি অনলাইন পরীক্ষা (Part A, স্বয়ংক্রিয় নম্বর) =====
+   প্রশ্নব্যাংক: window.SOHOG_ENX[cid][ch] = task-এর তালিকা (src/sq/enx_build.py থেকে sq.js-এ)।
+   একটি task = এক সেট (যেমন একটি gap filling passage), এর প্রতিটি ফাঁকা/প্রশ্ন = ১ নম্বর (Punctuation = ১০)।
+   পরীক্ষায় রেফারেন্স {ch,n} আগের মতোই থাকে; S.exams[k].ans[i] = {'অংশ.প্রশ্ন': উত্তর}। লিখিত অংশ (Short answer, Summary, Writing) এখানে নেই। */
+const ENX=()=>window.SOHOG_ENX||{};
+const isEnx=cid=>QM_EN(cid)&&!!ENX()[cid];
+const enxAll=(cid,ch)=>((ENX()[cid]||{})[String(ch)]||[]);
+const enxQ=(cid,ref)=>enxAll(cid,ref.ch).find(t=>t.n===ref.n);
+const EN_POS=['Noun','Pronoun','Adjective','Verb','Adverb','Preposition','Conjunction','Interjection'];
+const ROMANS=['i','ii','iii','iv','v','vi','vii','viii','ix','x'];
+const enN=s=>String(s==null?'':s).toLowerCase().replace(/[‘’`´]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim();
+const EN_CT=[[/\bcan't\b/g,'cannot'],[/\bcan not\b/g,'cannot'],[/\bwon't\b/g,'will not'],[/\bshan't\b/g,'shall not'],[/n't\b/g,' not'],[/'re\b/g,' are'],[/'m\b/g,' am'],[/'ve\b/g,' have'],[/'ll\b/g,' will']];
+const enW=s=>{ let t=enN(s); EN_CT.forEach(([r,v])=>{ t=t.replace(r,v); }); return t.replace(/[^a-z0-9'×]+/g,' ').replace(/(^|\s)'|'(\s|$)/g,' ').replace(/\s+/g,' ').trim(); };
+const enxBoxOpts=p=>p.box&&!p.type?p.box.concat(p.items.some(it=>it.acc.some(enNone))&&!p.box.some(enNone)?['×']:[]):null;
+const enNone=s=>['x','×','-','–','—','0','no article','none','no'].includes(enN(s));
+function enWordOk(v,acc){ if(!String(v||'').trim()) return false;
+  if(acc.some(a=>enNone(a))&&enNone(v)) return true;
+  const w=enW(v); return acc.some(a=>!enNone(a)&&enW(a)===w); }
+const EN_STOP=new Set('a an the of in on at to for and or is are was were be by with from it its his her their that this'.split(' '));
+function enTblOk(v,acc){ if(enWordOk(v,acc)) return true; const w=enW(v).split(' ').filter(Boolean); if(!w.length) return false;
+  return acc.some(a=>{ const k=enW(a).split(' ').filter(x=>x&&!EN_STOP.has(x)); if(!k.length) return false; const hit=k.filter(x=>w.includes(x)).length; return hit/k.length>=0.6&&w.length<=enW(a).split(' ').length+5; }); }
+function enLev(a,b){ const m=a.length,n=b.length, d=Array.from({length:m+1},(_,i)=>[i]); for(let j=1;j<=n;j++) d[0][j]=j;
+  for(let i=1;i<=m;i++) for(let j=1;j<=n;j++) d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return d[m][n]; }
+function enSentOk(v,acc){ const w=enW(v).split(' ').filter(Boolean); if(w.length<2) return false;
+  return acc.some(a=>{ const k=enW(a).split(' ').filter(Boolean); return enLev(w,k)<=(k.length>=12?2:k.length>=7?1:0); }); }
+/* Punctuation: উত্তরের প্রতিটি বড় হাতের অক্ষর ও যতিচিহ্ন = একটি পয়েন্ট; ভুল জায়গায় বাড়তি চিহ্নে পয়েন্ট কাটা; ১০-এ রূপান্তর */
+function enPunct(raw,key,ans){
+  const tok=s=>String(s||'').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").split(/\s+/).filter(Boolean).map(x=>{ const m=x.match(/^([^A-Za-z0-9]*)(.*?)([^A-Za-z0-9]*)$/); return {pre:m[1],w:m[2],post:m[3],k:m[2].toLowerCase()}; });
+  const K=tok(key), A=tok(ans==null||ans===''?raw:ans), n=K.length, m=A.length;
+  const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--) dp[i][j]=K[i].k===A[j].k?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+  const map={}; for(let i=0,j=0;i<n&&j<m;){ if(K[i].k===A[j].k){ map[i]=j; i++; j++; } else if(dp[i+1][j]>=dp[i][j+1]) i++; else j++; }
+  let P=0, got=0, bad=0;
+  K.forEach((t,i)=>{ const a=map[i]!=null?A[map[i]]:null;
+    if(/^[A-Z]/.test(t.w)){ P++; if(a&&/^[A-Z]/.test(a.w)) got++; } else if(a&&/^[A-Z]/.test(a.w)&&i>0) bad++;
+    if(t.pre){ P++; if(a&&a.pre===t.pre) got++; } else if(a&&a.pre) bad++;
+    if(t.post){ P++; if(a&&a.post===t.post) got++; } else if(a&&a.post) bad++; });
+  return P?Math.max(0,Math.min(10,Math.round(10*(got-bad)/P))):0;
+}
+/* একটি task-এর নম্বর ও প্রতিটি প্রশ্নের ঠিক/ভুল */
+function enxScore(t,ans){ ans=ans||{}; let s=0; const det=[];
+  t.parts.forEach((p,pi)=>{ const v=k=>ans[pi+'.'+k], d=[];
+    if(p.t==='mcq'||p.t==='pos'||p.t==='match') p.items.forEach((it,i)=>{ const ok=v(i)!==undefined&&v(i)!==''&&+v(i)===it.a; d.push(ok); });
+    else if(p.t==='tf') p.items.forEach((it,i)=>d.push(v(i)!==undefined&&(v(i)==='1')===it.a));
+    else if(p.t==='gap'||p.t==='list'){ const bo=p.t==='gap'?enxBoxOpts(p):null; p.items.forEach((it,i)=>{ const x=v(i); d.push(enWordOk(bo&&/^\d+$/.test(String(x))?bo[+x]:x,it.acc)); }); }
+    else if(p.t==='tbl') p.items.forEach((it,i)=>d.push(enTblOk(v(i),it.acc)));
+    else if(p.t==='sent') p.items.forEach((it,i)=>d.push(enSentOk(v(i),it.acc)));
+    else if(p.t==='order') p.key.forEach((k,i)=>{ const x=v(i); d.push(x!==undefined&&x!==''&&!!p.sents[+x]&&p.sents[+x].l===k); });
+    else if(p.t==='subst'){ const used=new Set(), rows=Math.min(5,p.key.length);
+      for(let r=0;r<rows;r++){ const sent=p.cols.map((_,c)=>{ const x=v(r+'.'+c); return x===undefined||x===''?'':p.cols[c][+x]; }).join(' '), w=enW(sent);
+        const hit=p.key.findIndex((k,ki)=>!used.has(ki)&&enW(k)===w); if(hit>=0) used.add(hit); d.push(hit>=0); } }
+    else if(p.t==='punct'){ const sc=enPunct(p.raw,p.key,ans[pi+'.p']); s+=sc; det.push({sc,max:10}); return; }
+    s+=d.filter(Boolean).length; det.push(d); });
+  return {s,m:t.m,det}; }
+/* পরীক্ষার জন্য task বাছাই: সিলেবাসের অংশগুলো থেকে পালা করে, আগে না পাওয়া সেট আগে, মোট নম্বর লক্ষ্যের কাছাকাছি */
+function enxPick(course,pool,M){
+  const seen=qSeenSet(course), by=new Map();
+  qShuf(pool.slice()).forEach(r=>{ const t=enxQ(course,r); if(!t) return; const x={r,m:t.m,s:seen.has(r.ch+'|'+r.n)}; if(!by.has(r.ch)) by.set(r.ch,[]); by.get(r.ch).push(x); });
+  by.forEach(a=>a.sort((p,q)=>p.s-q.s));
+  const U=qShuf([...by.values()]), out=[]; let sum=0, guard=0;
+  while(sum<M&&U.some(a=>a.length)&&guard++<50) for(const a of U){ if(sum>=M) break; const i=a.findIndex(x=>sum+x.m<=M+2); if(i<0) continue; const [x]=a.splice(i,1); out.push(x); sum+=x.m; }
+  if(!out.length||sum<M*0.6){ const rest=U.flat().sort((p,q)=>p.m-q.m); while(sum<M&&rest.length){ const x=rest.shift(); out.push(x); sum+=x.m; } }
+  return out.map(x=>x.r);
+}
+const enxTotal=(course,qs)=>qs.reduce((n,r)=>{ const t=enxQ(course,r); return n+(t?t.m:0); },0);
+/* লেখা দেখানো: \n → অনুচ্ছেদ, ⟦i⟧ → ঘর */
+const enTxt=(s,cell)=>esc(String(s||'')).split(/\n+/).map(l=>`<p>${l.replace(/⟦(\d+)⟧/g,(_,i)=>cell(+i))}</p>`).join('');
+function enxTaskHTML(t,qi,ans,rev,res){ ans=ans||{};
+  const v=k=>ans[k]===undefined?'':ans[k], key=(pi,k)=>`${qi}|${pi}.${k}`;
+  const mark=(pi,i)=>!rev?'':(res.det[pi]&&res.det[pi][i]?'<span class="enx-ok">✓</span>':'<span class="enx-no">✗</span>');
+  const inp=(pi,i,ph,w,acc)=>rev?`<span class="enx-ans ${res.det[pi][i]?'ok':'no'}">${esc(v(pi+'.'+i))||'—'}${res.det[pi][i]?'':`<small> → ${esc(acc.join(' / '))}</small>`}</span>`
+    :`<input class="enx-in${w?' w':''}" data-enx="${key(pi,i)}" value="${esc(v(pi+'.'+i))}" placeholder="${ph}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="উত্তর ${i+1}">`;
+  const sel=(pi,i,opts,aria,acc)=>{ const cur=v(pi+'.'+i);
+    if(rev) return `<span class="enx-ans ${res.det[pi][i]?'ok':'no'}">${cur===''?'—':esc(opts[+cur]??cur)}${res.det[pi][i]?'':`<small> → ${esc(acc)}</small>`}</span>`;
+    return `<select class="enx-sel" data-enx="${key(pi,i)}" aria-label="${aria}"><option value="">বেছে নাও</option>${opts.map((o,k)=>`<option value="${k}" ${String(cur)===String(k)?'selected':''}>${esc(o)}</option>`).join('')}</select>`; };
+  const L='abcdefghijklmnop';
+  return `${t.p?`<details class="enx-pass" ${rev?'':'open'}><summary>Read the passage</summary>${enTxt(t.p,()=>'')}</details>`:''}`+t.parts.map((p,pi)=>{
+    const head=`<div class="enx-h">${esc(p.h)} <small>[${bn(p.t==='punct'?10:p.t==='subst'?Math.min(5,p.key.length):p.t==='order'?p.key.length:p.items.length)}]</small></div>`;
+    if(p.t==='gap'){ const box=enxBoxOpts(p);
+      return head+(p.box?`<div class="enx-box">${p.box.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:'')+`<div class="enx-text">${enTxt(p.text,i=>`<b class="enx-l">(${L[i]})</b> `+(box?sel(pi,i,box,'ফাঁকা '+L[i],p.items[i].acc.join(' / ')):inp(pi,i,'',false,p.items[i].acc)))}</div>`; }
+    if(p.t==='pos') return head+`<div class="enx-text">${enTxt(p.text,i=>`<b class="enx-l">(${L[i]})</b> <u>${esc(p.items[i].w)}</u>`)}</div><div class="enx-grid">${p.items.map((it,i)=>`<label><b>(${L[i]}) ${esc(it.w)}</b>${sel(pi,i,EN_POS,it.w,EN_POS[it.a])}</label>`).join('')}</div>`;
+    if(p.t==='mcq') return head+p.items.map((it,i)=>`<div class="enx-q"><b>(${L[i]})</b> ${esc(it.q)} ${mark(pi,i)}<div class="enx-opts">${it.o.map((o,k)=>{ const on=String(v(pi+'.'+i))===String(k), right=rev&&k===it.a;
+      return `<button type="button" class="enx-opt${on?' on':''}${right?' right':''}" ${rev?'disabled':`data-enxb="${key(pi,i)}|${k}"`}><span>${ROMANS[k]})</span> ${esc(o)}</button>`; }).join('')}</div></div>`).join('');
+    if(p.t==='tf') return head+p.items.map((it,i)=>`<div class="enx-q"><b>(${L[i]})</b> ${esc(it.q)} ${mark(pi,i)}<div class="enx-opts two">${[['1','True'],['0','False']].map(([k,l])=>{ const on=v(pi+'.'+i)===k, right=rev&&(k==='1')===it.a;
+      return `<button type="button" class="enx-opt${on?' on':''}${right?' right':''}" ${rev?'disabled':`data-enxb="${key(pi,i)}|${k}"`}>${l}</button>`; }).join('')}</div></div>`).join('');
+    if(p.t==='list'||p.t==='sent') return head+p.items.map((it,i)=>`<div class="enx-q"><b>(${L[i]})</b> ${esc(it.q)}${p.t==='sent'?'<br>':' '}${inp(pi,i,p.t==='sent'?'এখানে বাক্যটি লেখো':'',p.t==='sent',it.acc)}</div>`).join('');
+    if(p.t==='tbl') return head+`<div class="enx-tw"><table class="enx-tbl"><tr>${p.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${p.rows.map(r=>`<tr>${r.map(c=>`<td>${/^⟦\d+⟧$/.test(c)?inp(pi,+c.slice(1,-1),'',true,p.items[+c.slice(1,-1)].acc):esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+    if(p.t==='match') return head+`<ol class="enx-B" type="i">${p.B.map(b=>`<li>${esc(b)}</li>`).join('')}</ol>`+p.items.map((it,i)=>`<div class="enx-q"><b>(${L[i]})</b> ${esc(p.A[i])} … ${sel(pi,i,p.B.map((_,k)=>ROMANS[k]),'Column B',ROMANS[it.a]+') '+p.B[it.a])}</div>`).join('');
+    if(p.t==='order') return head+`<div class="enx-sents">${p.sents.map(x=>`<div><b>(${x.l})</b> ${esc(x.s)}</div>`).join('')}</div><div class="enx-ord">${p.key.map((k,i)=>`<label><span>${bn(i+1)}</span>${sel(pi,i,p.sents.map(x=>x.l),'অবস্থান '+(i+1),k)}</label>`).join('')}</div>`
+;
+    if(p.t==='subst'){ const rows=Math.min(5,p.key.length);
+      return head+`<div class="enx-tw"><table class="enx-tbl st">${Array.from({length:Math.max(...p.cols.map(c=>c.length))},(_,r)=>`<tr>${p.cols.map(c=>`<td>${esc(c[r]||'')}</td>`).join('')}</tr>`).join('')}</table></div>`
+        +Array.from({length:rows},(_,r)=>`<div class="enx-q enx-sub"><b>${bn(r+1)}.</b> ${rev?`<span class="enx-ans ${res.det[pi][r]?'ok':'no'}">${esc(p.cols.map((c,ci)=>{ const x=v(pi+'.'+r+'.'+ci); return x===''?'':c[+x]||''; }).join(' ').trim())||'—'}</span>`:p.cols.map((c,ci)=>sel(pi,r+'.'+ci,c,'কলাম '+(ci+1),'')).join(' ')} ${mark(pi,r)}</div>`).join('')
+        +(rev?`<div class="enx-key"><b>সঠিক বাক্য:</b>${p.key.map(k=>`<div>${esc(k)}</div>`).join('')}</div>`:''); }
+    if(p.t==='punct'){ const cur=ans[pi+'.p'];
+      return head+(rev?`<div class="enx-ans ${res.det[pi].sc>=7?'ok':'no'}" style="display:block">${esc(cur||p.raw)}</div><div class="enx-key"><b>সঠিক উত্তর (${bn(res.det[pi].sc)}/১০):</b><div>${esc(p.key)}</div></div>`
+        :`<p class="muted" style="margin:0;font-size:13px">নিচের লেখাটিতেই দরকারি বড় হাতের অক্ষর ও যতিচিহ্ন বসাও।</p><textarea class="input enx-pt" data-enx="${qi}|${pi}.p" rows="6" autocapitalize="off" autocorrect="off" spellcheck="false">${esc(cur==null?p.raw:cur)}</textarea>`); }
+    return '';
+  }).join('');
 }
 /* চলমান পরীক্ষার উপরে শ্রেণি, বিষয় ও সিলেবাস (বড় ও স্পষ্ট) */
 function examInfo(run){
@@ -3319,15 +3472,16 @@ function vExam(){
   const answered=Object.keys(run.ans).length;
   return `<div class="screen">
     <div class="exam-bar" role="timer" aria-live="off">
-      <div style="min-width:0"><b>${run.title}</b><span>${run.total} নম্বর · প্রতিটি প্রশ্নে 1 · উত্তর একবার দিলে আর বদলানো যাবে না${run.again?' · মেধাতালিকায় গণনা হবে না':''}</span></div>
+      <div style="min-width:0"><b>${run.title}</b><span>${run.total} নম্বর · ${isEnx(run.course)?'প্রতিটি ফাঁকা/প্রশ্নে 1 · জমা দেওয়ার আগে উত্তর বদলানো যাবে':'প্রতিটি প্রশ্নে 1 · উত্তর একবার দিলে আর বদলানো যাবে না'}${run.again?' · মেধাতালিকায় গণনা হবে না':''}</span></div>
       <span class="timer" id="examTimer">${fmtLeft(examLeft(run))}</span>
     </div>
     ${examInfo(run)}
-    ${run.qs.map((ref,i)=>{const q=bankQ(run.course,ref); if(!q) return ''; return `<fieldset class="eq"><legend>${i+1}. ${mq(q.q)}</legend>
+    ${isEnx(run.course)?run.qs.map((ref,i)=>{ const t=enxQ(run.course,ref); if(!t) return ''; return `<section class="eq enx" lang="en"><div class="enx-no-h">${i+1}. <small>${bn(t.m)} নম্বর</small></div>${enxTaskHTML(t,i,run.ans[i],false)}</section>`; }).join(''):''}
+    ${isEnx(run.course)?'':run.qs.map((ref,i)=>{const q=bankQ(run.course,ref); if(!q) return ''; return `<fieldset class="eq"><legend>${i+1}. ${mq(q.q)}</legend>
       ${q.o.map((o,k)=>`<label class="eopt ${run.ans[i]!==undefined?'locked':''}"><input type="radio" name="eq${i}" value="${k}" data-eq="${i}" ${run.ans[i]===k?'checked':''} ${run.ans[i]!==undefined?'disabled':''}><span class="k">${'কখগঘ'[k]}</span><span>${mq(o)}</span></label>`).join('')}
     </fieldset>`;}).join('')}
-    <div class="error" role="status" id="exHint">${run.total-answered>0?`${run.total-answered}টি প্রশ্নের উত্তর দেওয়া বাকি`:''}</div>
-    <button class="btn" data-exsubmit style="width:100%">${S.exSubmitArmed?'নিশ্চিত? আবার চাপলে জমা হবে':`খাতা জমা দাও (${answered}/${run.total})`}</button>
+    <div class="error" role="status" id="exHint">${!isEnx(run.course)&&run.total-answered>0?`${run.total-answered}টি প্রশ্নের উত্তর দেওয়া বাকি`:''}</div>
+    <button class="btn" data-exsubmit style="width:100%">${S.exSubmitArmed?'নিশ্চিত? আবার চাপলে জমা হবে':isEnx(run.course)?'খাতা জমা দাও':`খাতা জমা দাও (${answered}/${run.total})`}</button>
   </div>`;
 }
 function vExamResult(){
@@ -3338,7 +3492,7 @@ function vExamResult(){
       <span style="font-size:44px" aria-hidden="true">📩</span>
       <b style="font-size:20px">তোমার খাতা জমা হয়েছে</b>
       <span class="muted">${esc(r.title)}</span>
-      <span>${bn(Object.keys(r.ans||{}).length)}টি প্রশ্নের উত্তর দিয়েছ (মোট ${bn(r.total)})</span>
+      <span>${isEnx(r.course)?`মোট ${bn(r.total)} নম্বরের পরীক্ষা`:`${bn(Object.keys(r.ans||{}).length)}টি প্রশ্নের উত্তর দিয়েছ (মোট ${bn(r.total)})`}</span>
       <div class="hub-banner" style="margin:0">নম্বর, সঠিক উত্তর ও মেধাতালিকা প্রকাশ হবে <b>${resWhen(S.examView)}</b>। তখন এখান থেকেই দেখতে পারবে।</div>
     </div>
     <button class="btn" data-go="${S.resFrom||'routine'}">${S.resFrom&&S.resFrom!=='routine'?'আগের পাতায় ফিরে যাও':'রুটিনে ফিরে যাও'}</button>
@@ -3354,6 +3508,7 @@ function vExamResult(){
       <span>${pct>=80?'চমৎকার!':pct>=60?'ভালো হয়েছে!':pct>=40?'আরও অনুশীলন দরকার':'অধ্যায়টি আবার পড়ো'}</span>
     </div>
     <h2 style="margin:0;font-size:17px">উত্তরপত্র</h2>
+    ${isEnx(r.course)?r.qs.map((ref,i)=>{ const t=enxQ(r.course,ref); if(!t) return ''; const res=enxScore(t,r.ans[i]); return `<section class="eq enx rev" lang="en"><div class="enx-no-h">${i+1}. <small>${bn(res.s)}/${bn(res.m)}</small></div>${enxTaskHTML(t,i,r.ans[i],true,res)}</section>`; }).join(''):''}
     ${r.qs.map((ref,i)=>{const q=bankQ(r.course,ref); if(!q) return ''; return qReview(r.course,ref,q,r.ans[i],`${i+1}. `);}).join('')}
     ${again&&first?`<button class="btn ghost" data-exview="${S.examView}">প্রথমবারের উত্তরপত্র দেখো</button>`:''}
     <button class="btn ghost" data-exagain="${S.examView}">আবার দাও</button>
@@ -4849,7 +5004,7 @@ const clsOf=(cid,kind)=>clsAll().filter(r=>r.course===cid&&r.kind===kind);
 function clsState(r){ const s=Date.parse(r.at), e=s+(+r.dur||60)*60000, n=Date.now();
   return isNaN(s)?'up':n>=e?'done':n>=s?'on':n>=s-CLS_PRE?'soon':'up'; }
 const liveClassNow=cid=>clsOf(cid,'live').some(r=>['on','soon'].includes(clsState(r)));
-const clsLocked=r=>r.lock==='paid'&&!CAN_EDIT&&COURSES[r.course].offer&&!isFreeC(r.course)&&!pkgActive(r.course);
+const clsLocked=r=>r.lock==='paid'&&!CAN_EDIT&&COURSES[r.course].offer&&!isFreeC(r.course)&&(COURSES[pkgKey(r.course)].offer.clsPrice?clsUntil(r.course)<=Date.now():!pkgActive(r.course));
 const ytId=u=>{ const m=String(u||'').match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/); return m?m[1]:''; };
 const clsHost=u=>{ const h=(String(u).match(/^https?:\/\/([^/]+)/)||[])[1]||''; return /youtu/.test(h)?'YouTube':/facebook|fb\./.test(h)?'Facebook':/zoom/.test(h)?'Zoom':/meet\.google/.test(h)?'Google Meet':/drive\.google/.test(h)?'Google Drive':h.replace(/^www\./,''); };
 const clsCourse=()=>{ const ids=OFFER_IDS(); return ids.includes(S.clsC)?S.clsC:hubCourse(); };
@@ -5685,7 +5840,7 @@ function vExercise(){
   </div>`;
 }
 // রুটিন ও পরীক্ষা: একটি দিনে পুরো অধ্যায় বা নির্দিষ্ট অনুশীলনী
-function unitPool(cid,u){ return (u.ex?exBank(cid,u.ex):bankFor(cid,u.ch)).map(x=>({ch:u.ch,n:x.n})); }
+function unitPool(cid,u){ if(isEnx(cid)) return enxAll(cid,u.ch).map(t=>({ch:u.ch,n:t.n})); return (u.ex?exBank(cid,u.ex):bankFor(cid,u.ch)).map(x=>({ch:u.ch,n:x.n})); }
 function unitLabel(cid,u){ return u.ex?`অনুশীলনী ${exName(u.ex)}`:`অধ্যায় ${u.ch}`; }
 function unitOptions(cid,sel){
   return COURSES[cid].chapters.map((c,j)=>{ const no=j+1, nb=bankFor(cid,no).length;
@@ -6199,6 +6354,8 @@ app.addEventListener('click',e=>{
   if(t.dataset.leader){ S.leaderFrom=S.view==='examResult'?(S.resFrom||'routine'):(HUBV.includes(S.view)&&S.view!=='course')||S.view==='home'?S.view:'routine'; return go('leader',{leaderKey:t.dataset.leader}); }
   if(t.dataset.exstart){ const e=findExam(t.dataset.exstart); if(needPay(e)){ toast('এই পরীক্ষা দিতে প্যাকেজ নিতে হবে'); S.buyCid=pkgKey(e.course); S.course=S.buyCid; S.buy=null; return go('buy'); } S.xconfirm={k:t.dataset.exstart,again:false}; render(); return; }
   if(t.dataset.exgo){ return go('exam'); }
+  if(t.dataset.enxb&&S.examRun){ const [qi,k,val]=t.dataset.enxb.split('|'), A=S.examRun.ans[qi]=S.examRun.ans[qi]||{}; A[k]=val; persist();
+    t.parentNode.querySelectorAll('.enx-opt').forEach(b=>b.classList.toggle('on',b===t)); return; }
   if(t.dataset.exview){ S.examView=t.dataset.exview; S.examViewAgain=false; return go('examResult'); }
   if(t.hasAttribute('data-exsubmit')){
     if(S.exSubmitArmed){ submitExam(false); }
@@ -6246,9 +6403,10 @@ app.addEventListener('click',e=>{
     else{ t.dataset.armed='1'; t.textContent='নিশ্চিত? আবার চাপুন'; }
     return;
   }
-  if(t.dataset.buy){ S.buyCid=pkgKey(t.dataset.buy); S.course=S.buyCid; S.buy=null; return go('buy'); }
+  if(t.dataset.buy){ S.buyCid=pkgKey(t.dataset.buy); S.buyTier=t.dataset.buytier==='1'; S.course=S.buyCid; S.buy=null; return go('buy'); }
   if(t.dataset.paym){ S.buy.m=t.dataset.paym; render(); return; }
   if(t.dataset.paymo){ S.buy.months=+t.dataset.paymo; render(); return; }
+  if(t.dataset.paytier!==undefined&&S.buy){ S.buy.tier=+t.dataset.paytier; render(); return; }
   if(t.dataset.paycopy!==undefined){ const v=t.dataset.paycopy; (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('কপি হয়েছে: '+v),()=>toast(v)); return; }
   if(t.hasAttribute('data-paysend')){ if(!S.buy.busy) sendPay(); return; }
   if(t.hasAttribute('data-paycheck')){ Object.values(S.pays||{}).forEach(p=>{}); refreshPays().then(()=>toast('অবস্থা হালনাগাদ হয়েছে')); return; }
@@ -6311,6 +6469,7 @@ app.addEventListener('input',e=>{
   if(t.dataset.rfday){ rfInit().vals[t.dataset.rfday]=t.value; }
   if(t.dataset.qf&&['q','e','bulk'].includes(t.dataset.qf)){ const qf=qfInit(); qf[t.dataset.qf]=t.value; if(t.dataset.qf==='bulk') qf.parsed=null; }
   if(t.dataset.qfo!==undefined){ qfInit().o[+t.dataset.qfo]=t.value; }
+  if(t.dataset.enx&&S.examRun){ const [qi,k]=t.dataset.enx.split('|'), A=S.examRun.ans[qi]=S.examRun.ans[qi]||{}; A[k]=t.value; clearTimeout(window.__enxT); window.__enxT=setTimeout(persist,500); return; }
   if(t.dataset.eq!==undefined&&S.examRun){
     const qi=+t.dataset.eq, fs=t.closest('fieldset');
     if(S.examRun.ans[qi]!==undefined){ fs&&fs.querySelectorAll('input').forEach(x=>{ x.checked=+x.value===S.examRun.ans[qi]; }); return; }
