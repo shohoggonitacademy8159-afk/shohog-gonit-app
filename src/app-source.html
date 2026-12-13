@@ -1318,6 +1318,8 @@ body.fsv .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 body.fsv .buybar,body.fsv .fb-bar{max-width:none;bottom:env(safe-area-inset-bottom,0px)}
 body.fsv .qb-paper{padding:14px 10px;border-radius:14px}
 body.fsv .qm-card{padding-left:8px;padding-right:8px}
+/* মোবাইলে প্রশ্ন পুরো প্রস্থ জুড়ে: টিকবক্স ও ক্রমিক নম্বর উপরের সারিতে, প্রশ্ন নিচে বাম থেকে ডান পর্যন্ত (বামের ফাঁকা কলাম বাদ) */
+@media (max-width:640px){ .qm-card{row-gap:4px} .qm-card .qm-body{flex:1 1 100%} .qm-actbar{flex-basis:100%;max-width:100%;margin-left:0} }
 @media (min-width:900px){ body.fsv .app{padding-left:24px;padding-right:24px} body.fsv .qb-paper{padding:22px 28px} }
 
 .omr-page{--omr:#d81b60;font-family:var(--qff,'Hind Siliguri',sans-serif);font-size:14px;line-height:1.4}.omr{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;color:#111}
