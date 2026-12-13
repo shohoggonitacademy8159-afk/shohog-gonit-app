@@ -220,7 +220,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .qp-page.qp-en .qp-q,.qp-page.qp-en .qp-ans,.qp-page.qp-en .qp-akey,.qp-page.qp-en .qp-sec,.qp-page.qp-en .qp-meta,.qp-page.qp-en .qp-info{font-family:'Times New Roman','Noto Serif','Liberation Serif',Georgia,var(--qff)}
 .qp-page.qp-en .qp-q{text-align:justify;hyphens:auto}
 .q-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.2em,1fr));margin:6px 0 8px;padding:1px 0 0 1px}.q-box span{border:1px solid currentColor;margin:-1px 0 0 -1px;padding:3px 6px;text-align:center;overflow-wrap:anywhere}
-.q-stab{border-collapse:collapse;margin:6px 0 8px;width:100%}.q-stab td{border:1px solid currentColor;padding:4px 8px;vertical-align:top}
+.q-stab{border-collapse:collapse;margin:6px 0 8px;width:100%}.q-stab td{border:1px solid currentColor;padding:4px 8px;vertical-align:top}.q-stab2 td{padding:0;height:1px;vertical-align:middle}.q-stab2 .sc{display:flex;flex-direction:column;height:100%}.q-stab2 .sc>div{flex:1;display:flex;align-items:center;padding:4px 8px}.q-stab2 .sc>div+div{border-top:1px solid currentColor}
 .qp-tkh{display:flex;gap:10px;justify-content:space-between;align-items:baseline}.qp-tkh i{font-style:normal;white-space:nowrap;font-weight:600}.qp-tkb{margin-top:4px}
 .q-bl{display:inline-block;width:2.6em;border-bottom:1px solid currentColor;margin:0 .15em;vertical-align:-.15em}
 .qp-head{text-align:center;border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:10px}
@@ -1481,10 +1481,12 @@ const mq=s=>{ const F=[]; s=String(s==null?'':s).replace(/\[\[চিত্র:([
 
 /* ইংরেজি বিষয়ের লেখা: গণিতের রূপান্তর (ভগ্নাংশ, ঘাত, সারণি, ম্যাট্রিক্স) ছাড়া — শুধু লাইন ভাঙা ও চিত্র */
 const mqBase=mq;
-const mqEnTbl=(kind,body)=>{ const rows=String(body).split(';;').map(r=>r.split('|').map(c=>c.trim()));
+const mqEnTbl=(kind,body)=>{ if(kind==='stab'){ const cols=String(body).split('||').map(c=>c.split(';;').map(x=>x.trim()).filter(Boolean));   /* কলামভিত্তিক সারণি: প্রতিটি কলামে আলাদা সংখ্যক ঘর (বইয়ের মতো) */
+    return `<table class="q-stab q-stab2">${cols.length===3?'<colgroup><col style="width:31%"><col style="width:22%"><col></colgroup>':''}<tr>${cols.map(c=>`<td><div class="sc">${c.map(x=>`<div>${esc(x)}</div>`).join('')}</div></td>`).join('')}</tr></table>`; }
+  const rows=String(body).split(';;').map(r=>r.split('|').map(c=>c.trim()));
   const n=rows[0].length, k=n<=7?n:Math.ceil(n/2);   /* বোর্ডের মতো: ৫টি এক সারিতে, ১০টি দুই সারিতে */
   return kind==='box'?`<div class="q-box" style="grid-template-columns:repeat(${k},minmax(0,1fr))">${rows[0].map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:`<table class="q-stab">${rows[0].length===3?'<colgroup><col style="width:31%"><col style="width:22%"><col></colgroup>':''}${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`; };
-const mqEn=s=>{ const F=[], TB=[]; s=String(s==null?'':s).replace(/\n?\[\[(box|table):([^\]]*)\]\]\n?/g,(x,k,b)=>(TB.push(mqEnTbl(k,b)),`\u0002${TB.length-1}\u0002`)).replace(/\[\[চিত্র:([\w.\/-]+\.(?:png|jpg|svg))\]\]/g,(x,p)=>(F.push(p),`\u0001${'abcdefghij'[F.length-1]||'z'}\u0001`));
+const mqEn=s=>{ const F=[], TB=[]; s=String(s==null?'':s).replace(/\n?\[\[(box|table|stab):([^\]]*)\]\]\n?/g,(x,k,b)=>(TB.push(mqEnTbl(k,b)),`\u0002${TB.length-1}\u0002`)).replace(/\[\[চিত্র:([\w.\/-]+\.(?:png|jpg|svg))\]\]/g,(x,p)=>(F.push(p),`\u0001${'abcdefghij'[F.length-1]||'z'}\u0001`));
   return esc(s).replace(/_{3,}/g,'<span class="q-bl"></span>').replace(/\[\[u:([^\]]+)\]\]/g,'<u>$1</u>').replace(/(^|\n)([A-Z][A-Za-z' ]{2,38}):(?=\s)/g,'$1<b>$2:</b>').replace(/\n/g,'<br>').replace(/\u0001([a-z])\u0001/g,(x,k)=>{ const p=F['abcdefghij'.indexOf(k)]; return p&&!/\.\./.test(p)?`<img class="q-fig" src="${esc(p)}" alt="figure">`:''; }).replace(/\u0002(\d+)\u0002/g,(x,i)=>TB[+i]||''); };
 const QM_EN=cid=>!!(COURSES[cid]&&COURSES[cid].lang==='en');
 
