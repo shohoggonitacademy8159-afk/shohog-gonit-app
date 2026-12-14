@@ -1662,6 +1662,8 @@ const COURSES = {
     qOrder:{1:1,2:3,3:5,4:8,5:9,6:10,7:11,8:12,9:13}},   /* ৬ষ্ঠ শ্রেণি ইংরেজি ১ম পত্র (English For Today, Class Six): বইয়ের Sample Question অনুযায়ী ৮ম শ্রেণির ১ম পত্রের মতো ১৩টি প্রশ্ন, ১০০ নম্বর */
   c7e:{name:'৭ম শ্রেণি', subj:'ইংরেজি ২য় পত্র', lang:'en', qmOnly:true, unitWord:'Topic', exs:{}, art:'book', t:'blue', bAt:7, chapters:['Gap Filling (Words in the Box)','Substitution Table','Right Form of Verbs','Direct and Indirect Speech','Changing Sentences','Punctuation and Capitalisation','Writing: E-mail / Letter','Writing: Composition'],
     qOrder:{1:1,2:2,3:3,4:4,5:5,6:6,7:7,8:8}},   /* ৭ম শ্রেণি ইংরেজি ২য় পত্র: NCTB English Grammar and Composition (Class Seven, 2026) বইয়ের Sample Question অনুযায়ী — Part A Grammar ৩০ (১–৬), Part B Writing ২০ (৭ ইমেইল/চিঠি ৮, ৮ রচনা ১২) */
+  c9e:{name:'নবম-দশম শ্রেণি', subj:'ইংরেজি ২য় পত্র', lang:'en', qmOnly:true, unitWord:'Topic', exs:{}, art:'book', t:'blue', bAt:10, chapters:['Gap Filling (Words in the Box)','Substitution Table','Right Form of Verbs','Changing Sentences','Tag Questions','Suffixes and Prefixes','Prepositions','Connectors','Punctuation and Capitalisation','Writing: Paragraph','Writing: E-mail','Writing: Composition'],
+    qOrder:{1:1,2:2,3:3,4:4,5:5,6:6,7:7,8:8,9:9,10:10,11:11,12:12}},   /* এসএসসি (৯ম-১০ম) ইংরেজি ২য় পত্র: NCTB English Grammar and Composition (Class 9-10, 2026) বইয়ের Sample Question (SSC 2026) অনুযায়ী — Part A Grammar ৬০ (১–৯), Part B Writing ৪০ (১০ অনুচ্ছেদ ১০, ১১ ইমেইল ১০, ১২ রচনা ২০) */
   c6e:{name:'৬ষ্ঠ শ্রেণি', subj:'ইংরেজি ২য় পত্র', lang:'en', qmOnly:true, unitWord:'Topic', exs:{}, art:'book', t:'blue', bAt:7, chapters:['Identification of Parts of Speech','Gap Filling (Words in the Box)','Substitution Table','Right Form of Verbs','Changing Sentences','Punctuation and Capitalisation','Writing: Letter / E-mail','Writing: Composition'],
     qOrder:{1:1,2:2,3:3,4:4,5:5,6:6,7:7,8:8}},   /* ৬ষ্ঠ শ্রেণি ইংরেজি ২য় পত্র: NCTB English Grammar and Composition (Class Six) বইয়ের Sample Question অনুযায়ী — Part A Grammar ৩০ (১–৬), Part B Writing ২০ (৭ চিঠি/ইমেইল ৮, ৮ রচনা ১২) */
   c8e1:{name:'৮ম শ্রেণি', subj:'ইংরেজি ১ম পত্র', lang:'en', qmOnly:true, unitWord:'Topic', exs:{}, art:'book', t:'green', partA:'Part-A: Reading', chapters:['Seen Passage-1 (MCQ & Answering Questions)','Seen Passage-2 (Gap Filling & Vocabulary)','Unseen Passage (Information Transfer, True/False & Summary)','Matching','Re-arranging Sentences','Answering Questions from Poems','Writing: Completing Stories','Writing: Paragraph','Writing: Dialogue'],
@@ -4111,7 +4113,7 @@ const WA_SVG='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor
 const tk=p=>{ const s=(p/100).toFixed(2); return bn(s.endsWith('.00')?s.slice(0,-3):s); };   // পয়সা → "১৩.৫০"
 const qmKey=(t,cid,ch,n)=>`${t}|${cid}|${ch}|${n}`;
 /* কাস্টম প্রশ্নে শ্রেণি সাজানো: এসএসসি ও এইচএসসি গ্রুপ; নবম-দশম একই প্রশ্নব্যাংক, তাই দশম আলাদা দেখানো হয় না */
-const QM_GRP=[['৫ম শ্রেণি',[['p5','গণিত'],['p5s','বিজ্ঞান']]],['৬ষ্ঠ শ্রেণি',[['c6','গণিত'],['c6s','বিজ্ঞান'],['c6e1','ইংরেজি ১ম পত্র'],['c6e','ইংরেজি ২য় পত্র']]],['৭ম শ্রেণি',[['c7','গণিত'],['c7s','বিজ্ঞান'],['c7e','ইংরেজি ২য় পত্র']]],['৮ম শ্রেণি',[['c8','গণিত'],['c8s','বিজ্ঞান'],['c8e1','ইংরেজি ১ম পত্র'],['c8e','ইংরেজি ২য় পত্র']]],['এসএসসি',[['c9','সাধারণ গণিত'],['c9h','উচ্চতর গণিত']]],['এইচএসসি',[['h11','উচ্চতর গণিত ১ম পত্র'],['h12','উচ্চতর গণিত ২য় পত্র']]]];
+const QM_GRP=[['৫ম শ্রেণি',[['p5','গণিত'],['p5s','বিজ্ঞান']]],['৬ষ্ঠ শ্রেণি',[['c6','গণিত'],['c6s','বিজ্ঞান'],['c6e1','ইংরেজি ১ম পত্র'],['c6e','ইংরেজি ২য় পত্র']]],['৭ম শ্রেণি',[['c7','গণিত'],['c7s','বিজ্ঞান'],['c7e','ইংরেজি ২য় পত্র']]],['৮ম শ্রেণি',[['c8','গণিত'],['c8s','বিজ্ঞান'],['c8e1','ইংরেজি ১ম পত্র'],['c8e','ইংরেজি ২য় পত্র']]],['এসএসসি',[['c9','সাধারণ গণিত'],['c9h','উচ্চতর গণিত'],['c9e','ইংরেজি ২য় পত্র']]],['এইচএসসি',[['h11','উচ্চতর গণিত ১ম পত্র'],['h12','উচ্চতর গণিত ২য় পত্র']]]];
 const QM_HIDE={c10:'c9',c10h:'c9h'};
 const qmCid=cid=>QM_HIDE[cid]||cid;
 function qmLbl(cid){ for(const [g,l] of QM_GRP){ const x=l.find(y=>y[0]===cid); if(x) return {cls:g,subj:x[1]}; } const c=COURSES[cid]||{}; return {cls:c.name||'',subj:c.subj||''}; }
@@ -4161,7 +4163,7 @@ function qmItem(k){ const [t,cid,ch,n]=k.split('|'); return Object.assign({t,cid
 /* ইংরেজি ১ম পত্রের দাম আলাদা: Seen/Unseen passage (অধ্যায় ১–৩) qmEP (৳৪), Matching (অধ্যায় ৪) qmEM (৳১); বাকি সৃজনশীলের দাম */
 const QM_E1=new Set(['c6e1','c7e1','c8e1']);
 /* Letter/E-mail/Application (২য় পত্র), Story ও Paragraph (১ম পত্র): qmEW (৳১) */
-const QM_EW={c6e:['7'],c7e:['7'],c8e:['10','11','12'],c6e1:['7','8'],c7e1:['7','8'],c8e1:['7','8']};
+const QM_EW={c9e:['10','11'],c6e:['7'],c7e:['7'],c8e:['10','11','12'],c6e1:['7','8'],c7e1:['7','8'],c8e1:['7','8']};
 const qmUnit=(k,cfg)=>{ const [t,cid,ch]=String(k).split('|'); if(t!=='c') return cfg[t]||0; if((QM_EW[cid]||[]).includes(ch)) return cfg.ew; if(QM_E1.has(cid)){ if(['1','2','3'].includes(ch)) return cfg.ep; if(ch==='4') return cfg.em; } return cfg.c; };
 function qmCalc(keys){
   const cfg=qmCfg(), c={m:0,s:0,c:0}; keys.forEach(k=>{ c[k[0]]=(c[k[0]]||0)+1; });
@@ -5026,7 +5028,7 @@ function qmBlocks(o,answers,d){
     if(d.cols===1) return wide?2:L<=14?4:2; if(d.cols===2) return wide?1:L<=6?4:L<=16?2:1; return !wide&&L<=9?2:1; };
   const lg=d.lg!==0&&S.qmLogo?S.qmLogo:'';
   const head=`<div class="qp-head${lg||o.setLbl?' qp-head-x':''}">${lg?`<img class="qp-logo" src="${lg}" alt="">`:''}${o.setLbl?`<div class="qp-set">সেট<b>${o.setLbl}</b></div>`:''}${d.inst?`<div class="qp-inst">${esc(d.inst)}</div>${d.inst2?`<div class="qp-inst2">${esc(d.inst2)}</div>`:''}`:`<div class="qp-brand">সহগ গণিত একাডেমি · অংকবাড়ি</div>${d.inst2?`<div class="qp-inst2">${esc(d.inst2)}</div>`:''}`}<h1>${esc(o.title)}${answers?(EN?' — Answers':' — উত্তরপত্র'):''}</h1>
-    ${EN?`<div class="qp-meta"><span>Class: ${esc(({'৫ম শ্রেণি':'Five','৬ষ্ঠ শ্রেণি':'Six','৭ম শ্রেণি':'Seven','৮ম শ্রেণি':'Eight','৯ম শ্রেণি':'Nine','১০ম শ্রেণি':'Ten'})[String(o.cls).trim()]||String(o.cls))}</span><span>Subject: ${esc(String(o.subj).replace('ইংরেজি ২য় পত্র','English 2nd Paper').replace('ইংরেজি ১ম পত্র','English 1st Paper'))}</span>${answers?'':`<span>Time: ${o.time} minutes</span><span>Full Marks: ${o.marks}</span>`}</div>
+    ${EN?`<div class="qp-meta"><span>Class: ${esc(({'৫ম শ্রেণি':'Five','৬ষ্ঠ শ্রেণি':'Six','৭ম শ্রেণি':'Seven','৮ম শ্রেণি':'Eight','৯ম শ্রেণি':'Nine','১০ম শ্রেণি':'Ten','এসএসসি':'Ten (SSC)'})[String(o.cls).trim()]||String(o.cls))}</span><span>Subject: ${esc(String(o.subj).replace('ইংরেজি ২য় পত্র','English 2nd Paper').replace('ইংরেজি ১ম পত্র','English 1st Paper'))}</span>${answers?'':`<span>Time: ${o.time} minutes</span><span>Full Marks: ${o.marks}</span>`}</div>
     ${answers?'':`<div class="qp-info"><span>Name: ……………………………</span><span>Roll: …………</span></div>`}`:`<div class="qp-meta"><span>শ্রেণি: ${esc(o.cls)}</span><span>বিষয়: ${esc(o.subj)}</span>${answers?'':`<span>সময়: ${bn(o.time)} মিনিট</span><span>পূর্ণমান: ${bn(o.marks)}</span>`}</div>
     ${answers?'':`<div class="qp-info"><span>নাম: ……………………………</span><span>রোল: …………</span></div>`}`}</div>`;
   B.push(head);

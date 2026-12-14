@@ -1,0 +1,132 @@
+[
+ {
+  "n": "e1",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Add tag questions to the following statements.\n(a) I have little idea about AI, ___?\n(b) So, I wanted to know about it from my aunt. But she too knew nothing about it, ___?\n(c) However, she said to me, \"Let me talk to your uncle about it, ___?\"\n(d) She also told me that she'd heard about it earlier from uncle, ___?\n(e) In fact, to know about a new thing is a fascination for me, ___?",
+  "p": [],
+  "a": "(a) I have little idea about AI, do I?\n(b) So, I wanted to know about it from my aunt. But she too knew nothing about it, did she?\n(c) However, she said to me, \"Let me talk to your uncle about it, shall I?\"\n(d) She also told me that she'd heard about it earlier from uncle, hadn't she?\n(e) In fact, to know about a new thing is a fascination for me, isn't it?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e2",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Add tag questions to the following statements.\n(a) Rafi is a good student, ___?\n(b) He never comes late to school, ___?\n(c) His parents have high hopes for him, ___?\n(d) Let's go and congratulate him, ___?\n(e) Nobody can deny his talent, ___?",
+  "p": [],
+  "a": "(a) Rafi is a good student, isn't he?\n(b) He never comes late to school, does he?\n(c) His parents have high hopes for him, don't they?\n(d) Let's go and congratulate him, shall we?\n(e) Nobody can deny his talent, can they?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e3",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Add tag questions to the following statements.\n(a) Everybody likes a good teacher, ___?\n(b) Mr. Haque taught us English last year, ___?\n(c) He hardly ever got angry, ___?\n(d) Please open the window, ___?\n(e) There are few teachers like him, ___?",
+  "p": [],
+  "a": "(a) Everybody likes a good teacher, don't they?\n(b) Mr. Haque taught us English last year, didn't he?\n(c) He hardly ever got angry, did he?\n(d) Please open the window, will you?\n(e) There are few teachers like him, are there?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e4",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Add tag questions to the following statements.\n(a) I am your best friend, ___?\n(b) You have finished your homework, ___?\n(c) Don't make a noise, ___?\n(d) Neither of them came to the party, ___?\n(e) She used to live in Rajshahi, ___?",
+  "p": [],
+  "a": "(a) I am your best friend, aren't I?\n(b) You have finished your homework, haven't you?\n(c) Don't make a noise, will you?\n(d) Neither of them came to the party, did they?\n(e) She used to live in Rajshahi, didn't she?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e5",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Add tag questions to the following statements.\n(a) The Padma Bridge is a great achievement, ___?\n(b) It was built with our own money, ___?\n(c) Few people believed it could be done, ___?\n(d) Let us be proud of it, ___?\n(e) We must take care of it, ___?",
+  "p": [],
+  "a": "(a) The Padma Bridge is a great achievement, isn't it?\n(b) It was built with our own money, wasn't it?\n(c) Few people believed it could be done, did they?\n(d) Let us be proud of it, shall we?\n(e) We must take care of it, mustn't we?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e6",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Add tag questions to the following statements.\n(a) Nothing is impossible for a determined person, ___?\n(b) He seldom gives up, ___?\n(c) Something has gone wrong, ___?\n(d) Everyone was present at the meeting, ___?\n(e) One should do one's duty, ___?",
+  "p": [],
+  "a": "(a) Nothing is impossible for a determined person, is it?\n(b) He seldom gives up, does he?\n(c) Something has gone wrong, hasn't it?\n(d) Everyone was present at the meeting, weren't they?\n(e) One should do one's duty, shouldn't one?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e7",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Add tag questions to the following statements.\n(a) My mother cooked rice and fish today, ___?\n(b) She had to get up early, ___?\n(c) There is no salt in the curry, ___?\n(d) Give me a glass of water, ___?\n(e) Let me help you, ___?",
+  "p": [],
+  "a": "(a) My mother cooked rice and fish today, didn't she?\n(b) She had to get up early, didn't she?\n(c) There is no salt in the curry, is there?\n(d) Give me a glass of water, will you?\n(e) Let me help you, shall I?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e8",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Add tag questions to the following statements.\n(a) The sun rises in the east, ___?\n(b) We had a picnic last Friday, ___?\n(c) You would like a cup of tea, ___?\n(d) I'm not late, ___?\n(e) They have never visited Cox's Bazar, ___?",
+  "p": [],
+  "a": "(a) The sun rises in the east, doesn't it?\n(b) We had a picnic last Friday, didn't we?\n(c) You would like a cup of tea, wouldn't you?\n(d) I'm not late, am I?\n(e) They have never visited Cox's Bazar, have they?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e9",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Add tag questions to the following statements.\n(a) Rina can swim very well, ___?\n(b) She won the first prize last year, ___?\n(c) Her coach has trained her well, ___?\n(d) She will take part in the national competition, ___?\n(e) Let's wish her good luck, ___?",
+  "p": [],
+  "a": "(a) Rina can swim very well, can't she?\n(b) She won the first prize last year, didn't she?\n(c) Her coach has trained her well, hasn't he?\n(d) She will take part in the national competition, won't she?\n(e) Let's wish her good luck, shall we?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e10",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Add tag questions to the following statements.\n(a) The internet has changed our lives, ___?\n(b) Students use it for their studies, ___?\n(c) Some people misuse it, ___?\n(d) Don't waste time on social media, ___?\n(e) Hardly anyone lives without it today, ___?",
+  "p": [],
+  "a": "(a) The internet has changed our lives, hasn't it?\n(b) Students use it for their studies, don't they?\n(c) Some people misuse it, don't they?\n(d) Don't waste time on social media, will you?\n(e) Hardly anyone lives without it today, do they?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e11",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Add tag questions to the following statements.\n(a) The flood caused a lot of damage, ___?\n(b) Many people lost their houses, ___?\n(c) No one was prepared for it, ___?\n(d) The victims need our help, ___?\n(e) Let's collect relief for them, ___?",
+  "p": [],
+  "a": "(a) The flood caused a lot of damage, didn't it?\n(b) Many people lost their houses, didn't they?\n(c) No one was prepared for it, were they?\n(d) The victims need our help, don't they?\n(e) Let's collect relief for them, shall we?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e12",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Add tag questions to the following statements.\n(a) You are going to Sylhet tomorrow, ___?\n(b) You have booked the tickets, ___?\n(c) Your brother is not going with you, ___?\n(d) Bring some tea for me, ___?\n(e) You will call me after reaching there, ___?",
+  "p": [],
+  "a": "(a) You are going to Sylhet tomorrow, aren't you?\n(b) You have booked the tickets, haven't you?\n(c) Your brother is not going with you, is he?\n(d) Bring some tea for me, will you?\n(e) You will call me after reaching there, won't you?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e13",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Add tag questions to the following statements.\n(a) Smoking is injurious to health, ___?\n(b) Your uncle smokes a lot, ___?\n(c) He ought to give it up, ___?\n(d) Nobody likes the smell of cigarettes, ___?\n(e) Let's tell him about its harmful effects, ___?",
+  "p": [],
+  "a": "(a) Smoking is injurious to health, isn't it?\n(b) Your uncle smokes a lot, doesn't he?\n(c) He ought to give it up, oughtn't he?\n(d) Nobody likes the smell of cigarettes, do they?\n(e) Let's tell him about its harmful effects, shall we?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ }
+]
