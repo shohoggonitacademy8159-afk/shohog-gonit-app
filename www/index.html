@@ -244,8 +244,8 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .qs-lecb{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#fff8e6;border:1px dashed #e8a317;font-size:13.5px}
 .lecdl-row{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line,#ddd);border-radius:12px;margin:0 0 8px}
 .lecdl-row small{color:var(--muted);font-size:12px}
-.qp-page{position:relative;width:794px;height:1123px;padding:46px 54px 26px;background:#fff;color:#111;box-sizing:border-box;display:flex;flex-direction:column;font-size:var(--qfs,15px);line-height:1.55;font-family:var(--qff,'Hind Siliguri',sans-serif)}
-.qp-page .muted{color:#555}
+.qp-page{position:relative;width:794px;height:1123px;padding:46px 54px 26px;background:#fff;color:#000;box-sizing:border-box;display:flex;flex-direction:column;font-size:var(--qfs,15px);line-height:1.55;font-family:var(--qff,'Hind Siliguri',sans-serif)}
+.qp-page .muted{color:#333}
 .qp-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .qp-cols{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--qc,1),minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
 .qp-col{overflow:hidden;min-width:0}.qp-col:not(:first-child){border-left:1px solid #bbb;padding-left:14px}.qp-col:not(:last-child){padding-right:14px}
@@ -327,7 +327,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 @font-face{font-family:'Nikosh';src:url(fonts/nikosh.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Kalpurush';src:url(fonts/kalpurush.woff2) format('woff2');font-display:swap}
 .mx-r::before,.mx-r::after{display:none}.mxb{display:block;flex:0 0 5px;border:1.6px solid #111}.mx-m .mxb-l{border-right:0}.mx-m .mxb-r{border-left:0}.mx-d .mxb{flex-basis:0}.mx-d .mxb-l{border-width:0 0 0 1.6px}.mx-d .mxb-r{border-width:0 1.6px 0 0}
-.qp-page .frc{color:#111}.qp-page .mx,.qp-page .stbl{color:#111}
+.qp-page .frc{color:#000}.qp-page .mx,.qp-page .stbl{color:#000}
 
 .q-import{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
 .pc-card{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:20px;background:var(--surface);border:1.5px solid var(--line);text-align:center}
@@ -3033,7 +3033,7 @@ async function lecbPage(x,k,nm,n2,id){
     g.fillStyle='#fff'; g.fillRect(qx-3*s,qy-3*s,q+6*s,q+6*s); g.drawImage(LECB_QR,qx,qy,q,q);
     g.textAlign='right'; g.fillStyle='#000'; g.font=LECB_FONT(700,11.5*s); g.fillText('অ্যাপটি ডাউনলোড করতে স্ক্যান কর',W-20*s,H-7*s); }catch(e){}
   g.textAlign='left'; g.fillStyle='rgba(0,0,0,.45)'; g.font=LECB_FONT(400,12*s); g.fillText(id,20*s,H-10*s);
-  return {data:c.toDataURL('image/jpeg',0.88),w:W,h:H};
+  return {data:c.toDataURL('image/jpeg',0.95),w:W,h:H};
 }
 /* প্রো পাতা: অংকবাড়ি+ এর কোনো চিহ্ন নেই — নিজস্ব প্রচ্ছদ, ভেতরের জলছাপ মাস্ক দিয়ে তোলা, নিচের ফুটার মুছে প্রতিষ্ঠানের নাম ও পৃষ্ঠা */
 const lecCls=f=>{ for(const [c,o] of Object.entries(LECTURES)) for(const a of Object.values(o)) if(a.some(x=>x.f===f)) return c==='c10'?'SSC সাধারণ গণিত':c==='c10h'?'SSC উচ্চতর গণিত':c==='c8'?'অষ্টম শ্রেণি · গণিত':c==='h11'?'HSC উচ্চতর গণিত ১ম পত্র':''; return ''; };
@@ -3056,7 +3056,7 @@ async function lecbProPage(x,k,nm,n2,id,P){
     if(parts.length>1){ g.fillStyle='#333'; g.font=LECB_FONT(400,30); g.fillText(parts[0],W/2,y+6); y+=60; }
     y+=30; const lb='লেকচার শীট'; g.font=LECB_FONT(700,28); const bw=g.measureText(lb).width+60; g.fillStyle='#111'; lecbRR(g,(W-bw)/2,y-38,bw,56,28); g.fill(); g.fillStyle='#fff'; g.fillText(lb,W/2,y);
     g.textAlign='left'; g.fillStyle='rgba(0,0,0,.45)'; g.font=LECB_FONT(400,12); g.fillText(id,20,H-10);
-    return {data:c.toDataURL('image/jpeg',0.9),w:W,h:H}; }
+    return {data:c.toDataURL('image/jpeg',0.95),w:W,h:H}; }
   const im=await lecbLoad(lecImg(x.f,k)), w=im.naturalWidth, h=im.naturalHeight; s=w/1076; c.width=w; c.height=h; g=c.getContext('2d');
   g.fillStyle='#fff'; g.fillRect(0,0,w,h); g.drawImage(im,0,0);
   const d=g.getImageData(0,0,w,h), a=d.data, M=P.mask&&P.mask.length===a.length?P.mask:null, cut=Math.round(1460*s)*w*4;
@@ -3067,7 +3067,7 @@ async function lecbProPage(x,k,nm,n2,id,P){
   g.strokeStyle='rgba(0,0,0,.45)'; g.lineWidth=1.5*s; g.beginPath(); g.moveTo(70*s,52*s); g.lineTo(w-70*s,52*s); g.stroke();
   g.fillStyle='#333'; lecbFit(g,nm+'  ·  পৃষ্ঠা '+bn(k)+'/'+bn(P.n),400,14*s,w-200*s); g.fillText(nm+'  ·  পৃষ্ঠা '+bn(k)+'/'+bn(P.n),w/2,h-34*s);
   g.textAlign='left'; g.fillStyle='rgba(0,0,0,.45)'; g.font=LECB_FONT(400,12*s); g.fillText(id,20*s,h-10*s);
-  return {data:c.toDataURL('image/jpeg',0.88),w,h};
+  return {data:c.toDataURL('image/jpeg',0.95),w,h};
 }
 async function lecbMake(){
   const F=S.lecbF; let x=F&&lecFind(F.f); if(!x||F.busy) return;

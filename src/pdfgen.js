@@ -10,9 +10,11 @@ window.SohogPDF = {
   async render(pages, onProgress) {
     const pdf = new jsPDF({ unit: 'pt', format: 'a4', compress: true });
     for (let i = 0; i < pages.length; i++) {
-      const cv = await html2canvas(pages[i], { scale: 2, backgroundColor: '#ffffff', logging: false, useCORS: true });
+      // ৩ গুণ রেজোলিউশন (প্রায় ২৮৮ dpi) ও PNG (ক্ষতিহীন): লেখার কিনারা ঝাপসা হয় না
+      const cv = await html2canvas(pages[i], { scale: 3, backgroundColor: '#ffffff', logging: false, useCORS: true });
       if (i) pdf.addPage();
-      pdf.addImage(cv.toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, 595.28, 841.89, undefined, 'FAST');
+      pdf.addImage(cv, 'PNG', 0, 0, 595.28, 841.89, undefined, 'FAST');
+      cv.width = cv.height = 0;
       if (onProgress) onProgress(i + 1, pages.length);
     }
     return pdf;
