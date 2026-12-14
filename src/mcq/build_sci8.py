@@ -4,10 +4,10 @@
 ফরম্যাট: '## 1.1' দিয়ে পাঠ শুরু; প্রতিটি লাইন: স্তর|প্রশ্ন|সঠিক|ভুল১|ভুল২|ভুল৩  (স্তর: e/m/h)"""
 import json, random, pathlib, re, collections, sys
 SRC = sys.argv[1] if len(sys.argv) > 1 else 'sci8'
-PER, OUT = {'sci8': (30, 'chs'), 'sci6': (40, 'cht'), 'sci7': (40, 'chu'), 'sci5': (50, 'chx'), 'eng8': (None, 'chy'), 'ban9': (None, 'chz')}[SRC]
+PER, OUT = {'sci8': (30, 'chs'), 'sci6': (40, 'cht'), 'sci7': (40, 'chu'), 'sci5': (50, 'chx'), 'eng8': (None, 'chy'), 'ban9': (None, 'chz'), 'ban91': (None, 'chq')}[SRC]
 D = pathlib.Path(__file__).resolve().parent
 LV = {'e': 'সহজ', 'm': 'মধ্যম', 'h': 'কঠিন'}
-R = random.Random({'sci8': 8008, 'sci6': 6006, 'sci7': 7007, 'sci5': 5005, 'eng8': 8118, 'ban9': 9229}[SRC])
+R = random.Random({'sci8': 8008, 'sci6': 6006, 'sci7': 7007, 'sci5': 5005, 'eng8': 8118, 'ban9': 9229, 'ban91': 9119}[SRC])
 tot = 0
 for f in sorted((D / SRC).glob('ch*.txt'), key=lambda p: int(p.stem[2:])):
     ch = int(f.stem[2:]); items = []; ex = None; cnt = collections.Counter()
@@ -23,6 +23,7 @@ for f in sorted((D / SRC).glob('ch*.txt'), key=lambda p: int(p.stem[2:])):
             assert len(p) == 6 and p[0] in LV and ex, (f.name, ln, line)
             opts = p[2:]; assert len(set(opts)) == 4, (f.name, ln, line)
             c = opts[0]; o = opts[:]; R.shuffle(o)
+        if SRC == 'ban91': p[1] = p[1].replace(' // ', '\n')   # উদ্দীপকনির্ভর প্রশ্ন: উদ্দীপক // প্রশ্ন
         it = {'q': p[1], 'o': o, 'a': o.index(c), 'e': '', 'lv': LV[p[0]], 'ex': ex}
         if ex == '-': it.pop('ex')   # অধ্যায়ভিত্তিক (পাঠ নেই)
         items.append(it); cnt[ex] += 1
