@@ -2463,7 +2463,7 @@ function watchPays(){
   if(payUnsub||!DB) return;
   try{ payUnsub=DB.collection('payments').onSnapshot(snap=>{ const m={}; snap.docs.forEach(d=>{ m[d.id]=Object.assign({id:d.id},d.data()); }); PAY=m; PAY_OK=true; adminNotify('pay',m); softRender(); },()=>{ PAY_OK=false; payUnsub=null; softRender(); }); }catch(e){ PAY_OK=false; }
 }
-function pcInit(){ if(!S.pc){ const c=payCfg(), q=qmCfg(); const qs=qsCfg(), qb=qwBonusCfg(); S.pc=Object.assign({},c,{qmB500:String(qb.b5),qmB1000:String(qb.b10),qmFree:String(qwFreeAmt()/100),qmP1:String(qs.pr[1]),qmP3:String(qs.pr[3]),qmP6:String(qs.pr[6]),qmP12:String(qs.pr[12]),qmCapM:String(qs.capM),qmCapC:String(qs.capC),qmM:String(q.m/100),qmS:String(q.s/100),qmC:String(q.c/100),qmEP:String(q.ep/100),qmEM:String(q.em/100),qmDisc:String(q.disc),qmMin:String(q.min),busy:false,err:''}); } return S.pc; }
+function pcInit(){ if(!S.pc){ const c=payCfg(), q=qmCfg(); const qs=qsCfg(), qb=qwBonusCfg(); S.pc=Object.assign({},c,{qmB500:String(qb.b5),qmB1000:String(qb.b10),qmFree:String(qwFreeAmt()/100),qmP1:String(qs.pr[1]),qmP3:String(qs.pr[3]),qmP6:String(qs.pr[6]),qmP12:String(qs.pr[12]),qmCapM:String(qs.capM),qmCapC:String(qs.capC),qmM:String(q.m/100),qmS:String(q.s/100),qmC:String(q.c/100),qmEP:String(q.ep/100),qmEM:String(q.em/100),qmEW:String(q.ew/100),qmDisc:String(q.disc),qmMin:String(q.min),busy:false,err:''}); } return S.pc; }
 function payPanel(){
   watchPays();
   const pc=pcInit(), list=Object.values(PAY).sort((a,b)=>String(b.at).localeCompare(String(a.at))), f=S.payF||'pending';
@@ -2485,7 +2485,7 @@ function payPanel(){
       <p class="muted" style="margin:0;font-size:13px">🔒 নিয়ম (সবসময় চালু): প্যাকেজ ছাড়া কেউ পেইড কোর্সের পরীক্ষা দিতে পারবে না। শুধু ফ্রী ব্যাচের পরীক্ষা দেওয়া ও স্টাডি ম্যাটেরিয়াল দেখা যাবে।</p>
       <h4 style="margin:10px 0 0">📝 কাস্টম প্রশ্নপত্রের দাম (টাকা)</h4>
       <div class="nb-row">${[['qmM','প্রতি MCQ'],['qmS','প্রতি সংক্ষিপ্ত'],['qmC','প্রতি সৃজনশীল']].map(([k,l])=>`<div class="field" style="flex:1"><label>${l}</label><input class="input" data-pcf="${k}" inputmode="decimal" maxlength="6" value="${esc(String(pc[k]))}"></div>`).join('')}</div>
-      <div class="nb-row">${[['qmEP','ইংরেজি ১ম পত্র: প্রতি passage'],['qmEM','ইংরেজি ১ম পত্র: প্রতি matching']].map(([k,l])=>`<div class="field" style="flex:1"><label>${l}</label><input class="input" data-pcf="${k}" inputmode="decimal" maxlength="6" value="${esc(String(pc[k]))}"></div>`).join('')}</div>
+      <div class="nb-row">${[['qmEP','ইংরেজি ১ম পত্র: প্রতি passage'],['qmEM','ইংরেজি ১ম পত্র: প্রতি matching'],['qmEW','ইংরেজি: প্রতি Letter/Story/Paragraph']].map(([k,l])=>`<div class="field" style="flex:1"><label>${l}</label><input class="input" data-pcf="${k}" inputmode="decimal" maxlength="6" value="${esc(String(pc[k]))}"></div>`).join('')}</div>
       <div class="nb-row"><div class="field" style="flex:1"><label>প্যাকেজধারীদের ছাড় (%)</label><input class="input" data-pcf="qmDisc" inputmode="numeric" maxlength="2" value="${esc(String(pc.qmDisc))}"></div>
         <div class="field" style="flex:1"><label>সর্বনিম্ন পেমেন্ট (টাকা, ০ = নেই)</label><input class="input" data-pcf="qmMin" inputmode="numeric" maxlength="3" value="${esc(String(pc.qmMin))}"></div></div>
       <div class="field"><label>নতুন অ্যাকাউন্টে ফ্রী ব্যালেন্স (টাকা, এক ফোনে একবার)</label><input class="input" data-pcf="qmFree" inputmode="numeric" maxlength="4" value="${esc(String(pc.qmFree))}"></div>
@@ -2534,7 +2534,7 @@ async function savePayCfg(){
   const qsv=(v,d)=>{ const x=Math.round(+en(String(v))); return isFinite(x)&&x>0&&x<=10000?x:d; };
   const fr=Math.round(+en(String(pc.qmFree)));
   const bp=(v,d)=>{ const x=Math.round(+en(String(v))); return isFinite(x)&&x>=0&&x<=50?x:d; };
-  const r={type:'paycfg',qmB500:bp(pc.qmB500,8),qmB1000:bp(pc.qmB1000,10),qmFree:isFinite(fr)&&fr>=0&&fr<=1000?fr:15,qmP1:qsv(pc.qmP1,199),qmP3:qsv(pc.qmP3,549),qmP6:qsv(pc.qmP6,999),qmP12:qsv(pc.qmP12,1799),qmCapM:qsv(pc.qmCapM,450),qmCapC:qsv(pc.qmCapC,100),wa:(c=>c.startsWith('880')?c.slice(2):c)(clean(pc.wa)),bkash:clean(pc.bkash),nagad:clean(pc.nagad),rocket:clean(pc.rocket),fb:socUrl('fb',pc.fb),yt:socUrl('yt',pc.yt),ig:socUrl('ig',pc.ig),note:String(pc.note||'').slice(0,300),enforce:!!pc.enforce,days:Math.min(366,Math.max(1,Math.round(+en(String(pc.days))||30))),qmM:Math.max(0,+en(String(pc.qmM))||0),qmS:Math.max(0,+en(String(pc.qmS))||0),qmC:Math.max(0,+en(String(pc.qmC))||0),qmEP:(v=>isFinite(v)&&v>=0?v:4)(parseFloat(en(String(pc.qmEP)))),qmEM:(v=>isFinite(v)&&v>=0?v:1)(parseFloat(en(String(pc.qmEM)))),qmDisc:Math.min(90,Math.max(0,Math.round(+en(String(pc.qmDisc))||0))),qmMin:Math.max(0,Math.round(+en(String(pc.qmMin))||0)),publishAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  const r={type:'paycfg',qmB500:bp(pc.qmB500,8),qmB1000:bp(pc.qmB1000,10),qmFree:isFinite(fr)&&fr>=0&&fr<=1000?fr:15,qmP1:qsv(pc.qmP1,199),qmP3:qsv(pc.qmP3,549),qmP6:qsv(pc.qmP6,999),qmP12:qsv(pc.qmP12,1799),qmCapM:qsv(pc.qmCapM,450),qmCapC:qsv(pc.qmCapC,100),wa:(c=>c.startsWith('880')?c.slice(2):c)(clean(pc.wa)),bkash:clean(pc.bkash),nagad:clean(pc.nagad),rocket:clean(pc.rocket),fb:socUrl('fb',pc.fb),yt:socUrl('yt',pc.yt),ig:socUrl('ig',pc.ig),note:String(pc.note||'').slice(0,300),enforce:!!pc.enforce,days:Math.min(366,Math.max(1,Math.round(+en(String(pc.days))||30))),qmM:Math.max(0,+en(String(pc.qmM))||0),qmS:Math.max(0,+en(String(pc.qmS))||0),qmC:Math.max(0,+en(String(pc.qmC))||0),qmEP:(v=>isFinite(v)&&v>=0?v:4)(parseFloat(en(String(pc.qmEP)))),qmEM:(v=>isFinite(v)&&v>=0?v:1)(parseFloat(en(String(pc.qmEM)))),qmEW:(v=>isFinite(v)&&v>=0?v:1)(parseFloat(en(String(pc.qmEW)))),qmDisc:Math.min(90,Math.max(0,Math.round(+en(String(pc.qmDisc))||0))),qmMin:Math.max(0,Math.round(+en(String(pc.qmMin))||0)),publishAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
   { const bad=[['fb','ফেসবুক'],['yt','ইউটিউব'],['ig','ইনস্টাগ্রাম']].find(([k])=>String(pc[k]||'').trim()&&!r[k]); if(bad){ pc.err=`${bad[1]} লিংকটি ঠিক নয়। পুরো লিংক দিন (যেমন https://${bad[0]==='fb'?'facebook.com/…':bad[0]==='yt'?'youtube.com/@…':'instagram.com/…'})।`; render(); return; } }
   if(r.wa&&!/^01[3-9]\d{8}$/.test(r.wa)){ pc.err='WhatsApp নম্বর ১১ অঙ্কের হতে হবে (01 দিয়ে শুরু)।'; render(); return; }
   if(['bkash','nagad','rocket'].some(k=>r[k]&&!/^01[3-9]\d{8}$/.test(r[k]))){ pc.err='প্রতিটি নম্বর ১১ অঙ্কের হতে হবে (01 দিয়ে শুরু)।'; render(); return; }
@@ -4033,7 +4033,7 @@ const qmIsEn=o=>!!(o&&o.items&&o.items.length&&o.items.every(k=>QM_EN(String(k).
 const qmMk=(k,t)=>{ if(!QM_EN(String(k).split('|')[1])) return QM_MARK[t]; if(t==='c'){ const it=qmItem(k); return (it&&+it.mv)||QM_MARK_EN.c; } return QM_MARK_EN[t]; };   /* ইংরেজি task-এর নিজস্ব মান (mv) */
 const qmCfg=()=>{ const r=SYL.paycfg||{}, p=(v,d)=>{ const x=Math.round(parseFloat(v)*100); return isFinite(x)&&x>=0?x:d; };
   const o=offPct(), f=x=>Math.round(x*(100-o)/100);
-  return {m:f(p(r.qmM,50)),s:f(p(r.qmS,50)),c:f(p(r.qmC,200)),ep:f(p(r.qmEP,400)),em:f(p(r.qmEM,100)),off:o,disc:Math.min(90,Math.max(0,+r.qmDisc||0)),min:Math.max(0,Math.round(+r.qmMin||0))}; };
+  return {m:f(p(r.qmM,50)),s:f(p(r.qmS,50)),c:f(p(r.qmC,200)),ep:f(p(r.qmEP,400)),em:f(p(r.qmEM,100)),ew:f(p(r.qmEW,100)),off:o,disc:Math.min(90,Math.max(0,+r.qmDisc||0)),min:Math.max(0,Math.round(+r.qmMin||0))}; };
 /* কাস্টম প্রশ্নের সাবস্ক্রিপশন (১ / ৩ / ৬ / ১২ মাস): মেয়াদে প্রশ্নপত্র তৈরিতে আলাদা টাকা লাগে না।
    পেমেন্ট আগের মতোই (payments, course = "qms", months)। অ্যাডমিন অনুমোদন দিলে মেয়াদ সার্ভারের পেমেন্ট দেখে যাচাই হয় (pkgUntil)।
    ন্যায্য ব্যবহারের সীমা: প্রতি ৩০ দিনে MCQ+সংক্ষিপ্ত qmCapM টি ও সৃজনশীল qmCapC টি প্রশ্ন (অ্যাকাউন্ট ভাগাভাগি ঠেকাতে)। দাম ও সীমা অ্যাডমিন বদলাতে পারেন। */
@@ -4160,7 +4160,9 @@ function qmPool(cid,ch,t){
 function qmItem(k){ const [t,cid,ch,n]=k.split('|'); return Object.assign({t,cid,ch},(qmPool(cid,ch,t).find(x=>String(x.n)===n)||null)||{missing:true,n}); }
 /* ইংরেজি ১ম পত্রের দাম আলাদা: Seen/Unseen passage (অধ্যায় ১–৩) qmEP (৳৪), Matching (অধ্যায় ৪) qmEM (৳১); বাকি সৃজনশীলের দাম */
 const QM_E1=new Set(['c6e1','c7e1','c8e1']);
-const qmUnit=(k,cfg)=>{ const [t,cid,ch]=String(k).split('|'); if(t!=='c') return cfg[t]||0; if(QM_E1.has(cid)){ if(['1','2','3'].includes(ch)) return cfg.ep; if(ch==='4') return cfg.em; } return cfg.c; };
+/* Letter/E-mail/Application (২য় পত্র), Story ও Paragraph (১ম পত্র): qmEW (৳১) */
+const QM_EW={c6e:['7'],c7e:['7'],c8e:['10','11','12'],c6e1:['7','8'],c7e1:['7','8'],c8e1:['7','8']};
+const qmUnit=(k,cfg)=>{ const [t,cid,ch]=String(k).split('|'); if(t!=='c') return cfg[t]||0; if((QM_EW[cid]||[]).includes(ch)) return cfg.ew; if(QM_E1.has(cid)){ if(['1','2','3'].includes(ch)) return cfg.ep; if(ch==='4') return cfg.em; } return cfg.c; };
 function qmCalc(keys){
   const cfg=qmCfg(), c={m:0,s:0,c:0}; keys.forEach(k=>{ c[k[0]]=(c[k[0]]||0)+1; });
   const sub=keys.reduce((t,k)=>t+qmUnit(k,cfg),0), hasPkg=PKG_IDS().some(pkgActive);
@@ -4170,7 +4172,7 @@ function qmCalc(keys){
   const disc=hasPkg&&cfg.disc?Math.round(rest*cfg.disc/100):0;
   const net=rest-disc, bal=CAN_EDIT?0:qwBal(), useBal=net>0&&bal>=net;
   const pay=useBal?0:net>0?Math.max(cfg.min,Math.ceil(net/100)):0;
-  const cl={}; keys.filter(k=>k[0]==='c').forEach(k=>{ const [,cid,ch]=k.split('|'), u=qmUnit(k,cfg), l=QM_E1.has(cid)&&['1','2','3'].includes(ch)?'ইংরেজি ১ম পত্র: Passage':QM_E1.has(cid)&&ch==='4'?'ইংরেজি ১ম পত্র: Matching':QM_EN(cid)?'ইংরেজি Task':QM_T.c[0]; const g=cl[l+'|'+u]=cl[l+'|'+u]||{l,u,n:0}; g.n++; });
+  const cl={}; keys.filter(k=>k[0]==='c').forEach(k=>{ const [,cid,ch]=k.split('|'), u=qmUnit(k,cfg), l=(QM_EW[cid]||[]).includes(ch)?'ইংরেজি: Letter / Story / Paragraph':QM_E1.has(cid)&&['1','2','3'].includes(ch)?'ইংরেজি ১ম পত্র: Passage':QM_E1.has(cid)&&ch==='4'?'ইংরেজি ১ম পত্র: Matching':QM_EN(cid)?'ইংরেজি Task':QM_T.c[0]; const g=cl[l+'|'+u]=cl[l+'|'+u]||{l,u,n:0}; g.n++; });
   return {cl:Object.values(cl),useBal,bal,subOn,cov,covMS:covM+covS,covC,c,sub,disc,net,pay,cfg,marks:keys.reduce((s,k)=>s+qmMk(k,k[0]),0),n:keys.length};
 }
 const qmOrders=()=>Object.values(S.qorders||{}).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
