@@ -840,6 +840,19 @@ button.pdf-row{width:100%;font:inherit;text-align:left;cursor:pointer}
 .explore-empty{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px 18px}
 .explore-empty h2{margin:0;font-size:22px}.explore-empty p{margin:0;line-height:1.6}.ee-ic{font-size:40px}
 .chub-list{display:flex;flex-direction:column;gap:14px}
+.stu-pick{display:flex;flex-direction:column;gap:10px}.stu-pick h2{margin:4px 0 0;font-size:20px;text-align:center}
+.stu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stu-cls{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border:1px solid var(--line);border-radius:16px;background:var(--surface,#fff);font:inherit;cursor:pointer;text-align:center;color:inherit}
+.stu-cls .sqt-art{width:44px;height:44px;display:grid;place-items:center}.stu-cls .sqt-art svg{width:100%;height:100%}
+.stu-cls b{font-size:15px}.stu-cls small{font-size:11.5px;color:var(--muted,#64748b)}.stu-cls.on{outline:2px solid var(--accent,#16a34a)}
+.stu-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:16px;background:var(--surface,#fff);border:1px solid var(--line);margin-bottom:12px}
+.stu-head b{display:block;font-size:19px}.stu-head small{color:var(--muted,#64748b);font-size:12.5px}.btn.sm{padding:8px 12px;font-size:14px;min-height:0}
+.stu-sub{margin:4px 2px -4px;font-size:16px}.stu-p5{width:100%}
+.ex-roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:6px}
+.ex-role{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 8px;border:1px solid var(--line);border-radius:18px;background:var(--card,#fff);font:inherit;cursor:pointer;color:inherit}
+.ex-role span{font-size:34px}.ex-role b{font-size:18px}.ex-role small{font-size:12px;color:var(--muted,#64748b)}
+.ex-rbar{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-radius:14px;background:var(--surface,#fff);border:1px solid var(--line);font-weight:800}
+
 .pcard .live-badge{top:4px;right:4px;z-index:3}
 .pc-img{border:0;padding:0;background:none;cursor:pointer;border-radius:18px;transition:transform .2s}
 .pc-img:active{transform:scale(.98)}
@@ -1762,7 +1775,7 @@ const S = {
   qorders: saved.qorders||{},
   qwlog: saved.qwlog||{},
   qwmeta: saved.qwmeta||{},
-  homeTab: saved.homeTab==='t'?'t':'s', lecb: saved.lecb&&typeof saved.lecb==='object'?saved.lecb:null,
+  homeTab: saved.homeTab==='t'?'t':'s', stuCls: typeof saved.stuCls==='string'?saved.stuCls:'', exRole: saved.exRole==='t'||saved.exRole==='s'?saved.exRole:'', lecb: saved.lecb&&typeof saved.lecb==='object'?saved.lecb:null,
   qmPref: saved.qmPref||{}, qmLogo: typeof saved.qmLogo==='string'&&saved.qmLogo.startsWith('data:image/')?saved.qmLogo:'',
   results: saved.results||{},     // quizId -> {best,total,last}
   done: saved.done||{},           // "courseId:idx" -> true
@@ -1788,7 +1801,7 @@ const S = {
   view: 'home',
   pendingId:'', course:null, quiz:null
 };
-function persist(){ cloudSoon(); scheduleExamNotifs(); try{ localStorage.setItem(KEY, JSON.stringify({uid:S.uid,acct:S.acct,lastUid:S.lastUid,adminEmail:S.adminEmail,ntfOff:S.ntfOff,theme:S.theme,noticeSeen:S.noticeSeen,student:S.student,dev:S.dev,exams:S.exams,retakes:S.retakes,qbDone:S.qbDone,sp:S.sp,qbRun:S.qbRun,fav:S.fav,favx:S.favx,reports:S.reports,pays:S.pays,qorders:S.qorders,qwlog:S.qwlog,qwmeta:S.qwmeta,qmPref:S.qmPref,qmLogo:S.qmLogo,homeTab:S.homeTab,lecb:S.lecb,examRun:S.examRun,enrolled:S.enrolled,joined:S.joined,user:S.user,results:S.results,done:S.done})); }catch(e){} }
+function persist(){ cloudSoon(); scheduleExamNotifs(); try{ localStorage.setItem(KEY, JSON.stringify({uid:S.uid,acct:S.acct,lastUid:S.lastUid,adminEmail:S.adminEmail,ntfOff:S.ntfOff,theme:S.theme,noticeSeen:S.noticeSeen,student:S.student,dev:S.dev,exams:S.exams,retakes:S.retakes,qbDone:S.qbDone,sp:S.sp,qbRun:S.qbRun,fav:S.fav,favx:S.favx,reports:S.reports,pays:S.pays,qorders:S.qorders,qwlog:S.qwlog,qwmeta:S.qwmeta,qmPref:S.qmPref,qmLogo:S.qmLogo,homeTab:S.homeTab,stuCls:S.stuCls,exRole:S.exRole,lecb:S.lecb,examRun:S.examRun,enrolled:S.enrolled,joined:S.joined,user:S.user,results:S.results,done:S.done})); }catch(e){} }
 
 const app=document.getElementById('app'), tabbar=document.getElementById('tabbar'), tabs=document.getElementById('tabs'), toastEl=document.getElementById('toast');
 let toastT;
@@ -1915,22 +1928,59 @@ function vHome(){
       <button class="htab ${tab==='s'?'on':''}" role="tab" aria-selected="${tab==='s'}" data-hometab="s"><span aria-hidden="true">🎒</span>শিক্ষার্থী</button>
       <button class="htab ${tab==='t'?'on':''}" role="tab" aria-selected="${tab==='t'}" data-hometab="t"><span aria-hidden="true">👩‍🏫</span>শিক্ষক</button>
     </div>
-    ${tab==='t'?`<div class="tch-home">
+    ${tab==='t'?teacherHome():studentHome()}
+    ${socialBar()}
+  </div>`;
+}
+
+/* শিক্ষক অংশ: হোমের শিক্ষক ট্যাব ও এক্সপ্লোর → শিক্ষক — দুই জায়গায় একই */
+function teacherHome(){ return `<div class="tch-home">
     ${offBanner()}
     <button class="tch-cta" data-go="qm"><span class="tch-cta-ic" aria-hidden="true">📝</span><span><b>কাস্টম প্রশ্ন তৈরি</b><strong>এক ক্লিকে প্রশ্ন তৈরি করুন</strong><small>আপনার প্রতিষ্ঠানের নামে প্রশ্নপত্র PDF</small><span class="tch-pr"><i>MCQ ৳${tk(qmCfg().m)}</i><i>SQ ৳${tk(qmCfg().s)}</i><i>CQ ৳${tk(qmCfg().c)}</i><i>লেকচার শীট ৳${tk(lecbCfg().price)}</i></span></span><span class="arrow" aria-hidden="true">›</span></button>
     <div class="hm-duo">${qbHomeCard(true)}${spHomeCard()}</div>
     <section class="tch-guide"><h3>কোন অপশন কীভাবে কাজ করে</h3><div class="tg-i"><span class="tg-ic" aria-hidden="true">📝</span><div><b>কাস্টম প্রশ্ন তৈরি</b><p>উপরের সবুজ বোতাম চাপুন। শ্রেণি, অধ্যায় ও অনুশীলনী বেছে নিন, তারপর MCQ, সংক্ষিপ্ত বা সৃজনশীল ধরন বেছে পছন্দের প্রশ্নে টিক দিন। "এই পাতার সব" বা "এলোমেলো ১০টি" দিয়ে একসাথেও নেওয়া যায়।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">📄</span><div><b>প্রশ্নপত্র</b><p>"পরবর্তী" চাপলে পরীক্ষার নাম, শ্রেণি, সময় ও পূর্ণমান লিখুন। ফন্ট, লেখার সাইজ, কলাম ও প্রশ্নের সেট (ক, খ, গ, ঘ) বাছুন। প্রতিষ্ঠানের নাম, ঠিকানা ও লোগো একবার দিলে পরের সব প্রশ্নপত্রে নিজে থেকে বসবে। চাইলে উত্তরপত্রও তৈরি হবে।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">💳</span><div><b>পেমেন্ট ও PDF</b><p>দাম ব্যালেন্স থেকে কাটা হয়, সাবস্ক্রিপশন থাকলে ফ্রি। এরপর PDF ডাউনলোড করে সরাসরি প্রিন্ট করুন।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">⚡</span><div><b>স্বয়ংক্রিয়</b><p>অধ্যায় বেছে কয়টি MCQ, সংক্ষিপ্ত ও সৃজনশীল লাগবে আর কঠিনতা লিখে দিন। অ্যাপ নিজেই অধ্যায়গুলো থেকে সমানভাবে প্রশ্ন বেছে প্রশ্নপত্র বানিয়ে দেবে, পরে চাইলে বদলাতে পারবেন।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">📚</span><div><b>লেকচার শীট</b><p>অধ্যায়ভিত্তিক লেকচার শীট বিনামূল্যে পড়ুন। "🏷️ নামে" চাপলে নিজের বা প্রতিষ্ঠানের নাম ও ঠিকানা লিখে সাদা-কালো PDF নিন, যার প্রতি পাতায় আপনার নাম থাকবে। প্রথম ২টি ফ্রি, এরপর প্রতিটি ৳১৫, সাবস্ক্রিপশনে নির্দিষ্ট সংখ্যক ফ্রি।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">💰</span><div><b>ব্যালেন্স</b><p>বিকাশ/নগদ ইত্যাদিতে টাকা পাঠিয়ে ট্রানজেকশন আইডি দিন। যাচাই হলে ব্যালেন্সে যোগ হবে; ৳৫০০ বা তার বেশি রিচার্জে বোনাস।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">⭐</span><div><b>সাবস্ক্রিপশন</b><p>মেয়াদ চলাকালে প্রতি ৩০ দিনে নির্দিষ্ট সংখ্যক প্রশ্ন আলাদা টাকা ছাড়াই, সাথে নিজের নামে লেকচার শীট। ১ মাস, ৩ মাস, ৬ মাস ও ১ বছরের প্যাকেজ আছে।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">📁</span><div><b>আমার প্রশ্ন</b><p>আগে তৈরি সব প্রশ্নপত্র এখানে থাকে। আবার ডাউনলোড করুন বা ডিজাইন বদলান, বাড়তি টাকা লাগবে না।</p></div></div></section>
-    </div>`:`${todayExamBanner()}
+    </div>`; }
+/* শিক্ষার্থী: আগে শ্রেণি বেছে নেয় (S.stuCls, সংরক্ষিত), তারপর ঐ শ্রেণির সব কোর্স/বিষয় */
+const STU_CLASSES=[
+  {k:'p5',n:'৫ম শ্রেণি',sub:'প্রাথমিক',ids:['p5']},
+  {k:'c6',n:'৬ষ্ঠ শ্রেণি',sub:'মাধ্যমিক',ids:['c6']},
+  {k:'c7',n:'৭ম শ্রেণি',sub:'মাধ্যমিক',ids:['c7']},
+  {k:'c8',n:'৮ম শ্রেণি',sub:'মাধ্যমিক',ids:['c8']},
+  {k:'c9',n:'নবম শ্রেণি',sub:'এসএসসি',ids:['c9','c9h']},
+  {k:'c10',n:'দশম শ্রেণি',sub:'এসএসসি',ids:['c10','c10h']},
+  {k:'h11',n:'একাদশ শ্রেণি',sub:'এইচএসসি',ids:['h11']},
+  {k:'h12',n:'দ্বাদশ শ্রেণি',sub:'এইচএসসি',ids:['h12']},
+  {k:'jb',n:'জুনিয়র বৃত্তি',sub:'স্পেশাল ব্যাচ',ids:['jb']},
+  {k:'adm',n:'এডমিশন',sub:'কলেজ ও ভার্সিটি',ids:['adm']}
+].filter(g=>g.ids.every(id=>COURSES[id]));
+const stuGroup=()=>STU_CLASSES.find(g=>g.k===S.stuCls)||null;
+function stuPicker(){
+  return `<section class="stu-pick"><h2>তোমার শ্রেণি নির্বাচন কর</h2>
+    <div class="stu-grid">${STU_CLASSES.map((g,i)=>`<button class="stu-cls t-${COURSES[g.ids[0]].t||'green'}${S.stuCls===g.k?' on':''}" style="--i:${i}" data-stucls="${g.k}"><span class="sqt-art">${art(COURSES[g.ids[0]].art)}</span><b>${esc(g.n)}</b><small>${esc(g.sub)}</small></button>`).join('')}</div></section>`;
+}
+function hubCards(cid){
+  const c=COURSES[cid], ek=CLASS_EN[cid]&&COURSES[CLASS_EN[cid]].offer?CLASS_EN[cid]:'';
+  const card=k=>`<article class="pcard">${bundleOf(k).some(liveToday)?'<span class="live-badge"><i></i>লাইভ</span>':''}
+        <button class="pc-img" data-course="${k}" aria-label="${esc(ptitle(COURSES[k]))}">${courseBanner(k,'sm')}</button>
+        <b class="pc-title">${esc(ptitle(COURSES[k]))}</b>
+        <button class="pc-more" data-course="${k}">বিস্তারিত দেখো</button></article>`;
+  return (c.offer?card(cid):'')+(ek?card(ek):'')+(FREE_BATCH[cid]?freeCard(cid):'');
+}
+function stuClassBody(g){
+  const parts=g.ids.map(id=>{ const c=COURSES[id];
+    if(id==='p5') return `<button class="sqt t-green stu-p5" data-primary><span class="sqt-art">${art('kids')}</span><b>পঞ্চম শ্রেণি</b><span class="sqt-sub">গণিত ও বিজ্ঞান</span><span class="sqt-fee ${S.joined?'ok':'free'}">${S.joined?'✓ যুক্ত হয়েছ':'সম্পূর্ণ ফ্রী'}</span></button>`;
+    if(HUB_CLASSES.includes(id)){ const h=hubCards(id); return (g.ids.length>1?`<h3 class="stu-sub">${esc(c.bsubj||c.subj||'')}</h3>`:'')+(h||`<div class="empty" style="padding:12px">${esc(c.name)} ${esc(c.bsubj||c.subj||'')}: কোর্স শীঘ্রই আসছে।</div>`); }
+    return `<article class="pcard"><button class="pc-img" data-course="${id}">${courseBanner(id,'sm')}</button><b class="pc-title">${esc(ptitle(c))}</b><button class="pc-more" data-course="${id}">বিস্তারিত দেখো</button></article>`; });
+  return `<section class="stu-cls-page"><div class="stu-head"><div><b>${esc(g.n)}</b><small>${esc(g.sub)} · সব কোর্স ও বিষয়</small></div><button class="btn ghost sm" data-stucls="">শ্রেণি বদলাও</button></div>
+    <div class="chub-list">${parts.join('')}</div></section>`;
+}
+function studentBlock(){ const g=stuGroup(); return g?stuClassBody(g):stuPicker(); }
+function studentHome(){
+  return `${todayExamBanner()}
     ${myPkgBar()}
+    ${studentBlock()}
     <div class="hm-duo">${qbHomeCard(false)}${spHomeCard()}</div>
-    ${SECTIONS.map(sec=>`<section class="panel">
-      <div class="panel-head">${art(sec.art)}<h2>${sec.title}</h2><span class="rule"></span>
-        <span class="chev" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span></div>
-      <div class="tiles sqgrid">${sec.rows.map(r=>r.kind==='primary'?sqPrime():r.ids.map(id=>sqTile(id,r.kind)).join('')).join('')}</div>
-    </section>`).join('')}
-    <section class="cls-home"><h2>🎥 লাইভ ও রেকর্ড ক্লাস</h2>${classBtns(hubCourse())}</section>`}
-    ${socialBar()}
-  </div>`;
+    <section class="cls-home"><h2>🎥 লাইভ ও রেকর্ড ক্লাস</h2>${classBtns(hubCourse())}</section>`;
 }
 /* শুক্রবার রিভিশন পরীক্ষা: প্রতি শুক্রবার, পেইড কোর্সের শিক্ষার্থীদের জন্য */
 function weeklyBtn(cid){
@@ -2161,7 +2211,7 @@ const freeLive=cid=>RSTATE==='ready'&&freeBatchExams(cid).some(e=>e.date===today
 const HUB_CLASSES=['c6','c7','c8','c9','c9h','c10','c10h','h11','h12'];
 function vCHub(){
   const cid=HUB_CLASSES.includes(S.chubCid)?S.chubCid:HUB_CLASSES[0], c=COURSES[cid];
-  return `<div class="screen">${backTop(`${c.name} ${CLASS_EN[cid]&&COURSES[CLASS_EN[cid]].offer?'গণিত, বিজ্ঞান ও ইংরেজি':c.bsubj||c.subj||''}`,'home')}
+  return `<div class="screen">${backTop(`${c.name} ${CLASS_EN[cid]&&COURSES[CLASS_EN[cid]].offer?'গণিত, বিজ্ঞান ও ইংরেজি':c.bsubj||c.subj||''}`,S.chubFrom==='play'?'play':'home')}
     <p class="muted" style="margin:0">এই শ্রেণির কোর্স ও ফ্রী ব্যাচ। কার্ডে চাপ দিলে বিস্তারিত, রুটিন ও পরীক্ষা দেখা যাবে।</p>
     <div class="chub-list">
       ${c.offer?`<article class="pcard">${liveToday(cid)?'<span class="live-badge"><i></i>লাইভ</span>':''}
@@ -2223,16 +2273,14 @@ async function publishFree(){
   catch(e){ S.frBusy=false; render(); const el=document.getElementById('frErr'); if(el) el.textContent=e&&e.code==='permission_denied'?'প্রকাশের অনুমতি নেই। আবার অ্যাডমিন লগইন করুন।':'প্রকাশ করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।'; }
 }
 function vPlay(){
-  const left=SECTIONS.flatMap(sec=>sec.rows.flatMap(r=>r.ids||[])).filter(k=>COURSES[k]&&COURSES[k].offer&&!COURSES[k].pkg&&!HUB_CLASSES.includes(k));
-  return `<div class="screen">
+  /* এক্সপ্লোর: আগে জিজ্ঞেস — শিক্ষক নাকি শিক্ষার্থী (S.exRole, সংরক্ষিত) */
+  const r=S.exRole==='t'||S.exRole==='s'?S.exRole:'';
+  return `<div class="screen ${r==='t'?'home':''}">
     <div class="topbar"><span style="width:44px"></span><h1>এক্সপ্লোর</h1><span style="width:44px"></span></div>
-    <section class="explore-empty">
-      <span class="ee-ic" aria-hidden="true">🎓</span>
-      <h2>শ্রেণি বেছে নাও</h2>
-      <p class="muted">সব কোর্স ও ফ্রী ব্যাচ এখন হোম পেজে নিজ নিজ শ্রেণির কার্ডে আছে। হোমে গিয়ে তোমার শ্রেণিতে চাপ দাও।</p>
-      <button class="btn" data-go="home">হোমে যাও</button>
-    </section>
-    ${left.length?`<div class="chub-list">${left.map(k=>`<article class="pcard"><button class="pc-img" data-course="${k}">${courseBanner(k,'sm')}</button><b class="pc-title">${esc(ptitle(COURSES[k]))}</b><button class="pc-more" data-course="${k}">বিস্তারিত দেখো</button></article>`).join('')}</div>`:''}
+    ${!r?`<section class="explore-empty"><span class="ee-ic" aria-hidden="true">🧭</span><h2>তুমি কে?</h2><p class="muted">শিক্ষক নাকি শিক্ষার্থী, বেছে নাও।</p>
+      <div class="ex-roles"><button class="ex-role" data-exrole="t"><span aria-hidden="true">👩‍🏫</span><b>শিক্ষক</b><small>প্রশ্ন তৈরি, লেকচার শীট</small></button><button class="ex-role" data-exrole="s"><span aria-hidden="true">🎒</span><b>শিক্ষার্থী</b><small>শ্রেণি ও কোর্স</small></button></div></section>`
+    :`<div class="ex-rbar"><span>${r==='t'?'👩‍🏫 শিক্ষক':'🎒 শিক্ষার্থী'}</span><button class="link" data-exrole="">বদলাও</button></div>
+      ${r==='t'?teacherHome():studentBlock()}`}
   </div>`;
 }
 function vQuiz(){
@@ -6182,7 +6230,7 @@ setInterval(()=>{ if(!CAN_EDIT) softRender(); },60000);
 
 const TABS=[['home','হোম','home'],['play','এক্সপ্লোর','explore'],['routine','রুটিন','calendar'],['exams','পরীক্ষা','exam'],['report','রিপোর্ট','report'],['notice','নোটিশ','bell'],['downloads','ডাউনলোড','download'],['profile','আরো','grid']];
 function renderTabs(){
-  const active = ['lclass','rclass'].includes(S.view)?(S.clsFrom==='exams'?'exams':S.clsFrom==='play'?'play':'home'):S.view==='course'?(S.courseFrom==='play'?'play':'home'):S.view==='chub'||S.view==='bnote'?'home':S.view==='free'?(S.freeFrom==='play'?'play':'home'):S.view;
+  const active = ['lclass','rclass'].includes(S.view)?(S.clsFrom==='exams'?'exams':S.clsFrom==='play'?'play':'home'):S.view==='course'?(S.courseFrom==='play'?'play':'home'):S.view==='chub'?(S.chubFrom==='play'?'play':'home'):S.view==='bnote'?'home':S.view==='free'?(S.freeFrom==='play'?'play':'home'):S.view;
   const live=OFFER_IDS().some(liveToday), nun=noticeUnread();
   tabs.innerHTML=TABS.map(([v,l,ic])=>`<button class="tab" data-tab="${v}" ${active===v?'aria-current="page"':''}><span class="tab-ic">${svg(ic)}${v==='exams'&&live?'<i class="tab-dot" aria-label="আজ লাইভ পরীক্ষা"></i>':''}${v==='downloads'&&UPD?'<i class="tab-dot" aria-label="অ্যাপের নতুন সংস্করণ"></i>':''}${v==='notice'&&nun?`<i class="tab-num" aria-label="${bn(nun)}টি নতুন নোটিশ">${nun>9?'৯+':bn(nun)}</i>`:''}</span>${l}</button>`).join('');
 }
@@ -6261,6 +6309,8 @@ app.addEventListener('click',e=>{
   if(t.dataset&&t.dataset.ofedel!==undefined){ const i=+t.dataset.ofedel; if(S.ofeDel!==i){ S.ofeDel=i; return render(); } ofeInit().offers.splice(i,1); S.ofeDel=null; toast('মুছে ফেলা হয়েছে — "সব সংরক্ষণ করুন" চাপলে স্থায়ী হবে'); return render(); }
   if(t.hasAttribute&&t.hasAttribute('data-ofesave')){ saveOffers(); return; }
   if(t.hasAttribute&&t.hasAttribute('data-statsre')){ STATS=null; STATS_ERR=''; statsLoad(); return; }
+  if(t.dataset.stucls!==undefined){ S.stuCls=t.dataset.stucls; persist(); window.scrollTo(0,0); return render(); }
+  if(t.dataset.exrole!==undefined){ S.exRole=t.dataset.exrole; persist(); window.scrollTo(0,0); return render(); }
   if(t.dataset.hometab){ S.homeTab=t.dataset.hometab==='t'?'t':'s'; persist(); window.scrollTo(0,0); return render(); }
   if(t.dataset.qmgo){ const m=qmInit(), k=t.dataset.qmgo; m.err=''; m.step='pick'; if(k==='lec'){ m.lecOpen=true; qmAuto(m).open=false; } S.qmBackHome=true; return go('qm'); }
   if(t.dataset.qmorders) qmInit().step='orders';
@@ -6529,7 +6579,7 @@ app.addEventListener('click',e=>{
     return go('course',{course:'p5'});
   }
   if(t.hasAttribute('data-join')){ S.joined=true; persist(); render(); toast('ফ্রী ক্লাসে জয়েন হয়েছে'); return; }
-  if(t.dataset.chub) return go('chub',{chubCid:t.dataset.chub});
+  if(t.dataset.chub) return go('chub',{chubCid:t.dataset.chub,chubFrom:S.view==='play'?'play':'home'});
   if(t.dataset.course) return go('course',{cview:!!t.dataset.cview,course:t.dataset.course,courseFrom:S.view==='play'?'play':S.view==='chub'?'chub':'home',featOpen:null});
   if(t.dataset.quiz) return startQuiz(t.dataset.quiz);
   if(t.dataset.chapter!==undefined){
