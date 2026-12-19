@@ -10,10 +10,11 @@ LV = {'e': 'সহজ', 'm': 'মধ্যম', 'h': 'কঠিন'}
 R = random.Random({'sci8': 8008, 'sci6': 6006, 'sci7': 7007, 'sci5': 5005, 'eng8': 8118, 'ban9': 9229, 'ban91': 9119, 'ban8': 8228}[SRC])
 tot = 0
 for f in sorted((D / SRC).glob('ch*.txt'), key=lambda p: int(p.stem[2:])):
-    ch = int(f.stem[2:]); items = []; ex = None; cnt = collections.Counter()
+    ch = int(f.stem[2:]); items = []; ex = None; cnt = collections.Counter(); grp = 0; R2 = random.Random(70000 + ch)
     for ln, line in enumerate(f.read_text(encoding='utf-8').splitlines(), 1):
         line = line.strip()
         if not line or line.startswith('#!'): continue
+        if line == '## +': grp += 1; continue   # পরে যোগ করা প্রশ্ন: আগের ক্রম/নম্বর অপরিবর্তিত থাকে, শেষে যুক্ত হয়
         if line.startswith('## '): ex = line[3:].strip(); continue
         p = [x.strip() for x in line.split('|')]
         if p[0].endswith('!'):   # বইয়ের ক্রম অপরিবর্তিত ('ক ও খ উভয়ই' ধরনের অপশন): স্তর!|প্রশ্ন|ক|খ|গ|ঘ|সঠিক-সূচক(0-3)
@@ -22,9 +23,9 @@ for f in sorted((D / SRC).glob('ch*.txt'), key=lambda p: int(p.stem[2:])):
         else:
             assert len(p) == 6 and p[0] in LV and ex, (f.name, ln, line)
             opts = p[2:]; assert len(set(opts)) == 4, (f.name, ln, line)
-            c = opts[0]; o = opts[:]; R.shuffle(o)
+            c = opts[0]; o = opts[:]; (R2 if grp else R).shuffle(o)
         if SRC in ('ban91', 'ban8'): p[1] = p[1].replace(' // ', '\n')   # উদ্দীপকনির্ভর প্রশ্ন: উদ্দীপক // প্রশ্ন
-        it = {'q': p[1], 'o': o, 'a': o.index(c), 'e': '', 'lv': LV[p[0]], 'ex': ex}
+        it = {'q': p[1], 'o': o, 'a': o.index(c), 'e': '', 'lv': LV[p[0]], 'ex': ex, '_g': grp}
         if ex == '-': it.pop('ex')   # অধ্যায়ভিত্তিক (পাঠ নেই)
         items.append(it); cnt[ex] += 1
     bad = {k: v for k, v in cnt.items() if PER and v != PER}
@@ -32,8 +33,8 @@ for f in sorted((D / SRC).glob('ch*.txt'), key=lambda p: int(p.stem[2:])):
     qs = [x['q'] + '|' + x['o'][x['a']] for x in items]; dup = [q for q, n in collections.Counter(qs).items() if n > 1]
     assert not dup, (f.name, dup)
     order = {'সহজ': 0, 'মধ্যম': 1, 'কঠিন': 2}
-    items.sort(key=lambda x: ([int(t) for t in x['ex'].split('.')] if x.get('ex') else [0], order[x['lv']]))
-    for i, x in enumerate(items): x['n'] = i + 1
+    items.sort(key=lambda x: (x['_g'], [int(t) for t in x['ex'].split('.')] if x.get('ex') else [0], order[x['lv']]))
+    for i, x in enumerate(items): x['n'] = i + 1; x.pop('_g')
     (D / f'{OUT}{ch}.json').write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding='utf-8')
     tot += len(items); print(f.name, len(items), dict(cnt))
 print('total', tot)
