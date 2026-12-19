@@ -98,5 +98,405 @@
   "a": "(a) Trees — noun (b) food — noun (c) Without — preposition (d) randomly — adverb (e) This — pronoun\n(f) Alas — interjection (g) disappearing — verb (h) should — verb (i) Every — adjective (j) green — adjective",
   "mk": "0.5 × 10 = 5",
   "mv": 5
+ },
+ {
+  "n": "e11",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nBangladesh is a (a) [[u:small]] country. It has many (b) [[u:rivers]]. The people of this country are (c) [[u:very]] hospitable. They (d) [[u:welcome]] guests warmly. Most of (e) [[u:them]] live in villages (f) [[u:and]] work in the fields. Rice is grown (g) [[u:in]] plenty here. (h) [[u:Alas]]! Floods often (i) [[u:destroy]] the crops. Still, the people (j) [[u:never]] lose hope.",
+  "p": [],
+  "a": "(a) small — adjective (b) rivers — noun (c) very — adverb (d) welcome — verb (e) them — pronoun\n(f) and — conjunction (g) in — preposition (h) Alas — interjection (i) destroy — verb (j) never — adverb",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e12",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nMy (a) [[u:mother]] gets up early (b) [[u:in]] the morning. She (c) [[u:prays]] and then prepares breakfast for (d) [[u:us]]. She is a (e) [[u:kind]] woman. She looks after us (f) [[u:carefully]]. She helps me (g) [[u:with]] my lessons. (h) [[u:Oh]]! How much she loves us! I love her (i) [[u:and]] respect her. She is the (j) [[u:best]] mother in the world.",
+  "p": [],
+  "a": "(a) mother — noun (b) in — preposition (c) prays — verb (d) us — pronoun (e) kind — adjective\n(f) carefully — adverb (g) with — preposition (h) Oh — interjection (i) and — conjunction (j) best — adjective",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e13",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nA (a) [[u:library]] is a store (b) [[u:of]] knowledge. It (c) [[u:contains]] books on different subjects. Students can read books (d) [[u:there]] free of cost. A library is (e) [[u:useful]] for everyone. We should (f) [[u:visit]] it regularly. Our school has a (g) [[u:rich]] library. I go (h) [[u:to]] it every week. It helps (i) [[u:me]] learn many things. Reading books (j) [[u:makes]] a man perfect.",
+  "p": [],
+  "a": "(a) library — noun (b) of — preposition (c) contains — verb (d) there — adverb (e) useful — adjective\n(f) visit — verb (g) rich — adjective (h) to — preposition (i) me — pronoun (j) makes — verb",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e14",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nThe (a) [[u:cow]] (b) [[u:is]] a domestic animal. It has (c) [[u:four]] legs and two horns. It (d) [[u:eats]] grass, straw and rice-water. It gives (e) [[u:us]] milk. Milk is a (f) [[u:healthy]] food. Cow-dung is used (g) [[u:as]] fuel. The cow is (h) [[u:very]] useful to us. We should take care of it (i) [[u:and]] feed it well. (j) [[u:Hurrah]]! Our cow has given birth to a calf.",
+  "p": [],
+  "a": "(a) cow — noun (b) is — verb (c) four — adjective (d) eats — verb (e) us — pronoun\n(f) healthy — adjective (g) as — preposition (h) very — adverb (i) and — conjunction (j) Hurrah — interjection",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e15",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nKazi Nazrul Islam (a) [[u:is]] our national (b) [[u:poet]]. He (c) [[u:wrote]] many poems and songs. He was a (d) [[u:rebel]] poet. He fought (e) [[u:against]] injustice. He (f) [[u:bravely]] raised his voice for the oppressed. His songs inspired (g) [[u:us]] during the Liberation War. He was born in 1899 (h) [[u:and]] died in 1976. (i) [[u:Alas]]! He lost his power of speech (j) [[u:in]] the later part of his life.",
+  "p": [],
+  "a": "(a) is — verb (b) poet — noun (c) wrote — verb (d) rebel — adjective (e) against — preposition\n(f) bravely — adverb (g) us — pronoun (h) and — conjunction (i) Alas — interjection (j) in — preposition",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e16",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\n(a) [[u:Rahim]] is my best friend. He (b) [[u:lives]] near our house. He is (c) [[u:tall]] and smart. He (d) [[u:always]] speaks the truth. We go to school (e) [[u:together]]. He helps (f) [[u:me]] when I fall in trouble. He is good (g) [[u:at]] mathematics. He (h) [[u:plays]] football well. (i) [[u:Bravo]]! He scored a goal yesterday. I am proud (j) [[u:of]] him.",
+  "p": [],
+  "a": "(a) Rahim — noun (b) lives — verb (c) tall — adjective (d) always — adverb (e) together — adverb\n(f) me — pronoun (g) at — preposition (h) plays — verb (i) Bravo — interjection (j) of — preposition",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e17",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nThe (a) [[u:Padma]] is a big river of Bangladesh. It (b) [[u:flows]] through many districts. Its water is (c) [[u:muddy]] in the rainy season. Many boats (d) [[u:sail]] on it. Fishermen catch hilsha (e) [[u:from]] this river. The Padma Bridge has been built (f) [[u:over]] it. People cross (g) [[u:it]] easily now. (h) [[u:Wow]]! The bridge looks (i) [[u:beautiful]] at night. It has changed the (j) [[u:lives]] of millions.",
+  "p": [],
+  "a": "(a) Padma — noun (b) flows — verb (c) muddy — adjective (d) sail — verb (e) from — preposition\n(f) over — preposition (g) it — pronoun (h) Wow — interjection (i) beautiful — adjective (j) lives — noun",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e18",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nWater is (a) [[u:essential]] for life. We cannot (b) [[u:live]] without it. We need water (c) [[u:for]] drinking, cooking and washing. Plants (d) [[u:also]] need water. But (e) [[u:pure]] water is not always available. Many people drink (f) [[u:polluted]] water (g) [[u:and]] suffer from diseases. We should (h) [[u:boil]] water before drinking (i) [[u:it]]. (j) [[u:Alas]]! Many children die of water-borne diseases.",
+  "p": [],
+  "a": "(a) essential — adjective (b) live — verb (c) for — preposition (d) also — adverb (e) pure — adjective\n(f) polluted — adjective (g) and — conjunction (h) boil — verb (i) it — pronoun (j) Alas — interjection",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e19",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nOur school is (a) [[u:situated]] on the bank of a river. (b) [[u:It]] is a (c) [[u:two-storied]] building. There are (d) [[u:about]] eight hundred students. Our teachers are (e) [[u:very]] caring. They teach us (f) [[u:with]] care. There is a big (g) [[u:playground]] in front of the school. We play (h) [[u:there]] in the tiffin period. I (i) [[u:love]] my school (j) [[u:and]] feel proud of it.",
+  "p": [],
+  "a": "(a) situated — verb (b) It — pronoun (c) two-storied — adjective (d) about — adverb (e) very — adverb\n(f) with — preposition (g) playground — noun (h) there — adverb (i) love — verb (j) and — conjunction",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e20",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\n(a) [[u:Ah]]! What a lovely morning (b) [[u:it]] is! The sun is (c) [[u:rising]] in the east. Birds are singing (d) [[u:sweetly]]. A (e) [[u:cool]] breeze is blowing. Dewdrops are shining (f) [[u:on]] the grass. Farmers are going (g) [[u:to]] their fields. I take a (h) [[u:walk]] every morning. It keeps (i) [[u:me]] fit (j) [[u:and]] fresh.",
+  "p": [],
+  "a": "(a) Ah — interjection (b) it — pronoun (c) rising — verb (d) sweetly — adverb (e) cool — adjective\n(f) on — preposition (g) to — preposition (h) walk — noun (i) me — pronoun (j) and — conjunction",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e21",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nThe (a) [[u:Sundarbans]] is the largest mangrove forest (b) [[u:in]] the world. It (c) [[u:lies]] in the south of Bangladesh. The Royal Bengal Tiger lives (d) [[u:there]]. Many (e) [[u:spotted]] deer are also found in this forest. It protects us (f) [[u:from]] cyclones. People collect honey, wood (g) [[u:and]] golpata from (h) [[u:it]]. We should (i) [[u:protect]] the forest (j) [[u:carefully]].",
+  "p": [],
+  "a": "(a) Sundarbans — noun (b) in — preposition (c) lies — verb (d) there — adverb (e) spotted — adjective\n(f) from — preposition (g) and — conjunction (h) it — pronoun (i) protect — verb (j) carefully — adverb",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e22",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nA (a) [[u:good]] student (b) [[u:is]] always (c) [[u:punctual]]. He goes to school (d) [[u:regularly]]. He (e) [[u:obeys]] his teachers. He does his lessons (f) [[u:with]] attention. He is (g) [[u:never]] rude to anybody. His (h) [[u:classmates]] like him. He helps (i) [[u:them]] in their studies. He takes part in games (j) [[u:and]] sports too.",
+  "p": [],
+  "a": "(a) good — adjective (b) is — verb (c) punctual — adjective (d) regularly — adverb (e) obeys — verb\n(f) with — preposition (g) never — adverb (h) classmates — noun (i) them — pronoun (j) and — conjunction",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e23",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nPohela Boishakh (a) [[u:is]] the (b) [[u:first]] day of the Bangla year. People (c) [[u:celebrate]] the day with great joy. They wear (d) [[u:new]] clothes. Fairs are held (e) [[u:in]] different places. Many people eat panta (f) [[u:and]] ilish (g) [[u:on]] this day. (h) [[u:Hurrah]]! The (i) [[u:day]] brings joy for all. Everybody greets (j) [[u:one another]] warmly.",
+  "p": [],
+  "a": "(a) is — verb (b) first — adjective (c) celebrate — verb (d) new — adjective (e) in — preposition\n(f) and — conjunction (g) on — preposition (h) Hurrah — interjection (i) day — noun (j) one another — pronoun",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e24",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\n(a) [[u:Trees]] give us oxygen. They (b) [[u:also]] give us fruits and shade. We (c) [[u:get]] wood (d) [[u:from]] trees. Trees make our environment (e) [[u:green]] and beautiful. But people are cutting down trees (f) [[u:mercilessly]]. This is very (g) [[u:harmful]] for us. We should plant (h) [[u:more]] trees (i) [[u:and]] take care of (j) [[u:them]].",
+  "p": [],
+  "a": "(a) Trees — noun (b) also — adverb (c) get — verb (d) from — preposition (e) green — adjective\n(f) mercilessly — adverb (g) harmful — adjective (h) more — adjective (i) and — conjunction (j) them — pronoun",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e25",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nMr Karim is our (a) [[u:headmaster]]. (b) [[u:He]] is a (c) [[u:strict]] but kind man. He comes to school (d) [[u:before]] everybody. He (e) [[u:loves]] the students. He (f) [[u:sometimes]] takes our English class. He teaches (g) [[u:us]] very nicely. (h) [[u:Oh]]! What a wonderful teacher he is! Everyone (i) [[u:respects]] him (j) [[u:and]] obeys him.",
+  "p": [],
+  "a": "(a) headmaster — noun (b) He — pronoun (c) strict — adjective (d) before — preposition (e) loves — verb\n(f) sometimes — adverb (g) us — pronoun (h) Oh — interjection (i) respects — verb (j) and — conjunction",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e26",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nThe (a) [[u:mango]] is a delicious fruit. It is (b) [[u:called]] the king of fruits. A ripe mango is (c) [[u:yellow]] in colour. It tastes (d) [[u:sweet]]. Rajshahi is famous (e) [[u:for]] mangoes. Mangoes are available (f) [[u:in]] summer. I like mangoes (g) [[u:very]] much. (h) [[u:Ah]]! I cannot resist (i) [[u:them]] (j) [[u:when]] I see them.",
+  "p": [],
+  "a": "(a) mango — noun (b) called — verb (c) yellow — adjective (d) sweet — adjective (e) for — preposition\n(f) in — preposition (g) very — adverb (h) Ah — interjection (i) them — pronoun (j) when — conjunction",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e27",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nRina went (a) [[u:to]] the market yesterday. (b) [[u:She]] (c) [[u:bought]] some vegetables and fish. The market was (d) [[u:crowded]]. She walked (e) [[u:slowly]] through the crowd. (f) [[u:Suddenly]] she lost her purse. (g) [[u:Alas]]! There was all her money (h) [[u:in]] it. A kind (i) [[u:man]] found it (j) [[u:and]] returned it to her.",
+  "p": [],
+  "a": "(a) to — preposition (b) She — pronoun (c) bought — verb (d) crowded — adjective (e) slowly — adverb\n(f) Suddenly — adverb (g) Alas — interjection (h) in — preposition (i) man — noun (j) and — conjunction",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e28",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nHonesty is a great (a) [[u:virtue]]. An honest man is (b) [[u:loved]] (c) [[u:by]] all. (d) [[u:He]] never (e) [[u:tells]] a lie. People (f) [[u:always]] trust him. He may be (g) [[u:poor]], but he lives in peace. A dishonest man may become rich, (h) [[u:but]] he has no peace (i) [[u:of]] mind. We should (j) [[u:all]] be honest.",
+  "p": [],
+  "a": "(a) virtue — noun (b) loved — verb (c) by — preposition (d) He — pronoun (e) tells — verb\n(f) always — adverb (g) poor — adjective (h) but — conjunction (i) of — preposition (j) all — pronoun",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e29",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nThe (a) [[u:computer]] is a wonderful invention of science. It can (b) [[u:solve]] problems very (c) [[u:quickly]]. It stores a (d) [[u:huge]] amount of information. We use computers (e) [[u:in]] offices, banks (f) [[u:and]] schools. Students can learn (g) [[u:many]] things (h) [[u:through]] it. But we should not use (i) [[u:it]] (j) [[u:excessively]].",
+  "p": [],
+  "a": "(a) computer — noun (b) solve — verb (c) quickly — adverb (d) huge — adjective (e) in — preposition\n(f) and — conjunction (g) many — adjective (h) through — preposition (i) it — pronoun (j) excessively — adverb",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e30",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nLast Friday (a) [[u:we]] went on a (b) [[u:picnic]]. We (c) [[u:went]] to Sonargaon by bus. The weather was (d) [[u:fine]]. We visited the museum (e) [[u:there]]. We cooked our food (f) [[u:ourselves]]. After lunch we played (g) [[u:and]] sang songs. (h) [[u:Wow]]! It was a (i) [[u:memorable]] day. We returned home (j) [[u:in]] the evening.",
+  "p": [],
+  "a": "(a) we — pronoun (b) picnic — noun (c) went — verb (d) fine — adjective (e) there — adverb\n(f) ourselves — pronoun (g) and — conjunction (h) Wow — interjection (i) memorable — adjective (j) in — preposition",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e31",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nDhaka is the (a) [[u:capital]] of Bangladesh. (b) [[u:It]] is a (c) [[u:crowded]] city. Millions of people (d) [[u:live]] here. The roads are (e) [[u:always]] busy. Traffic jam is a (f) [[u:serious]] problem (g) [[u:in]] this city. People waste a lot of time (h) [[u:on]] the roads. (i) [[u:Alas]]! The city is becoming (j) [[u:more]] polluted day by day.",
+  "p": [],
+  "a": "(a) capital — noun (b) It — pronoun (c) crowded — adjective (d) live — verb (e) always — adverb\n(f) serious — adjective (g) in — preposition (h) on — preposition (i) Alas — interjection (j) more — adverb",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e32",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nFootball is a (a) [[u:popular]] game. (b) [[u:It]] is (c) [[u:played]] all over the world. Two (d) [[u:teams]] take part (e) [[u:in]] a match. Each team has eleven players. The players kick the ball (f) [[u:with]] their feet. The game is (g) [[u:very]] exciting. (h) [[u:Hurrah]]! Our team (i) [[u:won]] the match (j) [[u:yesterday]].",
+  "p": [],
+  "a": "(a) popular — adjective (b) It — pronoun (c) played — verb (d) teams — noun (e) in — preposition\n(f) with — preposition (g) very — adverb (h) Hurrah — interjection (i) won — verb (j) yesterday — adverb",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e33",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nThe (a) [[u:farmer]] (b) [[u:is]] the backbone of our country. He works (c) [[u:hard]] in the field. He (d) [[u:grows]] crops for us. He lives a (e) [[u:simple]] life. He gets up early (f) [[u:and]] goes to the field. He works (g) [[u:under]] the burning sun. (h) [[u:Alas]]! He does not get a fair price (i) [[u:for]] his crops. We should respect (j) [[u:him]].",
+  "p": [],
+  "a": "(a) farmer — noun (b) is — verb (c) hard — adverb (d) grows — verb (e) simple — adjective\n(f) and — conjunction (g) under — preposition (h) Alas — interjection (i) for — preposition (j) him — pronoun",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e34",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nA (a) [[u:rainy]] day (b) [[u:is]] very dull. The sky is covered (c) [[u:with]] clouds. (d) [[u:It]] rains (e) [[u:heavily]]. The roads (f) [[u:become]] muddy. People cannot go out (g) [[u:easily]]. Students stay at home (h) [[u:and]] read stories. I like to eat (i) [[u:khichuri]] on a rainy day. (j) [[u:Ah]]! It tastes so good!",
+  "p": [],
+  "a": "(a) rainy — adjective (b) is — verb (c) with — preposition (d) It — pronoun (e) heavily — adverb\n(f) become — verb (g) easily — adverb (h) and — conjunction (i) khichuri — noun (j) Ah — interjection",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e35",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nNewspapers (a) [[u:are]] (b) [[u:very]] important in modern life. They (c) [[u:give]] us news of home (d) [[u:and]] abroad. We learn about the (e) [[u:world]] from them. They are (f) [[u:useful]] for students. Reading newspapers (g) [[u:regularly]] increases our knowledge. Many people read newspapers (h) [[u:in]] the morning (i) [[u:with]] a cup of tea. I read (j) [[u:one]] every day.",
+  "p": [],
+  "a": "(a) are — verb (b) very — adverb (c) give — verb (d) and — conjunction (e) world — noun\n(f) useful — adjective (g) regularly — adverb (h) in — preposition (i) with — preposition (j) one — pronoun",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e36",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nOur (a) [[u:national]] flag is green (b) [[u:and]] red. The red circle (c) [[u:stands]] for the blood of the martyrs. The green (d) [[u:colour]] shows our greenery. (e) [[u:We]] hoist the flag (f) [[u:on]] national days. We (g) [[u:must]] respect it. We (h) [[u:proudly]] salute it (i) [[u:and]] sing the national anthem. It is the symbol of our (j) [[u:independence]].",
+  "p": [],
+  "a": "(a) national — adjective (b) and — conjunction (c) stands — verb (d) colour — noun (e) We — pronoun\n(f) on — preposition (g) must — verb (h) proudly — adverb (i) and — conjunction (j) independence — noun",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e37",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nSakib (a) [[u:is]] a (b) [[u:diligent]] boy. He reads (c) [[u:attentively]]. He never (d) [[u:wastes]] his time. He does all his homework (e) [[u:in]] time. He is (f) [[u:also]] good at drawing. He won the first (g) [[u:prize]] in a drawing competition. (h) [[u:Bravo]]! His parents are proud (i) [[u:of]] (j) [[u:him]].",
+  "p": [],
+  "a": "(a) is — verb (b) diligent — adjective (c) attentively — adverb (d) wastes — verb (e) in — preposition\n(f) also — adverb (g) prize — noun (h) Bravo — interjection (i) of — preposition (j) him — pronoun",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e38",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nMobile phones have made communication (a) [[u:easy]]. (b) [[u:We]] can talk (c) [[u:to]] anyone instantly. We can (d) [[u:send]] messages and pictures. Students use them (e) [[u:for]] study (f) [[u:too]]. But overuse (g) [[u:of]] mobile phones is (h) [[u:harmful]]. It damages our eyes (i) [[u:and]] wastes our (j) [[u:time]].",
+  "p": [],
+  "a": "(a) easy — adjective (b) We — pronoun (c) to — preposition (d) send — verb (e) for — preposition\n(f) too — adverb (g) of — preposition (h) harmful — adjective (i) and — conjunction (j) time — noun",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e39",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\n(a) [[u:I]] (b) [[u:visited]] my grandparents last week. They live (c) [[u:in]] a village. The village is (d) [[u:calm]] and quiet. My grandmother (e) [[u:lovingly]] fed me rice cakes. My grandfather told (f) [[u:me]] many stories. In the evening we sat (g) [[u:by]] the pond. (h) [[u:Oh]]! How peaceful it was! I did not (i) [[u:want]] to leave (j) [[u:but]] I had to.",
+  "p": [],
+  "a": "(a) I — pronoun (b) visited — verb (c) in — preposition (d) calm — adjective (e) lovingly — adverb\n(f) me — pronoun (g) by — preposition (h) Oh — interjection (i) want — verb (j) but — conjunction",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e40",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nThe (a) [[u:rose]] is a beautiful flower. (b) [[u:It]] has a (c) [[u:sweet]] smell. It (d) [[u:blooms]] (e) [[u:in]] winter. Roses are of different colours. Red roses (f) [[u:look]] very attractive. People use roses to (g) [[u:decorate]] their houses. Bees (h) [[u:often]] sit on (i) [[u:them]]. (j) [[u:Ah]]! What a lovely sight it is!",
+  "p": [],
+  "a": "(a) rose — noun (b) It — pronoun (c) sweet — adjective (d) blooms — verb (e) in — preposition\n(f) look — verb (g) decorate — verb (h) often — adverb (i) them — pronoun (j) Ah — interjection",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e41",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nCleanliness (a) [[u:is]] (b) [[u:next]] to godliness. (c) [[u:We]] should keep our body (d) [[u:and]] clothes clean. We must wash our hands (e) [[u:before]] meals. A clean person (f) [[u:rarely]] falls ill. Dirt (g) [[u:invites]] germs. So, we should keep (h) [[u:ourselves]] (i) [[u:neat]] and clean. We should also keep our (j) [[u:surroundings]] clean.",
+  "p": [],
+  "a": "(a) is — verb (b) next — adjective (c) We — pronoun (d) and — conjunction (e) before — preposition\n(f) rarely — adverb (g) invites — verb (h) ourselves — pronoun (i) neat — adjective (j) surroundings — noun",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e42",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nOur (a) [[u:village]] is very beautiful. It is surrounded (b) [[u:by]] green fields. A small river flows (c) [[u:beside]] it. The villagers are (d) [[u:simple]] (e) [[u:and]] honest. They (f) [[u:work]] hard. They help (g) [[u:one another]] in danger. I (h) [[u:really]] love my village. (i) [[u:Alas]]! I have to leave it (j) [[u:for]] my studies.",
+  "p": [],
+  "a": "(a) village — noun (b) by — preposition (c) beside — preposition (d) simple — adjective (e) and — conjunction\n(f) work — verb (g) one another — pronoun (h) really — adverb (i) Alas — interjection (j) for — preposition",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e43",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nSheikh Mujibur Rahman was (a) [[u:born]] in 1920 (b) [[u:at]] Tungipara. He (c) [[u:boldly]] (d) [[u:led]] the (e) [[u:people]] of this land in many movements. His speech of 7 March 1971 is (f) [[u:famous]] in our (g) [[u:history]]. People (h) [[u:still]] remember (i) [[u:him]] with respect (j) [[u:and]] gratitude.",
+  "p": [],
+  "a": "(a) born — verb (b) at — preposition (c) boldly — adverb (d) led — verb (e) people — noun\n(f) famous — adjective (g) history — noun (h) still — adverb (i) him — pronoun (j) and — conjunction",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e44",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\n(a) [[u:Exercise]] (b) [[u:is]] good for health. (c) [[u:It]] keeps our body (d) [[u:fit]]. We should take exercise (e) [[u:regularly]]. Walking, running (f) [[u:and]] swimming are good forms of exercise. Exercise (g) [[u:improves]] our blood circulation. It also refreshes our (h) [[u:mind]]. We should exercise (i) [[u:in]] the morning. It will make (j) [[u:us]] active all day.",
+  "p": [],
+  "a": "(a) Exercise — noun (b) is — verb (c) It — pronoun (d) fit — adjective (e) regularly — adverb\n(f) and — conjunction (g) improves — verb (h) mind — noun (i) in — preposition (j) us — pronoun",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e45",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nEid-ul-Fitr (a) [[u:is]] the (b) [[u:greatest]] festival (c) [[u:of]] the Muslims. It (d) [[u:comes]] after the month of Ramadan. On this day, people wear new clothes (e) [[u:and]] go to the Eidgah. They embrace (f) [[u:one another]]. Children (g) [[u:happily]] receive gifts. (h) [[u:Hurrah]]! Eid has come! Everybody enjoys the day (i) [[u:with]] great (j) [[u:joy]].",
+  "p": [],
+  "a": "(a) is — verb (b) greatest — adjective (c) of — preposition (d) comes — verb (e) and — conjunction\n(f) one another — pronoun (g) happily — adverb (h) Hurrah — interjection (i) with — preposition (j) joy — noun",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e46",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nThe (a) [[u:elephant]] is the largest land animal. (b) [[u:It]] has a (c) [[u:long]] trunk. It uses its (d) [[u:trunk]] like a hand. It (e) [[u:eats]] leaves, grass (f) [[u:and]] fruits. It is (g) [[u:very]] strong. It can carry (h) [[u:heavy]] logs. Elephants live (i) [[u:in]] forests. (j) [[u:Oh]]! What a huge animal it is!",
+  "p": [],
+  "a": "(a) elephant — noun (b) It — pronoun (c) long — adjective (d) trunk — noun (e) eats — verb\n(f) and — conjunction (g) very — adverb (h) heavy — adjective (i) in — preposition (j) Oh — interjection",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e47",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nBooks (a) [[u:are]] our (b) [[u:best]] friends. (c) [[u:They]] never (d) [[u:leave]] us. They give us (e) [[u:knowledge]] and pleasure. A (f) [[u:good]] book can change our (g) [[u:life]]. We should read books (h) [[u:regularly]]. We can borrow books (i) [[u:from]] a library. We should take care of books (j) [[u:and]] not tear their pages.",
+  "p": [],
+  "a": "(a) are — verb (b) best — adjective (c) They — pronoun (d) leave — verb (e) knowledge — noun\n(f) good — adjective (g) life — noun (h) regularly — adverb (i) from — preposition (j) and — conjunction",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e48",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nThe Liberation War (a) [[u:began]] in March 1971. The people of Bangladesh fought (b) [[u:bravely]] (c) [[u:for]] nine months. Many (d) [[u:freedom fighters]] laid down their lives. At last, (e) [[u:we]] (f) [[u:achieved]] victory on 16 December. (g) [[u:Hurrah]]! Bangladesh became independent. We remember the martyrs (h) [[u:with]] deep respect (i) [[u:and]] honour (j) [[u:them]].",
+  "p": [],
+  "a": "(a) began — verb (b) bravely — adverb (c) for — preposition (d) freedom fighters — noun (e) we — pronoun\n(f) achieved — verb (g) Hurrah — interjection (h) with — preposition (i) and — conjunction (j) them — pronoun",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e49",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nMita is (a) [[u:learning]] English. (b) [[u:She]] practises speaking English (c) [[u:every day]]. She (d) [[u:watches]] English cartoons. She reads (e) [[u:English]] storybooks (f) [[u:too]]. Her teacher (g) [[u:often]] praises (h) [[u:her]]. English is an (i) [[u:international]] language. It helps us communicate (j) [[u:with]] people of other countries.",
+  "p": [],
+  "a": "(a) learning — verb (b) She — pronoun (c) every day — adverb (d) watches — verb (e) English — adjective\n(f) too — adverb (g) often — adverb (h) her — pronoun (i) international — adjective (j) with — preposition",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e50",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Identify the parts of speech of the underlined words in the following passage.\nFatema is a (a) [[u:brave]] girl. She (b) [[u:saved]] a drowning child last month. The child (c) [[u:fell]] into a pond (d) [[u:while]] playing. Fatema jumped (e) [[u:into]] the water (f) [[u:quickly]] and pulled (g) [[u:him]] out. (h) [[u:Bravo]]! Everybody praised her (i) [[u:courage]]. The headmaster gave her a (j) [[u:special]] prize.",
+  "p": [],
+  "a": "(a) brave — adjective (b) saved — verb (c) fell — verb (d) while — conjunction (e) into — preposition\n(f) quickly — adverb (g) him — pronoun (h) Bravo — interjection (i) courage — noun (j) special — adjective",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
  }
 ]
