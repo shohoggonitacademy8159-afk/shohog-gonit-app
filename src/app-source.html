@@ -2241,7 +2241,7 @@ function vPlay(){
   const r=S.exRole==='t'||S.exRole==='s'?S.exRole:'';
   return `<div class="screen ${r==='t'?'home':''}">
     <div class="topbar"><span style="width:44px"></span><h1>এক্সপ্লোর</h1><span style="width:44px"></span></div>
-    ${!r?`<section class="explore-empty"><span class="ee-ic" aria-hidden="true">🧭</span><h2>তুমি কে?</h2><p class="muted">শিক্ষক নাকি শিক্ষার্থী, বেছে নাও।</p>
+    ${!r?`<section class="explore-empty"><span class="ee-ic" aria-hidden="true">🧭</span><h2>আপনি কে?</h2><p class="muted">শিক্ষক নাকি শিক্ষার্থী, বেছে নিন।</p>
       <div class="ex-roles"><button class="ex-role" data-exrole="t"><span aria-hidden="true">👩‍🏫</span><b>শিক্ষক</b><small>প্রশ্ন তৈরি, লেকচার শীট</small></button><button class="ex-role" data-exrole="s"><span aria-hidden="true">🎒</span><b>শিক্ষার্থী</b><small>শ্রেণি ও কোর্স</small></button></div></section>`
     :`<div class="ex-rbar"><span>${r==='t'?'👩‍🏫 শিক্ষক':'🎒 শিক্ষার্থী'}</span><button class="link" data-exrole="">বদলাও</button></div>
       ${r==='t'?teacherHome():studentBlock()}`}
