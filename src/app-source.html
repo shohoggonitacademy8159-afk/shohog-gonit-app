@@ -148,6 +148,8 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .st-ch{background:var(--card,#fff);border-radius:14px;padding:10px 12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}.st-lg{font-size:12px;margin-bottom:6px;color:var(--muted,#475569)}
 .st-lg i,.st-r i{display:inline-block;height:8px;border-radius:4px}.st-lg i{width:14px;margin:0 4px 0 8px}div.st-r{display:grid;grid-template-columns:44px 1fr 56px;align-items:center;gap:6px;font-size:12px;margin:3px 0}
 .st-r div{display:flex;flex-direction:column;gap:2px}.st-r i{min-width:2px}.st-r em{font-style:normal;text-align:right;color:var(--muted,#475569)}i.a{background:#2563eb}i.b{background:#16a34a}
+.ul-f{display:flex;flex-wrap:wrap;gap:6px}.ul-f button{border:1px solid #cbd5e1;background:var(--card,#fff);border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer}.ul-f button.on{background:#16a34a;border-color:#16a34a;color:#fff;font-weight:700}
+.ul-row{display:flex;flex-direction:column;gap:2px;background:var(--card,#fff);border-radius:12px;padding:9px 12px;margin:6px 0;box-shadow:0 2px 6px rgba(0,0,0,.05)}.ul-row small{font-size:12.5px;color:var(--muted,#64748b);word-break:break-word}
 .st-top>div{display:grid;grid-template-columns:1fr auto;gap:0 8px;background:var(--card,#fff);border-radius:12px;padding:9px 12px;margin:6px 0;box-shadow:0 2px 6px rgba(0,0,0,.05)}
 .st-top small{grid-column:1;font-size:12px;color:var(--muted,#64748b)}.st-top span{grid-row:1/3;grid-column:2;align-self:center;font-size:12.5px;font-weight:700;color:#15803d;text-align:right}
 .tch-cta{display:flex;align-items:center;gap:14px;width:100%;padding:18px 16px;border-radius:20px;border:0;font:inherit;text-align:left;cursor:pointer;color:#fff;background:linear-gradient(135deg,#047857,#16a34a 55%,#22c55e);box-shadow:0 10px 24px rgba(22,163,74,.32)}
@@ -3083,8 +3085,13 @@ let LECDL={}, LECDL_ON=false, LECDL_ERR='';
 let STATS=null, STATS_BUSY=false, STATS_ERR='';
 function statsLoad(){
   if(STATS_BUSY||!DB) return; STATS_BUSY=true; STATS_ERR=''; softRender();
-  const one=n=>new Promise((ok,no)=>{ let u=null; u=DB.collection(n).onSnapshot(sn=>{ try{ u&&u(); }catch(e){} ok(sn.docs.map(d=>Object.assign({id:d.id},d.data()))); },no); });
-  Promise.all([one('users'),one('lecdl').catch(()=>[])]).then(([U,L])=>{ STATS={U,L,at:Date.now()}; },e=>{ STATS_ERR=e&&e.code==='permission_denied'?'Firestore Rules-এ অ্যাডমিনের users পড়ার অনুমতি নেই।':'তথ্য আনা যায়নি, ইন্টারনেট দেখে আবার চেষ্টা করুন।'; }).finally(()=>{ STATS_BUSY=false; softRender(); });
+  /* আগে onSnapshot-এর প্রথম উত্তর নিয়েই থেমে যেত — সেটি প্রায়ই ফোনের লোকাল ক্যাশ (শুধু অ্যাডমিনের নিজের ডকুমেন্ট), ফলে পরিসংখ্যান ফাঁকা/শূন্য দেখাত। এখন সরাসরি সার্ভার থেকে পড়া হয়। */
+  let cached=false;
+  const one=n=>{ const c=DB.collection(n);
+    if(typeof c.get==='function') return c.get().then(sn=>{ if(sn.fromCache) cached=true; return sn.docs.map(d=>Object.assign({id:d.id},d.data())); });
+    return new Promise((ok,no)=>{ let u=null, t=null; const fin=sn=>{ clearTimeout(t); try{ u&&u(); }catch(e){} ok(sn.docs.map(d=>Object.assign({id:d.id},d.data()))); };
+      let last=null; u=c.onSnapshot(sn=>{ last=sn; clearTimeout(t); t=setTimeout(()=>fin(last),2500); },no); }); };
+  Promise.all([one('users'),one('lecdl').catch(()=>[])]).then(([U,L])=>{ STATS={U,L,at:Date.now(),cached}; },e=>{ STATS_ERR=e&&e.code==='permission_denied'?'Firestore Rules-এ অ্যাডমিনের users পড়ার অনুমতি নেই।':'তথ্য আনা যায়নি, ইন্টারনেট দেখে আবার চেষ্টা করুন।'; }).finally(()=>{ STATS_BUSY=false; softRender(); });
 }
 function statsCalc(){
   const {U,L}=STATS, now=Date.now(), D=864e5, t0=new Date(); t0.setHours(0,0,0,0);
@@ -3119,6 +3126,8 @@ function vStats(){
   const mx=Math.max(1,...R.days.map(x=>Math.max(x.n,x.p)));
   return head+`
     <p class="muted" style="margin:0;font-size:12.5px">হালনাগাদ: ${bnD(new Date(STATS.at))} · ${new Date(STATS.at).toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'})} <button class="linkbtn" data-statsre>↻ রিফ্রেশ</button></p>
+    ${STATS.cached?'<div class="error">⚠️ ইন্টারনেট পাওয়া যায়নি — ফোনে জমা থাকা আংশিক তথ্য দেখানো হচ্ছে। ইন্টারনেট চালু করে ↻ রিফ্রেশ চাপুন।</div>':''}
+    <button class="st-open" data-go="users" style="margin:8px 0">👥 রেজিস্ট্রেশন করা ব্যবহারকারীদের তালিকা (${bn(R.users)} জন) <span aria-hidden="true">›</span></button>
     <h3 class="m-sec">👥 ব্যবহারকারী (অ্যাকাউন্ট)</h3>
     <div class="st-g">${T(R.users,'মোট অ্যাকাউন্ট')}${T(R.newT,'আজ নতুন')}${T(R.new7,'৭ দিনে নতুন')}${T(R.new30,'৩০ দিনে নতুন')}${T(R.act1,'২৪ ঘণ্টায় সক্রিয়')}${T(R.act7,'৭ দিনে সক্রিয়')}</div>
     <h3 class="m-sec">📝 প্রশ্ন তৈরি</h3>
@@ -3134,6 +3143,46 @@ function vStats(){
     ${R.top.length?`<div class="st-top">${R.top.map((x,i)=>`<div><b>${bn(i+1)}. ${esc(x.nm)}</b><small>${esc(x.ph)}${x.last?` · শেষ: ${bnD(new Date(x.last))}`:''}</small><span>${bn(x.p)}টি পত্র · ${bn(x.q)} প্রশ্ন</span></div>`).join('')}</div>`:'<div class="empty">এখনো কেউ প্রশ্নপত্র বানাননি।</div>'}
     <p class="muted" style="font-size:12px;margin-top:10px">শুধু অ্যাকাউন্ট খোলা ব্যবহারকারীদের হিসাব। অ্যাডমিনের নিজের ফ্রি প্রশ্নপত্র বাদ। মোট ইনস্টল দেখতে Google Play Console ব্যবহার করুন।</p>
   </div>`;
+}
+/* ==== অ্যাডমিন: রেজিস্ট্রেশন করা ব্যবহারকারীদের তালিকা (users কালেকশন — পরিসংখ্যানের একই তথ্য) ==== */
+function ulRows(){
+  const ms=v=>{ const x=Date.parse(v||''); return isFinite(x)?x:0; };
+  return (STATS.U||[]).map(u=>{ let b={}; try{ b=JSON.parse(u.blob||'{}')||{}; }catch(e){}
+    const en=Object.keys(b.enrolled||{}).filter(k=>b.enrolled[k]&&COURSES[k]).map(k=>COURSES[k].name+(COURSES[k].subj?' '+COURSES[k].subj:''));
+    const P=Object.values(b.qorders||{}).filter(o=>o&&o.status==='paid').length;
+    const ph=String(u.phone||''), em=String(u.email||'');
+    return {id:u.id,nm:String(u.name||'').trim(),ph,em:em.endsWith('@'+PHONE_DOMAIN)?'':em,roll:String(u.roll||''),c:ms(u.createdAt),a:ms(u.savedAt||u.devAt||u.createdAt),en,P,res:Object.keys(b.results||{}).length}; });
+}
+function vUsers(){
+  if(!CAN_EDIT) return `<div class="screen">${backTop('ব্যবহারকারী','profile')}<div class="empty">শুধু অ্যাডমিন দেখতে পারেন।</div></div>`;
+  if(!STATS&&!STATS_BUSY&&!STATS_ERR) setTimeout(statsLoad,0);
+  const head=`<div class="screen">${backTop('👥 রেজিস্টার্ড ব্যবহারকারী','stats')}`;
+  if(STATS_ERR) return head+`<div class="error">${esc(STATS_ERR)}</div><button class="btn" data-statsre style="width:100%">আবার চেষ্টা করুন</button></div>`;
+  if(!STATS) return head+`<div class="empty">তালিকা আনা হচ্ছে…</div></div>`;
+  const F=S.ul=S.ul||{q:'',f:'all',n:100}, D=864e5, now=Date.now(), t0=new Date(); t0.setHours(0,0,0,0);
+  const all=ulRows().sort((a,b)=>(b.c||0)-(a.c||0));
+  const q=en(F.q||'').trim().toLowerCase();
+  const fl={all:['সবাই',()=>true],today:['আজ নতুন',x=>x.c>=+t0],d7:['৭ দিনে নতুন',x=>x.c>=now-7*D],act:['৭ দিনে সক্রিয়',x=>x.a>=now-7*D],paper:['প্রশ্ন বানিয়েছেন',x=>x.P>0]};
+  const L=all.filter(fl[F.f]?fl[F.f][1]:fl.all[1]).filter(x=>!q||[x.nm,x.ph,x.em,x.roll].some(v=>v.toLowerCase().includes(q)));
+  const dt=v=>v?bnD(new Date(v)):'—';
+  return head+`
+    ${STATS.cached?'<div class="error">⚠️ ইন্টারনেট পাওয়া যায়নি — আংশিক তালিকা। ইন্টারনেট চালু করে ↻ রিফ্রেশ চাপুন।</div>':''}
+    <p class="muted" style="margin:0 0 6px;font-size:12.5px">মোট ${bn(all.length)} জন · হালনাগাদ: ${bnD(new Date(STATS.at))} <button class="linkbtn" data-statsre>↻ রিফ্রেশ</button> <button class="linkbtn" data-ulcopy>📋 তালিকা কপি</button></p>
+    <input class="input" data-ulq value="${esc(F.q||'')}" placeholder="নাম, ফোন, ইমেইল বা রোল দিয়ে খুঁজুন" style="margin-bottom:6px">
+    <div class="ul-f">${Object.entries(fl).map(([k,[l]])=>`<button class="${F.f===k?'on':''}" data-ulf="${k}">${l}</button>`).join('')}</div>
+    <p class="muted" style="margin:6px 0;font-size:13px">দেখানো হচ্ছে ${bn(Math.min(L.length,F.n))} / ${bn(L.length)} জন</p>
+    ${L.length?`<div class="ul-list">${L.slice(0,F.n).map((x,i)=>`<div class="ul-row"><b>${bn(i+1)}. ${esc(x.nm||'(নাম নেই)')}</b>
+      <small>${x.ph?`📞 ${esc(x.ph)}`:''}${x.ph&&x.em?' · ':''}${x.em?`✉️ ${esc(x.em)}`:''}${x.roll?` · রোল ${esc(x.roll)}`:''}</small>
+      <small>যোগ: ${dt(x.c)} · শেষ সক্রিয়: ${dt(x.a)}${x.P?` · ${bn(x.P)}টি প্রশ্নপত্র`:''}${x.res?` · ${bn(x.res)}টি পরীক্ষা`:''}</small>
+      ${x.en.length?`<small>📚 ${esc(x.en.join(', '))}</small>`:''}</div>`).join('')}</div>`:'<div class="empty">কাউকে পাওয়া যায়নি।</div>'}
+    ${L.length>F.n?`<button class="btn ghost" data-ulmore style="width:100%">আরও দেখাও</button>`:''}
+    <p class="muted" style="font-size:12px;margin-top:10px">শুধু অ্যাপে রেজিস্ট্রেশন (অ্যাকাউন্ট) করা ব্যবহারকারী। রেজিস্ট্রেশন ছাড়া শুধু ইনস্টল করা ফোনের সংখ্যা Google Play Console-এ দেখুন।</p>
+  </div>`;
+}
+function ulCopy(){
+  const R=ulRows().sort((a,b)=>(b.c||0)-(a.c||0)), c=v=>'"'+String(v||'').replace(/"/g,'""')+'"', d=v=>v?new Date(v).toISOString().slice(0,10):'';
+  const t=['নাম,ফোন,ইমেইল,রোল,যোগদান,শেষ সক্রিয়,কোর্স,প্রশ্নপত্র'].concat(R.map(x=>[x.nm,x.ph,x.em,x.roll,d(x.c),d(x.a),x.en.join('; '),x.P].map(c).join(','))).join('\n');
+  (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(`${bn(R.length)} জনের তালিকা কপি হয়েছে (CSV) — Excel/Sheets-এ পেস্ট করুন`),()=>toast('কপি করা যায়নি'));
 }
 /* ===== অ্যাডমিন: 🎁 অফার ও প্রো প্ল্যান (syllabus/paycfg এ মিশিয়ে সংরক্ষণ — বাকি পেমেন্ট সেটিং অপরিবর্তিত থাকে) ===== */
 function ofeInit(){ if(!S.ofe){ const r=SYL.paycfg||{}, pc=proCfg(), lc=lecbCfg();
@@ -6149,6 +6198,7 @@ function vAdmin(){
   return `<div class="screen">
     <div class="topbar"><button class="iconbtn" data-go="home" aria-label="হোমে ফিরে যান">${svg('back','width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"')}</button><h1>অ্যাডমিন প্যানেল</h1><span style="width:44px"></span></div>
     <button class="st-open" data-go="stats">📊 পরিসংখ্যান — কতজন ব্যবহার করছে, কত প্রশ্ন তৈরি হলো <span aria-hidden="true">›</span></button>
+    <button class="st-open of-open" data-go="users">👥 রেজিস্ট্রেশন করা ব্যবহারকারীদের তালিকা <span aria-hidden="true">›</span></button>
     <button class="st-open of-open sp-open" data-go="spadm">📅 পড়ার রুটিন প্রকাশ — এসএসসি, এইচএসসি ও শ্রেণিভিত্তিক <span aria-hidden="true">›</span></button>
     <button class="st-open of-open" data-go="offers">🎁 অফার ও প্রো প্ল্যান — চালু/বন্ধ, তারিখ ও দাম <span aria-hidden="true">›</span></button>
     <p class="muted" style="margin:0;font-size:14px">ফোন বা কম্পিউটার, যেখান থেকেই নিজের claude.ai অ্যাকাউন্টে ঢুকে অ্যাপটি খুলবেন, এখান থেকে প্রকাশ করতে পারবেন। প্রকাশ করার সাথে সাথে শিক্ষার্থীদের অ্যাপে চলে যায়।</p>
@@ -6182,7 +6232,7 @@ function renderTabs(){
 function render(){
   const authed=!!S.user && !['login','otp'].includes(S.view);
   tabbar.hidden=!authed;
-  const V={sp:vSp,spadm:vSpAdm,lec:vLec,lecdl:vLecDl,stats:vStats,offers:vOffers,qm:vQm,qb:vQb,pc:vPc,lclass:()=>vClass('live'),rclass:()=>vClass('rec'),notice:vNotice,chub:vCHub,study:vStudy,buy:vBuy,free:vFree,downloads:vDownloads,pay:vPay,feedback:vFeedback,weekly:vWeekly,exams:vExams,xarchive:vXArchive,xresults:vXResults,xmerit:vXMerit,xwrong:vXWrong,xfav:vXFav,xsyl:vXSyl,xnotes:vXNotes,login:vLogin,otp:vOtp,home:vHome,course:vCourse,bnote:vBNote,routine:vRoutine,admin:vAdmin,exercise:vExercise,leader:vLeader,student:vStudent,exam:vExam,examResult:vExamResult,chapters:vChapters,chapter:vChapter,play:vPlay,quiz:vQuiz,report:vReport,profile:vProfile}[S.view]||vHome;
+  const V={sp:vSp,spadm:vSpAdm,lec:vLec,lecdl:vLecDl,stats:vStats,users:vUsers,offers:vOffers,qm:vQm,qb:vQb,pc:vPc,lclass:()=>vClass('live'),rclass:()=>vClass('rec'),notice:vNotice,chub:vCHub,study:vStudy,buy:vBuy,free:vFree,downloads:vDownloads,pay:vPay,feedback:vFeedback,weekly:vWeekly,exams:vExams,xarchive:vXArchive,xresults:vXResults,xmerit:vXMerit,xwrong:vXWrong,xfav:vXFav,xsyl:vXSyl,xnotes:vXNotes,login:vLogin,otp:vOtp,home:vHome,course:vCourse,bnote:vBNote,routine:vRoutine,admin:vAdmin,exercise:vExercise,leader:vLeader,student:vStudent,exam:vExam,examResult:vExamResult,chapters:vChapters,chapter:vChapter,play:vPlay,quiz:vQuiz,report:vReport,profile:vProfile}[S.view]||vHome;
   const fsv=authed&&(S.view==='qb'||S.view==='qm'); document.body.classList.toggle('fsv',fsv); if(fsv) tabbar.hidden=true;
   const gate=needAuth(); if(gate){ tabbar.hidden=true; document.body.classList.remove('fsv'); app.innerHTML=vAuth(); return; }
   app.innerHTML=V()+confirmModal();
@@ -6234,6 +6284,9 @@ app.addEventListener('click',e=>{
   if(t.dataset&&t.dataset.ofedel!==undefined){ const i=+t.dataset.ofedel; if(S.ofeDel!==i){ S.ofeDel=i; return render(); } ofeInit().offers.splice(i,1); S.ofeDel=null; toast('মুছে ফেলা হয়েছে — "সব সংরক্ষণ করুন" চাপলে স্থায়ী হবে'); return render(); }
   if(t.hasAttribute&&t.hasAttribute('data-ofesave')){ saveOffers(); return; }
   if(t.hasAttribute&&t.hasAttribute('data-statsre')){ STATS=null; STATS_ERR=''; statsLoad(); return; }
+  if(t.dataset&&t.dataset.ulf){ S.ul=Object.assign(S.ul||{q:''},{f:t.dataset.ulf,n:100}); render(); return; }
+  if(t.hasAttribute&&t.hasAttribute('data-ulmore')){ S.ul.n=(S.ul.n||100)+100; render(); return; }
+  if(t.hasAttribute&&t.hasAttribute('data-ulcopy')){ ulCopy(); return; }
   if(t.dataset.stucls!==undefined){ S.stuCls=t.dataset.stucls; persist(); window.scrollTo(0,0); return render(); }
   if(t.dataset.exrole!==undefined){ S.exRole=t.dataset.exrole; persist(); window.scrollTo(0,0); return render(); }
   if(t.dataset.hometab){ S.homeTab=t.dataset.hometab==='t'?'t':'s'; persist(); window.scrollTo(0,0); return render(); }
@@ -6536,6 +6589,7 @@ app.addEventListener('click',e=>{
 });
 app.addEventListener('input',e=>{
   const t=e.target;
+  if(t.hasAttribute&&t.hasAttribute('data-ulq')){ S.ul=S.ul||{f:'all',n:100}; S.ul.q=t.value; S.ul.n=100; clearTimeout(window.__ulT); window.__ulT=setTimeout(()=>{ render(); const el=document.querySelector('[data-ulq]'); if(el){ el.focus(); el.setSelectionRange(el.value.length,el.value.length); } },350); return; }
   if(t.dataset.nf){ nfInit()[t.dataset.nf]=t.type==='checkbox'?t.checked:t.value; }
   if(t.dataset.qman){ qmAuto(qmInit()).n[t.dataset.qman]=t.value.replace(/[^0-9০-৯]/g,'').slice(0,3); return; }
   if(t.dataset.qmf){ const m=qmInit(), k=t.dataset.qmf; if(k==='q'){ m.q=t.value; m.page=0; clearTimeout(S.qmQT); S.qmQT=setTimeout(()=>{ const pos=t.selectionStart; render(); const x=document.querySelector('[data-qmf=q]'); if(x){ x.focus(); try{ x.setSelectionRange(pos,pos); }catch(e){} } },350); }

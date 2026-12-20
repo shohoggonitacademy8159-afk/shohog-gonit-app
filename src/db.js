@@ -3,7 +3,7 @@
 import { initializeApp } from 'firebase/app';
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
-  collection, doc, setDoc, getDoc, getDocFromServer, deleteDoc, onSnapshot, query, orderBy
+  collection, doc, setDoc, getDoc, getDocFromServer, getDocs, getDocsFromServer, deleteDoc, onSnapshot, query, orderBy
 } from 'firebase/firestore';
 import {
   getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut,
@@ -31,6 +31,16 @@ function colRef(name) {
       return onSnapshot(q, snap => {
         next({ docs: snap.docs.map(d => ({ id: d.id, data: () => d.data() })) });
       }, e => onErr && onErr(wrapErr(e)));
+    },
+    // পুরো কালেকশন একবার সার্ভার থেকে পড়া (লোকাল ক্যাশের আধা-অসম্পূর্ণ তথ্য নয়); ইন্টারনেট না থাকলে ক্যাশ থেকে, তখন fromCache=true
+    get() {
+      const base = collection(fs, name);
+      const q = order ? query(base, orderBy(order)) : base;
+      const out = (snap, c) => ({ fromCache: c, docs: snap.docs.map(d => ({ id: d.id, data: () => d.data() })) });
+      return getDocsFromServer(q).then(x => out(x, false), e => {
+        if (code(e) === 'permission_denied') throw wrapErr(e);
+        return getDocs(q).then(x => out(x, true), e2 => { throw wrapErr(e2); });
+      });
     },
     doc(id) {
       const r = doc(fs, name, id);
