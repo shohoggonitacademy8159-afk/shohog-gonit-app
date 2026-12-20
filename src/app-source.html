@@ -4393,7 +4393,7 @@ function tfCard(){
   if(exp) return `<button type="button" class="tf-card" data-go="tv"><span aria-hidden="true">🔁</span><span><b>নতুন শিক্ষাবর্ষে আবার নিশ্চিত করুন</b><small>এক চাপে আবেদন করলেই ফ্রী প্রশ্নপত্র আবার চালু হবে</small></span></button>`;
   return `<button type="button" class="tf-card" data-go="tv"><span aria-hidden="true">🏫</span><span><b>সরকারি প্রাথমিক বিদ্যালয়ের শিক্ষক?</b><small>যাচাই করে প্রতি সপ্তাহে ৫ম শ্রেণির গণিত ও বিজ্ঞানের ৩০ নম্বরের প্রশ্নপত্র ফ্রী নিন (শর্ত প্রযোজ্য)</small></span></button>`;
 }
-const TV_F=[['name','আপনার নাম',60],['school','বিদ্যালয়ের পুরো নাম',90],['union','ইউনিয়ন / পৌরসভা',40],['upazila','উপজেলা',40],['district','জেলা',30],['phone','মোবাইল নম্বর (যেটায় ফোনে কথা বলা যাবে)',11],['emis','বিদ্যালয়ের EMIS কোড (জানা থাকলে, ঐচ্ছিক)',20]];
+const TV_F=[['name','আপনার নাম',60],['school','বিদ্যালয়ের পুরো নাম',90],['union','ইউনিয়ন / পৌরসভা',40],['upazila','উপজেলা',40],['district','জেলা',30],['phone','মোবাইল নম্বর (যেটায় ফোনে কথা বলা যাবে)',11],['emis','বিদ্যালয়ের EMIS কোড (বাধ্যতামূলক)',20]];
 function tvForm(){ if(!S.tvf){ const t=TV||{}, a=S.acct||{}; S.tvf={name:t.name||a.name||(S.student&&S.student.name)||'',post:t.post||'সহকারী শিক্ষক',school:t.school||'',union:t.union||'',upazila:t.upazila||'',district:t.district||'',phone:t.phone||a.phone||'',emis:t.emis||'',agree:false,busy:false,err:''}; } return S.tvf; }
 function vTv(){
   const head=`<div class="screen">${backTop('🏫 শিক্ষক যাচাই','qm')}`;
@@ -4402,10 +4402,10 @@ function vTv(){
   tvWatch(); if(TV===null) return head+`<div class="empty">তথ্য আনা হচ্ছে…</div></div>`;
   const st=TV.status, exp=st==='ok'&&+TV.yr!==tvYr();
   const info=`<div class="tf-info"><b>যা পাবেন</b><p>প্রতি সপ্তাহে (শুক্রবার–বৃহস্পতিবার) ৫ম শ্রেণির <b>গণিত</b> ও <b>বিজ্ঞানের</b> ৩০ নম্বর পর্যন্ত ১টি করে প্রশ্নপত্র ফ্রী — বৃহস্পতিবারের সাপ্তাহিক পরীক্ষার জন্য। প্রশ্নপত্রে অংকবাড়ি+ এর নাম ও অ্যাপের QR কোড থাকবে। না নেওয়া সপ্তাহ পরের সপ্তাহে জমা থাকে না।</p>
-    <b>যাচাই কীভাবে হয়</b><p>আবেদনের পর অ্যাডমিন আপনার দেওয়া নম্বরে ফোন করে তথ্য মিলিয়ে নেবেন। অনুমোদন এক শিক্ষাবর্ষ (জানুয়ারি–ডিসেম্বর) পর্যন্ত থাকে। এক ফোনে একজন শিক্ষকই আবেদন করতে পারবেন। কোনো কাগজপত্রের ছবি লাগবে না।</p></div>`;
+    <b>যাচাই কীভাবে হয়</b><p>বিদ্যালয়ের EMIS কোড দেওয়া বাধ্যতামূলক। আবেদনের পর অ্যাডমিন আপনার দেওয়া নম্বরে ফোন করে তথ্য মিলিয়ে নেবেন। অনুমোদন এক শিক্ষাবর্ষ (জানুয়ারি–ডিসেম্বর) পর্যন্ত থাকে। এক ফোনে একজন শিক্ষকই আবেদন করতে পারবেন। কোনো কাগজপত্রের ছবি লাগবে না।</p></div>`;
   if(tvOk()) return head+`<div class="tf-card on"><span aria-hidden="true">✅</span><span><b>আপনি যাচাইকৃত শিক্ষক (${bn(TV.yr)})</b><small>${esc(TV.school||'')}${TV.upazila?', '+esc(TV.upazila):''}</small><small>এই সপ্তাহ: ${TF_CIDS.map(c=>`${TF_SUBJ[c]} ${tfUsed(c)?'✓ নেওয়া হয়েছে':'১টি বাকি'}`).join(' · ')}</small></span></div>${info}<button class="btn" data-go="qm" style="width:100%">প্রশ্নপত্র তৈরি করুন →</button></div>`;
   if(st==='pending') return head+`<div class="tf-card"><span aria-hidden="true">⏳</span><span><b>আবেদন জমা হয়েছে — যাচাই অপেক্ষমাণ</b><small>${esc(TV.school||'')} · ${esc(TV.phone||'')}</small><small>অ্যাডমিন শিগগির ফোন করে যাচাই করবেন।</small></span></div>${info}</div>`;
-  const f=tvForm(), inp=([k,l,mx])=>`<div class="field"><label for="tv_${k}">${l}</label><input class="input" id="tv_${k}" data-tvf="${k}" maxlength="${mx}" ${k==='phone'?'inputmode="numeric"':''} value="${esc(f[k]||'')}"></div>`;
+  const f=tvForm(), inp=([k,l,mx])=>`<div class="field"><label for="tv_${k}">${l}</label><input class="input" id="tv_${k}" data-tvf="${k}" maxlength="${mx}" ${k==='phone'||k==='emis'?'inputmode="numeric"':''} value="${esc(f[k]||'')}"></div>`;
   return head+`${st==='no'?`<div class="tf-card bad"><span aria-hidden="true">❌</span><span><b>আগের আবেদন বাতিল হয়েছে</b><small>${esc(TV.note||'তথ্য ঠিক করে আবার আবেদন করুন')}</small></span></div>`:''}${exp?`<div class="tf-card"><span aria-hidden="true">🔁</span><span><b>নতুন শিক্ষাবর্ষ — আবার নিশ্চিত করুন</b><small>তথ্য বদলালে ঠিক করে জমা দিন</small></span></div>`:''}${info}
     <h3 class="m-sec">আবেদন ফর্ম</h3>
     ${inp(TV_F[0])}
@@ -4417,8 +4417,9 @@ function vTv(){
 }
 async function tvSend(){
   const f=tvForm(); if(f.busy) return;
-  const v={}; TV_F.forEach(([k,,mx])=>{ v[k]=String(f[k]||'').trim().slice(0,mx); }); v.post=f.post==='প্রধান শিক্ষক'?'প্রধান শিক্ষক':'সহকারী শিক্ষক'; v.phone=en(v.phone).replace(/\D/g,'');
+  const v={}; TV_F.forEach(([k,,mx])=>{ v[k]=String(f[k]||'').trim().slice(0,mx); }); v.post=f.post==='প্রধান শিক্ষক'?'প্রধান শিক্ষক':'সহকারী শিক্ষক'; v.phone=en(v.phone).replace(/\D/g,''); v.emis=en(v.emis).replace(/\s/g,'');
   if(!v.name||!v.school||!v.upazila||!v.district){ f.err='নাম, বিদ্যালয়ের নাম, উপজেলা ও জেলা লিখুন।'; return render(); }
+  if(!/^\d{6,12}$/.test(v.emis)){ f.err='বিদ্যালয়ের EMIS কোড লিখুন (শুধু সংখ্যা)। কোড না জানলে প্রধান শিক্ষক বা উপজেলা শিক্ষা অফিস থেকে জেনে নিন।'; return render(); }
   if(!/^01\d{9}$/.test(v.phone)){ f.err='সঠিক ১১ অঙ্কের মোবাইল নম্বর লিখুন (০১ দিয়ে শুরু)।'; return render(); }
   if(!f.agree){ f.err='তথ্য সত্য — এই ঘরে টিক দিন।'; return render(); }
   f.busy=true; f.err=''; render();
@@ -4449,11 +4450,12 @@ function vTvAdm(){
     ${TVA_OK===false?'<div class="error">তালিকা আনা যায়নি — Firestore Rules-এ tverify অংশ যোগ করা হয়েছে কি না দেখুন।</div>':''}
     <p class="muted" style="margin:0 0 6px;font-size:13px">ফোন করে বিদ্যালয়ের নাম, প্রধান শিক্ষকের নাম ও ৫ম শ্রেণির শিক্ষার্থী সংখ্যা জিজ্ঞেস করে মিলিয়ে নিন। অনুমোদন চলতি বছরের ডিসেম্বর পর্যন্ত থাকে।</p>
     <div class="ul-f">${tabs.map(([k,l])=>`<button class="${F===k?'on':''}" data-tvaf="${k}">${l} (${bn(cnt(k))})</button>`).join('')}</div>
-    ${R.length?R.map(x=>{ const flags=[dup(x,'phone')?'একই মোবাইল নম্বরে আরেকটি আবেদন':'',dup(x,'dev')?'একই ফোন থেকে আরেকটি আবেদন':'',sameSchool(x)?'একই বিদ্যালয় থেকে আরেকটি আবেদন':''].filter(Boolean);
+    ${R.length?R.map(x=>{ const flags=[dup(x,'phone')?'একই মোবাইল নম্বরে আরেকটি আবেদন':'',dup(x,'emis')&&!sameSchool(x)?'একই EMIS কোডে অন্য নামের বিদ্যালয়':'',dup(x,'dev')?'একই ফোন থেকে আরেকটি আবেদন':'',sameSchool(x)?'একই বিদ্যালয় থেকে আরেকটি আবেদন':''].filter(Boolean);
       const okNow=x.status==='ok'&&+x.yr===tvYr();
       return `<div class="ul-row tv-row"><b>${esc(x.name||'')} <small style="font-weight:600">· ${esc(x.post||'')}</small></b>
         <small>🏫 ${esc(x.school||'')}</small>
-        <small>${[x.union,x.upazila,x.district].filter(Boolean).map(esc).join(', ')}${x.emis?` · EMIS ${esc(x.emis)}`:''}</small>
+        <small>${[x.union,x.upazila,x.district].filter(Boolean).map(esc).join(', ')}</small>
+        <small>EMIS কোড: <b>${esc(x.emis||'—')}</b></small>
         <small>📞 ${esc(x.phone||'')} · আবেদন: ${x.at?bnD(new Date(x.at)):'—'} · ${x.status==='pending'?'⏳ অপেক্ষমাণ':okNow?`✅ অনুমোদিত (${bn(x.yr)})`:x.status==='ok'?`মেয়াদ শেষ (${bn(x.yr)})`:'❌ বাতিল'}</small>
         ${x.note&&x.status==='no'?`<small>কারণ: ${esc(x.note)}</small>`:''}
         ${flags.length?`<small class="tv-flag">⚠️ ${flags.join(' · ')}</small>`:''}
