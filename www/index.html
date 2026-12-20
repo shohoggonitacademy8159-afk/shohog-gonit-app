@@ -182,6 +182,10 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .st-ch{background:var(--card,#fff);border-radius:14px;padding:10px 12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}.st-lg{font-size:12px;margin-bottom:6px;color:var(--muted,#475569)}
 .st-lg i,.st-r i{display:inline-block;height:8px;border-radius:4px}.st-lg i{width:14px;margin:0 4px 0 8px}div.st-r{display:grid;grid-template-columns:44px 1fr 56px;align-items:center;gap:6px;font-size:12px;margin:3px 0}
 .st-r div{display:flex;flex-direction:column;gap:2px}.st-r i{min-width:2px}.st-r em{font-style:normal;text-align:right;color:var(--muted,#475569)}i.a{background:#2563eb}i.b{background:#16a34a}
+.tf-card{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:#fff7ed;border:1.5px solid #fdba74;border-radius:16px;padding:12px 14px;margin:10px 0;box-sizing:border-box}.tf-card>span:first-child{font-size:24px;line-height:1}.tf-card>span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}.tf-card b{font-size:15px;color:#9a3412}.tf-card small{font-size:12.5px;color:#57534e}.tf-card.on{background:#f0fdf4;border-color:#86efac;cursor:default}.tf-card.on b{color:#166534}.tf-card.bad{background:#fef2f2;border-color:#fca5a5}.tf-card.bad b{color:#991b1b}
+.tf-info{background:var(--card,#fff);border-radius:14px;padding:12px 14px;margin:8px 0;box-shadow:0 2px 6px rgba(0,0,0,.05);font-size:14px}.tf-info p{margin:4px 0 10px;line-height:1.55}.tf-why{margin:6px 0 0;font-size:13px;color:#9a3412;background:#fff7ed;border-radius:10px;padding:8px 10px}
+.tv-act{display:flex;gap:8px;align-items:center;margin-top:6px}.tv-act .btn{flex:0 0 auto;width:auto;padding:8px 14px;margin:0}.tv-act .input{flex:1;min-width:0;margin:0}.tv-flag{color:#b45309!important;font-weight:600}
+.qp-tf{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 6px;font-size:11px;color:#333}.qp-tf img{width:46px;height:46px}
 .ul-f{display:flex;flex-wrap:wrap;gap:6px}.ul-f button{border:1px solid #cbd5e1;background:var(--card,#fff);border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer}.ul-f button.on{background:#16a34a;border-color:#16a34a;color:#fff;font-weight:700}
 .ul-row{display:flex;flex-direction:column;gap:2px;background:var(--card,#fff);border-radius:12px;padding:9px 12px;margin:6px 0;box-shadow:0 2px 6px rgba(0,0,0,.05)}.ul-row small{font-size:12.5px;color:var(--muted,#64748b);word-break:break-word}
 .st-top>div{display:grid;grid-template-columns:1fr auto;gap:0 8px;background:var(--card,#fff);border-radius:12px;padding:9px 12px;margin:6px 0;box-shadow:0 2px 6px rgba(0,0,0,.05)}
@@ -4008,7 +4012,7 @@ const PHONE_DOMAIN='phone.sohog.app';
 let AUTHBUSY=false, ACCT_UNSUB=null, CLOUD_T=null, AUTH_KNOWN=false, AUTH_HAS=false;   /* AUTH_HAS: Firebase-এ কেউ লগইন আছে (অ্যাডমিন কিনা যাচাই শেষ হওয়ার আগেও) */
 const normPhone=v=>{ const d=en(String(v||'')).replace(/[\s-]/g,'').replace(/^\+?88/,''); return /^01[3-9]\d{8}$/.test(d)?d:''; };
 const isEmail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(v||'').trim());
-const ACCT_KEYS=['sp','exams','retakes','fav','favx','results','done','enrolled','pays','qorders','qwlog','qwmeta','lecb'];
+const ACCT_KEYS=['sp','exams','retakes','fav','favx','results','done','enrolled','pays','qorders','qwlog','qwmeta','lecb','tfUsed'];
 function acctBlob(){ const o={}; ACCT_KEYS.forEach(k=>o[k]=S[k]||{}); o.joined=!!S.joined; o.reports=(S.reports||[]).slice(-50); return JSON.stringify(o); }
 function applyBlob(str,merge){
   PAYV_OK=false; PAYV={}; setTimeout(()=>verifyPays(true),50);
@@ -4280,7 +4284,10 @@ function qmCalc(keys){
   const net=rest-disc, bal=CAN_EDIT?0:qwBal(), useBal=net>0&&bal>=net;
   const pay=useBal?0:net>0?Math.max(cfg.min,Math.ceil(net/100)):0;
   const cl={}; keys.filter(k=>k[0]==='c').forEach(k=>{ const [,cid,ch]=k.split('|'), u=qmUnit(k,cfg), l=(QM_EW[cid]||[]).includes(ch)?'ইংরেজি: Letter / Story / Paragraph':QM_E1.has(cid)&&['1','2','3'].includes(ch)?'ইংরেজি ১ম পত্র: Passage':QM_E1.has(cid)&&ch==='4'?'ইংরেজি ১ম পত্র: Matching':QM_EN(cid)?'ইংরেজি Task':QM_TK(cid)?'বাংলা: রচনামূলক':QM_T.c[0]; const g=cl[l+'|'+u]=cl[l+'|'+u]||{l,u,n:0}; g.n++; });
-  return {cl:Object.values(cl),useBal,bal,subOn,cov,covMS:covM+covS,covC,c,sub,disc,net,pay,cfg,marks:keys.reduce((s,k)=>s+qmMk(k,k[0]),0),n:keys.length};
+  const R={cl:Object.values(cl),useBal,bal,subOn,cov,covMS:covM+covS,covC,c,sub,disc,net,pay,cfg,marks:keys.reduce((s,k)=>s+qmMk(k,k[0]),0),n:keys.length};
+  const tf=tfCheck(keys,R.marks); R.tfWhy=tf.why||'';   /* সরকারি প্রাথমিক শিক্ষকের সাপ্তাহিক ফ্রী প্রশ্নপত্র */
+  if(tf.ok) Object.assign(R,{tf:tf.cid,net:0,pay:0,useBal:false,subOn:false,cov:0,covMS:0,covC:0,disc:0});
+  return R;
 }
 const qmOrders=()=>Object.values(S.qorders||{}).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
 const qmPaid=o=>o&&(o.status==='paid'||o.free);
@@ -4412,6 +4419,121 @@ function qmLecture(m,chs){
     ${cur.length?cur.map(row).join(''):`<p class="muted qm-lec-none">এই অধ্যায়ের লেকচার শীট শীঘ্রই যোগ হবে।</p>`}
     ${others.length?`<div class="qm-lec-more">অন্য অধ্যায়ে আছে: ${others.map(k=>`<button class="chip" data-qmlecch="${k}">অধ্যায় ${bn(k)}${chs[k-1]?` · ${esc(chs[k-1])}`:''}</button>`).join('')}</div>`:''}</div>`;
 }
+/* ===== সরকারি প্রাথমিক বিদ্যালয়ের শিক্ষক: যাচাই ও প্রতি সপ্তাহে ৫ম শ্রেণির ৩০ নম্বরের প্রশ্নপত্র ফ্রী (গণিত ও বিজ্ঞান — প্রতিটির ১টি করে) =====
+   tverify/{uid}: শিক্ষকের আবেদন (status: pending | ok | no) — অনুমোদন শুধু অ্যাডমিন দেন (Rules)।
+   tvdev/{ফোনের হ্যাশ}: এক ফোনে একজন শিক্ষক (শুধু তৈরি করা যায়, বদলানো যায় না)।
+   tfree/{uid_সপ্তাহ_বিষয়}: সপ্তাহের ফ্রী প্রশ্নপত্রের দাবি — Rules-এ একবারই তৈরি করা যায়, শুধু চলতি বছরে অনুমোদিত শিক্ষক পারেন।
+   সপ্তাহ: শুক্রবার থেকে বৃহস্পতিবার (বৃহস্পতিবারের সাপ্তাহিক পরীক্ষার জন্য)। প্রশ্নপত্রে অংকবাড়ি+ এর নাম ও অ্যাপের QR থাকে। */
+const TF_CIDS=['p5','p5s'], TF_MAX=30, TF_SUBJ={p5:'গণিত',p5s:'বিজ্ঞান'};
+let TV=null, TV_UID=null, TV_UNSUB=null;
+function tvWatch(){
+  if(!DB||!S.uid||CAN_EDIT||TV_UID===S.uid) return;
+  if(TV_UNSUB){ try{ TV_UNSUB(); }catch(e){} TV_UNSUB=null; }
+  TV_UID=S.uid; TV=null;
+  try{ TV_UNSUB=DB.docWatch('tverify',S.uid,x=>{ TV=x||{}; softRender(); },()=>{ TV={}; softRender(); }); }catch(e){ TV={}; }
+}
+const tvYr=()=>new Date().getFullYear();
+const tvOk=()=>!!(TV&&TV.status==='ok'&&+TV.yr===tvYr());
+function tfWeek(d){ d=d||new Date(); const back=(d.getDay()-5+7)%7; return isoD(new Date(d.getFullYear(),d.getMonth(),d.getDate()-back)); }
+const tfThu=()=>{ const [y,m,dd]=tfWeek().split('-').map(Number); return new Date(y,m-1,dd+6); };
+const tfUsed=cid=>!!(S.tfUsed&&S.tfUsed[tfWeek()+'|'+cid]);
+function tfCheck(keys,marks){
+  if(CAN_EDIT||!S.uid||!tvOk()||!keys.length) return {ok:false};
+  const cids=[...new Set(keys.map(k=>String(k).split('|')[1]))];
+  if(cids.length!==1||!TF_CIDS.includes(cids[0])) return {ok:false,why:'শুধু ৫ম শ্রেণির গণিত বা বিজ্ঞানের (একটি বিষয়ের) প্রশ্নপত্র ফ্রী।'};
+  const cid=cids[0];
+  if(tfUsed(cid)) return {ok:false,cid,why:`এই সপ্তাহের ${TF_SUBJ[cid]}ের ফ্রী প্রশ্নপত্র নেওয়া হয়েছে। নতুন সপ্তাহ শুরু হবে শুক্রবার।`};
+  if(marks>TF_MAX) return {ok:false,cid,why:`ফ্রী প্রশ্নপত্র ${bn(TF_MAX)} নম্বর পর্যন্ত — এখন ${bn(marks)} নম্বর হয়েছে। প্রশ্ন কমালে ফ্রী হবে।`};
+  return {ok:true,cid};
+}
+/* প্রশ্ন তৈরির প্রথম পাতায় শিক্ষকের কার্ড */
+function tfCard(){
+  if(CAN_EDIT) return '';
+  if(!S.uid) return `<button type="button" class="tf-card" data-go="tv"><span aria-hidden="true">🏫</span><span><b>সরকারি প্রাথমিক বিদ্যালয়ের শিক্ষক?</b><small>যাচাই করে প্রতি সপ্তাহে ৫ম শ্রেণির গণিত ও বিজ্ঞানের ৩০ নম্বরের প্রশ্নপত্র ফ্রী নিন</small></span></button>`;
+  tvWatch(); if(TV===null) return '';
+  const st=TV.status, exp=st==='ok'&&+TV.yr!==tvYr();
+  if(tvOk()){ const L=TF_CIDS.map(c=>`${TF_SUBJ[c]} ${tfUsed(c)?'✓ নেওয়া হয়েছে':'· ১টি বাকি'}`).join(' · ');
+    return `<div class="tf-card on"><span aria-hidden="true">🎁</span><span><b>শিক্ষকদের সাপ্তাহিক ফ্রী প্রশ্নপত্র (${bnD(tfThu()).split(',')[0]} পর্যন্ত)</b><small>${L}</small><small>৫ম শ্রেণির গণিত বা বিজ্ঞান বেছে ৩০ নম্বর পর্যন্ত প্রশ্ন নিলে বিল ৳০ হবে।</small></span></div>`; }
+  if(st==='pending') return `<button type="button" class="tf-card" data-go="tv"><span aria-hidden="true">⏳</span><span><b>শিক্ষক যাচাই অপেক্ষমাণ</b><small>অনুমোদন হলেই প্রতি সপ্তাহের ফ্রী প্রশ্নপত্র চালু হবে</small></span></button>`;
+  if(st==='no') return `<button type="button" class="tf-card bad" data-go="tv"><span aria-hidden="true">❌</span><span><b>শিক্ষক যাচাই বাতিল হয়েছে</b><small>${esc(TV.note||'তথ্য ঠিক করে আবার আবেদন করুন')}</small></span></button>`;
+  if(exp) return `<button type="button" class="tf-card" data-go="tv"><span aria-hidden="true">🔁</span><span><b>নতুন শিক্ষাবর্ষে আবার নিশ্চিত করুন</b><small>এক চাপে আবেদন করলেই ফ্রী প্রশ্নপত্র আবার চালু হবে</small></span></button>`;
+  return `<button type="button" class="tf-card" data-go="tv"><span aria-hidden="true">🏫</span><span><b>সরকারি প্রাথমিক বিদ্যালয়ের শিক্ষক?</b><small>যাচাই করে প্রতি সপ্তাহে ৫ম শ্রেণির গণিত ও বিজ্ঞানের ৩০ নম্বরের প্রশ্নপত্র ফ্রী নিন (শর্ত প্রযোজ্য)</small></span></button>`;
+}
+const TV_F=[['name','আপনার নাম',60],['school','বিদ্যালয়ের পুরো নাম',90],['union','ইউনিয়ন / পৌরসভা',40],['upazila','উপজেলা',40],['district','জেলা',30],['phone','মোবাইল নম্বর (যেটায় ফোনে কথা বলা যাবে)',11],['emis','বিদ্যালয়ের EMIS কোড (জানা থাকলে, ঐচ্ছিক)',20]];
+function tvForm(){ if(!S.tvf){ const t=TV||{}, a=S.acct||{}; S.tvf={name:t.name||a.name||(S.student&&S.student.name)||'',post:t.post||'সহকারী শিক্ষক',school:t.school||'',union:t.union||'',upazila:t.upazila||'',district:t.district||'',phone:t.phone||a.phone||'',emis:t.emis||'',agree:false,busy:false,err:''}; } return S.tvf; }
+function vTv(){
+  const head=`<div class="screen">${backTop('🏫 শিক্ষক যাচাই','qm')}`;
+  if(CAN_EDIT) return head+`<p class="muted">অ্যাডমিন হিসেবে আবেদনগুলো দেখুন: <button class="linkbtn" data-go="tvadm">শিক্ষক যাচাই তালিকা</button></p></div>`;
+  if(!S.uid) return head+`<div class="tf-info"><b>সরকারি প্রাথমিক বিদ্যালয়ের শিক্ষকদের জন্য</b><p>প্রতি সপ্তাহে (শুক্রবার–বৃহস্পতিবার) ৫ম শ্রেণির গণিত ও বিজ্ঞানের ৩০ নম্বরের ১টি করে প্রশ্নপত্র ফ্রী।</p><p>আবেদন করতে আগে অ্যাকাউন্টে লগইন করুন।</p></div><button class="btn" data-go="login" style="width:100%">লগইন করুন</button></div>`;
+  tvWatch(); if(TV===null) return head+`<div class="empty">তথ্য আনা হচ্ছে…</div></div>`;
+  const st=TV.status, exp=st==='ok'&&+TV.yr!==tvYr();
+  const info=`<div class="tf-info"><b>যা পাবেন</b><p>প্রতি সপ্তাহে (শুক্রবার–বৃহস্পতিবার) ৫ম শ্রেণির <b>গণিত</b> ও <b>বিজ্ঞানের</b> ৩০ নম্বর পর্যন্ত ১টি করে প্রশ্নপত্র ফ্রী — বৃহস্পতিবারের সাপ্তাহিক পরীক্ষার জন্য। প্রশ্নপত্রে অংকবাড়ি+ এর নাম ও অ্যাপের QR কোড থাকবে। না নেওয়া সপ্তাহ পরের সপ্তাহে জমা থাকে না।</p>
+    <b>যাচাই কীভাবে হয়</b><p>আবেদনের পর অ্যাডমিন আপনার দেওয়া নম্বরে ফোন করে তথ্য মিলিয়ে নেবেন। অনুমোদন এক শিক্ষাবর্ষ (জানুয়ারি–ডিসেম্বর) পর্যন্ত থাকে। এক ফোনে একজন শিক্ষকই আবেদন করতে পারবেন। কোনো কাগজপত্রের ছবি লাগবে না।</p></div>`;
+  if(tvOk()) return head+`<div class="tf-card on"><span aria-hidden="true">✅</span><span><b>আপনি যাচাইকৃত শিক্ষক (${bn(TV.yr)})</b><small>${esc(TV.school||'')}${TV.upazila?', '+esc(TV.upazila):''}</small><small>এই সপ্তাহ: ${TF_CIDS.map(c=>`${TF_SUBJ[c]} ${tfUsed(c)?'✓ নেওয়া হয়েছে':'১টি বাকি'}`).join(' · ')}</small></span></div>${info}<button class="btn" data-go="qm" style="width:100%">প্রশ্নপত্র তৈরি করুন →</button></div>`;
+  if(st==='pending') return head+`<div class="tf-card"><span aria-hidden="true">⏳</span><span><b>আবেদন জমা হয়েছে — যাচাই অপেক্ষমাণ</b><small>${esc(TV.school||'')} · ${esc(TV.phone||'')}</small><small>অ্যাডমিন শিগগির ফোন করে যাচাই করবেন।</small></span></div>${info}</div>`;
+  const f=tvForm(), inp=([k,l,mx])=>`<div class="field"><label for="tv_${k}">${l}</label><input class="input" id="tv_${k}" data-tvf="${k}" maxlength="${mx}" ${k==='phone'?'inputmode="numeric"':''} value="${esc(f[k]||'')}"></div>`;
+  return head+`${st==='no'?`<div class="tf-card bad"><span aria-hidden="true">❌</span><span><b>আগের আবেদন বাতিল হয়েছে</b><small>${esc(TV.note||'তথ্য ঠিক করে আবার আবেদন করুন')}</small></span></div>`:''}${exp?`<div class="tf-card"><span aria-hidden="true">🔁</span><span><b>নতুন শিক্ষাবর্ষ — আবার নিশ্চিত করুন</b><small>তথ্য বদলালে ঠিক করে জমা দিন</small></span></div>`:''}${info}
+    <h3 class="m-sec">আবেদন ফর্ম</h3>
+    ${inp(TV_F[0])}
+    <div class="field"><label for="tv_post">পদবি</label><select class="input" id="tv_post" data-tvf="post">${['প্রধান শিক্ষক','সহকারী শিক্ষক'].map(x=>`<option ${f.post===x?'selected':''}>${x}</option>`).join('')}</select></div>
+    ${TV_F.slice(1).map(inp).join('')}
+    <label class="chk"><input type="checkbox" data-tvf="agree" ${f.agree?'checked':''}> আমি নিশ্চিত করছি যে আমি সরকারি প্রাথমিক বিদ্যালয়ের শিক্ষক এবং তথ্যগুলো সত্য; মিথ্যা হলে সুবিধা বাতিল হবে।</label>
+    <div class="error" role="alert">${esc(f.err||'')}</div>
+    <button class="btn" data-tvsend style="width:100%" ${f.busy?'disabled':''}>${f.busy?'জমা হচ্ছে…':'আবেদন জমা দিন'}</button></div>`;
+}
+async function tvSend(){
+  const f=tvForm(); if(f.busy) return;
+  const v={}; TV_F.forEach(([k,,mx])=>{ v[k]=String(f[k]||'').trim().slice(0,mx); }); v.post=f.post==='প্রধান শিক্ষক'?'প্রধান শিক্ষক':'সহকারী শিক্ষক'; v.phone=en(v.phone).replace(/\D/g,'');
+  if(!v.name||!v.school||!v.upazila||!v.district){ f.err='নাম, বিদ্যালয়ের নাম, উপজেলা ও জেলা লিখুন।'; return render(); }
+  if(!/^01\d{9}$/.test(v.phone)){ f.err='সঠিক ১১ অঙ্কের মোবাইল নম্বর লিখুন (০১ দিয়ে শুরু)।'; return render(); }
+  if(!f.agree){ f.err='তথ্য সত্য — এই ঘরে টিক দিন।'; return render(); }
+  f.busy=true; f.err=''; render();
+  try{
+    const key=await qwDevKey(), d=await DB.collection('tvdev').doc(key).get();
+    if(d&&d.uid!==S.uid){ f.busy=false; f.err='এই ফোন থেকে অন্য একটি অ্যাকাউন্টে শিক্ষক যাচাইয়ের আবেদন করা হয়েছে। একটি ফোনে একজন শিক্ষকই আবেদন করতে পারবেন।'; return render(); }
+    if(!d) await DB.collection('tvdev').doc(key).set({uid:S.uid,at:new Date().toISOString()});
+    await DB.docSet('tverify',S.uid,Object.assign(v,{dev:key,uid:S.uid,at:new Date().toISOString(),status:'pending'}));
+    S.tvf=null; toast('আবেদন জমা হয়েছে — যাচাইয়ের পর জানানো হবে'); render();
+  }catch(e){ f.busy=false; f.err=e&&e.code==='permission_denied'?'সার্ভারে এই অংশ এখনো চালু হয়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।':'জমা দেওয়া যায়নি — ইন্টারনেট দেখে আবার চেষ্টা করুন।'; render(); }
+}
+/* অ্যাডমিন: শিক্ষক যাচাইয়ের তালিকা */
+let TVA={}, TVA_UNSUB=null, TVA_OK=null;
+function watchTv(){
+  if(TVA_UNSUB||!DB||!CAN_EDIT) return;
+  try{ TVA_UNSUB=DB.collection('tverify').onSnapshot(snap=>{ const m={}; snap.docs.forEach(d=>{ m[d.id]=Object.assign({id:d.id},d.data()); }); TVA=m; TVA_OK=true; adminNotify('tv',m); softRender(); },()=>{ TVA_OK=false; TVA_UNSUB=null; softRender(); }); }catch(e){ TVA_OK=false; }
+}
+const tvaPending=()=>Object.values(TVA).filter(x=>x.status==='pending').length;
+function vTvAdm(){
+  if(!CAN_EDIT) return `<div class="screen">${backTop('শিক্ষক যাচাই','profile')}<div class="empty">শুধু অ্যাডমিন দেখতে পারেন।</div></div>`;
+  watchTv();
+  const F=S.tvaF||'pending', L=Object.values(TVA), cnt=k=>L.filter(x=>k==='all'||(k==='ok'?x.status==='ok'&&+x.yr===tvYr():x.status===k)).length;
+  const dup=(x,k)=>x[k]&&L.some(y=>y.id!==x.id&&String(y[k]).trim().toLowerCase()===String(x[k]).trim().toLowerCase());
+  const sameSchool=x=>L.some(y=>y.id!==x.id&&String(y.school||'').trim()===String(x.school||'').trim()&&String(y.upazila||'').trim()===String(x.upazila||'').trim());
+  const R=L.filter(x=>F==='all'||(F==='ok'?x.status==='ok'&&+x.yr===tvYr():x.status===F)).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  const tabs=[['pending','⏳ অপেক্ষমাণ'],['ok','✅ অনুমোদিত'],['no','❌ বাতিল'],['all','সব']];
+  return `<div class="screen">${backTop('🏫 শিক্ষক যাচাই','admin')}
+    ${TVA_OK===false?'<div class="error">তালিকা আনা যায়নি — Firestore Rules-এ tverify অংশ যোগ করা হয়েছে কি না দেখুন।</div>':''}
+    <p class="muted" style="margin:0 0 6px;font-size:13px">ফোন করে বিদ্যালয়ের নাম, প্রধান শিক্ষকের নাম ও ৫ম শ্রেণির শিক্ষার্থী সংখ্যা জিজ্ঞেস করে মিলিয়ে নিন। অনুমোদন চলতি বছরের ডিসেম্বর পর্যন্ত থাকে।</p>
+    <div class="ul-f">${tabs.map(([k,l])=>`<button class="${F===k?'on':''}" data-tvaf="${k}">${l} (${bn(cnt(k))})</button>`).join('')}</div>
+    ${R.length?R.map(x=>{ const flags=[dup(x,'phone')?'একই মোবাইল নম্বরে আরেকটি আবেদন':'',dup(x,'dev')?'একই ফোন থেকে আরেকটি আবেদন':'',sameSchool(x)?'একই বিদ্যালয় থেকে আরেকটি আবেদন':''].filter(Boolean);
+      const okNow=x.status==='ok'&&+x.yr===tvYr();
+      return `<div class="ul-row tv-row"><b>${esc(x.name||'')} <small style="font-weight:600">· ${esc(x.post||'')}</small></b>
+        <small>🏫 ${esc(x.school||'')}</small>
+        <small>${[x.union,x.upazila,x.district].filter(Boolean).map(esc).join(', ')}${x.emis?` · EMIS ${esc(x.emis)}`:''}</small>
+        <small>📞 ${esc(x.phone||'')} · আবেদন: ${x.at?bnD(new Date(x.at)):'—'} · ${x.status==='pending'?'⏳ অপেক্ষমাণ':okNow?`✅ অনুমোদিত (${bn(x.yr)})`:x.status==='ok'?`মেয়াদ শেষ (${bn(x.yr)})`:'❌ বাতিল'}</small>
+        ${x.note&&x.status==='no'?`<small>কারণ: ${esc(x.note)}</small>`:''}
+        ${flags.length?`<small class="tv-flag">⚠️ ${flags.join(' · ')}</small>`:''}
+        <div class="tv-act"><a class="btn ghost" href="tel:${esc(x.phone||'')}">📞 ফোন করুন</a>
+          ${okNow?'':`<button class="btn" data-tvok="${esc(x.id)}">✅ অনুমোদন</button>`}</div>
+        <div class="tv-act"><input class="input" data-tvnote="${esc(x.id)}" maxlength="80" placeholder="বাতিলের কারণ (শিক্ষক দেখতে পাবেন)" value="${esc((S.tvNote||{})[x.id]||'')}">
+          <button class="btn outline" data-tvno="${esc(x.id)}">${okNow?'⛔ সুবিধা বন্ধ':'❌ বাতিল'}</button></div></div>`; }).join(''):'<div class="empty">এখানে কোনো আবেদন নেই।</div>'}
+  </div>`;
+}
+async function tvAdmSet(id,ok){
+  const note=String((S.tvNote||{})[id]||'').trim().slice(0,80);
+  const r=ok?{status:'ok',yr:tvYr(),note:'',dt:new Date().toISOString()}:{status:'no',note:note||'তথ্য যাচাই করা যায়নি',dt:new Date().toISOString()};
+  try{ await DB.docSet('tverify',id,r,true); toast(ok?'অনুমোদন দেওয়া হয়েছে':'বাতিল করা হয়েছে'); }catch(e){ toast('সংরক্ষণ করা যায়নি — ইন্টারনেট/Rules দেখুন'); }
+}
 function vQm(){
   const m=qmInit(); if(m.step==='paper') return vQmPaper(); if(m.step==='pay') return vQmPay(); if(m.step==='sub') return vQmSub(); if(m.step==='wallet') return vQmWallet(); if(m.step==='orders') return vQmOrders();
   const mq=QM_EN(m.cid)?mqEn:mqBase;   /* ইংরেজি বিষয়ে গণিতের রূপান্তর বন্ধ */
@@ -4443,6 +4565,7 @@ function vQm(){
     <div class="qm-steps"><span class="on">১ বাছাই</span><span>২ প্রশ্নপত্র</span><span>৩ পেমেন্ট</span><span>৪ PDF</span></div>
     ${CAN_EDIT?`<p class="qs-admnote">👁 অ্যাডমিন: আপনার প্রশ্নপত্র সবসময় ফ্রী; ব্যালেন্স ও সাবস্ক্রিপশন শিক্ষার্থীরা এভাবেই দেখেন</p>`:''}
     ${qmTiles(m)}
+    ${tfCard()}
     ${qmAuto(m).open?qmAutoPanel(m,chs):''}
     ${m.lecOpen?qmLecture(m,chs):''}
     <div class="qm-filters">
@@ -4836,6 +4959,7 @@ function qmBreak(calc){
   return `<div class="pay-rows qm-bill">${row('m')}${row('s')}${(calc.cl||[]).map(g=>`<span>${g.l}</span><b>${bn(g.n)} × ৳${tk(g.u)} = ৳${tk(g.n*g.u)}</b>`).join('')}
     ${calc.disc?`<span>প্যাকেজধারী ছাড় (${bn(calc.cfg.disc)}%)</span><b>− ৳${tk(calc.disc)}</b>`:''}
     ${calc.subOn?`<span>⭐ সাবস্ক্রিপশনে (MCQ/সংক্ষিপ্ত ${bn(calc.covMS)}টি${calc.covC?`, সৃজনশীল ${bn(calc.covC)}টি`:''})</span><b>− ৳${tk(calc.cov)}</b>`:''}
+    ${calc.tf?`<span>🎁 শিক্ষকদের সাপ্তাহিক ফ্রী প্রশ্নপত্র (${TF_SUBJ[calc.tf]}, ${bn(TF_MAX)} নম্বর পর্যন্ত)</span><b>− ৳${tk(calc.sub)}</b>`:''}
     <span><b>মোট</b></span><b>৳${tk(calc.net)}</b>
     ${calc.useBal?`<span>💰 ব্যালেন্স থেকে কাটা হবে</span><b>৳${tk(calc.net)} <small class="muted">(বাকি থাকবে ৳${tk(calc.bal-calc.net)})</small></b>`:!CAN_EDIT&&!calc.subOn&&calc.net>0?`<span>💰 আপনার ব্যালেন্স</span><b>৳${tk(calc.bal)} <small class="muted">(বিলের জন্য যথেষ্ট নয়)</small></b>`:''}
     ${!CAN_EDIT&&!calc.useBal&&calc.pay*100!==calc.net?`<span>পরিশোধযোগ্য</span><b>৳${bn(calc.pay)} <small class="muted">(${calc.cfg.min&&calc.pay===calc.cfg.min&&calc.net<calc.cfg.min*100?'সর্বনিম্ন পেমেন্ট':'পূর্ণ টাকায়'})</small></b>`:''}</div>`;
@@ -4929,17 +5053,29 @@ function vQmPaper(){
     <label class="chk"><input type="checkbox" data-qmf="ans" ${m.ans?'checked':''}> উত্তরপত্র / সমাধানও তৈরি হবে</label>
     ${qmDesignForm(qmD(''),'')}
     <h3 class="m-sec">বিল</h3>${qmBreak(calc)}
+    ${!calc.tf&&calc.tfWhy?`<p class="tf-why">🎁 ${esc(calc.tfWhy)}</p>`:''}
     <div class="error" role="alert">${esc(m.err||'')}</div>
-    <button class="btn" data-qmcreate style="width:100%" ${calc.n?'':'disabled'}>${calc.useBal?`💰 ব্যালেন্স থেকে ৳${tk(calc.net)} দিয়ে প্রশ্ন তৈরি করুন`:CAN_EDIT?'প্রশ্নপত্র তৈরি করুন (অ্যাডমিন — ফ্রী)':calc.pay?`পেমেন্ট করুন ও প্রশ্ন তৈরি করুন · ৳${bn(calc.pay)}`:'প্রশ্নপত্র তৈরি করুন'}</button>
+    <button class="btn" data-qmcreate style="width:100%" ${calc.n?'':'disabled'}>${m.tfBusy?'যাচাই হচ্ছে…':calc.tf?'🎁 ফ্রী প্রশ্নপত্র তৈরি করুন (শিক্ষকদের সাপ্তাহিক)':calc.useBal?`💰 ব্যালেন্স থেকে ৳${tk(calc.net)} দিয়ে প্রশ্ন তৈরি করুন`:CAN_EDIT?'প্রশ্নপত্র তৈরি করুন (অ্যাডমিন — ফ্রী)':calc.pay?`পেমেন্ট করুন ও প্রশ্ন তৈরি করুন · ৳${bn(calc.pay)}`:'প্রশ্নপত্র তৈরি করুন'}</button>
     <button class="btn ghost" data-qmstep="pick" style="width:100%">← প্রশ্ন বাছাইয়ে ফিরুন</button>
   </div>`;
 }
-function qmCreateOrder(){
-  const m=qmInit(), calc=qmCalc(m.order); if(!calc.n) return;
+async function qmCreateOrder(){
+  const m=qmInit(), calc=qmCalc(m.order); if(!calc.n||m.tfBusy) return;
+  let wk='';
+  if(calc.tf){   /* সপ্তাহের ফ্রী প্রশ্নপত্রের দাবি সার্ভারে — একই সপ্তাহে একই বিষয়ে দ্বিতীয়বার Rules মানবে না */
+    const mk=Math.round(+en(String(m.marks))||calc.marks); if(mk>TF_MAX){ m.err=`ফ্রী প্রশ্নপত্রের পূর্ণমান ${bn(TF_MAX)}-এর বেশি দেওয়া যাবে না।`; return render(); }
+    wk=tfWeek(); m.tfBusy=true; m.err=''; render();
+    try{ await DB.collection('tfree').doc(`${S.uid}_${wk}_${calc.tf}`).set({uid:S.uid,wk,cid:calc.tf,at:new Date().toISOString()}); }
+    catch(e){ m.tfBusy=false;
+      if(e&&e.code==='permission_denied'){ (S.tfUsed=S.tfUsed||{})[wk+'|'+calc.tf]='server'; persist(); m.err=`এই সপ্তাহের ${TF_SUBJ[calc.tf]}ের ফ্রী প্রশ্নপত্র আগেই নেওয়া হয়েছে (অন্য ফোন থেকেও হতে পারে), অথবা যাচাইয়ের মেয়াদ নেই। চাইলে সাধারণ নিয়মে প্রশ্নপত্র তৈরি করতে পারেন।`; }
+      else m.err='যাচাই করা যায়নি — ইন্টারনেট দেখে আবার চেষ্টা করুন।';
+      return render(); }
+    m.tfBusy=false; }
   const id='q'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), c=COURSES[m.cid]||{};
   const o={id,at:new Date().toISOString(),title:qmTitleOf(m),cid:m.cid,...qmLbl(m.cid),...(String(m.cls||'').trim()?{cls:String(m.cls).trim().slice(0,40)}:{}),
     time:Math.round(+en(String(m.time))||Math.max(10,calc.c.m+calc.c.s*3+calc.c.c*25)),marks:Math.round(+en(String(m.marks))||calc.marks),ans:!!m.ans,
-    items:m.order.slice(0,300),d:Object.assign({},qmD('')),count:calc.c,net:calc.net,amount:calc.pay,...(calc.subOn?{sub:true}:{}),...(calc.useBal?{bal:calc.net}:{}),free:CAN_EDIT||calc.pay===0,status:CAN_EDIT||calc.pay===0?'paid':'draft'};
+    items:m.order.slice(0,300),d:Object.assign({},qmD(''),calc.tf?{tf:1}:{}),...(calc.tf?{tf:calc.tf,tfwk:wk}:{}),count:calc.c,net:calc.net,amount:calc.pay,...(calc.subOn?{sub:true}:{}),...(calc.useBal?{bal:calc.net}:{}),free:CAN_EDIT||calc.pay===0,status:CAN_EDIT||calc.pay===0?'paid':'draft'};
+  if(calc.tf){ S.tfUsed=S.tfUsed||{}; S.tfUsed[wk+'|'+calc.tf]=id; }
   if(calc.useBal){ S.qwlog=S.qwlog||{}; S.qwlog['w'+id]={at:o.at,amt:calc.net,oid:id,t:o.title}; }
   if(calc.subOn){ S.qwlog=S.qwlog||{}; S.qwlog['u'+id]={at:o.at,amt:0,um:calc.covMS,uc:calc.covC,oid:id,t:o.title}; }
   S.qorders=S.qorders||{}; S.qorders[id]=o; persist();
@@ -5132,7 +5268,7 @@ function qmBlocks(o,answers,d){
   const ocOf=os=>{ if(d.oc) return d.oc; const wide=os.some(h=>/class="(mx|stbl)/.test(h)), L=Math.max(0,...os.map(h=>[...plain(h)].length));
     if(d.cols===1) return wide?2:L<=14?4:2; if(d.cols===2) return wide?1:L<=6?4:L<=16?2:1; return !wide&&L<=9?2:1; };
   const lg=d.lg!==0&&S.qmLogo?S.qmLogo:'';
-  const head=`<div class="qp-head${lg||o.setLbl?' qp-head-x':''}">${lg?`<img class="qp-logo" src="${lg}" alt="">`:''}${o.setLbl?`<div class="qp-set">সেট<b>${o.setLbl}</b></div>`:''}${d.inst?`<div class="qp-inst">${esc(d.inst)}</div>${d.inst2?`<div class="qp-inst2">${esc(d.inst2)}</div>`:''}`:`<div class="qp-brand">সহগ গণিত একাডেমি · অংকবাড়ি</div>${d.inst2?`<div class="qp-inst2">${esc(d.inst2)}</div>`:''}`}<h1>${esc(o.title)}${answers?(EN?' — Answers':' — উত্তরপত্র'):''}</h1>
+  const head=`<div class="qp-head${lg||o.setLbl?' qp-head-x':''}">${lg?`<img class="qp-logo" src="${lg}" alt="">`:''}${o.setLbl?`<div class="qp-set">সেট<b>${o.setLbl}</b></div>`:''}${d.inst?`<div class="qp-inst">${esc(d.inst)}</div>${d.inst2?`<div class="qp-inst2">${esc(d.inst2)}</div>`:''}`:`<div class="qp-brand">সহগ গণিত একাডেমি · অংকবাড়ি</div>${d.inst2?`<div class="qp-inst2">${esc(d.inst2)}</div>`:''}`}<h1>${esc(o.title)}${answers?(EN?' — Answers':' — উত্তরপত্র'):''}</h1>${d.tf?`<div class="qp-tf"><img src="app-qr.png" alt=""><span><b>অংকবাড়ি+</b> অ্যাপে সরকারি প্রাথমিক শিক্ষকদের জন্য ফ্রী প্রশ্নপত্র · QR স্ক্যান করে অ্যাপটি নিন</span></div>`:''}
     ${EN?`<div class="qp-meta"><span>Class: ${esc(({'৫ম শ্রেণি':'Five','৬ষ্ঠ শ্রেণি':'Six','৭ম শ্রেণি':'Seven','৮ম শ্রেণি':'Eight','৯ম শ্রেণি':'Nine','১০ম শ্রেণি':'Ten','এসএসসি':'Ten (SSC)'})[String(o.cls).trim()]||String(o.cls))}</span><span>Subject: ${esc(String(o.subj).replace('ইংরেজি ২য় পত্র','English 2nd Paper').replace('ইংরেজি ১ম পত্র','English 1st Paper'))}</span>${answers?'':`<span>Time: ${o.time} minutes</span><span>Full Marks: ${o.marks}</span>`}</div>
     ${answers?'':`<div class="qp-info"><span>Name: ……………………………</span><span>Roll: …………</span></div>`}`:`<div class="qp-meta"><span>শ্রেণি: ${esc(o.cls)}</span><span>বিষয়: ${esc(o.subj)}</span>${answers?'':`<span>সময়: ${bn(o.time)} মিনিট</span><span>পূর্ণমান: ${bn(o.marks)}</span>`}</div>
     ${answers?'':`<div class="qp-info"><span>নাম: ……………………………</span><span>রোল: …………</span></div>`}`}</div>`;
@@ -5312,7 +5448,7 @@ function ntfHead(e){ const c=COURSES[e.course]; return `${c.name.replace(' শ�
 function scheduleExamNotifs(){ if(!NTF||!NTF.native) return; clearTimeout(NTF_T); NTF_T=setTimeout(scheduleExamNotifsNow,800); }
 async function scheduleExamNotifsNow(){
   if(!NTF||!NTF.native||RSTATE!=='ready') return;
-  if(!NTF_TAP){ NTF_TAP=true; NTF.onTap(x=>{ if(x&&x.go==='notice') return go('notice'); if(x&&x.go==='lclass'){ S.clsC=x.course; S.clsFrom='home'; return go('lclass'); } if(x&&x.go==='downloads') return go('downloads'); if(x&&x.go==='admin'&&CAN_EDIT){ S.atab=x.tab||'pay'; return go('admin'); } if(x&&x.course&&COURSES[x.course]){ S.hubCourse=x.course; S.hubFrom='home'; go('exams'); } }); }
+  if(!NTF_TAP){ NTF_TAP=true; NTF.onTap(x=>{ if(x&&x.go==='notice') return go('notice'); if(x&&x.go==='lclass'){ S.clsC=x.course; S.clsFrom='home'; return go('lclass'); } if(x&&x.go==='downloads') return go('downloads'); if(x&&x.go==='admin'&&CAN_EDIT){ S.atab=x.tab||'pay'; return go('admin'); } if(x&&x.go==='tvadm'&&CAN_EDIT) return go('tvadm'); if(x&&x.course&&COURSES[x.course]){ S.hubCourse=x.course; S.hubFrom='home'; go('exams'); } }); }
   if(SYL_READY){ const nl=noticeList(), mx=noticeMax(nl);
     if(NTF_ST.noticeAt===undefined) NTF_ST.noticeAt=mx;
     else if(mx>NTF_ST.noticeAt){ const mine=ntfCourses(), fr=nl.filter(n=>String(n.at)>NTF_ST.noticeAt&&(n.course==='all'||mine.includes(n.course)));
@@ -5347,16 +5483,18 @@ async function scheduleExamNotifsNow(){
 /* অ্যাডমিন: নতুন পেমেন্ট/রিপোর্ট এলে নোটিফিকেশন (অ্যাপ খোলা বা ব্যাকগ্রাউন্ডে থাকলে; খোলার পর না-দেখাগুলোর খবরও) */
 function adminNotify(kind,m){
   if(!CAN_EDIT) return;
-  const key=kind==='pay'?'payIds':'repIds', isNew=kind==='pay'?(p=>p.status==='pending'):(r=>r.status!=='done');
+  const key=kind==='pay'?'payIds':kind==='tv'?'tvIds':'repIds', isNew=kind==='pay'||kind==='tv'?(p=>p.status==='pending'):(r=>r.status!=='done');
   const known=NTF_ST[key], fresh=Object.values(m).filter(x=>isNew(x)&&(!known||!known.includes(x.id)));
   NTF_ST[key]=Object.keys(m); ntfSave();
   if(!known||!fresh.length) return;
+  if(kind==='tv'){ const x=fresh[0], t=`🏫 শিক্ষক যাচাইয়ের নতুন আবেদন${fresh.length>1?` (${bn(fresh.length)}টি)`:''}`; toast(t);
+    if(NTF&&NTF.native&&!S.ntfOff) NTF.schedule([{id:ntfId('tv#'+x.id),title:t,body:`${x.name||''} · ${x.school||''}, ${x.upazila||''}`,channel:'admin',extra:{go:'tvadm'}}]); return; }
   const t=kind==='pay'?`💳 নতুন পেমেন্ট${fresh.length>1?` (${bn(fresh.length)}টি)`:''}`:`🚩 নতুন রিপোর্ট${fresh.length>1?` (${bn(fresh.length)}টি)`:''}`;
   const x=fresh[0], b=kind==='pay'?`${x.name||'শিক্ষার্থী'} · ${bn(x.amount||0)} টাকা · ${x.method||''} TrxID ${x.trx||''}`.trim():`${x.name||'শিক্ষার্থী'}: ${String(x.text||x.type||'').slice(0,80)}`;
   toast(t);
   if(NTF&&NTF.native&&!S.ntfOff) NTF.schedule([{id:ntfId(kind+'#'+x.id),title:t,body:b,channel:'admin',extra:{go:'admin',tab:kind==='pay'?'pay':'reports'}}]);
 }
-function adminWatchAll(){ if(!CAN_EDIT||!DB) return; watchPays(); watchReports(); if(NTF&&NTF.native) scheduleExamNotifs(); }
+function adminWatchAll(){ if(!CAN_EDIT||!DB) return; watchPays(); watchReports(); watchTv(); if(NTF&&NTF.native) scheduleExamNotifs(); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) scheduleExamNotifs(); });
 /* ===== অ্যাপ আপডেট: GitHub-এর সর্বশেষ রিলিজের সাথে মিলিয়ে দেখা (শুধু অ্যান্ড্রয়েড অ্যাপে; বিল্ড নম্বর CI দেয় build.js-এ) ===== */
 var APP_BUILD=+(window.SOHOG_BUILD||0), UPD=null, UPD_BUSY=false; var UPD_WHY='';
@@ -6265,6 +6403,7 @@ function vAdmin(){
     <div class="topbar"><button class="iconbtn" data-go="home" aria-label="হোমে ফিরে যান">${svg('back','width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"')}</button><h1>অ্যাডমিন প্যানেল</h1><span style="width:44px"></span></div>
     <button class="st-open" data-go="stats">📊 পরিসংখ্যান — কতজন ব্যবহার করছে, কত প্রশ্ন তৈরি হলো <span aria-hidden="true">›</span></button>
     <button class="st-open of-open" data-go="users">👥 রেজিস্ট্রেশন করা ব্যবহারকারীদের তালিকা <span aria-hidden="true">›</span></button>
+    <button class="st-open of-open" data-go="tvadm">🏫 শিক্ষক যাচাই${(watchTv(),tvaPending())?` — ${bn(tvaPending())}টি অপেক্ষমাণ`:''} <span aria-hidden="true">›</span></button>
     <button class="st-open of-open sp-open" data-go="spadm">📅 পড়ার রুটিন প্রকাশ — এসএসসি, এইচএসসি ও শ্রেণিভিত্তিক <span aria-hidden="true">›</span></button>
     <button class="st-open of-open" data-go="offers">🎁 অফার ও প্রো প্ল্যান — চালু/বন্ধ, তারিখ ও দাম <span aria-hidden="true">›</span></button>
     <p class="muted" style="margin:0;font-size:14px">ফোনের অ্যাপ বা কম্পিউটারের ওয়েব সংস্করণ, যেখান থেকেই অ্যাডমিন লগইন করবেন, এখান থেকে প্রকাশ করতে পারবেন। প্রকাশ করার সাথে সাথে শিক্ষার্থীদের অ্যাপে চলে যায়।</p>
@@ -6298,7 +6437,7 @@ function renderTabs(){
 function render(){
   const authed=true;
   tabbar.hidden=!authed;
-  const V={sp:vSp,spadm:vSpAdm,lec:vLec,lecdl:vLecDl,stats:vStats,users:vUsers,offers:vOffers,qm:vQm,qb:vQb,pc:vPc,lclass:()=>vClass('live'),rclass:()=>vClass('rec'),notice:vNotice,chub:vCHub,study:vStudy,buy:vBuy,free:vFree,downloads:vDownloads,pay:vPay,feedback:vFeedback,weekly:vWeekly,exams:vExams,xarchive:vXArchive,xresults:vXResults,xmerit:vXMerit,xwrong:vXWrong,xfav:vXFav,xsyl:vXSyl,xnotes:vXNotes,login:vLogin,otp:vOtp,home:vHome,course:vCourse,bnote:vBNote,routine:vRoutine,admin:vAdmin,adminLogin:vAdminLogin,exercise:vExercise,leader:vLeader,student:vStudent,exam:vExam,examResult:vExamResult,chapters:vChapters,chapter:vChapter,play:vPlay,quiz:vQuiz,report:vReport,profile:vProfile}[S.view]||vHome;
+  const V={sp:vSp,spadm:vSpAdm,lec:vLec,lecdl:vLecDl,stats:vStats,users:vUsers,tv:vTv,tvadm:vTvAdm,offers:vOffers,qm:vQm,qb:vQb,pc:vPc,lclass:()=>vClass('live'),rclass:()=>vClass('rec'),notice:vNotice,chub:vCHub,study:vStudy,buy:vBuy,free:vFree,downloads:vDownloads,pay:vPay,feedback:vFeedback,weekly:vWeekly,exams:vExams,xarchive:vXArchive,xresults:vXResults,xmerit:vXMerit,xwrong:vXWrong,xfav:vXFav,xsyl:vXSyl,xnotes:vXNotes,login:vLogin,otp:vOtp,home:vHome,course:vCourse,bnote:vBNote,routine:vRoutine,admin:vAdmin,adminLogin:vAdminLogin,exercise:vExercise,leader:vLeader,student:vStudent,exam:vExam,examResult:vExamResult,chapters:vChapters,chapter:vChapter,play:vPlay,quiz:vQuiz,report:vReport,profile:vProfile}[S.view]||vHome;
   const fsv=authed&&(S.view==='qb'||S.view==='qm'); document.body.classList.toggle('fsv',fsv); if(fsv) tabbar.hidden=true;
   const gate=needAuth(); if(gate){ tabbar.hidden=true; document.body.classList.remove('fsv'); app.innerHTML=vAuth(); return; }
   app.innerHTML=V()+confirmModal();
@@ -6396,6 +6535,10 @@ app.addEventListener('click',e=>{
     else { L=L.filter(x=>!m.sel[qmKey(m.t,m.cid,m.ch,x.n)]).map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,+t.dataset.qmrand).map(x=>x[1]); }
     L.forEach(x=>{ const k=qmKey(m.t,m.cid,m.ch,x.n); if(!m.sel[k]){ m.sel[k]=1; m.order.push(k); } }); return render(); }
   if(t.hasAttribute('data-qmcreate')){ qmCreateOrder(); return; }
+  if(t.hasAttribute('data-tvsend')){ tvSend(); return; }
+  if(t.dataset.tvaf){ S.tvaF=t.dataset.tvaf; render(); return; }
+  if(t.dataset.tvok){ tvAdmSet(t.dataset.tvok,true); return; }
+  if(t.dataset.tvno){ tvAdmSet(t.dataset.tvno,false); return; }
   if(t.hasAttribute&&t.hasAttribute('data-qsbal')){ qsBuyBal(); return; }
   if(t.dataset.qsrecharge){ const m=qmInit(); m.pay=null; m.step='wallet'; render(); const mm=qmInit(); if(mm.pay) mm.pay.amt=+t.dataset.qsrecharge; render(); return; }
   if(t.dataset.qwamt){ const m=qmInit(); if(m.pay) m.pay.amt=+t.dataset.qwamt; render(); return; }
@@ -6675,6 +6818,8 @@ app.addEventListener('click',e=>{
 });
 app.addEventListener('input',e=>{
   const t=e.target;
+  if(t.dataset&&t.dataset.tvf){ const f=tvForm(); f[t.dataset.tvf]=t.type==='checkbox'?t.checked:t.value; return; }
+  if(t.dataset&&t.dataset.tvnote){ (S.tvNote=S.tvNote||{})[t.dataset.tvnote]=t.value; return; }
   if(t.hasAttribute&&t.hasAttribute('data-ulq')){ S.ul=S.ul||{f:'all',n:100}; S.ul.q=t.value; S.ul.n=100; clearTimeout(window.__ulT); window.__ulT=setTimeout(()=>{ render(); const el=document.querySelector('[data-ulq]'); if(el){ el.focus(); el.setSelectionRange(el.value.length,el.value.length); } },350); return; }
   if(t.dataset.nf){ nfInit()[t.dataset.nf]=t.type==='checkbox'?t.checked:t.value; }
   if(t.dataset.qman){ qmAuto(qmInit()).n[t.dataset.qman]=t.value.replace(/[^0-9০-৯]/g,'').slice(0,3); return; }

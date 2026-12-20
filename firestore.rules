@@ -67,6 +67,49 @@ service cloud.firestore {
       allow read: if true;
       allow write: if isAdmin();
     }
+    // সরকারি প্রাথমিক শিক্ষক যাচাই: শিক্ষক নিজের আবেদন শুধু "pending" অবস্থায় জমা দিতে/আবার জমা দিতে পারেন; অনুমোদন/বাতিল শুধু অ্যাডমিন
+    match /tverify/{uid} {
+      allow get: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow list, delete: if isAdmin();
+      allow update: if isAdmin() || (request.auth != null && request.auth.uid == uid && tvOwnerOk());
+      allow create: if request.auth != null && request.auth.uid == uid && tvOwnerOk();
+    }
+    function tvOwnerOk() {
+      return request.resource.data.keys().hasOnly(['name','post','school','union','upazila','district','phone','emis','dev','uid','at','status','note','yr','dt'])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
+        && request.resource.data.school is string && request.resource.data.school.size() > 0 && request.resource.data.school.size() <= 90
+        && request.resource.data.phone is string && request.resource.data.phone.size() == 11;
+    }
+    // এক ফোনে একজন শিক্ষক: ডকুমেন্টের নাম ফোনের আইডির হ্যাশ; শুধু তৈরি করা যায়
+    match /tvdev/{id} {
+      allow get: if true;
+      allow create: if request.auth != null && request.resource.data.keys().hasOnly(['uid','at'])
+        && request.resource.data.uid == request.auth.uid && id.size() <= 64;
+      allow list, update, delete: if isAdmin();
+    }
+    // শিক্ষকের সাপ্তাহিক ফ্রী প্রশ্নপত্র: uid_সপ্তাহ(শুক্রবারের তারিখ)_বিষয় — একবারই তৈরি করা যায়, শুধু চলতি বছরে অনুমোদিত শিক্ষক
+    match /tfree/{id} {
+      allow get: if request.auth != null && (request.auth.uid == resource.data.uid || isAdmin());
+      allow list, update, delete: if isAdmin();
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid','wk','cid','at'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.cid in ['p5','p5s']
+        && id == request.auth.uid + '_' + request.resource.data.wk + '_' + request.resource.data.cid
+        && tfWeekOk(request.resource.data.wk)
+        && get(/databases/$(database)/documents/tverify/$(request.auth.uid)).data.status == 'ok'
+        && get(/databases/$(database)/documents/tverify/$(request.auth.uid)).data.yr == request.time.year();
+    }
+    function tfWeekOk(wk) {
+      let p = wk.split('-');
+      let t = timestamp.date(int(p[0]), int(p[1]), int(p[2]));
+      return wk is string && wk.size() == 10 && p.size() == 3
+        && t.dayOfWeek() == 5
+        && t > request.time - duration.value(7, 'd')
+        && t < request.time + duration.value(1, 'd');
+    }
     // শিক্ষার্থীর অ্যাকাউন্ট: নিজের ডকুমেন্ট শুধু নিজে পড়বে/লিখবে (ফলাফল, প্যাকেজ, অগ্রগতি ও কোন ফোনে লগইন আছে); অ্যাডমিন দেখতে পারবেন
     match /users/{uid} {
       allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
