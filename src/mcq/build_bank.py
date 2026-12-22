@@ -78,6 +78,10 @@ bank['c8e'] = {}   # ৮ম শ্রেণি ইংরেজি ২য় প�
 for ch in range(1, 20):
     f = root / f'src/mcq/chy{ch}.json'
     if f.exists(): bank['c8e'][str(ch)] = json.loads(f.read_text(encoding='utf-8'))
+bank['c7b'] = {}   # ৭ম বাংলা ২য় পত্র: ban7/chN.txt → build_sci8.py ban7 → chbN.json (পাঠ ১–১৯ ব্যাকরণ; ২০–২৪ নির্মিতি রচনামূলক cq_c7b_N)
+for ch in range(1, 20):
+    f = root / f'src/mcq/chb{ch}.json'
+    if f.exists(): bank['c7b'][str(ch)] = json.loads(f.read_text(encoding='utf-8'))
 bank['c8b'] = {}   # ৮ম বাংলা ২য় পত্র: ban8/chN.txt → build_sci8.py ban8 → chgN.json (পাঠ ১–৩০)
 for ch in range(1, 31):
     f = root / f'src/mcq/chg{ch}.json'
