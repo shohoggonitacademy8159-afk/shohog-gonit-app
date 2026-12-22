@@ -128,5 +128,245 @@
   "a": "(a) Smoking is injurious to health, isn't it?\n(b) Your uncle smokes a lot, doesn't he?\n(c) He ought to give it up, oughtn't he?\n(d) Nobody likes the smell of cigarettes, do they?\n(e) Let's tell him about its harmful effects, shall we?",
   "mk": "1 × 5 = 5",
   "mv": 5
+ },
+ {
+  "n": "e14",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Add tag questions to the following statements.\n(a) Bangladesh is a riverine country, ___?\n(b) It has many rivers, ___?\n(c) Rivers are not always a blessing, ___?\n(d) Let's protect our rivers, ___?\n(e) Nobody wants floods, ___?",
+  "p": [],
+  "a": "(a) Bangladesh is a riverine country, isn't it?\n(b) It has many rivers, doesn't it?\n(c) Rivers are not always a blessing, are they?\n(d) Let's protect our rivers, shall we?\n(e) Nobody wants floods, do they?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e15",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Add tag questions to the following statements.\n(a) You have read 'Gitanjali', ___?\n(b) Tagore wrote it, ___?\n(c) He won the Nobel Prize, ___?\n(d) Few poets are as great as he, ___?\n(e) Read his poems, ___?",
+  "p": [],
+  "a": "(a) You have read 'Gitanjali', haven't you?\n(b) Tagore wrote it, didn't he?\n(c) He won the Nobel Prize, didn't he?\n(d) Few poets are as great as he, are they?\n(e) Read his poems, will you?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e16",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Add tag questions to the following statements.\n(a) I am a student of class ten, ___?\n(b) You are preparing for the SSC exam, ___?\n(c) We must study hard, ___?\n(d) There is little time left, ___?\n(e) Don't waste time, ___?",
+  "p": [],
+  "a": "(a) I am a student of class ten, aren't I?\n(b) You are preparing for the SSC exam, aren't you?\n(c) We must study hard, mustn't we?\n(d) There is little time left, is there?\n(e) Don't waste time, will you?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e17",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Add tag questions to the following statements.\n(a) Smoking is harmful, ___?\n(b) Your brother has given it up, ___?\n(c) He used to smoke a lot, ___?\n(d) No one should smoke, ___?\n(e) Let him live a healthy life, ___?",
+  "p": [],
+  "a": "(a) Smoking is harmful, isn't it?\n(b) Your brother has given it up, hasn't he?\n(c) He used to smoke a lot, didn't he?\n(d) No one should smoke, should they?\n(e) Let him live a healthy life, will you?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e18",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Add tag questions to the following statements.\n(a) Everybody loves flowers, ___?\n(b) The rose is the queen of flowers, ___?\n(c) You have got a flower garden, ___?\n(d) You never pluck flowers, ___?\n(e) Let's visit your garden, ___?",
+  "p": [],
+  "a": "(a) Everybody loves flowers, don't they?\n(b) The rose is the queen of flowers, isn't it?\n(c) You have got a flower garden, haven't you?\n(d) You never pluck flowers, do you?\n(e) Let's visit your garden, shall we?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e19",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Add tag questions to the following statements.\n(a) The Padma Bridge is very long, ___?\n(b) It was opened in 2022, ___?\n(c) People can cross the river easily now, ___?\n(d) Nobody has to wait at the ferry ghat now, ___?\n(e) Let's go there one day, ___?",
+  "p": [],
+  "a": "(a) The Padma Bridge is very long, isn't it?\n(b) It was opened in 2022, wasn't it?\n(c) People can cross the river easily now, can't they?\n(d) Nobody has to wait at the ferry ghat now, do they?\n(e) Let's go there one day, shall we?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e20",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Add tag questions to the following statements.\n(a) He seldom comes to school late, ___?\n(b) He has done well in the test, ___?\n(c) He will do well in the exam, ___?\n(d) Neither of his brothers is lazy, ___?\n(e) Help him with his studies, ___?",
+  "p": [],
+  "a": "(a) He seldom comes to school late, does he?\n(b) He has done well in the test, hasn't he?\n(c) He will do well in the exam, won't he?\n(d) Neither of his brothers is lazy, are they?\n(e) Help him with his studies, will you?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e21",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Add tag questions to the following statements.\n(a) Dhaka is a crowded city, ___?\n(b) Traffic jam wastes our time, ___?\n(c) Nothing can be done in a hurry, ___?\n(d) We ought to follow the traffic rules, ___?\n(e) Don't cross the road carelessly, ___?",
+  "p": [],
+  "a": "(a) Dhaka is a crowded city, isn't it?\n(b) Traffic jam wastes our time, doesn't it?\n(c) Nothing can be done in a hurry, can it?\n(d) We ought to follow the traffic rules, oughtn't we?\n(e) Don't cross the road carelessly, will you?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e22",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Add tag questions to the following statements.\n(a) You had your breakfast, ___?\n(b) There was no bread at home, ___?\n(c) Your mother had to go out, ___?\n(d) I am not late, ___?\n(e) Let's have lunch together, ___?",
+  "p": [],
+  "a": "(a) You had your breakfast, didn't you?\n(b) There was no bread at home, was there?\n(c) Your mother had to go out, didn't she?\n(d) I am not late, am I?\n(e) Let's have lunch together, shall we?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e23",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Add tag questions to the following statements.\n(a) The Sundarbans is a mangrove forest, ___?\n(b) Tigers live there, ___?\n(c) It was declared a World Heritage Site, ___?\n(d) Hardly anyone can enter its deep areas, ___?\n(e) Let's protect it, ___?",
+  "p": [],
+  "a": "(a) The Sundarbans is a mangrove forest, isn't it?\n(b) Tigers live there, don't they?\n(c) It was declared a World Heritage Site, wasn't it?\n(d) Hardly anyone can enter its deep areas, can they?\n(e) Let's protect it, shall we?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e24",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Add tag questions to the following statements.\n(a) You can swim, ___?\n(b) Swimming is a good exercise, ___?\n(c) You learnt it in your childhood, ___?\n(d) Everyone should learn swimming, ___?\n(e) Teach me swimming, ___?",
+  "p": [],
+  "a": "(a) You can swim, can't you?\n(b) Swimming is a good exercise, isn't it?\n(c) You learnt it in your childhood, didn't you?\n(d) Everyone should learn swimming, shouldn't they?\n(e) Teach me swimming, will you?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e25",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Add tag questions to the following statements.\n(a) Rina sings very well, ___?\n(b) She has won many prizes, ___?\n(c) She will sing in the programme, ___?\n(d) She is never nervous on stage, ___?\n(e) Let her sing first, ___?",
+  "p": [],
+  "a": "(a) Rina sings very well, doesn't she?\n(b) She has won many prizes, hasn't she?\n(c) She will sing in the programme, won't she?\n(d) She is never nervous on stage, is she?\n(e) Let her sing first, will you?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e26",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Add tag questions to the following statements.\n(a) Mobile phones are useful, ___?\n(b) You have got a smartphone, ___?\n(c) Students shouldn't use phones too much, ___?\n(d) Few people can live without phones now, ___?\n(e) Let's use it wisely, ___?",
+  "p": [],
+  "a": "(a) Mobile phones are useful, aren't they?\n(b) You have got a smartphone, haven't you?\n(c) Students shouldn't use phones too much, should they?\n(d) Few people can live without phones now, can they?\n(e) Let's use it wisely, shall we?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e27",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Add tag questions to the following statements.\n(a) The rainy season has started, ___?\n(b) It rained heavily yesterday, ___?\n(c) The roads were under water, ___?\n(d) We could not go out, ___?\n(e) Let's stay home today, ___?",
+  "p": [],
+  "a": "(a) The rainy season has started, hasn't it?\n(b) It rained heavily yesterday, didn't it?\n(c) The roads were under water, weren't they?\n(d) We could not go out, could we?\n(e) Let's stay home today, shall we?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e28",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Add tag questions to the following statements.\n(a) Mr. Rahman is our new teacher, ___?\n(b) He came from Rajshahi, ___?\n(c) He teaches English, ___?\n(d) He never gets angry, ___?\n(e) Listen to him attentively, ___?",
+  "p": [],
+  "a": "(a) Mr. Rahman is our new teacher, isn't he?\n(b) He came from Rajshahi, didn't he?\n(c) He teaches English, doesn't he?\n(d) He never gets angry, does he?\n(e) Listen to him attentively, will you?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e29",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Add tag questions to the following statements.\n(a) Begum Rokeya was a great reformer, ___?\n(b) She worked for women's education, ___?\n(c) She had to face many obstacles, ___?\n(d) Nobody could stop her, ___?\n(e) Let us follow her ideals, ___?",
+  "p": [],
+  "a": "(a) Begum Rokeya was a great reformer, wasn't she?\n(b) She worked for women's education, didn't she?\n(c) She had to face many obstacles, didn't she?\n(d) Nobody could stop her, could they?\n(e) Let us follow her ideals, shall we?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e30",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Add tag questions to the following statements.\n(a) You went to Cox's Bazar last month, ___?\n(b) You enjoyed the sea beach, ___?\n(c) The water was not very cold, ___?\n(d) You will go there again, ___?\n(e) Take me with you next time, ___?",
+  "p": [],
+  "a": "(a) You went to Cox's Bazar last month, didn't you?\n(b) You enjoyed the sea beach, didn't you?\n(c) The water was not very cold, was it?\n(d) You will go there again, won't you?\n(e) Take me with you next time, will you?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e31",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Add tag questions to the following statements.\n(a) Trees give us oxygen, ___?\n(b) We cannot live without trees, ___?\n(c) People are cutting down trees, ___?\n(d) We should plant more trees, ___?\n(e) Let's plant a tree today, ___?",
+  "p": [],
+  "a": "(a) Trees give us oxygen, don't they?\n(b) We cannot live without trees, can we?\n(c) People are cutting down trees, aren't they?\n(d) We should plant more trees, shouldn't we?\n(e) Let's plant a tree today, shall we?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e32",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Add tag questions to the following statements.\n(a) Time is precious, ___?\n(b) A lazy boy wastes time, ___?\n(c) Nobody can bring back lost time, ___?\n(d) We have wasted a lot of time, ___?\n(e) Let's start our work now, ___?",
+  "p": [],
+  "a": "(a) Time is precious, isn't it?\n(b) A lazy boy wastes time, doesn't he?\n(c) Nobody can bring back lost time, can they?\n(d) We have wasted a lot of time, haven't we?\n(e) Let's start our work now, shall we?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e33",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Add tag questions to the following statements.\n(a) Your father is a doctor, ___?\n(b) He works in a hospital, ___?\n(c) He treats poor patients free, ___?\n(d) He hardly gets any time to rest, ___?\n(e) Give him my regards, ___?",
+  "p": [],
+  "a": "(a) Your father is a doctor, isn't he?\n(b) He works in a hospital, doesn't he?\n(c) He treats poor patients free, doesn't he?\n(d) He hardly gets any time to rest, does he?\n(e) Give him my regards, will you?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e34",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Add tag questions to the following statements.\n(a) The Victory Day is celebrated on 16 December, ___?\n(b) We got independence in 1971, ___?\n(c) Many people lost their lives, ___?\n(d) We must not forget them, ___?\n(e) Let's go to Savar, ___?",
+  "p": [],
+  "a": "(a) The Victory Day is celebrated on 16 December, isn't it?\n(b) We got independence in 1971, didn't we?\n(c) Many people lost their lives, didn't they?\n(d) We must not forget them, must we?\n(e) Let's go to Savar, shall we?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e35",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Add tag questions to the following statements.\n(a) You have finished your homework, ___?\n(b) You had to work hard, ___?\n(c) Your sister helped you, ___?\n(d) None of the sums were difficult, ___?\n(e) Show me your exercise book, ___?",
+  "p": [],
+  "a": "(a) You have finished your homework, haven't you?\n(b) You had to work hard, didn't you?\n(c) Your sister helped you, didn't she?\n(d) None of the sums were difficult, were they?\n(e) Show me your exercise book, will you?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e36",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Add tag questions to the following statements.\n(a) Honesty is the best policy, ___?\n(b) An honest man is respected, ___?\n(c) He never tells a lie, ___?\n(d) Everybody trusts him, ___?\n(e) Be honest, ___?",
+  "p": [],
+  "a": "(a) Honesty is the best policy, isn't it?\n(b) An honest man is respected, isn't he?\n(c) He never tells a lie, does he?\n(d) Everybody trusts him, don't they?\n(e) Be honest, will you?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e37",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Add tag questions to the following statements.\n(a) Pahela Baishakh is a universal festival, ___?\n(b) People of all religions celebrate it, ___?\n(c) You went to Ramna Batamul, ___?\n(d) There was a huge crowd, ___?\n(e) Let's go to the fair together, ___?",
+  "p": [],
+  "a": "(a) Pahela Baishakh is a universal festival, isn't it?\n(b) People of all religions celebrate it, don't they?\n(c) You went to Ramna Batamul, didn't you?\n(d) There was a huge crowd, wasn't there?\n(e) Let's go to the fair together, shall we?",
+  "mk": "1 × 5 = 5",
+  "mv": 5
  }
 ]
