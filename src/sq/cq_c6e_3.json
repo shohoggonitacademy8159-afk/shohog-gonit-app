@@ -208,5 +208,155 @@
   "a": "(a) A doctor works in a hospital.\n(b) Teachers work in schools.\n(c) A farmer works in the field.\n(d) Fishermen work on rivers and seas.\n(e) A postman works in the post office.",
   "mk": "1 × 5 = 5",
   "mv": 5
+ },
+ {
+  "n": "e22",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Make five meaningful sentences from the following substitution table.\n[[stab: The weather ;; Our school ;; The children ;; My mother ;; Mangoes || is ;; are || a teacher. ;; playing in the field. ;; near the river. ;; sweet and juicy. ;; very hot today.]]",
+  "p": [],
+  "a": "(a) The weather is very hot today.\n(b) Our school is near the river.\n(c) The children are playing in the field.\n(d) My mother is a teacher.\n(e) Mangoes are sweet and juicy.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e23",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Make five meaningful sentences from the following substitution table.\n[[stab: My grandfather ;; The match ;; The roads ;; The students ;; Yesterday || was ;; were || a holiday. ;; happy with their results. ;; a freedom fighter. ;; full of water after the rain. ;; very exciting.]]",
+  "p": [],
+  "a": "(a) My grandfather was a freedom fighter.\n(b) The match was very exciting.\n(c) The roads were full of water after the rain.\n(d) The students were happy with their results.\n(e) Yesterday was a holiday.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e24",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Make five meaningful sentences from the following substitution table.\n[[stab: Rina ;; The guests ;; Our village ;; The farmers ;; My brother || has ;; have || just arrived. ;; worked hard this year. ;; a beautiful garden. ;; a new bicycle. ;; a primary school.]]",
+  "p": [],
+  "a": "(a) Rina has a beautiful garden.\n(b) The guests have just arrived.\n(c) Our village has a primary school.\n(d) The farmers have worked hard this year.\n(e) My brother has a new bicycle.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e25",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Make five meaningful sentences from the following substitution table.\n[[stab: A baby ;; A blind man ;; A cheetah ;; A fish ;; A bird || can ;; cannot || fly in the sky. ;; live without water. ;; see anything. ;; run very fast. ;; walk properly.]]",
+  "p": [],
+  "a": "(a) A baby cannot walk properly.\n(b) A blind man cannot see anything.\n(c) A cheetah can run very fast.\n(d) A fish cannot live without water.\n(e) A bird can fly in the sky.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e26",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Make five meaningful sentences from the following substitution table.\n[[stab: Everybody ;; We ;; Students ;; Children ;; Drivers || should ;; must || obey the traffic rules. ;; go to bed early. ;; drive carefully. ;; respect their teachers. ;; drink pure water.]]",
+  "p": [],
+  "a": "(a) Everybody should drink pure water.\n(b) We must obey the traffic rules.\n(c) Students should respect their teachers.\n(d) Children should go to bed early.\n(e) Drivers must drive carefully.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e27",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Make five meaningful sentences from the following substitution table.\n[[stab: Rafi ;; The sun ;; My father ;; The farmers ;; My parents || goes ;; go || to the office by bus. ;; to the field early. ;; to school on foot. ;; for a walk every evening. ;; down in the west.]]",
+  "p": [],
+  "a": "(a) Rafi goes to school on foot.\n(b) The sun goes down in the west.\n(c) My father goes to the office by bus.\n(d) The farmers go to the field early.\n(e) My parents go for a walk every evening.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e28",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Make five meaningful sentences from the following substitution table.\n[[stab: The thief ;; Last night, we ;; The lazy boy ;; Yesterday, Kamal ;; My mother || did ;; did not || all the household work. ;; tell the truth to the police. ;; go to school because he was ill. ;; finish his work. ;; our homework together.]]",
+  "p": [],
+  "a": "(a) The thief did not tell the truth to the police.\n(b) Last night, we did our homework together.\n(c) The lazy boy did not finish his work.\n(d) Yesterday, Kamal did not go to school because he was ill.\n(e) My mother did all the household work.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e29",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Make five meaningful sentences from the following substitution table.\n[[stab: If it rains, the match ;; The train ;; A lazy student ;; Tomorrow, we ;; Next year, my sister || will ;; will not || visit the Shaheed Minar. ;; take place. ;; go to college. ;; do well in the exam. ;; leave at 7 p.m.]]",
+  "p": [],
+  "a": "(a) If it rains, the match will not take place.\n(b) The train will leave at 7 p.m.\n(c) A lazy student will not do well in the exam.\n(d) Tomorrow, we will visit the Shaheed Minar.\n(e) Next year, my sister will go to college.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e30",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Make five meaningful sentences from the following substitution table.\n[[stab: My little brother ;; Most children ;; Nobody ;; Cats ;; Our teacher || likes ;; like || a liar. ;; chocolates very much. ;; honest students. ;; to play outside. ;; to drink milk.]]",
+  "p": [],
+  "a": "(a) My little brother likes chocolates very much.\n(b) Most children like to play outside.\n(c) Nobody likes a liar.\n(d) Cats like to drink milk.\n(e) Our teacher likes honest students.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e31",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Make five meaningful sentences from the following substitution table.\n[[stab: Cox's Bazar ;; Tigers and deer ;; Dhaka ;; The Padma and the Jamuna ;; The Sundarbans || is ;; are || big rivers. ;; famous for its long sea beach. ;; found in the Sundarbans. ;; the largest mangrove forest in the world. ;; the capital of Bangladesh.]]",
+  "p": [],
+  "a": "(a) Cox's Bazar is famous for its long sea beach.\n(b) Tigers and deer are found in the Sundarbans.\n(c) Dhaka is the capital of Bangladesh.\n(d) The Padma and the Jamuna are big rivers.\n(e) The Sundarbans is the largest mangrove forest in the world.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e32",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Make five meaningful sentences from the following substitution table.\n[[stab: The Mughals ;; Lalbagh Fort ;; Rabindranath Tagore ;; Many people ;; Begum Rokeya || was ;; were || a great poet. ;; killed in the Liberation War. ;; a great social reformer. ;; great builders. ;; built in the Mughal period.]]",
+  "p": [],
+  "a": "(a) The Mughals were great builders.\n(b) Lalbagh Fort was built in the Mughal period.\n(c) Rabindranath Tagore was a great poet.\n(d) Many people were killed in the Liberation War.\n(e) Begum Rokeya was a great social reformer.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e33",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Make five meaningful sentences from the following substitution table.\n[[stab: A cow ;; Fish ;; An elephant ;; Birds ;; A spider || has ;; have || feathers and wings. ;; four legs. ;; gills to breathe. ;; eight legs. ;; a long trunk.]]",
+  "p": [],
+  "a": "(a) A cow has four legs.\n(b) Fish have gills to breathe.\n(c) An elephant has a long trunk.\n(d) Birds have feathers and wings.\n(e) A spider has eight legs.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e34",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Make five meaningful sentences from the following substitution table.\n[[stab: Time ;; Fruits ;; Honesty ;; Trees ;; Smoking || is ;; are || rich in vitamins. ;; our best friends. ;; harmful to health. ;; very valuable. ;; the best policy.]]",
+  "p": [],
+  "a": "(a) Time is very valuable.\n(b) Fruits are rich in vitamins.\n(c) Honesty is the best policy.\n(d) Trees are our best friends.\n(e) Smoking is harmful to health.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e35",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Make five meaningful sentences from the following substitution table.\n[[stab: Good students ;; The farmer ;; The doctor ;; My grandmother ;; We || takes ;; take || a bath every day. ;; medicine every night. ;; notes in class. ;; his cattle to the field. ;; care of his patients.]]",
+  "p": [],
+  "a": "(a) Good students take notes in class.\n(b) The farmer takes his cattle to the field.\n(c) The doctor takes care of his patients.\n(d) My grandmother takes medicine every night.\n(e) We take a bath every day.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e36",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Make five meaningful sentences from the following substitution table.\n[[stab: We ;; My father ;; Last Friday ;; The streets ;; The weather || was ;; were || very cool. ;; a rainy day. ;; at home all day. ;; late for his office. ;; under water.]]",
+  "p": [],
+  "a": "(a) We were at home all day.\n(b) My father was late for his office.\n(c) Last Friday was a rainy day.\n(d) The streets were under water.\n(e) The weather was very cool.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
  }
 ]
