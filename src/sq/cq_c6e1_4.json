@@ -158,5 +158,115 @@
   "a": "(a+iv) Kamal is my best friend.\n(b+i) He reads in my class.\n(c+ii) He is good at drawing.\n(d+v) He always helps me with my studies.\n(e+iii) I am lucky to have such a friend.",
   "mk": "1 × 5 = 5",
   "mv": 5
+ },
+ {
+  "n": "e17",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Match the parts of sentences from the Columns A and B to make five complete sentences.\n[[ht: Column A | Column B ;; (a) Begum Rokeya was | (i) as Rokeya Day. ;; (b) She was born | (ii) a great social reformer. ;; (c) Her brother taught her | (iii) for girls. ;; (d) She founded a school | (iv) secretly at night. ;; (e) 9 December is observed | (v) in Pairaband, Rangpur.]]",
+  "p": [],
+  "a": "(a+ii) Begum Rokeya was a great social reformer.\n(b+v) She was born in Pairaband, Rangpur.\n(c+iv) Her brother taught her secretly at night.\n(d+iii) She founded a school for girls.\n(e+i) 9 December is observed as Rokeya Day.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e18",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Match the parts of sentences from the Columns A and B to make five complete sentences.\n[[ht: Column A | Column B ;; (a) A good student gets up | (i) his time. ;; (b) He says his prayers | (ii) on time. ;; (c) He goes to school | (iii) and reads his lessons. ;; (d) He listens to his teachers | (iv) early in the morning. ;; (e) He never wastes | (v) attentively.]]",
+  "p": [],
+  "a": "(a+iv) A good student gets up early in the morning.\n(b+iii) He says his prayers and reads his lessons.\n(c+ii) He goes to school on time.\n(d+v) He listens to his teachers attentively.\n(e+i) He never wastes his time.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e19",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Match the parts of sentences from the Columns A and B to make five complete sentences.\n[[ht: Column A | Column B ;; (a) The Royal Bengal Tiger | (i) in the Sundarbans. ;; (b) It lives | (ii) from hunters. ;; (c) It has black stripes | (iii) decreasing day by day. ;; (d) Its number is | (iv) is our national animal. ;; (e) We should protect it | (v) on its yellow body.]]",
+  "p": [],
+  "a": "(a+iv) The Royal Bengal Tiger is our national animal.\n(b+i) It lives in the Sundarbans.\n(c+v) It has black stripes on its yellow body.\n(d+iii) Its number is decreasing day by day.\n(e+ii) We should protect it from hunters.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e20",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Match the parts of sentences from the Columns A and B to make five complete sentences.\n[[ht: Column A | Column B ;; (a) Trees give us | (i) is a healthy country. ;; (b) We get fruits and wood | (ii) more trees. ;; (c) Cutting down trees | (iii) oxygen and shade. ;; (d) We should plant | (iv) harms the environment. ;; (e) A green country | (v) from trees.]]",
+  "p": [],
+  "a": "(a+iii) Trees give us oxygen and shade.\n(b+v) We get fruits and wood from trees.\n(c+iv) Cutting down trees harms the environment.\n(d+ii) We should plant more trees.\n(e+i) A green country is a healthy country.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e21",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Match the parts of sentences from the Columns A and B to make five complete sentences.\n[[ht: Column A | Column B ;; (a) The Doel is | (i) in the morning. ;; (b) It is a small bird | (ii) all over Bangladesh. ;; (c) It sings | (iii) our national bird. ;; (d) It is found | (iv) on our two-taka note. ;; (e) Its picture can be seen | (v) with black and white feathers.]]",
+  "p": [],
+  "a": "(a+iii) The Doel is our national bird.\n(b+v) It is a small bird with black and white feathers.\n(c+i) It sings in the morning.\n(d+ii) It is found all over Bangladesh.\n(e+iv) Its picture can be seen on our two-taka note.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e22",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Match the parts of sentences from the Columns A and B to make five complete sentences.\n[[ht: Column A | Column B ;; (a) Victory Day is celebrated | (i) Bangladesh became free. ;; (b) On this day in 1971, | (ii) on 16 December. ;; (c) People go to Savar | (iii) of the sacrifice of our heroes. ;; (d) Houses are decorated | (iv) to pay tribute to the martyrs. ;; (e) The day reminds us | (v) with national flags.]]",
+  "p": [],
+  "a": "(a+ii) Victory Day is celebrated on 16 December.\n(b+i) On this day in 1971, Bangladesh became free.\n(c+iv) People go to Savar to pay tribute to the martyrs.\n(d+v) Houses are decorated with national flags.\n(e+iii) The day reminds us of the sacrifice of our heroes.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e23",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Match the parts of sentences from the Columns A and B to make five complete sentences.\n[[ht: Column A | Column B ;; (a) A farmer works | (i) and vegetables. ;; (b) He grows rice, jute | (ii) the farmers. ;; (c) He works hard | (iii) food to eat. ;; (d) He gives us | (iv) in the field all day. ;; (e) We should respect | (v) in sun and rain.]]",
+  "p": [],
+  "a": "(a+iv) A farmer works in the field all day.\n(b+i) He grows rice, jute and vegetables.\n(c+v) He works hard in sun and rain.\n(d+iii) He gives us food to eat.\n(e+ii) We should respect the farmers.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e24",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Match the parts of sentences from the Columns A and B to make five complete sentences.\n[[ht: Column A | Column B ;; (a) Floods often occur | (i) from water-borne diseases. ;; (b) Heavy rain makes | (ii) pure water during floods. ;; (c) Many houses go | (iii) in the rainy season. ;; (d) People suffer | (iv) rivers overflow. ;; (e) We should drink | (v) under water.]]",
+  "p": [],
+  "a": "(a+iii) Floods often occur in the rainy season.\n(b+iv) Heavy rain makes rivers overflow.\n(c+v) Many houses go under water.\n(d+i) People suffer from water-borne diseases.\n(e+ii) We should drink pure water during floods.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e25",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Match the parts of sentences from the Columns A and B to make five complete sentences.\n[[ht: Column A | Column B ;; (a) Kazi Nazrul Islam is | (i) in Churulia in 1899. ;; (b) He was born | (ii) our national poet. ;; (c) He is known | (iii) beside the Dhaka University mosque. ;; (d) He wrote | (iv) as the Rebel Poet. ;; (e) He was buried | (v) about three thousand songs.]]",
+  "p": [],
+  "a": "(a+ii) Kazi Nazrul Islam is our national poet.\n(b+i) He was born in Churulia in 1899.\n(c+iv) He is known as the Rebel Poet.\n(d+v) He wrote about three thousand songs.\n(e+iii) He was buried beside the Dhaka University mosque.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e26",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Match the parts of sentences from the Columns A and B to make five complete sentences.\n[[ht: Column A | Column B ;; (a) Eid-ul-Fitr comes | (i) sweets and delicious food. ;; (b) On this day, Muslims | (ii) to share our happiness. ;; (c) People wear | (iii) after the month of Ramadan. ;; (d) They eat | (iv) say Eid prayers. ;; (e) Eid teaches us | (v) new clothes.]]",
+  "p": [],
+  "a": "(a+iii) Eid-ul-Fitr comes after the month of Ramadan.\n(b+iv) On this day, Muslims say Eid prayers.\n(c+v) People wear new clothes.\n(d+i) They eat sweets and delicious food.\n(e+ii) Eid teaches us to share our happiness.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e27",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Match the parts of sentences from the Columns A and B to make five complete sentences.\n[[ht: Column A | Column B ;; (a) A computer is | (i) to the internet. ;; (b) It can do | (ii) too much time on it. ;; (c) We use it | (iii) a wonderful machine. ;; (d) It connects us | (iv) to write and to calculate. ;; (e) We should not spend | (v) many kinds of work.]]",
+  "p": [],
+  "a": "(a+iii) A computer is a wonderful machine.\n(b+v) It can do many kinds of work.\n(c+iv) We use it to write and to calculate.\n(d+i) It connects us to the internet.\n(e+ii) We should not spend too much time on it.",
+  "mk": "1 × 5 = 5",
+  "mv": 5
  }
 ]
