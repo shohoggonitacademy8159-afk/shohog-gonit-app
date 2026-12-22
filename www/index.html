@@ -1725,6 +1725,12 @@ Object.assign(COURSES.c7e,{offer:EN_OFFER, exam:'৭ম শ্রেণির �
 Object.assign(COURSES.c8e,{offer:EN_OFFER, exam:'৮ম শ্রেণির বার্ষিক', ptitle:'৮ম শ্রেণি ইংরেজি (১ম ও ২য় পত্র)', bsubj:'ইংরেজি ১ম ও ২য় পত্র', bundle:['c8e1'], banner:{badge:'Class 8', main:'English', sub:'১ম ও ২য় পত্র · প্রতি পত্রে সপ্তাহে ২ পরীক্ষা'}});
 Object.assign(COURSES.c8e1,{offer:EN_OFFER, pkg:'c8e', exam:COURSES.c8e.exam});
 const CLASS_EN={c6:'c6e',c7:'c7e',c8:'c8e'};
+/* নবম-দশম শ্রেণি বাংলা ও ইংরেজি: চার পত্র (বাংলা ১ম ও ২য়, ইংরেজি ১ম ও ২য়) একটি প্যাকেজে, মাসিক ৳৯৯; প্রতি পত্রে সপ্তাহে ২ পরীক্ষা + শুক্রবার রিভিশন।
+   শুধু স্বয়ংক্রিয় নম্বরের প্রশ্ন — বাংলায় MCQ (SOHOG_MCQ), ইংরেজিতে Part A (SOHOG_ENX); সব প্রশ্ন কাস্টম প্রশ্ন তৈরির একই প্রশ্নব্যাংক থেকে।
+   qmOnly থাকল, তাই কাস্টম প্রশ্ন তৈরিতে আগের মতোই আছে; hideCh-এর অধ্যায় শিক্ষার্থীর তালিকা ও রুটিনেও দেখায় না। */
+const SSC_BE_OFFER={price:99, perWeek:2, daily:{marks:20, mins:20}, friday:{marks:40, mins:40}};
+Object.assign(COURSES.c9b1,{offer:SSC_BE_OFFER, exam:'এসএসসি', ptitle:'নবম-দশম শ্রেণি বাংলা ও ইংরেজি', bsubj:'বাংলা ও ইংরেজি', bundle:['c9b','c9e1','c9e'], sym:['অ','আ','ক','খ','A','B','C','“ ”','?','✍'], banner:{badge:'SSC', main:'বাংলা ও ইংরেজি', sub:'১ম ও ২য় পত্র · প্রতি পত্রে সপ্তাহে ২ পরীক্ষা'}});
+['c9b','c9e1','c9e'].forEach(k=>Object.assign(COURSES[k],{offer:SSC_BE_OFFER, pkg:'c9b1', exam:COURSES.c9b1.exam}));
 /* ৫ম শ্রেণি (প্রাথমিক): গণিত ও বিজ্ঞান একটি কোর্সে, সম্পূর্ণ ফ্রী; বৃত্তি ও বার্ষিক পরীক্ষার প্রস্তুতি */
 Object.assign(COURSES.p5,{offer:{price:0, free:true, perWeek:2, daily:{marks:20, mins:15}, friday:{marks:50, mins:40}}, exam:'প্রাথমিক বৃত্তি ও বার্ষিক', ptitle:'৫ম শ্রেণি গণিত ও বিজ্ঞান', bsubj:'গণিত ও বিজ্ঞান', bundle:['p5s'], banner:{badge:'Class 5 · সম্পূর্ণ ফ্রী', main:'গণিত ও বিজ্ঞান', sub:'বৃত্তি ও বার্ষিক পরীক্ষার প্রস্তুতি'}});
 Object.assign(COURSES.p5s,{offer:COURSES.p5.offer, pkg:'p5', exam:COURSES.p5.exam});
@@ -1955,8 +1961,8 @@ const STU_CLASSES=[
   {k:'c6',n:'৬ষ্ঠ শ্রেণি',sub:'মাধ্যমিক',ids:['c6']},
   {k:'c7',n:'৭ম শ্রেণি',sub:'মাধ্যমিক',ids:['c7']},
   {k:'c8',n:'৮ম শ্রেণি',sub:'মাধ্যমিক',ids:['c8']},
-  {k:'c9',n:'নবম শ্রেণি',sub:'এসএসসি',ids:['c9','c9h']},
-  {k:'c10',n:'দশম শ্রেণি',sub:'এসএসসি',ids:['c10','c10h']},
+  {k:'c9',n:'নবম শ্রেণি',sub:'এসএসসি',ids:['c9','c9h','c9b1']},
+  {k:'c10',n:'দশম শ্রেণি',sub:'এসএসসি',ids:['c10','c10h','c9b1']},
   {k:'h11',n:'একাদশ শ্রেণি',sub:'এইচএসসি',ids:['h11']},
   {k:'h12',n:'দ্বাদশ শ্রেণি',sub:'এইচএসসি',ids:['h12']},
   {k:'jb',n:'জুনিয়র বৃত্তি',sub:'স্পেশাল ব্যাচ',ids:['jb']},
@@ -1979,7 +1985,7 @@ function stuClassBody(g){
   const parts=g.ids.map(id=>{ const c=COURSES[id];
     if(id==='p5') return `<button class="sqt t-green stu-p5" data-primary><span class="sqt-art">${art('kids')}</span><b>পঞ্চম শ্রেণি</b><span class="sqt-sub">গণিত ও বিজ্ঞান</span><span class="sqt-fee ${S.joined?'ok':'free'}">${S.joined?'✓ যুক্ত হয়েছ':'সম্পূর্ণ ফ্রী'}</span></button>`;
     if(HUB_CLASSES.includes(id)){ const h=hubCards(id); return (g.ids.length>1?`<h3 class="stu-sub">${esc(c.bsubj||c.subj||'')}</h3>`:'')+(h||`<div class="empty" style="padding:12px">${esc(c.name)} ${esc(c.bsubj||c.subj||'')}: কোর্স শীঘ্রই আসছে।</div>`); }
-    return `<article class="pcard"><button class="pc-img" data-course="${id}">${courseBanner(id,'sm')}</button><b class="pc-title">${esc(ptitle(c))}</b><button class="pc-more" data-course="${id}">বিস্তারিত দেখো</button></article>`; });
+    return `${g.ids.length>1?`<h3 class="stu-sub">${esc(c.bsubj||c.subj||'')}</h3>`:''}<article class="pcard">${bundleOf(id).some(liveToday)?'<span class="live-badge"><i></i>লাইভ</span>':''}<button class="pc-img" data-course="${id}">${courseBanner(id,'sm')}</button><b class="pc-title">${esc(ptitle(c))}</b><button class="pc-more" data-course="${id}">বিস্তারিত দেখো</button></article>`; });
   return `<section class="stu-cls-page"><div class="stu-head"><div><b>${esc(g.n)}</b><small>${esc(g.sub)} · সব কোর্স ও বিষয়</small></div><button class="btn ghost sm" data-stucls="">শ্রেণি বদলাও</button></div>
     <div class="chub-list">${parts.join('')}</div></section>`;
 }
@@ -2065,7 +2071,7 @@ const FORMULAS=[['m','a² + b² = c²'],['s','2H₂ + O₂ → 2H₂O'],['m','(a
 const ptitle=c=>c.ptitle||`${c.name} ${c.subj||''}`;
 function courseBanner(id,size){
   const c=COURSES[id], b=c.banner||{badge:c.sub||'', main:c.subj||c.name, sub:c.name};
-  const sym=c.bundle?MIX_SYM:['π','√x','∑','x²','∫','△','θ','÷','∞','%'];
+  const sym=c.sym||(c.bundle?MIX_SYM:['π','√x','∑','x²','∫','△','θ','÷','∞','%']);
   return `<div class="cbanner cbt-${c.t} ${size||''}" aria-hidden="true">
     ${sym.map((x,i)=>`<span class="cb-sym" style="--i:${i}">${x}</span>`).join('')}
     <span class="cb-badge">${esc(b.badge)}</span>
@@ -2077,7 +2083,7 @@ function courseBanner(id,size){
 }
 function bundleOf(id){ return [id].concat(COURSES[id].bundle||[]); }
 function bundleStats(id){ const mem=bundleOf(id);
-  return {mem, nch:mem.reduce((s,m)=>s+COURSES[m].chapters.length,0), nq:mem.reduce((s,m)=>s+COURSES[m].chapters.reduce((n,_,i)=>n+(isEnx(m)?enxAll(m,i+1).length:bankFor(m,i+1).length),0),0), nex:mem.reduce((s,m)=>s+Object.values(COURSES[m].exs||{}).reduce((n,a)=>n+a.length,0),0), uw:mem.length>1?'অনুশীলনী ও পাঠ':'অনুশীলনী'}; }
+  return {mem, nch:mem.reduce((s,m)=>s+COURSES[m].chapters.filter((_,i)=>!chHid(m,i+1)).length,0), nq:mem.reduce((s,m)=>s+COURSES[m].chapters.reduce((n,_,i)=>n+(chHid(m,i+1)?0:isEnx(m)?enxAll(m,i+1).length:bankFor(m,i+1).length),0),0), nex:mem.reduce((s,m)=>s+Object.values(COURSES[m].exs||{}).reduce((n,a)=>n+a.length,0),0), uw:mem.length>1?'অনুশীলনী ও পাঠ':'অনুশীলনী'}; }
 function pkgLinkCard(id){ const k=COURSES[id].pkg||id, p=COURSES[k];
   return `<article class="pcard"><span class="offer-tag" style="align-self:flex-start">কোর্সে অন্তর্ভুক্ত</span><b class="pc-title">${esc(COURSES[id].subj)}-এর লাইভ পরীক্ষা "${esc(ptitle(p))}" কোর্সের অন্তর্ভুক্ত। একই প্যাকেজে (মাসিক ৳${bn(p.offer.price)}) দুই বিষয়ের পরীক্ষা দেওয়া যাবে।</b><button class="btn" data-course="${k}">${esc(ptitle(p))} দেখো</button></article>`; }
 function courseFeatures(id){
@@ -2161,7 +2167,7 @@ function vCourse(){
     ${c.offer&&!c.pkg&&!S.cview?offerCard(id,c.offer):''}
     ${c.pkg||S.cview?'':sylCard(id)}
     ${c.offer&&!c.pkg&&!S.cview?'':(c.parts?c.parts:[{from:0,n:c.chapters.length}]).map(pt=>`${pt.t?`<div class="adm-part"><h2>${esc(pt.t)}</h2><span class="muted">${esc(pt.s||'')}</span></div>`:''}<div class="list" role="list">
-      ${c.chapters.slice(pt.from,pt.from+pt.n).map((ch,j)=>{const i=pt.from+j, no=j;const done=!!S.done[id+':'+i];const bn_=bNote(id,i);return bn_&&!c.content?`<button class="item" role="listitem" data-bnote="${id}:${i}">
+      ${c.chapters.slice(pt.from,pt.from+pt.n).map((ch,j)=>{const i=pt.from+j, no=j;if(chHid(id,i+1)) return '';const done=!!S.done[id+':'+i];const bn_=bNote(id,i);return bn_&&!c.content?`<button class="item" role="listitem" data-bnote="${id}:${i}">
         <span class="num">${bn(no+1)}</span>
         <span class="t">${ch}<br><span class="s">📘 ${bNotes(id,i).length>1?bn(bNotes(id,i).length)+'টি শর্টকাট নোট':esc(bn_.title)} · চাপ দিয়ে পড়ুন</span></span>
         <span class="pill ${done?'done':'todo'}">${done?'সম্পন্ন':'পড়ুন'}</span></button>`:c.content?`<button class="item" role="listitem" data-opench="${i}">
@@ -2171,7 +2177,7 @@ function vCourse(){
         <span class="t">${ch}<br><span class="s">${done?'পড়া শেষ · আবার চাপলে বাতিল':'চাপ দিয়ে পড়া শেষ চিহ্নিত করুন'}</span></span>
         <span class="pill ${done?'done':'todo'}">${done?'সম্পন্ন':'বাকি'}</span></button>`}).join('')}
     </div>`).join('')}${c.offer&&!c.pkg&&!S.cview?'':`
-    ${c.exs||c.content?'':'<p class="muted" style="margin:0;font-size:13px">অধ্যায়ের তালিকা নমুনা হিসেবে দেওয়া; আপনার সিলেবাস অনুযায়ী বদলে নিতে পারবেন।</p>'}`}
+    ${c.exs||c.content||c.qmOnly?'':'<p class="muted" style="margin:0;font-size:13px">অধ্যায়ের তালিকা নমুনা হিসেবে দেওয়া; আপনার সিলেবাস অনুযায়ী বদলে নিতে পারবেন।</p>'}`}
   </div>`;
 }
 /* দশম শ্রেণি ফ্রী ব্যাচ: সাজেশন PDF, NCTB বই, টেস্ট পরীক্ষার প্রশ্ন সমাধান (অ্যাডমিন → ফ্রী ব্যাচ ট্যাব থেকে দেওয়া) */
@@ -6182,8 +6188,8 @@ function vExercise(){
 function unitPool(cid,u){ if(isEnx(cid)) return enxAll(cid,u.ch).map(t=>({ch:u.ch,n:t.n})); return (u.ex?exBank(cid,u.ex):bankFor(cid,u.ch)).map(x=>({ch:u.ch,n:x.n})); }
 function unitLabel(cid,u){ return u.ex?`অনুশীলনী ${exName(u.ex)}`:`অধ্যায় ${u.ch}`; }
 function unitOptions(cid,sel){
-  return COURSES[cid].chapters.map((c,j)=>{ const no=j+1, nb=bankFor(cid,no).length;
-    return `<option value="${no}" ${String(no)===sel?'selected':''}>${no}. ${esc(c)}${nb?' ('+nb+' MCQ)':''}</option>`+
+  return COURSES[cid].chapters.map((c,j)=>{ const no=j+1, nb=isEnx(cid)?enxAll(cid,no).length:bankFor(cid,no).length; if(chHid(cid,no)) return '';
+    return `<option value="${no}" ${String(no)===sel?'selected':''}>${no}. ${esc(c)}${nb?' ('+nb+(isEnx(cid)?' সেট':' MCQ')+')':''}</option>`+
       exList(cid,no).map(ex=>{ const n=exBank(cid,ex).length; return `<option value="${ex}" ${ex===sel?'selected':''}>   ↳ অনুশীলনী ${exName(ex)}${n?' ('+n+' MCQ)':''}</option>`; }).join('');
   }).join('');
 }
