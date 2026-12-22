@@ -13,6 +13,7 @@ PLAN = {
     'c7e': {1: 'gap', 2: 'subst', 3: 'gap', 5: 'sent', 6: 'punct'},   # ৪ Narration: শিক্ষার্থীর পরীক্ষায় আপাতত লুকানো
     'c8e': {1: 'gap', 2: 'gap', 3: 'gap', 4: 'gap', 5: 'gap', 6: 'subst', 8: 'sent', 9: 'punct', 14: 'pos', 15: 'sent', 16: 'sent'},   # ১৭ Narration: লুকানো
     'c6e1': {1: 'read', 2: 'read', 3: 'read', 4: 'match', 5: 'order'},
+    'c7e1': {1: 'read', 2: 'read', 3: 'read', 4: 'match', 5: 'order'},
     'c8e1': {1: 'read', 2: 'read', 3: 'read', 4: 'match', 5: 'order'},
     'c9e': {1: 'gap', 2: 'subst', 3: 'gap', 4: 'sent', 5: 'sent', 6: 'gap', 7: 'gap', 8: 'gap', 9: 'punct'},   # এসএসসি ২য় পত্র; ১০–১২ Writing (লিখিত) বাদ
     'c9e1': {1: 'read', 2: 'gap', 3: 'read', 5: 'order'},   # এসএসসি ১ম পত্র; ৪ তিন কলামের Matching এখনো স্বয়ংক্রিয় নম্বরে নয়, ৬–৯ লিখিত
