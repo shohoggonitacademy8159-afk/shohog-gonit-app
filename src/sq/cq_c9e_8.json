@@ -368,5 +368,135 @@
   "a": "(a) Since (b) Moreover (c) Without (d) Therefore (e) However",
   "mk": "1 × 5 = 5",
   "mv": 5
+ },
+ {
+  "n": "e38",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Complete the passage using suitable connectors.\nCleanliness is very important. (a) ___, many people do not care about it. They throw waste here and there. (b) ___, the environment becomes dirty. (c) ___, diseases spread. (d) ___, we should be careful. (e) ___, cleanliness is the key to good health.",
+  "p": [],
+  "a": "(a) However (b) As a result (c) Moreover (d) Therefore (e) In short",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e39",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Complete the passage using suitable connectors.\nDengue is a dangerous disease. (a) ___ it is not treated in time, it may cause death. (b) ___, we should be careful. We should destroy the breeding places of mosquitoes (c) ___ use mosquito nets. (d) ___, we should keep our surroundings clean. (e) ___, we can prevent dengue.",
+  "p": [],
+  "a": "(a) If (b) Therefore (c) and (d) Besides (e) Thus",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e40",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Complete the passage using suitable connectors.\nNewspapers are very useful. (a) ___ do they give us news, (b) ___ they increase our knowledge. (c) ___, some newspapers publish false news. (d) ___, we should be careful. (e) ___, we should read reliable newspapers.",
+  "p": [],
+  "a": "(a) Not only (b) but also (c) However (d) So (e) In conclusion",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e41",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Complete the passage using suitable connectors.\nUnemployment is a big problem. (a) ___ unemployment, many young people become frustrated. (b) ___, some of them get involved in crimes. (c) ___ solve this problem, technical education should be expanded. (d) ___, young people should be encouraged to start their own business. (e) ___ will the problem be solved.",
+  "p": [],
+  "a": "(a) Because of (b) As a result (c) In order to (d) Moreover (e) Only then",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e42",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Complete the passage using suitable connectors.\nKazi Nazrul Islam was born in a poor family. (a) ___, he could not continue his studies properly. (b) ___, he had a great talent. He started writing poems (c) ___ he was in the army. (d) ___, he became famous as the Rebel Poet. (e) ___, he became our national poet.",
+  "p": [],
+  "a": "(a) So (b) However (c) while (d) Later (e) Thus",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e43",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Complete the passage using suitable connectors.\nWe reached the station at 7 a.m. (a) ___ the train was late. We waited (b) ___ it came. (c) ___ the train arrived, there was a great rush. We got on the train (d) ___ found our seats. (e) ___, the train started.",
+  "p": [],
+  "a": "(a) But (b) until (c) As soon as (d) and (e) Finally",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e44",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Complete the passage using suitable connectors.\nOur school is one of the best schools in the district. (a) ___, its students do well in public examinations. (b) ___, it has a rich library. (c) ___, there is a big playground. (d) ___, everybody wants to study here. (e) ___, we are proud of our school.",
+  "p": [],
+  "a": "(a) Every year (b) Besides (c) Moreover (d) That is why (e) Indeed",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e45",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Complete the passage using suitable connectors.\nTelevision is a good means of entertainment. (a) ___, it gives us education. (b) ___, watching TV for a long time is harmful. (c) ___, students should watch only useful programmes. (d) ___, their studies will suffer. (e) ___, we should watch TV moderately.",
+  "p": [],
+  "a": "(a) Moreover (b) On the other hand (c) Therefore (d) Otherwise (e) In a word",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e46",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Complete the passage using suitable connectors.\nSocial media has many advantages. (a) ___, we can communicate with friends easily. (b) ___, it has some disadvantages too. (c) ___, false news spreads quickly through it. (d) ___, we should be careful. (e) ___, we should use it wisely.",
+  "p": [],
+  "a": "(a) For example (b) However (c) For instance (d) Hence (e) In short",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e47",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Complete the passage using suitable connectors.\nA fire broke out in the market. (a) ___, the fire service was informed. (b) ___ half an hour, the fire fighters reached the spot. (c) ___ by then many shops had been burnt. (d) ___, nobody was killed. (e) ___, the traders lost everything.",
+  "p": [],
+  "a": "(a) Immediately (b) Within (c) But (d) Fortunately (e) However",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e48",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Complete the passage using suitable connectors.\nMother Teresa was born in Skopje. (a) ___ eighteen, she left her home. (b) ___, she came to India. (c) ___ she saw the sufferings of the poor, she decided to serve them. (d) ___, she devoted her whole life to humanity. (e) ___, she was a real angel.",
+  "p": [],
+  "a": "(a) At the age of (b) Later (c) When (d) Thus (e) In fact",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e49",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Complete the passage using suitable connectors.\nA postman works very hard. (a) ___ his salary is low, he works sincerely. He delivers letters (b) ___ it is sunny or rainy. (c) ___, people use emails. (d) ___, the postman's role is important. (e) ___, we should respect him.",
+  "p": [],
+  "a": "(a) Although (b) whether (c) Nowadays (d) Still (e) So",
+  "mk": "1 × 5 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e50",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Complete the passage using suitable connectors.\nRabindranath Tagore was a great poet. (a) ___, he was a novelist, a dramatist and a painter. (b) ___ 1913, he won the Nobel Prize. (c) ___, he founded Visva-Bharati University. (d) ___, he is regarded as a versatile genius. (e) ___, he is an asset of Bangla literature.",
+  "p": [],
+  "a": "(a) Besides (b) In (c) Moreover (d) Therefore (e) Indeed",
+  "mk": "1 × 5 = 5",
+  "mv": 5
  }
 ]
