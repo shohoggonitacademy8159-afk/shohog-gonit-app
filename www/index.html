@@ -2555,7 +2555,7 @@ function payPanel(){
       <p class="muted" style="margin:0;font-size:13px">🔒 নিয়ম (সবসময় চালু): প্যাকেজ ছাড়া কেউ পেইড কোর্সের পরীক্ষা দিতে পারবে না। শুধু ফ্রী ব্যাচের পরীক্ষা দেওয়া ও স্টাডি ম্যাটেরিয়াল দেখা যাবে।</p>
       <h4 style="margin:10px 0 0">📝 কাস্টম প্রশ্নপত্রের দাম (টাকা)</h4>
       <div class="nb-row">${[['qmM','প্রতি MCQ'],['qmS','প্রতি সংক্ষিপ্ত'],['qmC','প্রতি সৃজনশীল']].map(([k,l])=>`<div class="field" style="flex:1"><label>${l}</label><input class="input" data-pcf="${k}" inputmode="decimal" maxlength="6" value="${esc(String(pc[k]))}"></div>`).join('')}</div>
-      <div class="nb-row">${[['qmEP','ইংরেজি ১ম পত্র: প্রতি passage'],['qmEM','ইংরেজি ১ম পত্র: প্রতি matching'],['qmEW','ইংরেজি: প্রতি Letter/Story/Paragraph']].map(([k,l])=>`<div class="field" style="flex:1"><label>${l}</label><input class="input" data-pcf="${k}" inputmode="decimal" maxlength="6" value="${esc(String(pc[k]))}"></div>`).join('')}</div>
+      <div class="nb-row">${[['qmEP','ইংরেজি ১ম পত্র: প্রতি passage'],['qmEM','ইংরেজি ১ম পত্র: প্রতি matching'],['qmEW','ইংরেজি: প্রতি লেখা (Letter/Story/Paragraph/Dialogue/Composition)']].map(([k,l])=>`<div class="field" style="flex:1"><label>${l}</label><input class="input" data-pcf="${k}" inputmode="decimal" maxlength="6" value="${esc(String(pc[k]))}"></div>`).join('')}</div>
       <div class="nb-row"><div class="field" style="flex:1"><label>প্যাকেজধারীদের ছাড় (%)</label><input class="input" data-pcf="qmDisc" inputmode="numeric" maxlength="2" value="${esc(String(pc.qmDisc))}"></div>
         <div class="field" style="flex:1"><label>সর্বনিম্ন পেমেন্ট (টাকা, ০ = নেই)</label><input class="input" data-pcf="qmMin" inputmode="numeric" maxlength="3" value="${esc(String(pc.qmMin))}"></div></div>
       <div class="field"><label>নতুন অ্যাকাউন্টে ফ্রী ব্যালেন্স (টাকা, এক ফোনে একবার)</label><input class="input" data-pcf="qmFree" inputmode="numeric" maxlength="4" value="${esc(String(pc.qmFree))}"></div>
@@ -4278,8 +4278,11 @@ function qmPool(cid,ch,t){
 function qmItem(k){ const [t,cid,ch,n]=k.split('|'); return Object.assign({t,cid,ch},(qmPool(cid,ch,t).find(x=>String(x.n)===n)||null)||{missing:true,n}); }
 /* ইংরেজি ১ম পত্রের দাম আলাদা: Seen/Unseen passage (অধ্যায় ১–৩) qmEP (৳৪), Matching (অধ্যায় ৪) qmEM (৳১); বাকি সৃজনশীলের দাম */
 const QM_E1=new Set(['c6e1','c7e1','c8e1','c9e1']);
-/* Letter/E-mail/Application (২য় পত্র), Story ও Paragraph (১ম পত্র): qmEW (৳১) */
-const QM_EW={c9e1:['8'],c9e:['10','11'],c6e:['7'],c7e:['7'],c8e:['10','11','12'],c6e1:['7','8'],c7e1:['7','8'],c8e1:['7','8']};
+/* ইংরেজির লেখার কাজ — Letter/E-mail/Application ও Composition (২য় পত্র), Story, Paragraph ও Dialogue (১ম পত্র): qmEW (৳১)।
+   Dialogue ও Composition আগে সৃজনশীলের দামে ছিল; সীমিত সময়ের অফার হিসেবে এখন সব লেখার কাজ একই দামে (QM_EW_OFF = অফার লেখা দেখানো)। */
+const QM_EW={c9e1:['8','9'],c9e:['10','11','12'],c6e:['7','8'],c7e:['7','8'],c8e:['10','11','12','13'],c6e1:['7','8','9'],c7e1:['7','8','9'],c8e1:['7','8','9']};
+const QM_EW_OFF=true;
+const qmEwTag=(cid,ch)=>QM_EW_OFF&&(QM_EW[cid]||[]).includes(String(ch))?' · ⏳ সীমিত সময়ের অফার':'';
 const qmUnit=(k,cfg)=>{ const [t,cid,ch]=String(k).split('|'); if(t!=='c') return cfg[t]||0; if((QM_EW[cid]||[]).includes(ch)) return cfg.ew; if(QM_E1.has(cid)){ if(['1','2','3'].includes(ch)) return cfg.ep; if(ch==='4') return cfg.em; } return cfg.c; };
 function qmCalc(keys){
   const cfg=qmCfg(), c={m:0,s:0,c:0}; keys.forEach(k=>{ c[k[0]]=(c[k[0]]||0)+1; });
@@ -4290,7 +4293,7 @@ function qmCalc(keys){
   const disc=hasPkg&&cfg.disc?Math.round(rest*cfg.disc/100):0;
   const net=rest-disc, bal=CAN_EDIT?0:qwBal(), useBal=net>0&&bal>=net;
   const pay=useBal?0:net>0?Math.max(cfg.min,Math.ceil(net/100)):0;
-  const cl={}; keys.filter(k=>k[0]==='c').forEach(k=>{ const [,cid,ch]=k.split('|'), u=qmUnit(k,cfg), l=(QM_EW[cid]||[]).includes(ch)?'ইংরেজি: Letter / Story / Paragraph':QM_E1.has(cid)&&['1','2','3'].includes(ch)?'ইংরেজি ১ম পত্র: Passage':QM_E1.has(cid)&&ch==='4'?'ইংরেজি ১ম পত্র: Matching':QM_EN(cid)?'ইংরেজি Task':QM_TK(cid)?'বাংলা: রচনামূলক':QM_T.c[0]; const g=cl[l+'|'+u]=cl[l+'|'+u]||{l,u,n:0}; g.n++; });
+  const cl={}; keys.filter(k=>k[0]==='c').forEach(k=>{ const [,cid,ch]=k.split('|'), u=qmUnit(k,cfg), l=(QM_EW[cid]||[]).includes(ch)?'ইংরেজি লেখা: Letter / Story / Paragraph / Dialogue / Composition'+(QM_EW_OFF?' (সীমিত সময়ের অফার)':''):QM_E1.has(cid)&&['1','2','3'].includes(ch)?'ইংরেজি ১ম পত্র: Passage':QM_E1.has(cid)&&ch==='4'?'ইংরেজি ১ম পত্র: Matching':QM_EN(cid)?'ইংরেজি Task':QM_TK(cid)?'বাংলা: রচনামূলক':QM_T.c[0]; const g=cl[l+'|'+u]=cl[l+'|'+u]||{l,u,n:0}; g.n++; });
   const R={cl:Object.values(cl),useBal,bal,subOn,cov,covMS:covM+covS,covC,c,sub,disc,net,pay,cfg,marks:keys.reduce((s,k)=>s+qmMk(k,k[0]),0),n:keys.length};
   const tf=tfCheck(keys,R.marks); R.tfWhy=tf.why||'';   /* সরকারি প্রাথমিক শিক্ষকের সাপ্তাহিক ফ্রী প্রশ্নপত্র */
   if(tf.ok) Object.assign(R,{tf:tf.cid,net:0,pay:0,useBal:false,subOn:false,cov:0,covMS:0,covC:0,disc:0});
@@ -4585,7 +4588,7 @@ function vQm(){
     </div>
     <div class="qm-lab2">প্রশ্নের ধরন বাছাই করুন</div>
     <div class="qm-types" role="tablist">${['m','s','c'].map(t=>{ const n=byEx(qmPool(m.cid,m.ch,t)).length, k=m.order.filter(x=>x[0]===t).length;
-      return `<button class="qm-type" role="tab" aria-selected="${m.t===t}" data-qmt="${t}"><b>${qmTL(m.cid,t,1)}</b><span>${bn(n)}টি প্রশ্ন · ৳${tk(qmUnit(`${t}|${m.cid}|${m.ch}|x`,qmCfg()))}/টি</span>${k?`<i>✓ ${bn(k)}টি বাছাই</i>`:''}</button>`; }).join('')}</div>
+      return `<button class="qm-type" role="tab" aria-selected="${m.t===t}" data-qmt="${t}"><b>${qmTL(m.cid,t,1)}</b><span>${bn(n)}টি প্রশ্ন · ৳${tk(qmUnit(`${t}|${m.cid}|${m.ch}|x`,qmCfg()))}/টি${t==='c'?qmEwTag(m.cid,m.ch):''}</span>${k?`<i>✓ ${bn(k)}টি বাছাই</i>`:''}</button>`; }).join('')}</div>
     ${qmKindBar(m,pool0)}
     ${impN?`<div class="qm-imp"><div><b>📤 এই অধ্যায়ের অ্যাপের ${bn(impN)}টি ${m.t==='s'?'সংক্ষিপ্ত':'সৃজনশীল'} প্রশ্ন এখনো ফায়ারবেসে নেই</b><small>তুললে এগুলো ফায়ারবেস থেকে আসবে, আর আপনি মুছতে বা বদলাতে পারবেন।${QM_TWIN[m.cid]?' নবম ও দশম দুই শ্রেণিতেই উঠবে।':''}</small></div><button class="btn" data-qmimport="1" ${S.qmImpBusy?'disabled':''}>${S.qmImpBusy?'তোলা হচ্ছে…':'ফায়ারবেসে তুলুন'}</button></div>`:''}
     ${CAN_EDIT&&m.t!=='m'?qmAdminAdd(m):''}
