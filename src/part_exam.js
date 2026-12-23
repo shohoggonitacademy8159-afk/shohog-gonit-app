@@ -66,7 +66,7 @@ function vExamResult(){
     <h2 style="margin:0;font-size:17px">উত্তরপত্র</h2>
     ${r.qs.map((ref,i)=>{const q=bankQ(r.course,ref); if(!q) return ''; const my=r.ans[i];
       return `<div class="q-card" style="gap:8px"><p style="margin:0;font-weight:600">${i+1}. ${esc(q.q)}</p>
-      ${q.o.map((o,k)=>`<div class="opt ${k===q.a?'right':k===my?'wrong':''}" style="cursor:default"><span class="k">${'কখগঘ'[k]}</span>${esc(o)}</div>`).join('')}
+      ${q.o.map((o,k)=>`<div class="opt ${k===q.a?'right':k===my?'wrong':''}" style="cursor:default"><span class="k">${'কখগঘ'[k]}</span>${esc(o)}${k===q.a?`<small class="rv-tag ok">✓ ${my===k?'তোমার উত্তর · সঠিক':'সঠিক উত্তর'}</small>`:k===my?'<small class="rv-tag bad">✗ তোমার উত্তর</small>':''}</div>`).join('')}
       <div class="feedback ${my===q.a?'ok':'no'}"><b>${my===undefined?'উত্তর দেওয়া হয়নি':my===q.a?'সঠিক':'ভুল'}</b> · ${esc(q.e)}</div></div>`;}).join('')}
     <button class="btn ghost" data-go="routine">রুটিনে ফিরে যাও</button>
   </div>`;

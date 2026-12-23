@@ -299,6 +299,8 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .rv-btn.on{background:rgba(100,116,139,.08);border-color:rgba(100,116,139,.35);color:#475569}
 .opt.mine{border-color:rgba(79,70,229,.55)!important;background:rgba(79,70,229,.07)!important}.rv-mine{margin-left:auto;font-size:11.5px;color:#4338ca;font-weight:700}
 .qb-o span.mine{outline:1.5px dashed rgba(79,70,229,.55);border-radius:8px}
+.qb-o span.ok{color:var(--good);background:var(--good-soft);font-weight:700;border-radius:8px;padding:0 6px}.qb-o span.bad{color:var(--bad);background:var(--bad-soft);font-weight:700;border-radius:8px;padding:0 6px}
+.opt.right{border-width:2px}.opt.wrong{border-width:2px}.rv-tag{margin-left:auto;font-size:11.5px;font-weight:700;white-space:nowrap;padding:2px 8px;border-radius:999px}.rv-tag.ok{color:var(--good);background:var(--good-soft);border:1px solid var(--good)}.rv-tag.bad{color:var(--bad);background:var(--bad-soft);border:1px solid var(--bad)}
 .qb-exbtn{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:999px;border:1px solid rgba(22,163,74,.35);background:rgba(22,163,74,.07);color:#15803d;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .qm-lec{border:1.5px solid #ecc85a;background:linear-gradient(180deg,#fffaeb,#fff);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .qm-lec-h{display:flex;align-items:center;gap:10px}.qm-lec-h>span{font-size:26px}.qm-lec-h b{display:block;font-size:16px;color:#1e6b3a}.qm-lec-h small{display:block;font-size:12.5px;color:var(--muted)}
@@ -3699,7 +3701,7 @@ function vExamResult(){
     </div>
     <h2 style="margin:0;font-size:17px">উত্তরপত্র</h2>
     ${isEnx(r.course)?r.qs.map((ref,i)=>{ const t=enxQ(r.course,ref); if(!t) return ''; const res=enxScore(t,r.ans[i]); return `<section class="eq enx rev" lang="en"><div class="enx-no-h">${i+1}. <small>${bn(res.s)}/${bn(res.m)}</small></div>${enxTaskHTML(t,i,r.ans[i],true,res)}</section>`; }).join(''):''}
-    ${r.qs.map((ref,i)=>{const q=bankQ(r.course,ref); if(!q) return ''; return qReview(r.course,ref,q,r.ans[i],`${i+1}. `);}).join('')}
+    ${r.qs.map((ref,i)=>{const q=bankQ(r.course,ref); if(!q) return ''; return qReview(r.course,ref,q,r.ans[i],`${i+1}. `,true);}).join('')}
     ${again&&first?`<button class="btn ghost" data-exview="${S.examView}">প্রথমবারের উত্তরপত্র দেখো</button>`:''}
     <button class="btn ghost" data-exagain="${S.examView}">আবার দাও</button>
     <button class="btn" data-leader="${S.examView}">মেধাতালিকা দেখো</button>
@@ -3812,14 +3814,15 @@ function wrongList(cid){
 }
 const favKey=(cid,ref)=>`${cid}|${ref.ch}|${ref.n}`;
 const favBtn=(cid,ref)=>{ const on=!!(S.fav&&S.fav[favKey(cid,ref)]); return `<button class="fav-btn ${on?'on':''}" data-fav="${favKey(cid,ref)}" aria-pressed="${on}" aria-label="${on?'প্রিয় থেকে সরাও':'প্রিয়তে রাখো'}">${svg('star')}</button>`; };
-function qReview(cid,ref,q,my,extra){
-  /* উত্তর ও ব্যাখ্যা লুকানো — নিচের "উত্তর" বোতামে খোলে (S.rvOpen), ব্যাখ্যা আলাদা বোতামে (S.rvEx) */
-  const key=`${cid}|${ref.ch}|${ref.n}`, op=!!(S.rvOpen&&S.rvOpen[key]), ex=!!(S.rvEx&&S.rvEx[key]);
+function qReview(cid,ref,q,my,extra,res){
+  /* উত্তর ও ব্যাখ্যা লুকানো — নিচের "উত্তর" বোতামে খোলে (S.rvOpen), ব্যাখ্যা আলাদা বোতামে (S.rvEx)।
+     res = পরীক্ষার ফলাফল: শুরু থেকেই সঠিক উত্তর সবুজ, নিজের ভুল উত্তর লাল (লুকানো নয়) */
+  const key=`${cid}|${ref.ch}|${ref.n}`, op=res||!!(S.rvOpen&&S.rvOpen[key]), ex=!!(S.rvEx&&S.rvEx[key]);
   return `<div class="q-card" style="gap:8px">${q.lv in QLV_SKILL?`<span class="q-skill">${q.mp?'বহুপদী সমাপ্তিসূচক · ':''}${QLV_SKILL[q.lv]}</span>`:''}<div style="display:flex;gap:8px;align-items:flex-start"><p style="margin:0;font-weight:600;flex:1">${extra||''}${mq(q.q)}</p>${favBtn(cid,ref)}</div>
-    ${q.o.map((o,k)=>`<div class="opt ${op?(k===q.a?'right':k===my?'wrong':''):(k===my?'mine':'')}" style="cursor:default"><span class="k">${'কখগঘ'[k]}</span><span>${mq(o)}</span>${!op&&k===my?'<small class="rv-mine">তোমার উত্তর</small>':''}</div>`).join('')}
+    ${q.o.map((o,k)=>`<div class="opt ${op?(k===q.a?'right':k===my?'wrong':''):(k===my?'mine':'')}" style="cursor:default"><span class="k">${'কখগঘ'[k]}</span><span>${mq(o)}</span>${!op&&k===my?'<small class="rv-mine">তোমার উত্তর</small>':''}${res&&k===q.a?`<small class="rv-tag ok">✓ ${my===k?'তোমার উত্তর · সঠিক':'সঠিক উত্তর'}</small>`:''}${res&&k===my&&k!==q.a?'<small class="rv-tag bad">✗ তোমার উত্তর</small>':''}</div>`).join('')}
     ${op?`<div class="feedback ${my===q.a||my===null?'ok':'no'}">${my===null?'':`<b>${my===undefined?'উত্তর দেওয়া হয়নি':my===q.a?'সঠিক':'ভুল'}</b> · `}সঠিক উত্তর: ${'কখগঘ'[q.a]}) ${mq(q.o[q.a])}</div>
       ${q.e?(ex?`<div class="qb-e">💡 ${mq(q.e)}</div><button type="button" class="qb-exbtn" data-rvex="${esc(key)}">▲ ব্যাখ্যা লুকাও</button>`:`<button type="button" class="qb-exbtn" data-rvex="${esc(key)}">💡 ব্যাখ্যা দেখাও ▼</button>`):''}
-      <button type="button" class="rv-btn on" data-rvans="${esc(key)}">🙈 উত্তর লুকাও</button>`
+      ${res?'':`<button type="button" class="rv-btn on" data-rvans="${esc(key)}">🙈 উত্তর লুকাও</button>`}`
     :`<button type="button" class="rv-btn" data-rvans="${esc(key)}">✅ উত্তর</button>`}</div>`;
 }
 /* প্রতিটি শ্রেণির পরীক্ষার টাইল (রুটিনের নিচে, কোর্স পাতায় ও পরীক্ষা পাতায়) */
@@ -4853,7 +4856,7 @@ function qbSetView(st,b){ const C=COURSES[st.cid], L='কখগঘ', stu=qbStude
     const head=`<h3 class="qb-sec">বহুনির্বাচনি অভীক্ষা <small>(${bn(mq_.length)}টি · প্রতিটি ১ নম্বর)</small></h3>`;
     mcq=!open?head+`<div class="qb-lock"><div class="qb-lock-bg" aria-hidden="true">${mq_.slice(0,3).map((x,i)=>`<p>${bn(i+1)}. ${mq(x.q)}</p><p>ক) ··· &nbsp; খ) ··· &nbsp; গ) ··· &nbsp; ঘ) ···</p>`).join('')}</div>
       <div class="qb-lock-c"><span class="qb-lock-ic">🔒</span><b>MCQ অংশ পরীক্ষা দিয়ে খোলো</b><span>${bn(mq_.length)}টি প্রশ্ন · ${bn(mq_.length)} মিনিট · সময় শেষে নিজে থেকে জমা হবে</span><small>পরীক্ষা শেষে সব প্রশ্ন, সঠিক উত্তর ও ব্যাখ্যা খুলে যাবে</small><button class="btn" data-qbexam="${st.id}">⏱ পরীক্ষা শুরু করো</button></div></div>`
-      :(d&&d.score!=null?`<div class="qb-res"><b>✅ MCQ ফলাফল: ${bn(d.score)}/${bn(d.total)}</b></div>`:'')+head+`<ol class="qb-mcq">${mq_.map((x,i)=>{ const my=d&&d.ans?d.ans[i]:undefined; const kk=st.id+'|'+i, op=showA&&!!(S.qbRv&&S.qbRv[kk]); return `<li><div class="qb-q">${mq(qbClean(x.q,st))}</div><div class="qb-o">${(x.o||[]).map((o,j)=>`<span class="${op&&j===+x.a?'ok':''}${op&&d&&my===j&&j!==+x.a?' bad':''}${!op&&d&&my===j?' mine':''}">${L[j]}) ${mq(o)}</span>`).join('')}</div>${showA?`<button type="button" class="rv-btn${op?' on':''}" data-qbrv="${kk}">${op?'🙈 উত্তর লুকাও':'✅ উত্তর'}</button>`:''}${op&&x.e?(S.qbEx&&S.qbEx[st.id+'|'+i]?`<div class="qb-e">💡 ${mq(x.e)}</div><button type="button" class="qb-exbtn" data-qbex="${st.id}|${i}">▲ ব্যাখ্যা লুকাও</button>`:`<button type="button" class="qb-exbtn" data-qbex="${st.id}|${i}">💡 ব্যাখ্যা দেখাও ▼</button>`):''}</li>`; }).join('')}</ol>`; }
+      :(d&&d.score!=null?`<div class="qb-res"><b>✅ MCQ ফলাফল: ${bn(d.score)}/${bn(d.total)}</b></div>`:'')+head+`<ol class="qb-mcq">${mq_.map((x,i)=>{ const my=d&&d.ans?d.ans[i]:undefined; const kk=st.id+'|'+i, op=showA; return `<li><div class="qb-q">${mq(qbClean(x.q,st))}</div><div class="qb-o">${(x.o||[]).map((o,j)=>`<span class="${op&&j===+x.a?'ok':''}${op&&d&&my===j&&j!==+x.a?' bad':''}${!op&&d&&my===j?' mine':''}">${L[j]}) ${mq(o)}${op&&j===+x.a?' ✓':''}${op&&d&&my===j&&j!==+x.a?' ✗':''}</span>`).join('')}</div>${showA?`<div class="feedback ${my===+x.a?'ok':'no'}" style="margin-top:6px"><b>${my===undefined||my===null?'উত্তর দেওয়া হয়নি':my===+x.a?'সঠিক':'ভুল'}</b> · সঠিক উত্তর: ${L[+x.a]}) ${mq(x.o[+x.a])}</div>`:''}${op&&x.e?(S.qbEx&&S.qbEx[st.id+'|'+i]?`<div class="qb-e">💡 ${mq(x.e)}</div><button type="button" class="qb-exbtn" data-qbex="${st.id}|${i}">▲ ব্যাখ্যা লুকাও</button>`:`<button type="button" class="qb-exbtn" data-qbex="${st.id}|${i}">💡 ব্যাখ্যা দেখাও ▼</button>`):''}</li>`; }).join('')}</ol>`; }
   const sqH=sq_.length?`<h3 class="qb-sec">সংক্ষিপ্ত-উত্তর প্রশ্ন</h3>${st.sNote?`<p class="qb-rule">${esc(st.sNote)}</p>`:''}<ol class="qb-sq">${sq_.map(x=>`<li data-l="${esc(x.l||'')}"><div class="qb-q">${mq(qbClean(x.q,st))}</div>${sol(st.id+'|s|'+x.n,x.a,'সমাধান')}</li>`).join('')}</ol>`:'';
   let lastSec=''; const cqH=cq_.length?`<h3 class="qb-sec">সৃজনশীল প্রশ্ন</h3>${st.cNote?`<p class="qb-rule">${esc(st.cNote)}</p>`:''}<div class="qb-cq">${cq_.map(x=>{ const sh=x.sec&&x.sec!==lastSec?`<h4 class="qb-div">${esc(x.sec)}</h4>`:''; lastSec=x.sec||lastSec;
     return sh+`<div class="qb-cqi"><div class="qb-q"><b class="qb-no">${bn(x.no||'')}.</b> ${mq(qbClean(x.stem,st))}</div><div class="qb-parts">${(x.p||[]).map((p,j)=>`<span>${L[j]}) ${mq(p)} <small>[${bn(qmCqMarks(x)[j])}]</small></span>`).join('')}</div>${sol(st.id+'|c|'+x.n,x.a,'সমাধান')}</div>`; }).join('')}</div>`:'';
