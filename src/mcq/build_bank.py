@@ -82,6 +82,10 @@ bank['c7b1'] = {}   # ৭ম বাংলা ১ম পত্র: ban71/chN.txt 
 for ch in range(1, 28):
     f = root / f'src/mcq/cha{ch}.json'
     if f.exists(): bank['c7b1'][str(ch)] = json.loads(f.read_text(encoding='utf-8'))
+bank['c6b'] = {}   # ৬ষ্ঠ বাংলা ২য় পত্র: ban6/chN.txt → build_sci8.py ban6 → chpN.json (অধ্যায় ১–৮ ব্যাকরণ; ৯–১৪ নির্মিতি রচনামূলক cq_c6b_N)
+for ch in range(1, 9):
+    f = root / f'src/mcq/chp{ch}.json'
+    if f.exists(): bank['c6b'][str(ch)] = json.loads(f.read_text(encoding='utf-8'))
 bank['c7b'] = {}   # ৭ম বাংলা ২য় পত্র: ban7/chN.txt → build_sci8.py ban7 → chbN.json (পাঠ ১–১৯ ব্যাকরণ; ২০–২৪ নির্মিতি রচনামূলক cq_c7b_N)
 for ch in range(1, 20):
     f = root / f'src/mcq/chb{ch}.json'
