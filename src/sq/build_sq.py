@@ -3,10 +3,10 @@ import json, glob, os, re, sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from syllabus_hide import hidden
 here=os.path.dirname(os.path.abspath(__file__)); SQ={}; CQ={}; CQB_IDS=set()
 for f in sorted(glob.glob(os.path.join(here,'*.json'))):
-    m=re.match(r'(cqb_|cqs_|cqz_|cq_|sqb_)?([a-z0-9]+?)_(\d+)\.json$',os.path.basename(f))
+    m=re.match(r'(cqb_|cqs_|cqz_|cqn_|cq_|sqb_)?([a-z0-9]+?)_(\d+)\.json$',os.path.basename(f))
     if not m: continue
-    d=(CQ if m.group(1) in ('cqb_','cqs_','cqz_','cq_') else SQ).setdefault(m.group(2),{})
-    if m.group(1) in ('cqb_','cqs_','cqz_','sqb_'): d[m.group(3)]=d.get(m.group(3),[])+json.load(open(f))   # বোর্ড প্রশ্ন: অধ্যায়ের সৃজনশীলের শেষে
+    d=(CQ if m.group(1) in ('cqb_','cqs_','cqz_','cqn_','cq_') else SQ).setdefault(m.group(2),{})
+    if m.group(1) in ('cqb_','cqs_','cqz_','cqn_','sqb_'): d[m.group(3)]=d.get(m.group(3),[])+json.load(open(f))   # বোর্ড প্রশ্ন: অধ্যায়ের সৃজনশীলের শেষে
     else: d[m.group(3)]=json.load(open(f))
     if m.group(1)=='cqb_': CQB_IDS.update((m.group(2),m.group(3),x.get('n')) for x in json.load(open(f)))
     if not m.group(1) or m.group(1)=='sqb_':   # সিলেবাস-বহির্ভূত সংক্ষিপ্ত প্রশ্ন বাদ (syllabus_hide.py)
@@ -22,6 +22,10 @@ BQ_LATE=('dh25_','rj25_','ct25_','je25_','cu25_','dh24q_','my24_','rj24_','dn24_
 _late=lambda x: str(x.get('n','')).startswith(BQ_LATE)
 for _c in CQ.values():
     for _k,_v in _c.items(): _c[_k]=[x for x in _v if not _late(x)]+[x for x in _v if _late(x)]
+# নতুন যোগ (cqn_ ফাইল, n = 'x<ব্যাচ>_…'): অধ্যায়ের একদম শেষে — আগের সব প্রশ্নের (বোর্ডসহ) নম্বর অপরিবর্তিত থাকে
+_newq=lambda x: str(x.get('n','')).startswith('x')
+for _c in CQ.values():
+    for _k,_v in _c.items(): _c[_k]=[x for x in _v if not _newq(x)]+[x for x in _v if _newq(x)]
 js=lambda o: json.dumps(o,ensure_ascii=False,separators=(',',':'))
 sys.path.insert(0,os.path.join(here,'..')); import encjs
 QB=json.load(open(os.path.join(here,'qb_sets.json'))) if os.path.exists(os.path.join(here,'qb_sets.json')) else []
