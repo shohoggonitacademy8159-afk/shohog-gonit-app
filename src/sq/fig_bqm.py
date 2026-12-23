@@ -370,6 +370,80 @@ def _():
     lab(ax, Aa, 'A', 0, .12); lab(ax, Bb, 'B', 0, -.13); lab(ax, Pp, 'P', -.1, 0); lab(ax, O, 'O', .1, .06)
     save(f, 'ct24m_17.png')
 
+# ===================== সিলেট ২০২৪ =====================
+@fig('sy24')
+def _():
+    f, ax = new(1.6, 1.6); O = A(0, 0); circ(ax, O, 1); N = P(60); M_ = P(240); Pp = P(0)
+    seg(ax, M_, N); seg(ax, O, Pp); arc(ax, O, Pp, N, .25); dot(ax, O)
+    lab(ax, N, 'N', .08, .1); lab(ax, M_, 'M', -.05, -.12); lab(ax, Pp, 'P', .13, 0); lab(ax, O, 'O', -.12, .04)
+    txt(ax, O, '60°', .3, .17, fs=7); save(f, 'sy24m_21.png')
+
+# ===================== যশোর ২০২৪ =====================
+@fig('je24')
+def _():
+    f, ax = new(1.6, 1.6); O = A(0, 0); circ(ax, O, 1)
+    Aa, E, B, C, D = P(100), P(70), P(165), P(265), P(325)
+    poly(ax, Aa, B, C, D); seg(ax, B, E); seg(ax, E, D); seg(ax, Aa, D); seg(ax, B, O); seg(ax, O, D); dot(ax, O)
+    for p_, t, dx, dy in ((Aa, 'A', -.02, .12), (E, 'E', .08, .1), (B, 'B', -.13, 0), (C, 'C', 0, -.13), (D, 'D', .12, -.05), (O, 'O', 0, .12)): lab(ax, p_, t, dx, dy)
+    save(f, 'je24m_3.png')
+    f, ax = new(2.2, 1.6); Aa = A(1, 1.7); B = A(0, 0); C = A(1.9, 0)
+    D = Aa + (B - Aa)*.55; E = Aa + (C - Aa)*.55; F = D + (C - B)
+    poly(ax, Aa, B, C); seg(ax, D, F); seg(ax, F, C); arc(ax, Aa, B, C, .22); arc(ax, E, F, C, .15)
+    for p_, t, dx, dy in ((Aa, 'A', 0, .12), (B, 'B', -.1, -.05), (C, 'C', .1, -.06), (D, 'D', -.12, .03), (E, 'E', .02, .14), (F, 'F', .12, 0)): lab(ax, p_, t, dx, dy)
+    txt(ax, Aa, '60°', 0, -.35, fs=7); txt(ax, E, '50°', .3, -.13, fs=7)
+    save(f, 'je24m_14.png')
+    f, ax = new(2.1, 1.6); Y = A(0, 0); Z = A(2, 0); X = A(1, math.tan(math.radians(55)))
+    t = math.tan(math.radians(27.5)); O = A(1, t)
+    poly(ax, X, Y, Z); seg(ax, Y, O); seg(ax, O, Z)
+    for v, p_, q in ((Y, Z, O), (Y, O, X), (Z, O, Y), (Z, X, O)): arc(ax, v, p_, q, .28)
+    lab(ax, X, 'X', 0, .12); lab(ax, Y, 'Y', -.1, -.05); lab(ax, Z, 'Z', .1, -.05); lab(ax, O, 'O', 0, .14)
+    save(f, 'je24m_29.png')
+
+# ===================== বরিশাল ২০২৪ =====================
+@fig('ba24')
+def _():
+    f, ax = new(2.0, 1.6); B = A(0, 0); C = A(1, 0); Aa = A(.5, .5/math.tan(math.radians(20))); D = A(1.6, 0)
+    poly(ax, Aa, B, C); ray(ax, C, D, .1); arc(ax, Aa, B, C, .25)
+    lab(ax, Aa, 'A', 0, .12); lab(ax, B, 'B', -.1, 0); lab(ax, C, 'C', 0, -.12); lab(ax, D, 'D', .25, 0)
+    txt(ax, Aa, '40°', 0, -.4, fs=7); save(f, 'ba24m_20.png')
+    f, ax = new(1.6, 1.6); O = A(0, 0); circ(ax, O, 1)
+    Aa, B = A(-.6, .8), A(-.6, -.8); C, D = A(.6, .8), A(.6, -.8); E, F = A(-.6, 0), A(.6, 0)
+    seg(ax, Aa, B); seg(ax, C, D); seg(ax, E, F); rmark(ax, E, F, Aa, .08); rmark(ax, F, E, C, .08); dot(ax, O)
+    for p_, t, dx, dy in ((Aa, 'A', -.08, .1), (B, 'B', -.08, -.1), (C, 'C', .08, .1), (D, 'D', .08, -.1), (E, 'E', -.12, .08), (F, 'F', .12, .08), (O, 'O', 0, -.12)): lab(ax, p_, t, dx, dy)
+    save(f, 'ba24m_22.png')
+    f, ax = new(1.7, 1.4); B = A(0, 0); C = A(1.6, 0); Aa = A(.8, 1.3); Pp = Aa + (B - Aa)*.5; Q = Aa + (C - Aa)*.5
+    poly(ax, Aa, B, C); seg(ax, Pp, Q); seg(ax, B, Q); seg(ax, C, Pp)
+    O = A(.8, 1.3*.5*2/3*1.0)
+    lab(ax, Aa, 'A', 0, .1); lab(ax, B, 'B', -.1, 0); lab(ax, C, 'C', .1, 0); lab(ax, Pp, 'P', -.1, .03); lab(ax, Q, 'Q', .1, .03); lab(ax, A(.8, .43), 'O', 0, -.12)
+    save(f, 'ba24m_24.png')
+    f, ax = new(2.3, 1.5); O = A(0, 0); r = .55; Aa = A(1.1, 0); circ(ax, O, r)
+    t = math.degrees(math.acos(r/1.1)); B = P(t, r); C = P(-t, r); D = P(180, r)
+    ray(ax, Aa, B, .3); ray(ax, Aa, C, .3); seg(ax, O, B); seg(ax, O, C); seg(ax, D, B); seg(ax, D, C); dot(ax, O)
+    lab(ax, Aa, 'A', .1, 0); lab(ax, B, 'B', 0, .13); lab(ax, C, 'C', 0, -.13); lab(ax, D, 'D', -.12, 0); lab(ax, O, 'O', -.03, .1)
+    save(f, 'ba24m_26.png')
+
+# ===================== ঢাকা ২০২৩ =====================
+@fig('dh23')
+def _():
+    f, ax = new(1.7, 1.6); O = A(0, 0); circ(ax, O, 1); Aa = P(217, 1); B = P(323, 1); D = (Aa + B)/2
+    poly(ax, O, Aa, B); seg(ax, O, D); rmark(ax, D, B, O, .08); dot(ax, O)
+    lab(ax, O, 'O', 0, .12); lab(ax, Aa, 'A', -.1, .05); lab(ax, B, 'B', .1, .05); lab(ax, D, 'D', 0, -.12)
+    txt(ax, (O + Aa)/2, '5cm', -.12, .06, fs=6); txt(ax, (O + D)/2, '4cm', -.15, 0, fs=6)
+    save(f, 'dh23m_17.png')
+    f, ax = new(1.9, 1.6); O = A(0, 0); circ(ax, O, 1); Pp = P(125); S = P(25); R = P(285); Q = P(220); T = R + (R - Q)*.9
+    poly(ax, Pp, S, R, Q); seg(ax, R, T); dot(ax, O); arc(ax, Pp, Q, S, .22)
+    lab(ax, Pp, 'P', -.05, .1); lab(ax, S, 'S', .12, 0); lab(ax, R, 'R', 0, -.13); lab(ax, Q, 'Q', -.1, -.08); lab(ax, T, 'T', .1, 0)
+    txt(ax, Pp, '70°', .22, -.3, fs=7); save(f, 'dh23m_19.png')
+    f, ax = new(1.9, 1.2); Aa = A(0, 0); C = A(4, 0); B = A(0, 3)
+    poly(ax, Aa, B, C); rmark(ax, Aa, C, B, .3)
+    lab(ax, Aa, 'A', -.25, 0); lab(ax, B, 'B', -.25, .1); lab(ax, C, 'C', .25, 0)
+    txt(ax, (Aa + B)/2, '3', -.25, 0); txt(ax, (Aa + C)/2, '4', 0, -.3); save(f, 'dh23m_21.png')
+    f, ax = new(1.7, 1.7); O = A(0, 0); circ(ax, O, 1); Aa = P(90); B = P(210); C = P(270); D = P(330)
+    poly(ax, Aa, B, C, D); seg(ax, B, O); seg(ax, O, D); dot(ax, O); arc(ax, Aa, B, D, .25)
+    t = np.linspace(math.radians(30), math.radians(150), 30); ax.plot(.18*np.cos(t), .18*np.sin(t) - .0, color='k', lw=.8)
+    lab(ax, Aa, 'A', 0, .12); lab(ax, B, 'B', -.12, 0); lab(ax, C, 'C', 0, -.13); lab(ax, D, 'D', .12, 0); lab(ax, O, 'O', 0, -.14)
+    txt(ax, Aa, 'x', 0, -.38, fs=8); txt(ax, O, '4x', 0, .3, fs=8); save(f, 'dh23m_27.png')
+
 if __name__ == '__main__':
     for sid in (sys.argv[1:] or FIGS):
         for fn in FIGS[sid]: fn()
