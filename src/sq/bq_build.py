@@ -44,6 +44,10 @@ for (cid,ch),items in sby.items():
 ext=os.path.join(os.path.dirname(here),'mcq','ext')
 for f in glob.glob(os.path.join(ext,'L3_*.json')): os.remove(f)
 for (cid,ch),items in mby.items(): json.dump(items,open(os.path.join(ext,f'L3_{cid}_{ch}.json'),'w'),ensure_ascii=False,indent=1)
+# প্রথম প্রকাশিত দলের (প্রথম ৪টি বোর্ড) প্রশ্ন অধ্যায়ের ভিতরে একসাথে মান-ক্রমে ছিল — সেই ক্রম ঠিক রাখা হলো; পরের বোর্ডগুলো প্রত্যেকে নিজের ভিতরে মান-ক্রমে, শেষে
+_g1={'dh25','my25','rj25','dn25'}
+for k,v in m4.items():
+    a=[x for x in v if x['b'].split('_')[0] in _g1]; m4[k]=sorted(a,key=lambda x:_lvo.get(x['lv'],1))+[x for x in v if x['b'].split('_')[0] not in _g1]
 for f in glob.glob(os.path.join(ext,'L5_*.json')): os.remove(f)
 for (cid,ch),items in m4.items(): json.dump(items,open(os.path.join(ext,f'L5_{cid}_{ch}.json'),'w'),ensure_ascii=False,indent=1)
 _LS=['dh25','my25','rj25','ct25','je25','cu25','dh24','my24','rj24','dn24','cu24','ct24','sy24','je24','ba24','ba25','ba23','dn23','je23','rj23','sy23','dh23','my23','cu23','ct23','dn25','sy25']   # ২০২৫ সাধারণ গণিতের সেট তালিকার শেষে (আগের সেটগুলোর ক্রম অপরিবর্তিত)
