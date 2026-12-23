@@ -247,6 +247,72 @@ def _():
     lab(ax, Pp, 'P', .15, 0); lab(ax, Aa, 'A', .1, .15); lab(ax, B, 'B', .05, -.17); lab(ax, O, 'O', -.12, .05); txt(ax, Pp, '45°', -.65, 0, fs=8)
     save(f, 'ba25m_29.png')
 
+# ===================== ঢাকা ২০২৪ =====================
+@fig('dh24')
+def _():
+    f, ax = new(1.4, 1.4); Aa = A(1, 1.8); B = A(0, 0); C = A(2, 0); D = (Aa + B)/2; E_ = (Aa + C)/2
+    poly(ax, Aa, B, C); seg(ax, D, E_)
+    lab(ax, Aa, 'A', 0, .15); lab(ax, B, 'B', -.14, 0); lab(ax, C, 'C', .14, 0); lab(ax, D, 'D', -.14, .05); lab(ax, E_, 'E', .14, .05)
+    save(f, 'dh24m_10.png')
+    f, ax = new(1.8, 1.4); Q = A(0, 0); Rr = A(1, 0); Pp = A(0, math.sqrt(3))
+    poly(ax, Pp, Q, Rr); rmark(ax, Q, Rr, Pp, .09); arc(ax, Rr, Q, Pp, .22)
+    lab(ax, Pp, 'P', 0, .1); lab(ax, Q, 'Q', -.08, -.05); lab(ax, Rr, 'R', .1, 0); txt(ax, Rr, 'θ', -.3, .1, fs=8)
+    txt(ax, (Pp + Q)/2, '√3', -.13, 0); txt(ax, (Q + Rr)/2, '1', 0, -.1)
+    save(f, 'dh24m_14.png')
+    f, ax = new(1.8, 1.3); O_ = A(0, 0); Aa = A(-1.3, 0); B = A(1.3, 0); D = A(0, 1.3); C = P(45, 1.35)
+    seg(ax, Aa, B); seg(ax, O_, D); seg(ax, O_, C); rmark(ax, O_, B, D, .12)
+    lab(ax, Aa, 'A', -.12, 0); lab(ax, B, 'B', .12, 0); lab(ax, O_, 'O', 0, -.13); lab(ax, D, 'D', .1, .05); lab(ax, C, 'C', .1, .08)
+    save(f, 'dh24m_17.png')
+    f, ax = new(1.6, 1.6); circ(ax); Aa = P(90); B = P(210); C = P(330)
+    poly(ax, Aa, B, C); seg(ax, O, Aa); seg(ax, O, B); seg(ax, O, C)
+    lab(ax, Aa, 'A', 0, .12); lab(ax, B, 'B', -.12, -.05); lab(ax, C, 'C', .12, -.05); lab(ax, O, 'O', .1, .1)
+    save(f, 'dh24m_19.png')
+
+# ===================== ময়মনসিংহ ২০২৪ =====================
+@fig('my24')
+def _():
+    f, ax = new(2.3, 1.4); h = math.sqrt(3); Pp = A(0, h); Q = A(-1, 0); S = A(0, 0); Rr = A(h, 0)
+    for a_, b_ in [(A(-1.8, h), A(2.6, h)), (A(-1.8, 0), A(2.6, 0))]: seg(ax, a_, b_)
+    ax.annotate('', xy=A(-1.9, h), xytext=A(-1.5, h), arrowprops=dict(arrowstyle='->', lw=1)); ax.annotate('', xy=A(2.7, h), xytext=A(2.3, h), arrowprops=dict(arrowstyle='->', lw=1))
+    ax.annotate('', xy=A(-1.9, 0), xytext=A(-1.5, 0), arrowprops=dict(arrowstyle='->', lw=1)); ax.annotate('', xy=A(2.7, 0), xytext=A(2.3, 0), arrowprops=dict(arrowstyle='->', lw=1))
+    seg(ax, Pp, Q); seg(ax, Pp, S); seg(ax, Pp, Rr); rmark(ax, S, Rr, Pp, .14); arc(ax, Pp, A(-1, h), Q, .3)
+    lab(ax, A(-1.9, h), 'A', -.15, 0); lab(ax, A(2.7, h), 'B', .15, 0); lab(ax, A(-1.9, 0), 'C', -.15, 0); lab(ax, A(2.7, 0), 'D', .15, 0)
+    lab(ax, Pp, 'P', 0, .17); lab(ax, Q, 'Q', 0, -.18); lab(ax, S, 'S', 0, -.18); lab(ax, Rr, 'R', 0, -.18)
+    txt(ax, Pp, '60°', -.32, -.12, fs=7); txt(ax, (Pp + S)/2, '√3', .2, .1, fs=8); txt(ax, (Pp + Rr)/2, '√6', .2, .15, fs=8)
+    save(f, 'my24m_3.png')
+    f, ax = new(1.5, 1.6); Pp = A(1, 2); Q = A(0, 0); Rr = A(2, 0); S = A(1, 0); D = (Pp + Q)/2; E_ = (Pp + Rr)/2
+    poly(ax, Pp, Q, Rr); seg(ax, D, E_); seg(ax, Pp, S)
+    lab(ax, Pp, 'P', 0, .15); lab(ax, Q, 'Q', -.13, 0); lab(ax, Rr, 'R', .13, 0); lab(ax, S, 'S', 0, -.15); lab(ax, D, 'D', -.15, 0); lab(ax, E_, 'E', .15, 0)
+    save(f, 'my24m_10.png')
+    f, ax = new(1.5, 1.6); Pp = A(0, 0); Q = A(2, 0); Rr = A(1, 1/math.tan(math.radians(20))); O_ = A(1, 1/math.tan(math.radians(35)))
+    poly(ax, Pp, Q, Rr); seg(ax, Pp, O_); seg(ax, Q, O_)
+    lab(ax, Pp, 'P', -.12, 0); lab(ax, Q, 'Q', .12, 0); lab(ax, Rr, 'R', 0, .15); lab(ax, O_, 'O', 0, .17)
+    save(f, 'my24m_25.png')
+    f, ax = new(1.7, 1.7); circ(ax); Aa = P(180); B = P(0); C = P(40); D = P(110)
+    seg(ax, Aa, B); seg(ax, Aa, C); seg(ax, Aa, D); seg(ax, D, C); dot(ax, O); tick(ax, Aa, D, 2, .05); tick(ax, D, C, 2, .05); arc(ax, Aa, B, C, .3)
+    lab(ax, Aa, 'A', -.12, 0); lab(ax, B, 'B', .12, 0); lab(ax, C, 'C', .1, .08); lab(ax, D, 'D', -.05, .12); lab(ax, O, 'O', 0, -.12); txt(ax, Aa, '20°', .45, .08, fs=7)
+    save(f, 'my24m_27.png')
+
+# ===================== রাজশাহী ২০২৪ =====================
+@fig('rj24')
+def _():
+    f, ax = new(2.3, 1.3); Aa = A(0, 0); B = A(1.5, 0); C = A(1.5, 1.1); D = A(0, 1.1); E_ = A(3, 0); F_ = A(1.5, .55)
+    poly(ax, Aa, B, C, D); seg(ax, B, E_); seg(ax, D, E_); tick(ax, Aa, B, 2); tick(ax, B, E_, 2)
+    lab(ax, Aa, 'A', -.12, 0); lab(ax, B, 'B', 0, -.13); lab(ax, C, 'C', .1, .08); lab(ax, D, 'D', -.12, .05); lab(ax, E_, 'E', .12, 0); lab(ax, F_, 'F', .12, .05)
+    save(f, 'rj24m_9.png')
+    f, ax = new(1.8, 1.3); B = A(0, 0); C = A(1.2, 0); D = A(2.2, 0); Aa = A(0, 1.3)
+    poly(ax, Aa, B, C); seg(ax, C, D); rmark(ax, B, C, Aa, .1); arc(ax, C, D, Aa, .25)
+    lab(ax, Aa, 'A', 0, .12); lab(ax, B, 'B', -.12, 0); lab(ax, C, 'C', 0, -.13); lab(ax, D, 'D', .1, -.1)
+    save(f, 'rj24m_25.png')
+    f, ax = new(1.5, 1.5); circ(ax); D = P(90); Aa = P(205); B = P(-25); C = A(0, Aa[1])
+    seg(ax, Aa, B); seg(ax, O, Aa); seg(ax, O, B); seg(ax, O, C); rmark(ax, C, B, O, .08); dot(ax, O)
+    lab(ax, D, 'D', 0, .12); lab(ax, O, 'O', 0, .12); lab(ax, Aa, 'A', -.12, 0); lab(ax, B, 'B', .12, 0); lab(ax, C, 'C', .03, -.12)
+    save(f, 'rj24m_27.png')
+    f, ax = new(1.4, 1.3); Aa = A(0, 0); B = A(3, 0); C = A(0, 2)
+    poly(ax, Aa, B, C); rmark(ax, Aa, B, C, .22); arc(ax, B, Aa, C, .45)
+    lab(ax, Aa, 'A', -.15, -.1); lab(ax, B, 'B', .2, 0); lab(ax, C, 'C', 0, .2); txt(ax, (Aa + C)/2, '2', -.2, 0); txt(ax, (Aa + B)/2, '3', 0, -.22)
+    save(f, 'rj24m_29.png')
+
 if __name__ == '__main__':
     for sid in (sys.argv[1:] or FIGS):
         for fn in FIGS[sid]: fn()
