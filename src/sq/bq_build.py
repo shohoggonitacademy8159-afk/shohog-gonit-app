@@ -20,15 +20,33 @@ for mod in WLATE:
     _cid,M=_late[mod]
     for ch,it in getattr(M,'ITEMS',[]): by.setdefault((_cid,ch),[]).append(it)
     for ch,it in getattr(M,'SITEMS',[]): sby.setdefault((_cid,ch),[]).append(it)
+# ২০২৩–২০২৫ বোর্ডের MCQ (gen_bqm_<sid>.py): আগের সব বোর্ড-MCQ এর পরে (L5_) — আগের নম্বর বদলায় না; নতুন বোর্ড তালিকার শেষে যোগ হবে
+MPAPERS=['gen_bqm_dh25','gen_bqm_my25','gen_bqm_rj25','gen_bqm_dn25']
+m4={}
+_lvo={'সহজ':0,'মধ্যম':1,'কঠিন':2}
+for mod in MPAPERS:
+    M=importlib.import_module(mod)
+    for ch,it in sorted(M.MITEMS,key=lambda t:_lvo.get(t[1]['lv'],1)): m4.setdefault(('c10',ch),[]).append(dict(it,ex='বোর্ড'))
+    st=next((x for x in SETS if x['id']==M.SID),None)
+    if st is None:   # লিখিত অংশের সেট নেই (দিনাজপুর/সিলেট ২০২৫): নতুন সেট, লিখিত প্রশ্ন থাকলে সেগুলোও
+        import bq_gm25; W=importlib.import_module('gen_bq_'+M.SID) if os.path.exists(os.path.join(here,'gen_bq_'+M.SID+'.py')) else None
+        st={'id':M.SID,'cid':'c10','kind':'board','title':M.TITLE,'meta':'এসএসসি · গণিত · বিষয় কোড ১০৯','mins':150 if W else 30,'marks':70 if W else 30,'tag':M.TAG.strip(),'s':[]}
+        if W: st.update(sNote='',cNote='ক বিভাগ (বীজগণিত) থেকে দুটি, খ বিভাগ (জ্যামিতি) থেকে দুটি, গ বিভাগ (ত্রিকোণমিতি ও পরিমিতি) থেকে দুটি এবং ঘ বিভাগ (পরিসংখ্যান) থেকে একটি করে মোট সাতটি প্রশ্নের উত্তর দাও: ১০×৭ = ৭০',
+                        c=[{'ch':ch,'n':it['n'],'no':int(it['n'].split('_')[1]),'sec':bq_gm25._sec(int(it['n'].split('_')[1]))} for ch,it in W.ITEMS])
+        SETS.append(st)
+    st['m']=M.M
 _b10={ch:v for (c,ch),v in by.items() if c=='c10'}; import bq_c10_7_fig; bq_c10_7_fig.apply(_b10)   # অধ্যায় ৭ এর বোর্ড সৃজনশীলে অঙ্কনের চিত্র ও বইয়ের সম্পাদ্য নম্বর
-for f in glob.glob(os.path.join(here,'cqb_*.json'))+glob.glob(os.path.join(here,'sqb_*.json')): os.remove(f)
+for f in glob.glob(os.path.join(here,'cqb_*.json'))+glob.glob(os.path.join(here,'sqb_*.json')):   # শুধু বোর্ড-প্রশ্নের ফাইল (অন্য উৎসের sqb_c8_* ইত্যাদি নয়)
+    if all(x.get('ex')=='বোর্ড' for x in json.load(open(f))): os.remove(f)
 for (cid,ch),items in sby.items():
     ns=[x['n'] for x in items]; assert len(ns)==len(set(ns)),ch
     json.dump(items,open(os.path.join(here,f'sqb_{cid}_{ch}.json'),'w'),ensure_ascii=False,indent=1)
 ext=os.path.join(os.path.dirname(here),'mcq','ext')
 for f in glob.glob(os.path.join(ext,'L3_*.json')): os.remove(f)
 for (cid,ch),items in mby.items(): json.dump(items,open(os.path.join(ext,f'L3_{cid}_{ch}.json'),'w'),ensure_ascii=False,indent=1)
-_LS=['dh25','my25','rj25','ct25','je25','cu25','dh24','my24','rj24','dn24','cu24','ct24','sy24','je24','ba24','ba25','ba23','dn23','je23','rj23','sy23','dh23','my23','cu23','ct23']   # ২০২৫ সাধারণ গণিতের সেট তালিকার শেষে (আগের সেটগুলোর ক্রম অপরিবর্তিত)
+for f in glob.glob(os.path.join(ext,'L5_*.json')): os.remove(f)
+for (cid,ch),items in m4.items(): json.dump(items,open(os.path.join(ext,f'L5_{cid}_{ch}.json'),'w'),ensure_ascii=False,indent=1)
+_LS=['dh25','my25','rj25','ct25','je25','cu25','dh24','my24','rj24','dn24','cu24','ct24','sy24','je24','ba24','ba25','ba23','dn23','je23','rj23','sy23','dh23','my23','cu23','ct23','dn25','sy25']   # ২০২৫ সাধারণ গণিতের সেট তালিকার শেষে (আগের সেটগুলোর ক্রম অপরিবর্তিত)
 SETS.sort(key=lambda s_:_LS.index(s_['id'])+1 if s_['id'] in _LS else 0)
 json.dump(SETS,open(os.path.join(here,'qb_sets.json'),'w'),ensure_ascii=False,indent=1)
 for (cid,ch),items in by.items():
