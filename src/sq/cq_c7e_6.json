@@ -128,5 +128,325 @@
   "a": "Health is wealth. If we lose our health, we lose everything. So, we should take nutritious food, do regular exercise and keep ourselves neat and clean.",
   "mk": "0.5 × 10 = 5",
   "mv": 5
+ },
+ {
+  "n": "e14",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nrafi is a good boy he gets up early in the morning after washing his face he sits at his reading table he reads writes and does his homework then he goes to school",
+  "p": [],
+  "a": "Rafi is a good boy. He gets up early in the morning. After washing his face, he sits at his reading table. He reads, writes and does his homework. Then he goes to school.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e15",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nwhere are you going mina asked her mother i am going to the library said mina come back soon said her mother",
+  "p": [],
+  "a": "\"Where are you going, Mina?\" asked her mother. \"I am going to the library,\" said Mina. \"Come back soon,\" said her mother.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e16",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nbangladesh is a land of rivers the padma the meghna and the jamuna are the main rivers rivers help us in many ways can we live without rivers",
+  "p": [],
+  "a": "Bangladesh is a land of rivers. The Padma, the Meghna and the Jamuna are the main rivers. Rivers help us in many ways. Can we live without rivers?",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e17",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nwhat a beautiful day it is the sky is blue birds are singing children are playing in the field everyone looks happy",
+  "p": [],
+  "a": "What a beautiful day it is! The sky is blue. Birds are singing. Children are playing in the field. Everyone looks happy.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e18",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nmy name is nadia i read in class seven at rajshahi government girls' high school my father is a doctor and my mother is a teacher i have a brother named nayeem",
+  "p": [],
+  "a": "My name is Nadia. I read in class seven at Rajshahi Government Girls' High School. My father is a doctor and my mother is a teacher. I have a brother named Nayeem.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e19",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nhave you finished your homework asked the teacher yes sir replied kamal good now go and play said the teacher",
+  "p": [],
+  "a": "\"Have you finished your homework?\" asked the teacher. \"Yes, sir,\" replied Kamal. \"Good! Now go and play,\" said the teacher.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e20",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\ntrees are our friends they give us oxygen food and shade they protect us from floods and storms so we should not cut down trees we should plant more trees",
+  "p": [],
+  "a": "Trees are our friends. They give us oxygen, food and shade. They protect us from floods and storms. So, we should not cut down trees. We should plant more trees.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e21",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nonce a hare and a tortoise ran a race the hare ran fast and then slept under a tree the tortoise kept on walking at last the tortoise won the race slow and steady wins the race",
+  "p": [],
+  "a": "Once a hare and a tortoise ran a race. The hare ran fast and then slept under a tree. The tortoise kept on walking. At last, the tortoise won the race. Slow and steady wins the race.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e22",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nhealth is wealth if we lose our health we lose everything so we should take nutritious food do regular exercise and keep ourselves neat and clean",
+  "p": [],
+  "a": "Health is wealth. If we lose our health, we lose everything. So, we should take nutritious food, do regular exercise and keep ourselves neat and clean.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e23",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\ndhaka is the capital of bangladesh it is a very busy city lalbagh fort ahsan manzil and the national museum are in dhaka have you ever visited these places",
+  "p": [],
+  "a": "Dhaka is the capital of Bangladesh. It is a very busy city. Lalbagh Fort, Ahsan Manzil and the National Museum are in Dhaka. Have you ever visited these places?",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e24",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nalas i have lost my purse cried the old man a boy found it and gave it back to him the old man said thank you my boy may allah bless you",
+  "p": [],
+  "a": "\"Alas! I have lost my purse,\" cried the old man. A boy found it and gave it back to him. The old man said, \"Thank you, my boy. May Allah bless you.\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e25",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nwater is life we need water for drinking cooking washing and bathing but many people do not get pure water what should we do we should not waste water",
+  "p": [],
+  "a": "Water is life. We need water for drinking, cooking, washing and bathing. But many people do not get pure water. What should we do? We should not waste water.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e26",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nlast friday we went to sonargaon we saw the folk art museum panam city and a big lake we came back in the evening it was a wonderful day",
+  "p": [],
+  "a": "Last Friday we went to Sonargaon. We saw the Folk Art Museum, Panam City and a big lake. We came back in the evening. It was a wonderful day.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e27",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nhonesty is the best policy an honest man is loved by all he never tells a lie do you want to be honest then always speak the truth",
+  "p": [],
+  "a": "Honesty is the best policy. An honest man is loved by all. He never tells a lie. Do you want to be honest? Then always speak the truth.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e28",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\npohela boishakh is the first day of the bangla year on this day people wear new clothes they eat panta hilsha and sweets how colourful the day is",
+  "p": [],
+  "a": "Pohela Boishakh is the first day of the Bangla year. On this day, people wear new clothes. They eat panta, hilsha and sweets. How colourful the day is!",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e29",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nwho broke the window asked the headmaster nobody answered then rana stood up and said sir i am sorry i broke it by mistake",
+  "p": [],
+  "a": "\"Who broke the window?\" asked the headmaster. Nobody answered. Then Rana stood up and said, \"Sir, I am sorry. I broke it by mistake.\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e30",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nsumi has a little garden she grows roses marigolds and sunflowers there she waters the plants every morning her garden looks very beautiful",
+  "p": [],
+  "a": "Sumi has a little garden. She grows roses, marigolds and sunflowers there. She waters the plants every morning. Her garden looks very beautiful.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e31",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nthe sundarbans is the largest mangrove forest in the world the royal bengal tiger lives there deer monkeys and crocodiles are also found there we must save this forest",
+  "p": [],
+  "a": "The Sundarbans is the largest mangrove forest in the world. The Royal Bengal Tiger lives there. Deer, monkeys and crocodiles are also found there. We must save this forest.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e32",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nmy mother said to me do not play in the sun i said all right mother i will play in the afternoon",
+  "p": [],
+  "a": "My mother said to me, \"Do not play in the sun.\" I said, \"All right, Mother. I will play in the afternoon.\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e33",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\ncomputer is a wonderful invention it can do many things in a moment we use it in offices banks schools and hospitals can you think of a day without a computer",
+  "p": [],
+  "a": "Computer is a wonderful invention. It can do many things in a moment. We use it in offices, banks, schools and hospitals. Can you think of a day without a computer?",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e34",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nit was a rainy day it rained all day long the roads were muddy we could not go out mother made khichuri for us how tasty it was",
+  "p": [],
+  "a": "It was a rainy day. It rained all day long. The roads were muddy. We could not go out. Mother made khichuri for us. How tasty it was!",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e35",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nkamal and jamal are two brothers kamal is a doctor but jamal is a teacher they live in khulna with their parents both of them are very honest",
+  "p": [],
+  "a": "Kamal and Jamal are two brothers. Kamal is a doctor, but Jamal is a teacher. They live in Khulna with their parents. Both of them are very honest.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e36",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nwhat is your name asked the man my name is rafiq said the boy where do you live asked the man again i live in cumilla replied the boy",
+  "p": [],
+  "a": "\"What is your name?\" asked the man. \"My name is Rafiq,\" said the boy. \"Where do you live?\" asked the man again. \"I live in Cumilla,\" replied the boy.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e37",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nour school has a big library there are many books newspapers and magazines in it we can read books there reading books is a good habit isn't it",
+  "p": [],
+  "a": "Our school has a big library. There are many books, newspapers and magazines in it. We can read books there. Reading books is a good habit, isn't it?",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e38",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\na good student is always punctual he does his lessons regularly he obeys his parents and teachers he never wastes his time everybody loves him",
+  "p": [],
+  "a": "A good student is always punctual. He does his lessons regularly. He obeys his parents and teachers. He never wastes his time. Everybody loves him.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e39",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\ncox's bazar is a famous tourist spot it has the longest sea beach in the world every year thousands of tourists go there have you ever been to cox's bazar",
+  "p": [],
+  "a": "Cox's Bazar is a famous tourist spot. It has the longest sea beach in the world. Every year thousands of tourists go there. Have you ever been to Cox's Bazar?",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e40",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nthe teacher said students be attentive then he asked who can tell me the name of our national flower rina said sir it is the water lily",
+  "p": [],
+  "a": "The teacher said, \"Students, be attentive.\" Then he asked, \"Who can tell me the name of our national flower?\" Rina said, \"Sir, it is the water lily.\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e41",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nmobile phones are very useful we can talk send messages and take photos with them but too much use is harmful so we should use them carefully",
+  "p": [],
+  "a": "Mobile phones are very useful. We can talk, send messages and take photos with them. But too much use is harmful. So, we should use them carefully.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e42",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nhow happy i am today i have stood first in the class my parents are very pleased my father has given me a new bicycle mother has cooked my favourite food",
+  "p": [],
+  "a": "How happy I am today! I have stood first in the class. My parents are very pleased. My father has given me a new bicycle. Mother has cooked my favourite food.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e43",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nfood clothing and shelter are our basic needs but many people in our country are poor they cannot meet their basic needs we should help them",
+  "p": [],
+  "a": "Food, clothing and shelter are our basic needs. But many people in our country are poor. They cannot meet their basic needs. We should help them.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e44",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nlet us go for a walk said rina to her friend where shall we go asked her friend let us go to the riverside replied rina",
+  "p": [],
+  "a": "\"Let us go for a walk,\" said Rina to her friend. \"Where shall we go?\" asked her friend. \"Let us go to the riverside,\" replied Rina.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e45",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nflood is a common natural disaster in bangladesh it damages houses crops and roads people suffer a lot the government and the rich should help the flood victims",
+  "p": [],
+  "a": "Flood is a common natural disaster in Bangladesh. It damages houses, crops and roads. People suffer a lot. The government and the rich should help the flood victims.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
  }
 ]
