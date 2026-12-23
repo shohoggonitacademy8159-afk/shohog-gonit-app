@@ -41,3 +41,42 @@ def pairs(n):
     return m
 def fr(x):
     x=F(x); return str(x.numerator) if x.denominator==1 else f'{x.numerator}/{x.denominator}'
+import sympy as sp
+x,y,z,a,b,c,m,n,p,q=sp.symbols('x y z a b c m n p q')
+SUP=str.maketrans('0123456789-','⁰¹²³⁴⁵⁶⁷⁸⁹⁻')
+def P(e,order=None):
+    """sympy poly -> pretty string, descending degree in first var"""
+    e=sp.expand(e)
+    if e==0: return '0'
+    gens=order or sorted(e.free_symbols,key=lambda s:str(s))
+    if not gens: return str(e)
+    pl=sp.Poly(e,*gens)
+    out=[]
+    for mon,co in pl.terms():
+        t=''.join(str(g)+(('%d'%k).translate(SUP) if k>1 else '') for g,k in zip(gens,mon) if k)
+        co=sp.nsimplify(co)
+        s='-' if co<0 else '+'; ac=abs(co)
+        cs='' if (ac==1 and t) else (str(ac) if ac.q==1 else f'({ac})')
+        out.append((s,cs+t))
+    r=''.join((' − ' if s=='-' else ' + ')+v for s,v in out)
+    r=r[3:] if r.startswith(' + ') else '−'+r[3:]
+    return r
+def ldiv(A,B,v):
+    A=sp.Poly(sp.expand(A),v); B=sp.Poly(sp.expand(B),v)
+    q,r=sp.div(A,B); assert r.is_zero, (A,B,r)
+    L=[f"{P(B.as_expr(),[v])} ) {P(A.as_expr(),[v])} ( {P(q.as_expr(),[v])}"]
+    cur=A
+    for t in sp.Poly(q,v).terms():
+        mon=sp.Integer(t[1])*v**t[0][0]
+        sub=sp.Poly(mon*B.as_expr(),v)
+        L.append(P(sub.as_expr(),[v])); L.append('−−−−−−−')
+        cur=cur-sub
+        L.append(P(cur.as_expr(),[v]) if not cur.is_zero else '0')
+    return '\n'.join(L), q.as_expr()
+def mulst(A,B,g):
+    tA=list(sp.Poly(sp.expand(A),*g).terms())
+    terms=[sp.Integer(co)*sp.Mul(*[s**k for s,k in zip(g,mo)]) for mo,co in tA]
+    l1=' '.join(('+ ' if i and not str(P(t,g)).startswith('−') else ('' if not i else '')) + (P(t,g) if not P(t,g).startswith('−') or not i else '− '+P(t,g)[1:]) + f"({P(B,g)})" for i,t in enumerate(terms))
+    l2=' '.join(((('+ ' if i else '')+P(sp.expand(t*B),g)) if not P(sp.expand(t*B),g).startswith('−') else (('− ' if i else '−')+P(sp.expand(t*B),g)[1:])) for i,t in enumerate(terms))
+    l2=l2.replace('+ −','− ')
+    return f"({P(A,g)})({P(B,g)})\n= {l1}\n= {l2}\n= {P(A*B,g)}"
