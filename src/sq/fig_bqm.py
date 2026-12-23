@@ -313,6 +313,63 @@ def _():
     lab(ax, Aa, 'A', -.15, -.1); lab(ax, B, 'B', .2, 0); lab(ax, C, 'C', 0, .2); txt(ax, (Aa + C)/2, '2', -.2, 0); txt(ax, (Aa + B)/2, '3', 0, -.22)
     save(f, 'rj24m_29.png')
 
+# ===================== দিনাজপুর ২০২৪ =====================
+@fig('dn24')
+def _():
+    f, ax = new(1.4, 1.5); Pp = A(0, 0); Q = A(math.sqrt(3), 0); Rr = A(0, 1)
+    poly(ax, Pp, Q, Rr); rmark(ax, Pp, Q, Rr, .09); arc(ax, Rr, Pp, Q, .18); arc(ax, Q, Rr, Pp, .3)
+    lab(ax, Pp, 'P', -.1, -.03); lab(ax, Q, 'Q', .1, -.03); lab(ax, Rr, 'R', -.08, .07); txt(ax, Rr, 'y', .06, -.28, fs=9); txt(ax, Q, 'x', -.42, .08, fs=9)
+    txt(ax, (Pp + Rr)/2, '1', -.1, 0); txt(ax, (Rr + Q)/2, '2', .1, .08)
+    save(f, 'dn24m_3.png')
+    f, ax = new(2.3, 1.2); Aa = A(0, 0); B = A(4, 0); D = P(72, 3); C = D + B; E_ = A(5.4, 0)
+    poly(ax, Aa, B, C, D); seg(ax, B, E_); arc(ax, D, C, Aa, .5); arc(ax, B, E_, C, .45)
+    lab(ax, Aa, 'A', -.25, 0); lab(ax, B, 'B', 0, -.3); lab(ax, C, 'C', .25, .1); lab(ax, D, 'D', -.2, .2); lab(ax, E_, 'E', .25, 0)
+    txt(ax, D, '3x + 8°', .9, -.5, fs=8); txt(ax, B, '2x + 7°', .95, .45, fs=8); txt(ax, (Aa + D)/2, '3', -.3, 0); txt(ax, (Aa + B)/2, '4', 0, -.3)
+    save(f, 'dn24m_20.png')
+    f, ax = new(1.7, 1.7); circ(ax, r=5); Aa = A(0, 5); B = A(-4, -3); D = A(4, -3); Pp = A(0, -3)
+    poly(ax, Aa, B, D); seg(ax, O, B); seg(ax, O, D); seg(ax, O, Pp); rmark(ax, Pp, D, O, .5); dot(ax, O); arc(ax, Aa, B, D, 1.2)
+    t = np.linspace(math.radians(-36.87), math.radians(216.87), 40); ax.plot(.6*np.cos(t), .6*np.sin(t), color='k', lw=.8)
+    lab(ax, Aa, 'A', 0, .6); lab(ax, B, 'B', -.6, 0); lab(ax, D, 'D', .6, 0); lab(ax, Pp, 'P', 0, -.6); lab(ax, O, 'O', -.5, -.3)
+    txt(ax, Aa, 'y', 0, -1.6, fs=9); txt(ax, O, '4y', 0, 1.1, fs=8)
+    save(f, 'dn24m_28.png')
+
+# ===================== কুমিল্লা ২০২৪ =====================
+@fig('cu24')
+def _():
+    f, ax = new(2.0, 1.3); B = A(0, 0); C = A(2, 0); Aa = A(1.5, 1.5/math.sqrt(3)); D = B + (Aa - B)*1.7
+    poly(ax, Aa, B, C); ray(ax, B, D, .15); arc(ax, B, C, Aa, .35); arc(ax, C, Aa, B, .2); arc(ax, Aa, C, D, .15)
+    lab(ax, Aa, 'A', -.05, .15); lab(ax, B, 'B', -.12, 0); lab(ax, C, 'C', .1, -.08); lab(ax, D, 'D', .15, .05)
+    txt(ax, B, '30°', .55, .1, fs=7); txt(ax, C, '60°', -.38, .1, fs=7)
+    save(f, 'cu24m_9.png')
+    f, ax = new(1.7, 1.2); M_ = A(0, 0); N = A(math.sqrt(3), 0); Pp = A(0, 1)
+    poly(ax, Pp, M_, N); rmark(ax, M_, N, Pp, .09); arc(ax, N, M_, Pp, .3)
+    lab(ax, Pp, 'P', 0, .1); lab(ax, M_, 'M', -.1, -.03); lab(ax, N, 'N', .1, 0); txt(ax, N, 'θ', -.45, .1, fs=8)
+    save(f, 'cu24m_14.png')
+
+# ===================== চট্টগ্রাম ২০২৪ =====================
+@fig('ct24')
+def _():
+    from matplotlib.patches import Ellipse
+    f, ax = new(1.5, 1.5)
+    for w, h in ((2, .45), (.45, 2)): ax.add_patch(Ellipse((0, 0), w, h, fill=False, lw=1.2))
+    ax.set_xlim(-1.1, 1.1); ax.set_ylim(-1.1, 1.1); save(f, 'ct24m_5.png')
+    f, ax = new(1.9, 1.3); B = A(0, 0); C = A(math.sqrt(3), 0); Aa = A(0, 1)
+    poly(ax, Aa, B, C); rmark(ax, B, C, Aa, .08)
+    lab(ax, Aa, 'A', 0, .1); lab(ax, B, 'B', -.1, -.03); lab(ax, C, 'C', .1, 0)
+    txt(ax, (B + C)/2, '√3', 0, -.13); txt(ax, (Aa + C)/2, '2', .1, .1)
+    save(f, 'ct24m_10.png')
+    f, ax = new(2.2, 1.6); B = A(0, 0); C = A(0, 1); D = A(-math.sqrt(3), 0); Aa = A(0, 2)
+    poly(ax, C, B, D); seg(ax, C, Aa, ls='--', lw=.9); rmark(ax, B, C, D, .08); arc(ax, C, D, B, .22)
+    lab(ax, Aa, 'A', 0, .1); lab(ax, C, 'C', .1, .03); lab(ax, B, 'B', .1, -.03); lab(ax, D, 'D', -.12, 0)
+    txt(ax, C, '60°', -.17, -.3, fs=7); txt(ax, (B + C)/2, '10 মি.', .35, 0, fs=7)
+    save(f, 'ct24m_13.png')
+    f, ax = new(2.3, 1.4); O = A(0, 0); r = .55; Pp = A(-1.6, 0); circ(ax, O, r)
+    t = math.acos(r/1.6); Aa = P(180 - math.degrees(t), r); Bb = P(180 + math.degrees(t), r)
+    seg(ax, Pp, Aa); seg(ax, Pp, Bb); ray(ax, Pp, Aa, .25); ray(ax, Pp, Bb, .25)
+    seg(ax, O, Aa); seg(ax, O, Bb); seg(ax, Pp, O); dot(ax, O)
+    lab(ax, Aa, 'A', 0, .12); lab(ax, Bb, 'B', 0, -.13); lab(ax, Pp, 'P', -.1, 0); lab(ax, O, 'O', .1, .06)
+    save(f, 'ct24m_17.png')
+
 if __name__ == '__main__':
     for sid in (sys.argv[1:] or FIGS):
         for fn in FIGS[sid]: fn()

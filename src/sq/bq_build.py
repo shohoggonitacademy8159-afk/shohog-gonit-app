@@ -21,7 +21,7 @@ for mod in WLATE:
     for ch,it in getattr(M,'ITEMS',[]): by.setdefault((_cid,ch),[]).append(it)
     for ch,it in getattr(M,'SITEMS',[]): sby.setdefault((_cid,ch),[]).append(it)
 # ২০২৩–২০২৫ বোর্ডের MCQ (gen_bqm_<sid>.py): আগের সব বোর্ড-MCQ এর পরে (L5_) — আগের নম্বর বদলায় না; নতুন বোর্ড তালিকার শেষে যোগ হবে
-MPAPERS=['gen_bqm_dh25','gen_bqm_my25','gen_bqm_rj25','gen_bqm_dn25','gen_bqm_cu25','gen_bqm_ct25','gen_bqm_sy25','gen_bqm_je25','gen_bqm_ba25','gen_bqm_dh24','gen_bqm_my24','gen_bqm_rj24']
+MPAPERS=['gen_bqm_dh25','gen_bqm_my25','gen_bqm_rj25','gen_bqm_dn25','gen_bqm_cu25','gen_bqm_ct25','gen_bqm_sy25','gen_bqm_je25','gen_bqm_ba25','gen_bqm_dh24','gen_bqm_my24','gen_bqm_rj24','gen_bqm_dn24','gen_bqm_cu24','gen_bqm_ct24']
 m4={}
 _lvo={'সহজ':0,'মধ্যম':1,'কঠিন':2}
 for mod in MPAPERS:
