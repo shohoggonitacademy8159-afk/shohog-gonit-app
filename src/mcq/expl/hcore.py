@@ -148,8 +148,9 @@ def factor_steps(E):
             A, D = co[0], co[3]; ra = sp.root(A, 3); rd = sp.root(abs(D), 3)
             if ra.is_Integer and rd.is_Integer:
                 U, V = P(ra * v), N(rd)
-                if D > 0: return f"a³ + b³ = (a + b)(a² − ab + b²) সূত্রে,\n{P(E)} = ({U})³ + {V}³ = ({U} + {V})({P((ra*v)**2)} − {P(ra*rd*v)} + {N(rd**2)})"
-                return f"a³ − b³ = (a − b)(a² + ab + b²) সূত্রে,\n{P(E)} = ({U})³ − {V}³ = ({U} − {V})({P((ra*v)**2)} + {P(ra*rd*v)} + {N(rd**2)})"
+                U = U if len(U) == 1 else U
+                if D > 0: return f"a³ + b³ = (a + b)(a² − ab + b²) সূত্রে,\n{P(E)} = {U if len(U) == 1 else '(' + U + ')'}³ + {V}³ = ({U} + {V})({P((ra*v)**2)} − {P(ra*rd*v)} + {N(rd**2)})"
+                return f"a³ − b³ = (a − b)(a² + ab + b²) সূত্রে,\n{P(E)} = {U if len(U) == 1 else '(' + U + ')'}³ − {V}³ = ({U} − {V})({P((ra*v)**2)} + {P(ra*rd*v)} + {N(rd**2)})"
         if d >= 3:
             roots = [r for r in range(-12, 13) if r != 0 and pl.eval(r) == 0]
             if roots:
