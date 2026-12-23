@@ -798,5 +798,255 @@
   "a": "Our school library is very rich. It has books on science, history and literature. I go there every Tuesday.",
   "mk": "0.5 × 10 = 5",
   "mv": 5
+ },
+ {
+  "n": "e81",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nnow we can pay bills online isn't it wonderful my father said digital services have made life easy",
+  "p": [],
+  "a": "Now we can pay bills online. Isn't it wonderful? My father said, \"Digital services have made life easy.\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e82",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nalas a bus hit a rickshaw near our school the rickshaw-puller rahim was badly injured",
+  "p": [],
+  "a": "Alas! A bus hit a rickshaw near our school. The rickshaw-puller, Rahim, was badly injured.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e83",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nmy grandfather gets up at dawn he says early to bed and early to rise makes a man healthy",
+  "p": [],
+  "a": "My grandfather gets up at dawn. He says, \"Early to bed and early to rise makes a man healthy.\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e84",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nthe headmaster said to the students maintain discipline in the class they said yes sir",
+  "p": [],
+  "a": "The headmaster said to the students, \"Maintain discipline in the class.\" They said, \"Yes, sir.\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e85",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nmother asked me have you taken your medicine i replied yes i have",
+  "p": [],
+  "a": "Mother asked me, \"Have you taken your medicine?\" I replied, \"Yes, I have.\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e86",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nmr rahman our english teacher is very kind who does not love him he never comes late",
+  "p": [],
+  "a": "Mr. Rahman, our English teacher, is very kind. Who does not love him? He never comes late.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e87",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nbangladesh is the second largest garment exporter millions of women work in this sector aren't they hardworking",
+  "p": [],
+  "a": "Bangladesh is the second largest garment exporter. Millions of women work in this sector. Aren't they hardworking?",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e88",
+  "k": "বড় প্রশ্ন",
+  "lv": "সহজ",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nsrimangal the tea capital of bangladesh is in sylhet have you ever tasted seven-colour tea",
+  "p": [],
+  "a": "Srimangal, the tea capital of Bangladesh, is in Sylhet. Have you ever tasted seven-colour tea?",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e89",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nit has been raining since morning the roads are muddy oh how can i go to school",
+  "p": [],
+  "a": "It has been raining since morning. The roads are muddy. Oh! How can I go to school?",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e90",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nwhat a cold morning it is the poor are shivering let us give them warm clothes",
+  "p": [],
+  "a": "What a cold morning it is! The poor are shivering. Let us give them warm clothes.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e91",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nthe doctor said drugs will ruin your life rafiq promised i will never take drugs again",
+  "p": [],
+  "a": "The doctor said, \"Drugs will ruin your life.\" Rafiq promised, \"I will never take drugs again.\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e92",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\neid mubarak we went to the eidgah offered prayers and embraced one another",
+  "p": [],
+  "a": "Eid Mubarak! We went to the Eidgah, offered prayers and embraced one another.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e93",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nneil armstrong landed on the moon in 1969 isn't it a great achievement of science",
+  "p": [],
+  "a": "Neil Armstrong landed on the moon in 1969. Isn't it a great achievement of science?",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e94",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nthe teacher said wash your hands before eating why should we do so germs may enter our body",
+  "p": [],
+  "a": "The teacher said, \"Wash your hands before eating.\" Why should we do so? Germs may enter our body.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e95",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nbangladesh has about 170 million people is there enough land for all we must control the population",
+  "p": [],
+  "a": "Bangladesh has about 170 million people. Is there enough land for all? We must control the population.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e96",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nkarim a graduate has no job he asked me what should i do now",
+  "p": [],
+  "a": "Karim, a graduate, has no job. He asked me, \"What should I do now?\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e97",
+  "k": "বড় প্রশ্ন",
+  "lv": "মধ্যম",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\ncyclone sidr hit the coast on 15 november 2007 thousands of people animals and trees were lost",
+  "p": [],
+  "a": "Cyclone Sidr hit the coast on 15 November 2007. Thousands of people, animals and trees were lost.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e98",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nhurrah bangabandhu satellite-1 has been launched we are proud of it aren't we",
+  "p": [],
+  "a": "Hurrah! Bangabandhu Satellite-1 has been launched. We are proud of it, aren't we?",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e99",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nmy cousin asked me do you use facebook i said no i don't",
+  "p": [],
+  "a": "My cousin asked me, \"Do you use Facebook?\" I said, \"No, I don't.\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e100",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\npolythene bags were banned in 2002 still people use them shouldn't we stop it",
+  "p": [],
+  "a": "Polythene bags were banned in 2002. Still, people use them. Shouldn't we stop it?",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e101",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nrashed a scout donated blood yesterday the doctor said well done my boy",
+  "p": [],
+  "a": "Rashed, a scout, donated blood yesterday. The doctor said, \"Well done, my boy!\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e102",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nfishermen go to the sea in boats their life is full of dangers who will help them",
+  "p": [],
+  "a": "Fishermen go to the sea in boats. Their life is full of dangers. Who will help them?",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e103",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\npaharpur a world heritage site is in naogaon we visited it last winter what a wonderful place it is",
+  "p": [],
+  "a": "Paharpur, a World Heritage Site, is in Naogaon. We visited it last winter. What a wonderful place it is!",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e104",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\njute is called the golden fibre of bangladesh jute bags mats and ropes are exported to many countries",
+  "p": [],
+  "a": "Jute is called the golden fibre of Bangladesh. Jute bags, mats and ropes are exported to many countries.",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
+ },
+ {
+  "n": "e105",
+  "k": "বড় প্রশ্ন",
+  "lv": "কঠিন",
+  "stem": "Use appropriate punctuation marks and capital letters where necessary.\nhilsa is our national fish my mother asked shall i cook hilsa today we shouted yes",
+  "p": [],
+  "a": "Hilsa is our national fish. My mother asked, \"Shall I cook hilsa today?\" We shouted, \"Yes!\"",
+  "mk": "0.5 × 10 = 5",
+  "mv": 5
  }
 ]
