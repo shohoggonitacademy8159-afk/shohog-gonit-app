@@ -1385,6 +1385,32 @@ body.fsv .qm-card{padding-left:8px;padding-right:8px}
 .omr-tr{display:flex;align-items:stretch;height:var(--rh,23px);border-bottom:1px solid #f3b6cc}.omr-tr:last-child{border-bottom:0}.omr-no{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--bs,19px)*.62)}.omr-bb{flex:1;display:flex;align-items:center;justify-content:space-evenly}.omr-ans .omr-b{width:var(--bs,19px);height:var(--bs,19px);font-size:calc(var(--bs,19px)*.52)}
 .omr-full .omr-ans{width:100%}
 .omr-bot{display:flex;justify-content:space-between;gap:20px;border-top:1.5px solid #111;padding-top:8px}.omr-sig,.omr-date{height:48px;display:flex;align-items:flex-end;justify-content:center;font-size:12.5px;font-weight:600}.omr-sig{width:52%}.omr-date{width:32%}
+/* ডেইলি ১ মিনিট চ্যালেঞ্জ */
+.mc-card{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 4px;padding:14px;border:0;border-radius:20px;font:inherit;text-align:left;cursor:pointer;color:#fff;background:linear-gradient(120deg,#7c2d12,#c2410c)}
+.mc .topbar{justify-content:flex-start;gap:8px}
+.mc-clock{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.18)}
+.mc-ct{flex:1;min-width:0}.mc-ct b{display:block;font-size:17.5px;line-height:1.3}.mc-ct small{display:block;font-size:13px;margin-top:2px}
+.mc-stk{flex:none;text-align:center;font-weight:700;font-size:15px;padding:7px 11px;border-radius:12px;background:#fff;color:#9a3412;line-height:1.2}.mc-stk small{display:block;font-size:11px;font-weight:600}
+.mc em{font-family:'Times New Roman',serif;font-style:italic;font-size:1.06em}.mc sup,.mc sub{font-size:.65em;line-height:0}
+.mcf{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-size:.86em;margin:0 3px}.mcf i{font-style:normal;padding:0 4px}.mcf i:first-child{border-bottom:1.5px solid currentColor}
+.mcd{display:inline-flex;flex-direction:column;vertical-align:middle;border:solid currentColor;border-width:0 1.8px;padding:0 8px;line-height:1.35;margin:0 3px}
+.mc-hero{display:flex;gap:12px;align-items:center;padding:16px;border-radius:18px;background:var(--amber-soft);color:var(--amber)}.mc-hero>span{font-size:34px}.mc-hero b{display:block;font-size:19px}.mc-hero small{font-size:14px}
+.mc-h{font-size:16px;font-weight:700;margin:6px 0 0;display:flex;justify-content:space-between;gap:8px}.mc-h span{color:var(--amber);font-size:14.5px}
+.mc-lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mc-lv button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:4px 6px}
+.mc-lv button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.mc-done{padding:12px 14px;border-radius:14px;background:var(--good-soft);color:var(--good)}.mc-done b{display:block;font-size:17px}.mc-done small{font-size:13.5px}
+.mc-week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.mc-week span{text-align:center;padding:7px 0;border-radius:11px;background:var(--surface);border:1.5px solid var(--line)}.mc-week small{display:block;font-size:11.5px}.mc-week b{font-size:16px}
+.mc-week .got{background:var(--amber-soft);color:var(--amber)}.mc-week .full{background:var(--good-soft);color:var(--good)}.mc-week .today{border-color:var(--accent)}
+.mc-rules{margin:0;padding-left:20px;font-size:14px;color:var(--muted);display:grid;gap:5px}
+.mc-hud{display:flex;justify-content:space-between;align-items:center}.mc-dots{display:flex;gap:7px}.mc-dots i{width:26px;height:8px;border-radius:4px;background:var(--line)}.mc-dots .on{background:var(--accent)}.mc-dots .ok{background:var(--good)}.mc-dots .no{background:var(--bad)}
+.mc-time{font-size:14px;color:var(--muted)}.mc-time b{font-size:26px;color:var(--fg)}.mc-time.low,.mc-time.low b{color:var(--bad)}
+.mc-bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.mc-bar i{display:block;height:100%;background:var(--accent);transition:width .2s linear}
+.mc-q{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;min-height:150px;display:flex;flex-direction:column}.mc-q small{color:var(--muted);font-size:13.5px}.mc-q p{margin:auto 0;font-size:23px;font-weight:600;line-height:1.5;text-align:center;overflow-wrap:anywhere}
+.mc-ops{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mc-ops button{min-height:66px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:21px;font-weight:600;cursor:pointer;touch-action:manipulation}
+.mc-ops button:active{border-color:var(--accent)}.mc-ops button:disabled{opacity:1}.mc-ops .ok{border-color:var(--good);background:var(--good-soft);color:var(--good)}.mc-ops .no{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.mc-res{text-align:center;padding:18px 14px;border-radius:20px;background:var(--accent-soft)}.mc-res>b{font-size:44px;line-height:1.1;color:var(--accent)}.mc-res p{margin:4px 0;font-size:17px;font-weight:600}.mc-res small{font-size:14px;color:var(--muted)}
+.mc-rev{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 14px}.mc-rev>small{font-size:13.5px;font-weight:600;color:var(--bad)}.mc-rev.ok>small{color:var(--good)}.mc-rev p{margin:5px 0 7px;font-size:17px;font-weight:600;line-height:1.5}
+.mc-an{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;font-weight:600}.mc-an .bad{color:var(--bad)}.mc-an .good{color:var(--good)}.mc-tip{margin-top:9px;padding:9px 11px;border-radius:11px;background:var(--amber-soft);font-size:15px;line-height:1.6}.mc-tip b{color:var(--amber)}
 </style>
 
 <!-- অ্যাপ খোলার সময় পূর্ণ স্ক্রিনে লোগো (শুধু Android অ্যাপে; ওয়েবে সাথে সাথে সরে যায়) -->
@@ -1788,7 +1814,7 @@ const S = {
   view: saved.user ? 'home' : 'login',
   pendingId:'', course:null, quiz:null
 };
-function persist(){ cloudSoon(); scheduleExamNotifs(); try{ localStorage.setItem(KEY, JSON.stringify({uid:S.uid,acct:S.acct,lastUid:S.lastUid,adminEmail:S.adminEmail,ntfOff:S.ntfOff,theme:S.theme,noticeSeen:S.noticeSeen,student:S.student,dev:S.dev,exams:S.exams,retakes:S.retakes,qbDone:S.qbDone,sp:S.sp,qbRun:S.qbRun,fav:S.fav,favx:S.favx,reports:S.reports,pays:S.pays,qorders:S.qorders,qwlog:S.qwlog,qwmeta:S.qwmeta,qmPref:S.qmPref,qmLogo:S.qmLogo,homeTab:S.homeTab,stuCls:S.stuCls,exRole:S.exRole,lecb:S.lecb,examRun:S.examRun,enrolled:S.enrolled,joined:S.joined,user:S.user,results:S.results,done:S.done})); }catch(e){} }
+function persist(){ cloudSoon(); scheduleExamNotifs(); try{ localStorage.setItem(KEY, JSON.stringify({uid:S.uid,acct:S.acct,lastUid:S.lastUid,adminEmail:S.adminEmail,ntfOff:S.ntfOff,theme:S.theme,noticeSeen:S.noticeSeen,student:S.student,dev:S.dev,exams:S.exams,retakes:S.retakes,qbDone:S.qbDone,mc:S.mc,sp:S.sp,qbRun:S.qbRun,fav:S.fav,favx:S.favx,reports:S.reports,pays:S.pays,qorders:S.qorders,qwlog:S.qwlog,qwmeta:S.qwmeta,qmPref:S.qmPref,qmLogo:S.qmLogo,homeTab:S.homeTab,stuCls:S.stuCls,exRole:S.exRole,lecb:S.lecb,examRun:S.examRun,enrolled:S.enrolled,joined:S.joined,user:S.user,results:S.results,done:S.done})); }catch(e){} }
 
 const app=document.getElementById('app'), tabbar=document.getElementById('tabbar'), tabs=document.getElementById('tabs'), toastEl=document.getElementById('toast');
 let toastT;
@@ -1964,11 +1990,13 @@ function stuClassBody(g){
 function studentBlock(){ const g=stuGroup(); return g?stuClassBody(g):stuPicker(); }
 function studentHome(){
   return `${todayExamBanner()}
+    ${mcHomeCard()}
     ${myPkgBar()}
     ${studentBlock()}
     <div class="hm-duo">${qbHomeCard(false)}${spHomeCard()}</div>
     <section class="cls-home"><h2>🎥 লাইভ ও রেকর্ড ক্লাস</h2>${classBtns(hubCourse())}</section>`;
 }
+/*__DAILY__*/
 /* শুক্রবার রিভিশন পরীক্ষা: প্রতি শুক্রবার, পেইড কোর্সের শিক্ষার্থীদের জন্য */
 function weeklyBtn(cid){
   if(!COURSES[cid].offer||!COURSES[cid].offer.friday) return '';
@@ -2742,7 +2770,7 @@ const OFFER_IDS=()=>Object.keys(COURSES).filter(k=>COURSES[k].offer);
 let SYL={};
 let DB=null, CAN_EDIT=false, ROUT=[], RSTATE='loading', pendingRender=false;
 function softRender(){
-  if(['quiz','login','otp','exam'].includes(S.view)) return;
+  if(['quiz','login','otp','exam'].includes(S.view)||(S.view==='mc'&&S.mcr&&!S.mcr.done)) return;
   const a=document.activeElement;
   if(a&&app.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){ pendingRender=true; return; }
   render();
@@ -3961,7 +3989,7 @@ const PHONE_DOMAIN='phone.sohog.app';
 let AUTHBUSY=false, ACCT_UNSUB=null, CLOUD_T=null, AUTH_KNOWN=false, AUTH_HAS=false;   /* AUTH_HAS: Firebase-এ কেউ লগইন আছে (অ্যাডমিন কিনা যাচাই শেষ হওয়ার আগেও) */
 const normPhone=v=>{ const d=en(String(v||'')).replace(/[\s-]/g,'').replace(/^\+?88/,''); return /^01[3-9]\d{8}$/.test(d)?d:''; };
 const isEmail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(v||'').trim());
-const ACCT_KEYS=['sp','exams','retakes','fav','favx','results','done','enrolled','pays','qorders','qwlog','qwmeta','lecb','tfUsed'];
+const ACCT_KEYS=['mc','sp','exams','retakes','fav','favx','results','done','enrolled','pays','qorders','qwlog','qwmeta','lecb','tfUsed'];
 function acctBlob(){ const o={}; ACCT_KEYS.forEach(k=>o[k]=S[k]||{}); o.joined=!!S.joined; o.reports=(S.reports||[]).slice(-50); return JSON.stringify(o); }
 function applyBlob(str,merge){
   PAYV_OK=false; PAYV={}; setTimeout(()=>verifyPays(true),50);
@@ -3970,7 +3998,7 @@ function applyBlob(str,merge){
   S.joined=!!d.joined||(merge&&!!S.joined);
   const r=Array.isArray(d.reports)?d.reports:[]; const rk=x=>x?String(x.at||'')+'|'+String(x.text||'').slice(0,40):''; S.reports=merge?r.concat((S.reports||[]).filter(x=>!r.some(y=>rk(y)===rk(x)))):r;
 }
-const clearPersonal=()=>(PAYV={},PAYV_OK=false,Object.assign(S,{student:null,exams:{},retakes:{},qbDone:{},sp:{},qbRun:null,fav:{},favx:{},enrolled:{},pays:{},qorders:{},qwlog:{},qwmeta:{},results:{},done:{},examRun:null,reports:[],joined:false}),S.qm=null);
+const clearPersonal=()=>(PAYV={},PAYV_OK=false,Object.assign(S,{student:null,exams:{},retakes:{},qbDone:{},mc:{},sp:{},qbRun:null,fav:{},favx:{},enrolled:{},pays:{},qorders:{},qwlog:{},qwmeta:{},results:{},done:{},examRun:null,reports:[],joined:false}),S.qm=null);
 function cloudSoon(){ if(!S.uid||!DB||!DB.docSet||AUTHBUSY) return; clearTimeout(CLOUD_T); CLOUD_T=setTimeout(cloudSave,1500); }
 function cloudSave(){ if(!S.uid||!DB||AUTHBUSY) return;
   const st=S.student||{};
@@ -6393,8 +6421,8 @@ function renderTabs(){
 function render(){
   const authed=!!S.user && !['login','otp'].includes(S.view);
   tabbar.hidden=!authed;
-  const V={sp:vSp,spadm:vSpAdm,lec:vLec,lecdl:vLecDl,stats:vStats,users:vUsers,tv:vTv,tvadm:vTvAdm,offers:vOffers,qm:vQm,qb:vQb,pc:vPc,lclass:()=>vClass('live'),rclass:()=>vClass('rec'),notice:vNotice,chub:vCHub,study:vStudy,buy:vBuy,free:vFree,downloads:vDownloads,pay:vPay,feedback:vFeedback,weekly:vWeekly,exams:vExams,xarchive:vXArchive,xresults:vXResults,xmerit:vXMerit,xwrong:vXWrong,xfav:vXFav,xsyl:vXSyl,xnotes:vXNotes,login:vLogin,otp:vOtp,home:vHome,course:vCourse,bnote:vBNote,routine:vRoutine,admin:vAdmin,exercise:vExercise,leader:vLeader,student:vStudent,exam:vExam,examResult:vExamResult,chapters:vChapters,chapter:vChapter,play:vPlay,quiz:vQuiz,report:vReport,profile:vProfile}[S.view]||vHome;
-  const fsv=authed&&(S.view==='qb'||S.view==='qm'); document.body.classList.toggle('fsv',fsv); if(fsv) tabbar.hidden=true;
+  const V={mc:vMc,sp:vSp,spadm:vSpAdm,lec:vLec,lecdl:vLecDl,stats:vStats,users:vUsers,tv:vTv,tvadm:vTvAdm,offers:vOffers,qm:vQm,qb:vQb,pc:vPc,lclass:()=>vClass('live'),rclass:()=>vClass('rec'),notice:vNotice,chub:vCHub,study:vStudy,buy:vBuy,free:vFree,downloads:vDownloads,pay:vPay,feedback:vFeedback,weekly:vWeekly,exams:vExams,xarchive:vXArchive,xresults:vXResults,xmerit:vXMerit,xwrong:vXWrong,xfav:vXFav,xsyl:vXSyl,xnotes:vXNotes,login:vLogin,otp:vOtp,home:vHome,course:vCourse,bnote:vBNote,routine:vRoutine,admin:vAdmin,exercise:vExercise,leader:vLeader,student:vStudent,exam:vExam,examResult:vExamResult,chapters:vChapters,chapter:vChapter,play:vPlay,quiz:vQuiz,report:vReport,profile:vProfile}[S.view]||vHome;
+  const fsv=authed&&(S.view==='qb'||S.view==='qm'); document.body.classList.toggle('fsv',fsv); if(fsv||(S.view==='mc'&&S.mcr&&!S.mcr.done)) tabbar.hidden=true;
   const gate=needAuth(); if(gate){ tabbar.hidden=true; document.body.classList.remove('fsv'); app.innerHTML=vAuth(); return; }
   app.innerHTML=V()+confirmModal();
   const yb=app.querySelector('[data-xyes]'); if(yb) yb.focus({preventScroll:true});
@@ -6457,6 +6485,11 @@ app.addEventListener('click',e=>{
   if(t.dataset.go==='qm'&&S.view!=='qm') S.qmBackHome=false;
   if(t.dataset.go==='qm'&&S.view==='qm'){ const m=qmInit(); m.step=m.step==='pay'?(m.pay&&(m.pay.id==='sub'||m.pay.id==='wallet')?'pick':'paper'):m.step==='paper'||m.step==='orders'||m.step==='sub'||m.step==='wallet'?'pick':m.step; if(m.pay&&(m.pay.id==='sub'||m.pay.id==='wallet')) m.pay=null; if(!t.dataset.qmorders){ if(m.step==='pick'&&S.qmBackHome){ S.qmBackHome=false; return go('home'); } return render(); } }
   if(t.hasAttribute('data-sphome')){ const V=spVisible().filter(p=>spPub()[p.id]), a=V.find(p=>S.sp&&S.sp[p.id]&&S.sp[p.id].start); S.spId=a?a.id:null; }
+  if(t.dataset.go==='mc') S.mcr=null;
+  if(t.dataset.mcpick!==undefined) return mcPick(+t.dataset.mcpick);
+  if(t.hasAttribute('data-mcstart')) return mcStart();
+  if(t.hasAttribute('data-mcback')){ S.mcr=null; render(); window.scrollTo(0,0); return; }
+  if(t.dataset.mclv){ S.mc.L=t.dataset.mclv; persist(); return render(); }
   if(t.dataset.go){ if(t.dataset.rtc) S.rtc=t.dataset.rtc; return go(t.dataset.go); }
   /* কাস্টম প্রশ্ন তৈরি */
   if(t.dataset.qmstep){ const m=qmInit(); m.err=''; m.step=t.dataset.qmstep; window.scrollTo(0,0); if(S.view!=='qm'){ S.qmBackHome=true; return go('qm'); } return render(); }
@@ -6619,7 +6652,7 @@ app.addEventListener('click',e=>{
   if(t.hasAttribute('data-stulogout')){
     if(!S.stuOutArmed){ S.stuOutArmed=true; render(); setTimeout(()=>{ if(S.stuOutArmed){ S.stuOutArmed=false; render(); } },5000); return; }
     S.stuOutArmed=false; if(S.uid) return acctLogout(false);
-    Object.assign(S,{student:null,exams:{},retakes:{},qbDone:{},sp:{},qbRun:null,fav:{},favx:{},enrolled:{},pays:{},results:{},done:{},examRun:null,reports:[],dev:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)});
+    Object.assign(S,{student:null,exams:{},retakes:{},qbDone:{},mc:{},sp:{},qbRun:null,fav:{},favx:{},enrolled:{},pays:{},results:{},done:{},examRun:null,reports:[],dev:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)});
     persist(); go('home'); toast('লগ আউট হয়েছে'); return; }
   if(t.hasAttribute('data-frpast')){ S.frPast=!S.frPast; render(); return; }
   if(t.dataset.frcourse){ if(S.fr&&S.fr.dirty&&S.fr.cid!==t.dataset.frcourse) toast('আগের ফ্রী ব্যাচের অপ্রকাশিত পরিবর্তন বাদ গেছে'); S.frCid=t.dataset.frcourse; S.fr=null; render(); return; }

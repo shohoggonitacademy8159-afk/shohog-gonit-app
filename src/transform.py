@@ -36,6 +36,8 @@ rep("${RSTATE==='loading'?'যাচাই হচ্ছে…':'এই পাত
     "এই পাতা শুধু অ্যাডমিন দেখতে পারেন।<br><button class=\"link\" data-go=\"adminLogin\">অ্যাডমিন লগইন</button>")
 assert 'claude' not in s.replace('Claude','').lower().replace('claude-', ''), 'claude reference left'
 
+assert '/*__DAILY__*/' in s
+s = s.replace('/*__DAILY__*/', (root / 'src/part_daily.js').read_text(encoding='utf-8'))
 s = s.replace("/*__FB__*/", (root / 'src/part_fb.js').read_text(encoding='utf-8'))
 rep("routine:vRoutine,admin:vAdmin,", "routine:vRoutine,admin:vAdmin,adminLogin:vAdminLogin,")
 rep("app.addEventListener('submit',e=>{\n  e.preventDefault();", """app.addEventListener('submit',e=>{
