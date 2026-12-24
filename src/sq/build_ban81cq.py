@@ -11,6 +11,7 @@ for a in sys.argv[1:]:
         f = lambda s: s.replace('{T}', f"'{T}'").strip()
         q = [f(p[0]) for p in ps]; an = [f(p[1]).replace(' // ', '\n') for p in ps]
         assert all(x[-1] in '?।' for x in q), (a, q)
+        assert not any(re.match(r'[কখগঘ][ )]', x) for x in q), (a, 'বাড়তি ক/খ উপসর্গ', q)
         assert len(an[2]) > 250 and len(an[3]) > 330, (a, len(out) + 1, len(an[2]), len(an[3]))
         out.append({'lv': LV[m[1]], 'stem': f(m[2]).replace(' // ', '\n'), 'p': q, 'a': '\n'.join(f'{k}) {t}' for k, t in zip('কখগঘ', an))}); i += 5
     out.sort(key=lambda x: list(LV.values()).index(x['lv']))
