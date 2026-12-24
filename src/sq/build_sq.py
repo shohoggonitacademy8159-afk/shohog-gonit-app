@@ -26,6 +26,7 @@ for _c in CQ.values():
 _newq=lambda x: str(x.get('n','')).startswith('x')
 for _c in CQ.values():
     for _k,_v in _c.items(): _c[_k]=[x for x in _v if not _newq(x)]+[x for x in _v if _newq(x)]
+import fix_ans; print('সংশোধন',fix_ans.apply(CQ,SQ))   # রিভিশনে পাওয়া ভুল ও অসম্পূর্ণ সমাধান
 js=lambda o: json.dumps(o,ensure_ascii=False,separators=(',',':'))
 sys.path.insert(0,os.path.join(here,'..')); import encjs
 QB=json.load(open(os.path.join(here,'qb_sets.json'))) if os.path.exists(os.path.join(here,'qb_sets.json')) else []

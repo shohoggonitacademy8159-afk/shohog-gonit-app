@@ -1438,8 +1438,11 @@ const MX_DET=new RegExp(`\\|\\s*\\[\\s*(${MX_R}(?:\\s*,\\s*${MX_R})*)\\s*\\]\\s*
    বাংলা শব্দ (ও/বা, মি/সে), একক (km/h, m/s), তারিখ (১২/০৩/২০২৪) বাদ। */
 const FR_TOK=/[0-9০-৯A-Za-zα-ωΑ-Ωθπ√′°!₀-₉ₐ-ₜ⁰-⁹ⁿ¹²³⁺⁻·.ˣʸᶻᴬ-ᵡʳˢᵗᵘᵛʷ∛∜ᵢᵣᵤᵥⱼᵧ₍₎₊₋ᑫ⃗]/, FR_BN=/[ঀ-৥ৰ-৿]/;
 const FR_UN=/^(k?m|cm|mm|k?g|mg|k?J|k?W|N|Pa|mol|m?L|rad)$/, FR_UD=/^(s|s²|h|hr|min|m|m²|m³|cm|cm²|cm³|kg|g|L|mL|mol|K)$/;
+const FR_FN='(?:cosec|sin|cos|tan|cot|sec|log|ln)', FR_FL=new RegExp(`(?:^|[^A-Za-z])(\\d*${FR_FN}[²³⁴₀-₉]* )$`), FR_FR=new RegExp(`^\\d*${FR_FN}[²³⁴₀-₉]*$`), FR_FS=new RegExp(`^\\d*${FR_FN}[²³⁴₀-₉]* `);
 function frMatch(s,i,dir,o,c){ let d=0; for(let k=i;k>=0&&k<s.length;k+=dir){ if(s[k]===c) d++; else if(s[k]===o) d--; if(d===0) return k; } return -1; }
 function frLeft(s,i){ let j=i-1; if(j<0) return null;
+  { let z=j; while(z>0&&/[²³¹⁰⁴-⁹ⁿ]/.test(s[z])) z--;   /* (a + b)²/c — ঘাতসহ পুরো বন্ধনীই লব */
+    if(z<j&&(s[z]===')'||s[z]==='}')){ const k=frMatch(s,z,-1,s[z]===')'?'(':'{',s[z]); if(k>=0&&s[k-1]!=='^'&&!FR_BN.test(s[k-1]||'')){ let a=k; while(a>0&&FR_TOK.test(s[a-1])&&s[a-1]!=='.') a--; return {L:a,t:s.slice(a,j+1)}; } } }
   if(s[j]===']'){ const k=frMatch(s,j,-1,'[',']'); if(k<0) return null; return {L:k,t:s.slice(k+1,j),g:true}; }
   if(s[j]==='}'){ const k=frMatch(s,j,-1,'{','}'); if(k<0) return null; return {L:k,t:s.slice(k+1,j),g:true}; }   /* {…}/… — বন্ধনী শুধু দল বোঝায়, ভগ্নাংশে দেখায় না */
   if(s[j]===')'&&!(s[frMatch(s,j,-1,'(',')')-1]==='^')){ const k=frMatch(s,j,-1,'(',')'); if(k<0) return null; let a=k; while(a>0&&FR_TOK.test(s[a-1])&&s[a-1]!=='.') a--; return {L:a,t:a===k?s.slice(k+1,j):s.slice(a,j+1),g:a===k}; }
@@ -1448,7 +1451,9 @@ function frLeft(s,i){ let j=i-1; if(j<0) return null;
     if(s[a]===')'){ const k=frMatch(s,a,-1,'(',')'); if(k>0&&s[k-1]==='^'){ a=k-2; continue; } break; }
     if(s[a]==='^'&&a<j){ a--; continue; }
     if(FR_TOK.test(s[a])&&s[a]!=='.'||s[a]==='.'&&/[0-9০-৯]/.test(s[a-1]||'')&&/[0-9০-৯]/.test(s[a+1]||'')){ a--; continue; } break; }
-  if(a===j) return null; if(a>=0&&(s[a]==='/'||FR_BN.test(s[a]))) return null; return {L:a+1,t:s.slice(a+1,j+1)}; }
+  if(a===j) return null; if(a>=0&&(s[a]==='/'||FR_BN.test(s[a]))) return null;
+  if(FR_FS.test(s.slice(i+1,i+12))){ const m=s.slice(Math.max(0,a-9),a+1).match(FR_FL); if(m) a-=m[1].length; }   /* sin θ/cos θ, log 3/log 2 */
+  return {L:a+1,t:s.slice(a+1,j+1)}; }
 function frRight(s,i){ let k=i+1; if(k>=s.length) return null; let sg='';
   if(s[k]==='−'||s[k]==='-'){ sg=s[k]; k++; }
   if(s[k]==='('){ const e=frMatch(s,k,1,')','('); if(e<0) return null; let z=e+1; while(z<s.length&&/[⁰-⁹²³¹ⁿ]/.test(s[z])) z++;
@@ -1462,6 +1467,7 @@ function frRight(s,i){ let k=i+1; if(k>=s.length) return null; let sg='';
     if(s[e]==='^'&&e>k){ if(s[e+1]==='('){ const z=frMatch(s,e+1,1,')','('); if(z<0) break; e=z+1; continue; } if(/[−\-0-9০-৯A-Za-zθπ]/.test(s[e+1]||'')){ e+=2; continue; } break; }
     if(FR_TOK.test(s[e])&&s[e]!=='.'||s[e]==='.'&&/[0-9০-৯]/.test(s[e-1]||'')&&/[0-9০-৯]/.test(s[e+1]||'')){ e++; continue; } break; }
   if(e===k) return null;
+  if(s[e]===' '&&/[0-9A-Za-zθαβγφπ√]/.test(s[e+1]||'')&&FR_FR.test(s.slice(k,e))){ e++; while(e<s.length&&(/[0-9A-Za-zθαβγφπ√°²³]/.test(s[e])||s[e]==='.'&&/\d/.test(s[e+1]||''))) e++; }   /* 1/cos θ — ফাংশনের কোণসহ হর */
   if(s[e]==='('&&/[A-Za-zθ]/.test(s[e-1])){ const z=frMatch(s,e,1,')','('); if(z>0){ const inner=frHTML(s.slice(e+1,z)); return {R:z+1,t:sg+s.slice(k,e)+'('+inner+')'}; } }
   if(e<s.length&&(s[e]==='/'||FR_BN.test(s[e]))) return null; return {R:e,t:sg+s.slice(k,e)}; }
 /* ঘাত: a^(1/n), 2^3, x^n → উপরে ছোট করে (sup) */
