@@ -1468,7 +1468,7 @@ function frRight(s,i){ let k=i+1; if(k>=s.length) return null; let sg='';
     if(FR_TOK.test(s[e])&&s[e]!=='.'||s[e]==='.'&&/[0-9০-৯]/.test(s[e-1]||'')&&/[0-9০-৯]/.test(s[e+1]||'')){ e++; continue; } break; }
   if(e===k) return null;
   if(s[e]===' '&&/[0-9A-Za-zθαβγφπ√]/.test(s[e+1]||'')&&FR_FR.test(s.slice(k,e))){ e++; while(e<s.length&&(/[0-9A-Za-zθαβγφπ√°²³]/.test(s[e])||s[e]==='.'&&/\d/.test(s[e+1]||''))) e++; }   /* 1/cos θ — ফাংশনের কোণসহ হর */
-  if(s[e]==='('&&/[A-Za-zθ]/.test(s[e-1])){ const z=frMatch(s,e,1,')','('); if(z>0){ const inner=frHTML(s.slice(e+1,z)); return {R:z+1,t:sg+s.slice(k,e)+'('+inner+')'}; } }
+  if(s[e]==='('&&/[A-Za-zθ√∛∜]/.test(s[e-1])){ const z=frMatch(s,e,1,')','('); if(z>0){ const inner=frHTML(s.slice(e+1,z)); return {R:z+1,t:sg+s.slice(k,e)+'('+inner+')'}; } }
   if(e<s.length&&(s[e]==='/'||FR_BN.test(s[e]))) return null; return {R:e,t:sg+s.slice(k,e)}; }
 /* ঘাত: a^(1/n), 2^3, x^n → উপরে ছোট করে (sup) */
 const SUP_U='⁰¹²³⁴⁵⁶⁷⁸⁹⁻ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ', SUP_A='0123456789−abcdefghijklmnoprstuvwxyz';
