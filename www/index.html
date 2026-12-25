@@ -6844,7 +6844,7 @@ function render(){
   if(authed) renderTabs();
   const ct=app.querySelector('.ctabs .ctab.on'); if(ct&&ct.parentNode.scrollWidth>ct.parentNode.clientWidth) ct.parentNode.scrollLeft=ct.offsetLeft-ct.parentNode.clientWidth/2+ct.offsetWidth/2;
   const f=app.querySelector('#loginId,#otp'); if(f) f.focus({preventScroll:true});
-  if(S.view==='qm') qmPreviewAll();
+  if(S.view==='qm'){ qmPreviewAll(); if(!PDFLIB&&S.qm&&['paper','orders'].includes(S.qm.step)) setTimeout(()=>{ if(!PDFLIB) loadPdfLib().catch(()=>{}); },600); }   /* PDF বানানোর অংশ আগেই নামিয়ে রাখা */
   lecHydrate();
 }
 function startQuiz(id){
