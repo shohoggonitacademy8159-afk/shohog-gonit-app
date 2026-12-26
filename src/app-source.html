@@ -1120,6 +1120,13 @@ legend .qb-src{display:block;width:max-content;margin-top:4px}
 .qb-yr-m b{font-size:18px}
 .sp-card{background:linear-gradient(135deg,#065f46,#059669 55%,#10b981)!important;box-shadow:0 10px 24px rgba(5,150,105,.3)!important}
 .sp-open{background:linear-gradient(135deg,#065f46,#059669 55%,#10b981)!important}
+.yp-set{border:1px solid rgba(5,150,105,.3);border-radius:16px;background:#fff;color:#0f172a}.yp-set>summary{padding:14px;font-weight:800;cursor:pointer;color:#065f46}.yp-in{display:flex;flex-direction:column;gap:12px;padding:0 14px 14px}
+.yp-l{display:block;font-weight:700;font-size:14.5px}.yp-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.yp-2 .field{min-width:0}.yp-2 .input{min-width:0;width:100%;padding:8px 8px;font-size:14.5px}.yp-off{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px;margin-top:6px}
+.screen.yp>*+*{margin-top:14px!important}.yp-bulk>b,.yp-set>summary{font-size:16px}.yp .sp-head{margin:0}.yp .sp-head small{font-size:13.5px}.yp .sp-days{margin:0}.yp>.btn{width:100%}
+.yp-wd,.yp-xs,.yp-mo{display:flex;flex-wrap:wrap;gap:6px}.yp-wd{margin-top:6px}.yp-x{min-height:36px;padding:4px 12px;border-radius:999px;border:1.5px solid #cbd5e1;background:#fff;color:#475569;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.yp-chs{display:flex;flex-direction:column;gap:8px;margin-top:6px}.yp-ch{display:flex;flex-direction:column;gap:6px}.yp-c{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;padding:9px 12px;border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;color:#0f172a;font:inherit;font-size:14.5px;cursor:pointer}.yp-c i{flex:none;font-style:normal;font-size:12.5px;font-weight:800}
+.k1.yp-c,.k1.yp-x{background:#d1fae5;border-color:#059669;color:#065f46}.k2.yp-c,.k2.yp-x{background:#dbeafe;border-color:#2563eb;color:#1e3a8a}.k3.yp-c,.k3.yp-x{background:#ede9fe;border-color:#7c3aed;color:#5b21b6}.k9.yp-c{background:#fef9c3;border-color:#ca8a04;color:#713f12}
+.yp-t{margin:3px 0 0;font-size:15px;color:#0f172a;overflow-wrap:anywhere}.yp-e{flex:none;border:0;background:none;color:#047857;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;padding:8px 2px;cursor:pointer}.yp-ed{display:flex;flex-direction:column;gap:10px;margin-top:10px}.yp-ed .input{width:100%;min-width:0}.sp-day.yp-bad{border-color:#dc2626;background:#fef2f2}
 .sp-list,.sp-adm{display:flex;flex-direction:column;gap:10px}
 .sp-item{position:relative;display:flex;flex-direction:column;gap:3px;text-align:left;padding:12px 14px;border-radius:16px;border:1px solid rgba(5,150,105,.25);background:linear-gradient(160deg,#fff,#ecfdf5);font:inherit;cursor:pointer;color:#064e3b}
 .sp-item b{font-size:16px}.sp-item small{color:#475569;font-size:12.5px}.sp-unpub{position:absolute;top:8px;right:10px;font-style:normal;font-size:11px;padding:1px 8px;border-radius:999px;background:#fee2e2;color:#991b1b}
@@ -2047,6 +2054,7 @@ function studentHome(){
     <section class="cls-home"><h2>🎥 লাইভ ও রেকর্ড ক্লাস</h2>${classBtns(hubCourse())}</section>`;
 }
 /*__DAILY__*/
+/*__YPLAN__*/
 /* শুক্রবার রিভিশন পরীক্ষা: প্রতি শুক্রবার, পেইড কোর্সের শিক্ষার্থীদের জন্য */
 function weeklyBtn(cid){
   if(!COURSES[cid].offer||!COURSES[cid].offer.friday) return '';
@@ -2784,8 +2792,8 @@ function vDownloads(){
       if(files.length) groups.push({t:`অধ্যায় ${bn(i+1)}: ${chTitle(cid,i)}`,files});
     });
   });
-  const sg=[], sseen=new Set();
-  OFFER_IDS().forEach(cid=>{ examsFor(cid).concat(freeExams(cid)).filter(e=>!e.pending).forEach(e=>studyPdfs(cid,examChapters(e)).forEach(f=>{ if(!sseen.has(f.u)){ sseen.add(f.u); sg.push(f); } })); });
+  const sg=[], sseen=new Set(), soon=isoD(addD(new Date(),14));   // বার্ষিক রুটিনের দূরের পরীক্ষার PDF এখনই নয়
+  OFFER_IDS().forEach(cid=>{ examsFor(cid).concat(freeExams(cid)).filter(e=>!e.pending&&(!e.plan||e.date<=soon)).forEach(e=>studyPdfs(cid,examChapters(e)).forEach(f=>{ if(!sseen.has(f.u)){ sseen.add(f.u); sg.push(f); } })); });
   sg.sort((a,b)=>a.u.localeCompare(b.u,undefined,{numeric:true}));
   const mine=Object.keys(S.exams||{}).length;
   return `<div class="screen">
@@ -2852,11 +2860,13 @@ function examsFor(cid){
   const o=COURSES[cid].offer;
   const daily=ROUT.filter(r=>r.course===cid&&typeof r.date==='string'&&canSee(r));
   const byDate={}; daily.forEach(r=>byDate[r.date]=r);
+  ypRows(cid).forEach(r=>{ if(!byDate[r.date]){ byDate[r.date]=r; daily.push(r); } });   // বার্ষিক রুটিন (part_yplan.js); একই দিনে হাতে লেখা রুটিন থাকলে সেটাই
   const weeks=new Set(daily.map(r=>isoD(weekStartOf(parseD(r.date)))));
-  const out=daily.map(r=>({pending:!isLive(r),publishAt:r.publishAt,id:r.id,course:cid,date:r.date,kind:'daily',chapter:r.chapter||null,ex:r.ex||null,units:unitsOf(r),files:filesOf(r),syllabus:String(r.syllabus||''),marks:o.daily.marks,mins:o.daily.mins}));
+  const out=daily.map(r=>({pending:!isLive(r),publishAt:r.publishAt,id:r.id,course:cid,date:r.date,kind:'daily',chapter:r.chapter||null,ex:r.ex||null,units:unitsOf(r),files:filesOf(r),syllabus:String(r.syllabus||''),plan:!!r._yp,rev:!!r.rev,marks:r.rev&&o.friday?o.friday.marks:o.daily.marks,mins:r.rev&&o.friday?o.friday.mins:o.daily.mins}));
   if(o.friday) weeks.forEach(ws=>{
-    const s=parseD(ws), items=[], chs=[], files=[];
-    for(let i=0;i<6;i++){ const d=addD(s,i), r=byDate[isoD(d)]; if(r&&r.syllabus) items.push({day:DAYN[d.getDay()],text:String(r.syllabus)}); if(r&&canSee(r)){ unitsOf(r).forEach(v=>{ if(!chs.some(u=>u.ch===v.ch&&u.ex===v.ex)) chs.push(v); }); filesOf(r).forEach(f=>{ if(!files.some(x=>x.u===f.u)) files.push(f); }); } }
+    const s=parseD(ws), items=[], chs=[], files=[]; let yp=true;
+    for(let i=0;i<6;i++){ const d=addD(s,i), r=byDate[isoD(d)]; if(r&&!r._yp) yp=false; if(r&&r.syllabus) items.push({day:DAYN[d.getDay()],text:String(r.syllabus)}); if(r&&canSee(r)){ unitsOf(r).forEach(v=>{ if(!chs.some(u=>u.ch===v.ch&&u.ex===v.ex)) chs.push(v); }); filesOf(r).forEach(f=>{ if(!files.some(x=>x.u===f.u)) files.push(f); }); } }
+    if(yp&&!ypFriOk(cid,isoD(addD(s,6)))) return;
     out.push({course:cid,date:isoD(addD(s,6)),kind:'friday',items,chapters:chs,files,marks:o.friday.marks,mins:o.friday.mins});
   });
   out.push(...specialExams(cid));
@@ -3430,7 +3440,7 @@ function specialExams(cid,free){
     title:String(r.title||'বিশেষ পরীক্ষা'), syllabus:String(r.syllabus||''), units:unitsOf(r), files:filesOf(r),
     marks:Math.min(100,Math.max(1,Math.round(+r.marks)||20)), mins:Math.min(300,Math.max(1,Math.round(+r.mins)||15))}));
 }
-const kindName=e=>e.kind==='friday'?'শুক্রবার রিভিশন পরীক্ষা':e.kind==='special'?(e.title||'বিশেষ পরীক্ষা'):e.kind==='free'?(e.title||'সাপ্তাহিক ফ্রী পরীক্ষা'):'দৈনিক লাইভ পরীক্ষা';
+const kindName=e=>e.kind==='friday'?'শুক্রবার রিভিশন পরীক্ষা':e.kind==='special'?(e.title||'বিশেষ পরীক্ষা'):e.kind==='free'?(e.title||'সাপ্তাহিক ফ্রী পরীক্ষা'):e.rev?'রিভিশন পরীক্ষা':'দৈনিক লাইভ পরীক্ষা';
 const kindShort=e=>e.kind==='friday'?'রিভিশন':e.kind==='special'?(e.title||'বিশেষ পরীক্ষা'):e.kind==='free'?'ফ্রী ব্যাচ':'দৈনিক';
 const keyParts=k=>{ const p=String(k||'').split('_'); return {course:p[0],date:p[1]||''}; };
 function examCard(e,showCourse){
@@ -3439,7 +3449,7 @@ function examCard(e,showCourse){
     ? sylDropdown(e,false)
     : e.syllabus?`<p class="syl">${esc(e.syllabus)}</p>`:'';
   const pdfs=pdfList(e.files);
-  const del = (sp&&CAN_EDIT&&DB)?`<button class="link del" data-xdel="${esc(e.id)}">মুছুন</button>`:(!fri&&CAN_EDIT&&DB)?`<button class="link del" data-del="${esc(e.id)}">মুছুন</button>`:'';
+  const del = (sp&&CAN_EDIT&&DB)?`<button class="link del" data-xdel="${esc(e.id)}">মুছুন</button>`:(!fri&&!e.plan&&CAN_EDIT&&DB)?`<button class="link del" data-del="${esc(e.id)}">মুছুন</button>`:'';
   return `<article class="exam ${fri?'fri':''} ${sp?'sp':''} ${isToday?'today':''}">
     <div class="exam-date"><b>${d.getDate()}</b><span>${MONN[d.getMonth()]}</span></div>
     <div class="exam-body">
@@ -3780,13 +3790,13 @@ function xaCard(e,showCourse){
   else if(e.date>today){ left=`<button class="btn outline" disabled>প্রশ্ন দেখুন</button>`; right=`<button class="btn locked" aria-disabled="true" data-xlocked="${bn(d.getDate())} ${MONN[d.getMonth()]}">🔒 পরীক্ষা দাও</button>`; }
   else if(!units.length||!pool){ right=`<button class="btn" disabled>${!units.length?'অনলাইন পরীক্ষা নেই':'প্রশ্ন যোগ হয়নি'}</button>`; }
   else { right=`<button class="btn" data-exstart="${k}">${e.date===today?'পরীক্ষা দাও':'পরীক্ষা দাও (দেরিতে)'}</button>`; }
-  const del=CAN_EDIT&&DB&&e.kind!=='friday'?`<button class="link del" ${e.kind==='special'?`data-xdel="${esc(e.id)}"`:`data-del="${esc(e.id)}"`} style="align-self:flex-end">মুছুন</button>`:'';
+  const del=CAN_EDIT&&DB&&e.kind!=='friday'&&!e.plan?`<button class="link del" ${e.kind==='special'?`data-xdel="${esc(e.id)}"`:`data-del="${esc(e.id)}"`} style="align-self:flex-end">মুছুন</button>`:'';
   return `<article class="xa-card">
     <div class="xa-top"><span class="xa-date">${bnD(d)}</span><span class="xa-chips"><span class="xa-pill st-${sk}">${sl}</span>
       <button class="heart ${fav?'on':''}" data-favx="${k}" aria-pressed="${fav}" aria-label="${fav?'প্রিয় থেকে সরাও':'প্রিয় পরীক্ষায় রাখো'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></span></div>
     <h3 class="xa-title">${esc(kindName(e))}${e.kind==='free'?' <span class="free-tag">ফ্রী</span>':''}</h3>
     <div class="xa-line"><span class="chip xa-course">${esc(c.name)}${c.subj?' · '+esc(c.subj):''}</span> মোট নম্বর: ${bn(e.marks)} · সময়: ${bn(e.mins)} মিনিট</div>
-    ${units.length?`<div class="xa-line">বিষয়: ${shown.map(u=>`<span class="chip">${esc(unitChipLabel(e.course,u))}</span>`).join(' ')}${units.length>2||(e.kind==='friday'&&e.items.length)?` <button class="xa-more" data-xmore="${k}">${open?'কম দেখুন':'আরও দেখুন'}</button>`:''}</div>`:''}
+    ${units.length&&!e.plan?`<div class="xa-line">বিষয়: ${shown.map(u=>`<span class="chip">${esc(unitChipLabel(e.course,u))}</span>`).join(' ')}${units.length>2||(e.kind==='friday'&&e.items.length)?` <button class="xa-more" data-xmore="${k}">${open?'কম দেখুন':'আরও দেখুন'}</button>`:''}</div>`:''}
     ${e.kind==='friday'?sylDropdown(e,false):''}
     ${note?`<p class="xa-note"><span aria-hidden="true">📝</span> ${esc(note)}</p>`:''}
     ${nMat?`<section class="xa-study ${matOpen?'open':''}" aria-label="স্টাডি ম্যাটেরিয়াল"><button type="button" class="xa-st-btn" data-xmat="${k}" aria-expanded="${matOpen}"><span aria-hidden="true">📚</span><span style="flex:1">স্টাডি ম্যাটেরিয়াল (${bn(nMat)})</span><span class="xa-st-ch" aria-hidden="true">${matOpen?'▴':'▾'}</span></button>
@@ -5827,7 +5837,7 @@ function vStudent(){
 }
 
 function resultsPanel(){
-  const all=OFFER_IDS().flatMap(id=>examsFor(id).concat(freeExams(id))), keys=new Set(all.map(examKey));
+  const lim_=isoD(addD(new Date(),7)), all=OFFER_IDS().flatMap(id=>examsFor(id).concat(freeExams(id))).filter(e=>e.date<=lim_), keys=new Set(all.map(examKey));
   Object.values(RES).forEach(r=>{ if(r.examKey&&!keys.has(r.examKey)){ keys.add(r.examKey); all.push({key:r.examKey,course:r.course,date:r.date,kind:r.kind,title:'বিশেষ পরীক্ষা',marks:r.total}); } });
   const list=all.sort((a,b)=>a.date<b.date?1:-1);
   const cnt=k=>Object.values(RES).filter(r=>r.examKey===k).length;
@@ -5958,6 +5968,7 @@ function vRoutine(){
   const cid=all_.includes(S.rtc)?S.rtc:'all', ids=cid==='all'?all_:[cid];
   const sylOf=e=>{ const u=examChapters(e);
     if(e.kind==='friday') return {chips:u, text:e.items.length?e.items.map(it=>`${it.day}: ${it.text}`).join(' · '):'এই সপ্তাহের পরীক্ষাগুলোর সিলেবাস'};
+    if(e.plan) return {chips:[],text:e.syllabus};
     return {chips:u, text:e.syllabus&&e.syllabus!==autoSyl(e.course,u)?e.syllabus:''}; };
   const row=e=>{ const d=parseD(e.date), c=COURSES[e.course], y=sylOf(e);
     return `<article class="rt-row ${e.kind==='friday'?'fri':''} ${e.date===today?'today':''}">
@@ -5970,7 +5981,7 @@ function vRoutine(){
     const all=ids.flatMap(id=>examsFor(id)).filter(e=>!e.pending).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
     const up=all.filter(e=>e.date>=today), past=all.filter(e=>e.date<today).reverse();
     list = !all.length ? `<div class="empty">এখনো কোনো পরীক্ষার রুটিন প্রকাশ হয়নি।<br>প্রকাশ হলে এখানেই তারিখ ও সিলেবাসসহ দেখা যাবে।</div>`
-      : `${up.length?up.map(row).join(''):`<div class="empty">সামনের কোনো পরীক্ষা এখনো প্রকাশ হয়নি।</div>`}
+      : `${up.length?up.slice(0,S.rtN||30).map(row).join('')+(up.length>(S.rtN||30)?`<button class="btn outline" data-rtmore>আরও দেখাও (${bn(up.length-(S.rtN||30))}টি বাকি)</button>`:''):`<div class="empty">সামনের কোনো পরীক্ষা এখনো প্রকাশ হয়নি।</div>`}
          ${past.length?`<button class="link" data-past style="align-self:center">${S.showPast?'আগের রুটিন লুকাও':`আগের রুটিন (${bn(past.length)}টি)`}</button>${S.showPast?past.map(row).join(''):''}`:''}`;
   }
   const lab=k=>`${COURSES[k].name.replace(' শ্রেণি','')} · ${String(COURSES[k].subj||'').replace(' গণিত','').replace(/ (১ম|২য়) পত্র/,' $1')}`;
@@ -6519,6 +6530,7 @@ function vAdmin(){
     <button class="st-open" data-go="stats">📊 পরিসংখ্যান — কতজন ব্যবহার করছে, কত প্রশ্ন তৈরি হলো <span aria-hidden="true">›</span></button>
     <button class="st-open of-open" data-go="users">👥 রেজিস্ট্রেশন করা ব্যবহারকারীদের তালিকা <span aria-hidden="true">›</span></button>
     <button class="st-open of-open" data-go="tvadm">🏫 শিক্ষক যাচাই${(watchTv(),tvaPending())?` — ${bn(tvaPending())}টি অপেক্ষমাণ`:''} <span aria-hidden="true">›</span></button>
+    <button class="st-open of-open" data-go="yplan">🗓️ বার্ষিক পরীক্ষা রুটিন — প্রতি শ্রেণি ও বিষয়ে, তারিখ বদল ও প্রকাশ <span aria-hidden="true">›</span></button>
     <button class="st-open of-open sp-open" data-go="spadm">📅 পড়ার রুটিন প্রকাশ — এসএসসি, এইচএসসি ও শ্রেণিভিত্তিক <span aria-hidden="true">›</span></button>
     <button class="st-open of-open" data-go="offers">🎁 অফার ও প্রো প্ল্যান — চালু/বন্ধ, তারিখ ও দাম <span aria-hidden="true">›</span></button>
     <p class="muted" style="margin:0;font-size:14px">ফোন বা কম্পিউটার, যেখান থেকেই নিজের claude.ai অ্যাকাউন্টে ঢুকে অ্যাপটি খুলবেন, এখান থেকে প্রকাশ করতে পারবেন। প্রকাশ করার সাথে সাথে শিক্ষার্থীদের অ্যাপে চলে যায়।</p>
@@ -6552,7 +6564,7 @@ function renderTabs(){
 function render(){
   const authed=!!S.user && !['login','otp'].includes(S.view);
   tabbar.hidden=!authed;
-  const V={role:vRole,mc:vMc,sp:vSp,spadm:vSpAdm,lec:vLec,lecdl:vLecDl,stats:vStats,users:vUsers,tv:vTv,tvadm:vTvAdm,offers:vOffers,qm:vQm,qb:vQb,pc:vPc,lclass:()=>vClass('live'),rclass:()=>vClass('rec'),notice:vNotice,chub:vCHub,study:vStudy,buy:vBuy,free:vFree,downloads:vDownloads,pay:vPay,feedback:vFeedback,weekly:vWeekly,exams:vExams,xarchive:vXArchive,xresults:vXResults,xmerit:vXMerit,xwrong:vXWrong,xfav:vXFav,xsyl:vXSyl,xnotes:vXNotes,login:vLogin,otp:vOtp,home:vHome,course:vCourse,bnote:vBNote,routine:vRoutine,admin:vAdmin,exercise:vExercise,leader:vLeader,student:vStudent,exam:vExam,examResult:vExamResult,chapters:vChapters,chapter:vChapter,play:vPlay,quiz:vQuiz,report:vReport,profile:vProfile}[S.view]||vHome;
+  const V={role:vRole,mc:vMc,sp:vSp,spadm:vSpAdm,yplan:vYplan,lec:vLec,lecdl:vLecDl,stats:vStats,users:vUsers,tv:vTv,tvadm:vTvAdm,offers:vOffers,qm:vQm,qb:vQb,pc:vPc,lclass:()=>vClass('live'),rclass:()=>vClass('rec'),notice:vNotice,chub:vCHub,study:vStudy,buy:vBuy,free:vFree,downloads:vDownloads,pay:vPay,feedback:vFeedback,weekly:vWeekly,exams:vExams,xarchive:vXArchive,xresults:vXResults,xmerit:vXMerit,xwrong:vXWrong,xfav:vXFav,xsyl:vXSyl,xnotes:vXNotes,login:vLogin,otp:vOtp,home:vHome,course:vCourse,bnote:vBNote,routine:vRoutine,admin:vAdmin,exercise:vExercise,leader:vLeader,student:vStudent,exam:vExam,examResult:vExamResult,chapters:vChapters,chapter:vChapter,play:vPlay,quiz:vQuiz,report:vReport,profile:vProfile}[S.view]||vHome;
   const fsv=authed&&(S.view==='qb'||S.view==='qm'); document.body.classList.toggle('fsv',fsv); if(fsv||(S.view==='mc'&&S.mcr&&!S.mcr.done)) tabbar.hidden=true;
   const gate=needAuth(); if(gate){ tabbar.hidden=true; document.body.classList.remove('fsv'); app.innerHTML=vAuth(); return; }
   if(S.roleStep&&S.view&&S.view!=='home'&&S.view!=='role') S.roleStep='';
@@ -6598,7 +6610,10 @@ app.addEventListener('submit',e=>{
 app.addEventListener('click',e=>{
   const ota=e.target.closest('[data-ota]'); if(ota){ e.preventDefault(); otaApply(); return; }
   { const t=e.target.closest('[data-leczoom]'); if(t){ const pg=t.closest('.lec-page'), k=pg?[...pg.parentNode.children].indexOf(pg):0; S.lecZoom=!S.lecZoom; render(); const el=document.querySelectorAll('.lec-page')[k]; if(el) el.scrollIntoView({block:'start'}); return; } }
+  if(S.view==='yplan'){ const y=e.target.closest('[data-ypset]'); if(y) ypClick(y); }
   const t=e.target.closest('button'); if(!t) return;
+  if(ypClick(t)) return;
+  if(t.hasAttribute('data-rtmore')){ S.rtN=(S.rtN||30)+30; return render(); }
   if(t.dataset.aumode){ const au=S.au||(S.au={}); const id=document.getElementById('auId'); if(id) au.id=id.value; Object.assign(au,{mode:t.dataset.aumode,err:'',msg:t.dataset.aumode==='forgot'?'':au.msg}); return render(); }
   if(t.hasAttribute('data-aushow')){ const au=S.au||(S.au={}); ['auName','auId','auRec','auRoll'].forEach(k=>{ const x=document.getElementById(k); if(x) au[{auName:'name',auId:'id',auRec:'rec',auRoll:'roll'}[k]]=x.value; });
     const vals={}; ['auPw','auPw2'].forEach(k=>{ const x=document.getElementById(k); if(x) vals[k]=x.value; }); au.show=!au.show; render(); Object.keys(vals).forEach(k=>{ const x=document.getElementById(k); if(x) x.value=vals[k]; }); return; }
@@ -6972,6 +6987,7 @@ app.addEventListener('contextmenu',e=>{ if(e.target&&e.target.closest&&e.target.
 app.addEventListener('change',e=>{
   if(e.target&&e.target.dataset&&e.target.dataset.qmp==='amt'){ const m=qmInit(); if(m.pay) m.pay.amt=e.target.value; render(); return; }
   const t=e.target;
+  if(t.dataset&&ypChange(t)) return;
   if((t.dataset.qmf==='lvl'||t.dataset.qmf==='cid')&&S.qm){ S.qm.auto=null; setTimeout(qmRemember,0); }
   if(t.dataset.qmf==='lvl'){ const m=qmInit(), v=t.value, g=QM_GRP.find(([n])=>QM_GKEY[n]===v); m.cid=g?(g[1].find(([k])=>qmAvail(k))||g[1][0])[0]:v; m.ch='1'; m.ex=''; m.page=0; m.q=''; return render(); }
   if(t.dataset.qmf==='cid'||t.dataset.qmf==='ch'){ const m=qmInit(); m[t.dataset.qmf]=t.value; if(t.dataset.qmf==='cid') m.ch='1'; m.ex=''; m.page=0; m.q=''; return render(); }
