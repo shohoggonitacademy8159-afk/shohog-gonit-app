@@ -3468,7 +3468,7 @@ function bankAll(cid,no){
 }
 /* পাটিগণিত অংশে (৬ষ্ঠ–৮ম শ্রেণি অধ্যায় ১–৩, ৫ম শ্রেণি গণিত সব) সংখ্যা সবসময় বাংলা অঙ্কে — অ্যাডমিনের যোগ/সম্পাদনা করা প্রশ্নেও */
 const bnArith=(cid,no)=>cid==='p5'||(['c6','c7','c8'].includes(cid)&&+no>=1&&+no<=3);
-const bnDig=t=>String(t==null?'':t).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const bnDig=t=>String(t==null?'':t).replace(/\[\[.*?\]\]|[0-9]/g,d=>d[1]?d:'০১২৩৪৫৬৭৮৯'[d]);   /* [[চিত্র:…]] এর ফাইলনাম অপরিবর্তিত */
 const bankFor=(cid,no)=>bankAll(cid,no).filter(q=>!q.del);
 const bankQ=(cid,ref)=>bankAll(cid,ref.ch).find(x=>x.n===ref.n);
 function examChapters(e){ return e.kind==='friday'?(e.chapters||[]):(e.units||unitsOf(e)); }

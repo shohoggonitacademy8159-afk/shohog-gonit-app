@@ -121,11 +121,14 @@ for ch in range(1, 14):
 # ৬ষ্ঠ–৮ম শ্রেণি গণিতের পাটিগণিত অংশে সংখ্যা বাংলা অঙ্কে (৫ম শ্রেণির উৎস-ফাইলেই বাংলা)
 BN_ARITH = {'c6': ['1', '2', '3'], 'c7': ['1', '2', '3'], 'c8': ['1', '2', '3']}
 _BN = str.maketrans('0123456789', '০১২৩৪৫৬৭৮৯')
+def _bnq(t):   # চিত্রের ফাইলনাম [[…]] অপরিবর্তিত
+    import re
+    return ''.join(p if p.startswith('[[') else p.translate(_BN) for p in re.split(r'(\[\[.*?\]\])', t))
 def bn_arith(bank):
     for c, chs in BN_ARITH.items():
         for ch in chs:
             for x in bank.get(c, {}).get(ch, []):
-                x['q'] = x['q'].translate(_BN); x['o'] = [o.translate(_BN) for o in x['o']]
+                x['q'] = _bnq(x['q']); x['o'] = [o.translate(_BN) for o in x['o']]
                 if x.get('e'): x['e'] = x['e'].translate(_BN)
                 assert len(set(x['o'])) == len(x['o']), (c, ch, x['q'])
 bn_arith(bank)
@@ -205,7 +208,7 @@ def hide_same(bank, keep=2, floor=40):
                 for k in range(keep, 50):
                     g = collections.Counter(); hide = []
                     for q in uq:
-                        if q.get('mp') or q.get('b'): continue
+                        if q.get('mp') or q.get('b') or q.get('bk'): continue
                         key = tpl(q['q']); g[key] += 1
                         if g[key] > k: hide.append(q)
                     if len(uq) - len(hide) >= min(floor, len(uq)): break
