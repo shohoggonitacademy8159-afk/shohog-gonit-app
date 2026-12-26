@@ -48,9 +48,9 @@ function ypLearn(cid,items,N,str){ if(!items.length||!N) return [];
   const more=items.filter(x=>!used.has(x.ch)).flatMap(x=>by.get(x.ch).map(u=>({c:x.ch,u}))); if(more.length) Q.push(more);
   const L=Q.filter(x=>x.length), p=L.map(()=>0), out=[], mix=new Set(Array.from({length:M},(_,j)=>Math.round((j+1)*N/M)-1)), cov=L.map(()=>new Map()); let last=-1, mn=0, run=0;
   while(out.length<N){ const c=L.map((x,i)=>[(p[i]+.5)/x.length,i]).filter(([,i])=>p[i]<L[i].length).sort((x,y)=>x[0]-y[0]);
-    if((mix.has(out.length)&&out.length)||!c.length){ mn++; const g=cov.flatMap(m=>{ const a=[...m.keys()]; if(!a.length) return []; if(L.length===1) return mn%2?a.slice(-2):[...new Set([a[(mn>>1)%a.length],a[a.length-1]])]; return [mn%2?a[a.length-1]:a[(mn>>1)%a.length]]; });
-      out.push(g.sort((x,y)=>x-y).flatMap(ch=>{ const u=new Set(cov.flatMap(m=>m.has(ch)?[...m.get(ch)]:[])), it=items.find(x=>x.ch===ch); return u.has(String(ch))||(it.all&&it.G.flat().every(x=>u.has(x)))?[String(ch)]:it.G.flat().filter(x=>u.has(x)); })); last=-1; run=0; continue; }
-    let k=c[0][1]; if(k===last&&c[1]&&(run>1||c[1][0]-c[0][0]<.25)) k=c[1][1]; run=k===last?run+1:1; const x=L[k][p[k]++]; if(!cov[k].has(x.c)) cov[k].set(x.c,new Set()); x.u.forEach(v=>cov[k].get(x.c).add(v)); out.push(x.u); last=k; }
+    if((mix.has(out.length)&&out.length&&(L.length===1||cov.filter(m=>m.size).length>1))||!c.length){ mn++; const g=cov.flatMap(m=>{ const a=[...m.keys()]; if(!a.length) return []; if(L.length===1) return mn%2?a.slice(-2):[...new Set([a[(mn>>1)%a.length],a[a.length-1]])]; return [mn%2?a[a.length-1]:a[(mn>>1)%a.length]]; });
+      out.push(g.sort((x,y)=>x-y).flatMap(ch=>{ const u=new Set(cov.flatMap(m=>m.has(ch)?[...m.get(ch)]:[])), it=items.find(x=>x.ch===ch); return u.has(String(ch))||(it.all&&it.G.flat().every(x=>u.has(x)))?[String(ch)]:it.G.flat().filter(x=>u.has(x)); })); continue; }
+    let k=c[0][1]; if(k===last&&c[1]&&(run>1||!p[c[1][1]]||c[1][0]-c[0][0]<.25)) k=c[1][1]; run=k===last?run+1:1; const x=L[k][p[k]++]; if(!cov[k].has(x.c)) cov[k].set(x.c,new Set()); x.u.forEach(v=>cov[k].get(x.c).add(v)); out.push(x.u); last=k; }
   return out; }
 /* রিভিশন: প্রতি পরীক্ষায় সব শাখা থেকে পালা করে অধ্যায়; শেষের দুটি পুরো ভাগের উপর */
 function ypRev(items,N,str){ if(!items.length||!N) return []; const S2=str.map(s=>items.filter(x=>s.includes(x.ch))).filter(x=>x.length), more=items.filter(x=>!str.some(s=>s.includes(x.ch))); if(more.length) S2.push(more);
