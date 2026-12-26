@@ -15,6 +15,14 @@ def numline(name,lo,hi,jumps,step=1,w=6.4):
     ax.plot(p,0,'ko',ms=6); ax.set_xlim(lo-1.2,hi+1.2); ax.set_ylim(-.7,1.35)
     f.savefig(OUT+name+'.png',bbox_inches='tight',pad_inches=.04,facecolor='white'); plt.close(f)
 numline('c6_3_n1',0,25,[13,11]); numline('c6_3_n2',-10,2,[-9,6]); numline('c6_3_n3',-9,2,[-8,5]); numline('c6_3_n4',-1,8,[7,-3])
+numline('c6_3_n6',-1,10,[9,-6]); numline('c6_3_n7',-7,6,[5,-11]); numline('c6_3_n8',-9,1,[-1,-7]); numline('c6_3_n9',-6,6,[-5,10])
+def numpts(name,lo,hi,pts,big=None):
+    f,ax=plt.subplots(figsize=(6.4,1.1),dpi=160); ax.axis('off'); ax.annotate('',xy=(hi+.8,0),xytext=(lo-.8,0),arrowprops=dict(arrowstyle='<->',color='k',lw=1.4))
+    for x in range(lo,hi+1): ax.plot([x,x],[-.13,.13],'k',lw=1.1); ax.text(x,-.45,str(x).replace('-','−'),ha='center',va='center',fontsize=9 if hi-lo<16 else 7.2)
+    for x in pts: ax.plot(x,0,'ko',ms=6.5)
+    ax.set_xlim(lo-1.2,hi+1.2); ax.set_ylim(-.7,.5); f.savefig(OUT+name+'.png',bbox_inches='tight',pad_inches=.04,facecolor='white'); plt.close(f)
+numpts('c6_3_n5',-11,9,[5,-10,8,-1,-6])
+for a_,b_ in ((2,9),(-3,-8),(0,-1),(-11,10),(-6,6),(1,-10)): lo,hi=min(a_,b_,0)-1,max(a_,b_,0)+1; numpts(f'c6_3_d{abs(a_)}_{abs(b_)}',min(lo,hi-6),hi,[a_,b_])
 def arrow(ax,a,b,both=True): ax.annotate('',xy=b,xytext=a,arrowprops=dict(arrowstyle='<->' if both else '->',color='k',lw=1.5,shrinkA=0,shrinkB=0)); ax.plot([a[0],b[0]],[a[1],b[1]],alpha=0)
 O=V(0,0)
 def far(ax,v,t,r,s,d=.35): lab(ax,v+U(t)*(r+d),s)
@@ -38,6 +46,20 @@ save(f,ax,'c6_6_iso90',.2)
 f,ax=new(); h=1.8; N=V(0,0); M=U(60)*(h/math.sin(math.radians(60))); R=V(2*M[0],0); arrow(ax,(-2,0),(4,0)); arrow(ax,(-2,h),(4,h)); d=U(60); arrow(ax,N-d*1.2,M+d*1.1); L(ax,M,R,1.6); ang(ax,N,180,240,.42,'60°',.8)
 for p,q,dx,dy in (((-2,h),'A',-.3,0),((4,h),'B',.3,0),((-2,0),'C',-.3,0),((4,0),'D',.3,0),(M+d*1.1,'P',.25,.1),(N-d*1.2,'Q',-.25,-.1),(M,'M',-.3,.25),(N,'N',.3,-.27),(R,'R',.05,-.3)): lab(ax,p,q,dx,dy)
 save(f,ax,'c6_6_eq',.2)
+f,ax=new(); arrow(ax,(-3.2,0),(3.2,0))
+for x_,q in ((-2.1,'A'),(.7,'B'),(2.4,'C')): L(ax,V(x_,-.14),V(x_,.14),1.6); lab(ax,V(x_,0),q,0,-.4)
+save(f,ax,'c6_6_abc',.2)
+f,ax=new(); arrow(ax,(-3,0),(3,0)); arrow(ax,U(50)*2.6,U(230)*2.6); arrow(ax,U(25)*3,O,False) if False else None; L(ax,U(205)*2.9,U(25)*2.9,1.4)
+for t_,r_,q in ((180,3,'A'),(0,3,'B'),(230,2.6,'C'),(50,2.6,'D'),(205,2.9,'E'),(25,2.9,'F')): far(ax,O,t_,r_,q,.3)
+lab(ax,O,'O',-.2,.3); save(f,ax,'c6_6_vb',.2)
+for d in (30,45,60,75,85,120,135,160):
+    f,ax=new(); arrow(ax,O,(3,0),False); arrow(ax,O,U(d)*2.6,False); ang(ax,O,0,d,.55,f'{d}°',1.0 if d<150 else .95); far(ax,O,0,3,'A',.3); far(ax,O,d,2.6,'B',.3); lab(ax,O,'O',0,-.32); save(f,ax,f'c6_6_ang{d}',.2)
+for d in (60,45,72,25,50):
+    f,ax=new(); arrow(ax,O,(2.8,0),False); arrow(ax,O,U(d)*2.7,False); arrow(ax,O,(0,2.6),False); ang(ax,O,0,d,.7,f'{d}°',1.12); ang(ax,O,d,90,.95,f'{90-d}°',1.42); far(ax,O,0,2.8,'A',.3); far(ax,O,d,2.7,'B',.3); far(ax,O,90,2.6,'C',.3); lab(ax,O,'O',-.12,-.32); save(f,ax,f'c6_6_comp{d}',.2)
+for d in (45,120,72,110,85):
+    f,ax=new(); arrow(ax,(-2.8,0),(2.8,0)); arrow(ax,U(d)*2.2,U(d+180)*2.2); ang(ax,O,0,d,.5,f'{d}°',.95); ang(ax,O,d,180,.62,f'{180-d}°',1.08); ang(ax,O,180,180+d,.5,f'{d}°',.95); ang(ax,O,180+d,360,.62,f'{180-d}°',1.08)
+    for t_,r_,q in ((180,2.8,'A'),(0,2.8,'B'),(d,2.2,'C'),(d+180,2.2,'D')): far(ax,O,t_,r_,q,.3)
+    lab(ax,U(180+d+(180-d)/2)*.3,'O',fs=9); save(f,ax,f'c6_6_sup{d}',.2)
 # অধ্যায় ৭: অঙ্কন
 def rayo(ax,t,r=3.6,s='',lw=2): L(ax,O,U(t)*r,lw); s and far(ax,O,t,r,s,.3)
 def bis(ax,t1,t2,r,name,rr=1.9,k=1.45,ln=3.6,end=None):
@@ -163,6 +185,11 @@ def fpar(ax):
         v=V(x,0); X=V(x,2.3); a,b=v-V(1.2,0),v+V(1.2,0); mark(ax,v,a,24); mark(ax,v,b,24); mark(ax,a,X,16); mark(ax,b,X,16); L(ax,v,X+V(0,.6)); right(ax,v,0,.24); lab(ax,v,s,0,-.32); lab(ax,X,e,.55,.05)
     lab(ax,V(2,0),'4 cm',0,-.32,10,False)
 basefig('par',fpar)
+def fce(ax):
+    L(ax,V(-2.6,0),V(3.4,0)); E_=V(0,2.75); a,b=V(-1.1,0),V(1.1,0); X=V(0,1.15); mark(ax,O,a,24);mark(ax,O,b,24);mark(ax,a,X,16);mark(ax,b,X,16); L(ax,O,V(0,4.4)); right(ax,O,0,.24)
+    p,q=E_+V(0,.9),E_-V(0,.9); mark(ax,E_,p,24); mark(ax,E_,q,24); Y=E_+V(1.9,0); mark(ax,p,Y,16); mark(ax,q,Y,16); L(ax,E_,E_+V(2.7,0)); right(ax,E_,0,.24); dot(ax,E_)
+    for w,n_,dx,dy in ((V(-2.6,0),'A',-.3,0),(V(3.4,0),'B',.3,0),(O,'C',0,-.32),(V(0,4.4),'D',0,.28),(E_,'E',-.3,0),(Y,'F',.05,.48)): lab(ax,w,n_,dx,dy)
+basefig('ce',fce)
 def frt(ax):
     B,C,A=V(0,0),V(4,0),V(0,3); L(ax,B,C);L(ax,A,B);L(ax,A,C); thin(ax,V(-1.6,0),B); thin(ax,C,C+V(.9,0)); thin(ax,A,A+V(0,.9)); a,b=V(-1,0),V(1,0); X=V(0,1.9); mark(ax,B,a,24);mark(ax,B,b,24);mark(ax,a,X,16);mark(ax,b,X,16); mark(ax,B,A,12); mark(ax,B,C,12); right(ax,B,0,.26)
     for p,s,dx,dy in ((A,'A',.32,.22),(B,'B',-.1,-.32),(C,'C',.05,-.42),(C+V(.9,0),'X',.25,0),(A+V(0,.9),'Y',0,.27)): lab(ax,p,s,dx,dy)
@@ -205,7 +232,7 @@ line('bs4',[145,140,155,150,165,160],R(135,170,5),'X: order of the students','Y:
 if len(sys.argv)>1:   # বইয়ের চিত্র
     import subprocess
     from PIL import Image,ImageChops
-    BX={'c6_1_mq4':(41,.445,.478,.640,.628),'c6_3_mq5':(80,.155,.215,.450,.286),'c6_6_mq1':(127,.150,.415,.440,.5405),'c6_6_mq2':(127,.150,.665,.530,.812),'c6_6_mq5':(126,.130,.280,.375,.462),'c6_7_mq4':(141,.130,.066,.545,.232),'c6_7_cq':(141,.225,.498,.640,.676),'c6_7_ex9':(140,.550,.492,.920,.625)}
+    BX={'c6_1_mq4':(41,.445,.478,.640,.628),'c6_3_mq5':(80,.155,.215,.450,.286),'c6_6_mq1':(127,.150,.415,.440,.5405),'c6_6_mq2':(127,.150,.665,.530,.812),'c6_6_mq5':(126,.130,.280,.375,.462),'c6_7_mq4':(141,.130,.066,.545,.232),'c6_7_cq':(141,.225,.498,.640,.676),'c6_6_bk2':(119,.545,.633,.888,.745),'c6_6_bk4':(119,.545,.797,.895,.953),'c6_7_ex9':(140,.550,.492,.920,.625)}
     for n,(pg,x0,y0,x1,y1) in BX.items():
         subprocess.run(['pdftoppm','-r','200','-f',str(pg),'-l',str(pg),'-gray','-singlefile','-png',sys.argv[1],'/tmp/_c6pg'],check=True)
         im=Image.open('/tmp/_c6pg.png').convert('L'); w,h=im.size; im=im.crop((int(x0*w),int(y0*h),int(x1*w),int(y1*h)))

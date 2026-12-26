@@ -1618,7 +1618,7 @@ const mqBase=mq;
 /* সমাধান/ব্যাখ্যা দেখানোর সময় প্রতি লাইনে একটি করে ধাপ: "ক = ৩ × ৪ = ১২" → দুই লাইনে; ⇒, ; এবং আলাদা সমীকরণও নতুন লাইনে।
    শুধু দেখানোর নিয়ম — জমা রাখা লেখা বদলায় না, তাই আগের/অ্যাডমিনের সব প্রশ্নেও খাটে। বন্ধনীর ভেতরে কখনো ভাঙে না। */
 const ansSteps=(()=>{
-  const BNW='[\\u0985-\\u09E3\\u09F0-\\u09FF]', MATH='[A-Za-z0-9০-৯∠Δ△√(|½⅓¼−∫Σαβγθ]';
+  const BNW='[\\u0981-\\u0983\\u0985-\\u09E3\\u09F0-\\u09FF]', MATH='[A-Za-z0-9০-৯∠Δ△√(|½⅓¼−∫Σαβγθ]';
   const REL=/^ (=|≈) /, isOp=t=>/[+×÷/√²³⁴⁵⁶⁷⁸⁹ⁿ·∫Σ∪∩½¼⅓⅔¾^%:]|\S ?− ?\S|\d[A-Za-zπ(]/.test(t.replace(/^[কখগঘ]\) /,''));
   /* বন্ধনীর বাইরের অবস্থানগুলো: d[i]=0 */
   const depth=l=>{ const d=new Uint8Array(l.length+1); let k=0; for(let i=0;i<l.length;i++){ const c=l[i]; if('([{'.includes(c)) k++; d[i]=k; if(')]}'.includes(c)&&k) k--; } return k?null:d; };
@@ -1636,7 +1636,7 @@ const ansSteps=(()=>{
     for(let i=1;i<l.length-1;i++) if(!d[i]&&(l.startsWith(', ',i)||l.startsWith(' এবং ',i))) at.push([i,l[i]===','?2:1]);
     if(!at.length) return [l]; const ps=[]; let p=0; at.concat([[l.length,0]]).forEach(([i,s])=>{ ps.push([p,i,s]); p=i+s; });
     const eq=ps.map(([a,b])=>/ [=≈] /.test(l.slice(a,b))), ch=ps.map(([a,b])=>chain(l.slice(a,b)).length>1); if(!ch.some(Boolean)) return [l];
-    const c2=[]; for(let j=1;j<ps.length;j++) if(eq[j]&&(ch[j]||ch[j-1])&&eq[j-1]) c2.push(at[j-1]);
+    const c2=[]; for(let j=1;j<ps.length;j++) if(eq[j]&&eq[j-1]&&(ch[j]||ch[j-1])) c2.push(at[j-1]);
     return c2.length?cut(l,c2):[l]; }
   function chain(l){   /* একটি হিসাবের শিকল: প্রথম = এর পরের প্রতিটি = নতুন লাইনে */
     const d=depth(l); if(!d) return [l]; const eq=[];

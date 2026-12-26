@@ -6,7 +6,29 @@ BN=str.maketrans('0123456789','০১২৩৪৫৬৭৮৯'); NB=str.maketran
 TR={1,2,8}   # বইয়ে এই অধ্যায়গুলোতে বাংলা অঙ্ক
 def tr(ch,t): return t if ch not in TR else ''.join(p if p.startswith('[[') else p.translate(BN) for p in re.split(r'(\[\[.*?\]\])',t))
 SQ={};CQ={}
-def S(ch,lv,q,a): SQ.setdefault(ch,[]).append({"q":tr(ch,q)+' (বোর্ড বই)',"a":tr(ch,a),"lv":lv})
+def S(ch,lv,q,a,ex=None):
+    d={"q":tr(ch,q)+' (বোর্ড বই)',"a":tr(ch,a),"lv":lv}
+    if ex: d['ex']=ex
+    SQ.setdefault(ch,[]).append(d)
+# --- বইয়ের উত্তরমালার সাথে মেলানো: KEY(প্রাপ্ত, বইয়ের)
+def KEY(got,want): assert got==want,(got,want)
+from math import gcd,lcm
+from functools import reduce
+G_=lambda L:reduce(gcd,L); LC=lambda L:reduce(lcm,L)
+def fac(n):
+    r=[];p=2
+    while n>1:
+        while n%p==0: r.append(p); n//=p
+        p+=1
+    return r
+X=lambda L:' × '.join(map(str,L)) if L else '1'
+def mx(f,paren=False):
+    f=F(f); n,d=f.numerator,f.denominator
+    if d==1: return str(n)
+    return f"{n//d} {n%d}/{d}" if n>d else f"{n}/{d}"
+imp=lambda f:f"{F(f).numerator}/{F(f).denominator}" if F(f).denominator>1 else str(F(f).numerator)
+def val(s):   # "2 3/5" → Fraction
+    t=s.split(); return F(t[0])+F(t[1]) if len(t)==2 else F(t[0])
 def Q(ch,lv,stem,p,a,book=False,ex=None):
     assert len(p)==3 and a.startswith('ক)') and '\nখ)' in a and '\nগ)' in a,stem[:40]
     d={"stem":tr(ch,stem)+(' (বোর্ড বই)' if book else ''),"p":[tr(ch,x) for x in p],"a":tr(ch,a),"lv":lv,"_b":book}
