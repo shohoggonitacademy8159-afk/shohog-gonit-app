@@ -1,6 +1,6 @@
 # ৬ষ্ঠ শ্রেণি গণিত (gen_c6): সংখ্যারেখা, কোণ, অঙ্কন, রেখাচিত্র → www/qimg/c6_*.png; বইয়ের চিত্র কাটা: python3 fig_c6.py <বইয়ের pdf>
 import sys,math
-from fig_c10_7c import plt,OUT,V,U,new,save,L,thin,dash,arc,mark,lab,dot,ang,right,ticks,perp_bis,ix_circles
+from fig_c10_7c import plt,OUT,V,U,new,save,L,thin,dash,arc,mark,lab,dot,ang,right,right2,ticks,perp_bis,ix_circles
 def nm(n,ch=7): return f'c6_{ch}_{n}'
 def numline(name,lo,hi,jumps,step=1,w=6.4):
     f,ax=plt.subplots(figsize=(w,1.5),dpi=160); ax.axis('off')
@@ -29,8 +29,15 @@ f,ax=new(); arrow(ax,(-3,0),(3,0)); arrow(ax,O,(0,2.5),False); arrow(ax,O,U(55)*
 f,ax=new(); h=2; k=h/math.tan(math.radians(40)); A,B,C=V(0,h),V(-k,0),V(k,0); L(ax,A,B);L(ax,A,C);L(ax,B,C);L(ax,A,O); right(ax,O,0); lab(ax,A,'A',0,.28);lab(ax,B,'B',-.28,-.1);lab(ax,C,'C',.28,-.1);lab(ax,O,'D',0,-.3); save(f,ax,'c6_6_iso',.2)
 f,ax=new(); h=2.4; B,C,A=V(0,0),V(h/math.tan(math.radians(55))+h/math.tan(math.radians(65)),0),V(h/math.tan(math.radians(55)),h); L(ax,A,B);L(ax,A,C);L(ax,B,C); arrow(ax,A-V(2.2,0),A+V(2.2,0)); lab(ax,A,'A',0,.28);lab(ax,B,'B',-.25,-.15);lab(ax,C,'C',.25,-.15);lab(ax,A,'D',-2.5,0);lab(ax,A,'E',2.5,0); ang(ax,B,0,55,.45,'55°',.8); ang(ax,C,115,180,.45,'65°',.8); save(f,ax,'c6_6_de',.2)
 def tri(ax,b,c,a,lbl=True):
-    B=V(0,0);C=V(a,0); t=a*math.sin(math.radians(c))/math.sin(math.radians(b+c)); A=U(b)*t; L(ax,A,B);L(ax,A,C);L(ax,B,C); lab(ax,A,'A',0,.28);lab(ax,B,'B',-.28,-.1);lab(ax,C,'C',.28,-.1); return A,B,C
+    B=V(0,0);C=V(a,0); t=a*math.sin(math.radians(c))/math.sin(math.radians(b+c)); A=U(b)*t; L(ax,A,B);L(ax,A,C);L(ax,B,C); lab(ax,A,'A',0,.28);lab(ax,B,'B',-.28,-.1);lab(ax,C,'C',*((.28,-.1) if lbl else (0,-.32))); return A,B,C
 f,ax=new(); A,B,C=tri(ax,60,50,4); ang(ax,B,0,60,.5,'60°',.9); ang(ax,C,130,180,.5,'50°',.95); ang(ax,A,240,310,.45,'70°',.85); save(f,ax,'c6_6_tri',.2)
+f,ax=new(); A,B,C=tri(ax,55,65,3.6,False); D=C+V(2,0); L(ax,C,D); lab(ax,D,'D',.28,-.1); ang(ax,C,0,115,.45,'115°',.85); ang(ax,A,235,295,.45,'60°',.82); save(f,ax,'c6_6_ext',.2)
+f,ax=new(); B,C,A=V(0,0),V(3,0),V(0,3); D=(A+C)/2; L(ax,A,B);L(ax,B,C);L(ax,A,C);L(ax,B,D,1.4); right(ax,B,0); right2(ax,D,A,B,.24)
+for p,q,dx,dy in ((A,'A',-.1,.28),(B,'B',-.25,-.2),(C,'C',.28,-.12),(D,'D',.25,.2)): lab(ax,p,q,dx,dy)
+save(f,ax,'c6_6_iso90',.2)
+f,ax=new(); h=1.8; N=V(0,0); M=U(60)*(h/math.sin(math.radians(60))); R=V(2*M[0],0); arrow(ax,(-2,0),(4,0)); arrow(ax,(-2,h),(4,h)); d=U(60); arrow(ax,N-d*1.2,M+d*1.1); L(ax,M,R,1.6); ang(ax,N,180,240,.42,'60°',.8)
+for p,q,dx,dy in (((-2,h),'A',-.3,0),((4,h),'B',.3,0),((-2,0),'C',-.3,0),((4,0),'D',.3,0),(M+d*1.1,'P',.25,.1),(N-d*1.2,'Q',-.25,-.1),(M,'M',-.3,.25),(N,'N',.3,-.27),(R,'R',.05,-.3)): lab(ax,p,q,dx,dy)
+save(f,ax,'c6_6_eq',.2)
 # অধ্যায় ৭: অঙ্কন
 def rayo(ax,t,r=3.6,s='',lw=2): L(ax,O,U(t)*r,lw); s and far(ax,O,t,r,s,.3)
 def bis(ax,t1,t2,r,name,rr=1.9,k=1.45,ln=3.6,end=None):
@@ -156,6 +163,24 @@ def fpar(ax):
         v=V(x,0); X=V(x,2.3); a,b=v-V(1.2,0),v+V(1.2,0); mark(ax,v,a,24); mark(ax,v,b,24); mark(ax,a,X,16); mark(ax,b,X,16); L(ax,v,X+V(0,.6)); right(ax,v,0,.24); lab(ax,v,s,0,-.32); lab(ax,X,e,.55,.05)
     lab(ax,V(2,0),'4 cm',0,-.32,10,False)
 basefig('par',fpar)
+def frt(ax):
+    B,C,A=V(0,0),V(4,0),V(0,3); L(ax,B,C);L(ax,A,B);L(ax,A,C); thin(ax,V(-1.6,0),B); thin(ax,C,C+V(.9,0)); thin(ax,A,A+V(0,.9)); a,b=V(-1,0),V(1,0); X=V(0,1.9); mark(ax,B,a,24);mark(ax,B,b,24);mark(ax,a,X,16);mark(ax,b,X,16); mark(ax,B,A,12); mark(ax,B,C,12); right(ax,B,0,.26)
+    for p,s,dx,dy in ((A,'A',.32,.22),(B,'B',-.1,-.32),(C,'C',.05,-.42),(C+V(.9,0),'X',.25,0),(A+V(0,.9),'Y',0,.27)): lab(ax,p,s,dx,dy)
+    lab(ax,V(2,0),'4 cm',0,-.35,10,False); lab(ax,V(0,1.5),'3 cm',-.6,-.4,10,False)
+basefig('rt',frt)
+def fasa(ax):
+    B,C=V(0,0),V(5,0); t=5*math.sin(math.radians(45))/math.sin(math.radians(75)); A=U(60)*t; L(ax,B,C);L(ax,B,A);L(ax,A,C); thin(ax,A,U(60)*(t+1)); thin(ax,A,A+U(135)*1); thin(ax,C,C+V(0,3.6)); thin(ax,C,C+V(1.3,0))
+    r=1.1; arc(ax,B,r,-7,67); mark(ax,U(0)*r,U(60)*r,24); lab(ax,V(r,0),'P',.1,-.3,10); lab(ax,U(60)*r,'Q',-.3,.1,10)
+    a,b=C-V(1,0),C+V(1,0); mark(ax,C,b,24); X=C+V(0,1.9); mark(ax,a,X,16);mark(ax,b,X,16); arc(ax,C,1,84,186); Y=C+U(135)*1.9; mark(ax,a,Y,16); mark(ax,C+V(0,1),Y,16)
+    for p,s,dx,dy in ((A,'A',.02,.42),(B,'B',-.27,-.12),(C,'C',.02,-.32),(U(60)*(t+1),'X',.12,.25),(A+U(135)*1,'Y',-.2,.2),(C+V(0,3.6),'Z',0,.27)): lab(ax,p,s,dx,dy)
+    lab(ax,V(2.5,0),'5 cm',0,-.35,10,False); ang(ax,B,0,60,.42,'60°',.78); ang(ax,C,135,180,.5,'45°',.82)
+basefig('asa',fasa)
+def fdia(ax):
+    A,B=V(-3,0),V(3,0); L(ax,A,B); arc(ax,O,3,0,360,2); k=4.2; h=math.sqrt(k*k-9)
+    for s in (1,-1): X=V(0,s*h); mark(ax,A,X,20); mark(ax,B,X,20)
+    dash(ax,V(0,h+.1),V(0,-h-.1)); C=U(55)*3; L(ax,A,C,1.4); L(ax,B,C,1.4); right2(ax,C,A,B,.3)
+    for p,s,dx,dy in ((A,'A',-.35,0),(B,'B',.35,0),(O,'O',-.28,-.3),(C,'C',.25,.28)): lab(ax,p,s,dx,dy)
+basefig('dia',fdia)
 # অধ্যায় ৮: রেখাচিত্র
 def line(n,ys,yt,xl,yl,xs=None,brk=False):
     xs=xs or list(range(1,len(ys)+1)); f,ax=plt.subplots(figsize=(5.2,3.4),dpi=160); ax.plot(xs,ys,'k-o',lw=1.8,ms=4.5); ax.set_xticks(xs); ax.set_yticks(yt)
@@ -174,6 +199,8 @@ line('b11',[30,42,28,50,36,54],R(0,60,10),'X: day','Y: number of books')
 line('b15',[300,330,310,360,380,420],R(280,440,20),'X: year','Y: number of students',R(2020,2025,1),True)
 line('b17',[8,9,7,10,12,14,10],R(0,16,2),'X: day','Y: unit')
 line('b21',[2,5,9,12,16,22],R(0,25,5),'X: week','Y: height (cm)')
+line('b24',[38,42,40,36,41,43],R(34,44,2),'X: day','Y: students present',brk=True)
+line('b27',[40,45,60,85,75,55],R(0,90,10),'X: month','Y: price (Tk per kg)')
 line('bs4',[145,140,155,150,165,160],R(135,170,5),'X: order of the students','Y: height (cm)',brk=True)
 if len(sys.argv)>1:   # বইয়ের চিত্র
     import subprocess
