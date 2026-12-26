@@ -1579,6 +1579,8 @@ const stRange=t=>t.replace(/\s*[-–—−]\s*/,'–');
 function stHTML(rows){ const w=Math.max(...rows.map(r=>r.length));
   return `<span class="stbl-w"><span class="stbl" role="table">${rows.map((r,i)=>`<span class="st-r" role="row">${Array.from({length:w},(_,j)=>`<span class="st-c${(w===2?i===0:j===0)?' st-h':''}" role="${(w===2?i===0:j===0)?'rowheader':'cell'}">${r[j]==null?'':r[j]}</span>`).join('')}</span>`).join('')}</span></span>`; }
 function statTable(s){ s=String(s);
+  // ট্যালির '|' সারণির ঘর ভাগের চিহ্নের সাথে মিলে যায়; তাই ট্যালির ঘরে দাঁড়ি '।' দেখাই (আগের সব প্রশ্নেও)
+  if(s.includes('ট্যালি')) s=s.replace(/^([^|\n]+ \| )([|\/ ]*\|[|\/ ]*?) *( \| [0-9০-৯][^\n]*)$/gm,(m,a,b,c)=>a+b.trim().replace(/\|/g,'।')+c);
   // ১) লাইনে লাইনে "|" দিয়ে আলাদা করা সারণি (অ্যাডমিন সহজে লিখতে পারবেন)
   if(s.includes('|')&&s.includes('\n')){
     const L=s.split('\n'), out=[]; let buf=[];
@@ -5692,8 +5694,8 @@ const loadPdfLib=()=>PDFLIB||(PDFLIB=new Promise((ok,no)=>{ if(window.SohogPDF) 
 /* উত্তরপত্রে লম্বা সৃজনশীল সমাধান ছোট ছোট টুকরায় (ক/খ/গ, প্রতিটি চিত্র আলাদা, সর্বোচ্চ ৬ লাইন) — যেন কলাম/পাতা ধরে ভাগ হয়, পাতার নিচে কেটে না যায় */
 function qmAnsChunks(a){ const out=[]; let cur=[];
   const flush=()=>{ if(cur.length){ out.push(cur.join('\n')); cur=[]; } };
-  String(a).split('\n').forEach(l=>{ const fig=/\[\[চিত্র:/.test(l);
-    if(/^[কখগঘ]\) /.test(l)||fig||cur.length>=6) flush();
+  String(a).split('\n').forEach(l=>{ const fig=/\[\[চিত্র:/.test(l), row=/ \| /.test(l), pr=cur.length&&/ \| /.test(cur[cur.length-1]);   /* সারণি মাঝখানে ভাঙবে না */
+    if(/^[কখগঘ]\) /.test(l)||fig||(row&&pr?false:cur.length>=(row?4:6))) flush();
     cur.push(l); if(fig) flush(); });
   flush(); return out; }
 function qmBlocks(o,answers,d){

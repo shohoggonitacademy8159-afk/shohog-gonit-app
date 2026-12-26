@@ -205,6 +205,7 @@ def hide_same(bank, keep=2, floor=40):
             for q in sorted(qs, key=lambda x: x['n']):
                 if not q.get('del'): units[q.get('ex')].append(q)
             for uq in units.values():
+                uq = [q for q in uq if not q.get('bk')]   # বইয়ের প্রশ্ন গোনায় ধরলে floor বদলে আগের দেখানো প্রশ্ন লুকিয়ে যেত
                 for k in range(keep, 50):
                     g = collections.Counter(); hide = []
                     for q in uq:
