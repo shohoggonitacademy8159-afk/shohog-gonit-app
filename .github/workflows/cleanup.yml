@@ -1,0 +1,38 @@
+name: পুরোনো রিলিজ মোছা
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cleanup
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: v1.0.589-এর আগের রিলিজ, ট্যাগ ও দুটি পুরোনো শাখা মোছা
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+        run: |
+          set -uo pipefail
+          keep(){ [[ "$1" =~ ^v1\.0\.([0-9]+)$ ]] && [ "${BASH_REMATCH[1]}" -ge 589 ]; }
+          L=$(gh api repos/$R/releases/latest -q .tag_name); echo "সর্বশেষ: $L"
+          keep "$L" || { echo "::error::সর্বশেষ রিলিজ প্রত্যাশিত নয়, কিছু মোছা হয়নি"; exit 1; }
+          gh api "repos/$R/releases?per_page=100" --paginate -q '.[]|(.id|tostring)+" "+.tag_name' > rel.txt
+          n=0; f=0
+          while read -r id t; do
+            keep "$t" && continue
+            if gh api -X DELETE "repos/$R/releases/$id" >/dev/null 2>err.txt; then n=$((n+1)); else f=$((f+1)); echo "হয়নি: $t $(head -c 150 err.txt)"; sleep 20; fi
+            sleep 0.7
+          done < rel.txt
+          echo "রিলিজ মোছা: $n, হয়নি: $f"
+          D=(); while read -r _ ref; do t=${ref#refs/tags/}; keep "$t" || D+=("$ref"); done < <(git ls-remote --tags --refs origin)
+          echo "ট্যাগ: ${#D[@]}"
+          for ((i=0;i<${#D[@]};i+=50)); do git push -q origin --delete "${D[@]:i:50}" || f=$((f+1)); done
+          for b in push-notif voice-tmp; do git ls-remote --exit-code --heads origin "$b" >/dev/null && { git push -q origin --delete "refs/heads/$b" || f=$((f+1)); }; done
+          echo "বাকি ট্যাগ:"; git ls-remote --tags --refs origin; echo "শাখা:"; git ls-remote --heads origin
+          [ "$f" -eq 0 ] || { echo "::error::কিছু বাকি আছে, আবার Run workflow চাপুন"; exit 1; }
