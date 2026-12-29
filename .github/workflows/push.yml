@@ -1,0 +1,21 @@
+name: নোটিফিকেশন পাঠানো
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: push-send
+  cancel-in-progress: false
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - run: node scripts/push-send.mjs
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}

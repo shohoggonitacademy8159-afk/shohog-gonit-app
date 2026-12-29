@@ -1,0 +1,9 @@
+node_modules/
+*.apk
+.DS_Store
+__pycache__/
+signing/
+*.jks
+*.keystore
+www/qd/
+www/qd.js

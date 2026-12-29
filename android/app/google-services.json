@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "224768090466",
+    "project_id": "shohog-gonit",
+    "storage_bucket": "shohog-gonit.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:224768090466:android:afce9c47d181b3dae20c3b",
+        "android_client_info": {
+          "package_name": "com.sohogganit.academy"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBtXW7UAzdGOY3JhphwcbWoy0ZmLvdRKGY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
