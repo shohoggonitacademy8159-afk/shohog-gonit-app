@@ -1508,7 +1508,8 @@ body.fsv .qm-card{padding-left:8px;padding-right:8px}
 <div id="bootSplash" style="position:fixed;inset:0;z-index:2147483000;background:#FEFAED;display:flex;align-items:center;justify-content:center;transition:opacity .35s ease"><img src="splash.jpg" alt="অংকবাড়ি" style="width:min(100vw,100vh);height:min(100vw,100vh);object-fit:contain" decoding="sync"></div>
 <script>(function(){var el=document.getElementById('bootSplash');var C=window.Capacitor,nat=!!(C&&C.isNativePlatform&&C.isNativePlatform());
 if(!nat){el.remove();return;}var t0=Date.now(),done=false;function hide(){if(done)return;done=true;setTimeout(function(){el.style.opacity='0';el.style.pointerEvents='none';setTimeout(function(){el.remove();},400);},Math.max(0,1500-(Date.now()-t0)));}
-if(document.readyState==='complete')hide();else window.addEventListener('load',hide);setTimeout(hide,4000);})();</script>
+/* নামানো নতুন সংস্করণ চালু হওয়ার সময় লোগো-পর্দা সরে না */var h0=hide;hide=function(){if(window.SOHOG_APPLYING&&Date.now()-t0<20000)return setTimeout(hide,150);h0();};
+if(document.readyState==='complete')hide();else window.addEventListener('load',function(){hide();});setTimeout(function(){hide();},4000);})();</script>
 <div class="app" id="app"></div>
 <div class="tabbar" id="tabbar" hidden>
   <nav aria-label="প্রধান নেভিগেশন" id="tabs"></nav>
@@ -2205,7 +2206,7 @@ function vClsPick(ed){ return `<div class="screen role">${ed?backTop('শ্র�
 function otherPkgs(ids){ const m={}; ids.filter(k=>!inCls(k)).forEach(k=>{ const c=clsOfCourse(k); if(c) m[c]=1; });
   return Object.keys(m).map(c=>`<button class="pkg-oth" data-stucls="${c}">📦 ${esc(STU_CLASSES.find(g=>g.k===c).n)}: তোমার প্যাকেজ আছে <b>ঐ শ্রেণিতে যাও ›</b></button>`).join(''); }
 /* শিক্ষকের নিচের ট্যাব */
-const TABS_T=[['home','হোম','home'],['qm','প্রশ্ন তৈরি','pencil'],['qb','প্রশ্নব্যাংক','book'],['qmo','আমার প্রশ্ন','report'],['notice','নোটিশ','bell'],['downloads','আপডেট','download'],['profile','আরো','grid']];
+const TABS_T=[['home','হোম','home'],['qm','প্রশ্ন তৈরি','pencil'],['qb','প্রশ্নব্যাংক','book'],['qmo','আমার প্রশ্ন','report'],['notice','নোটিশ','bell'],['downloads','অ্যাপ','download'],['profile','আরো','grid']];
 const QB_MY={p5:'pri',c8:'jun',jb:'jun',c9:'ssc',c10:'ssc',h11:'hsc',h12:'hsc',adm:'hsc'};
 const qbMine=()=>{ const c=myCls(); return c?QB_MY[c]||'none':''; };
 const qbShow=()=>qbMine()!=='none';
@@ -3190,7 +3191,7 @@ function vProfile(){
     <h3 class="m-sec">${isT()?'অ্যাপ':'পড়াশোনা'}</h3>
     <div class="list">
       ${isT()?'':item('data-go="routine"','calendar','c-blue','পরীক্ষার রুটিন')+item('data-go="report"','chart','c-blue','আমার লার্নিং রিপোর্ট')}
-      ${isT()?item('data-go="downloads"','download','c-teal','অ্যাপ আপডেট','এপের নতুন সংস্করণ'):item('data-go="downloads"','download','c-teal','ডাউনলোড','ফলাফল ফাইল ও এপের নতুন সংস্করণ')}
+      ${isT()?item('data-go="downloads"','download','c-teal','অ্যাপ','সংস্করণ ও ফাইল'):item('data-go="downloads"','download','c-teal','ডাউনলোড','ফলাফল ফাইল ও স্টাডি ম্যাটেরিয়াল')}
       ${item('data-themetoggle','moon','c-blue',`ডার্ক মোড: ${S.theme==='dark'?'চালু':'বন্ধ'}`,'চাপ দিলে অ্যাপের রং '+(S.theme==='dark'?'সাদা (লাইট)':'কালো (ডার্ক)')+' হবে')}
       ${NTF&&NTF.native?item('data-ntftoggle','bell','c-amber',`নোটিফিকেশন: ${S.ntfOff?'বন্ধ':'চালু'}`,(isT()?'নতুন নোটিশ এলে জানানো হবে':CAN_EDIT?'নতুন পেমেন্ট ও রিপোর্ট এলে জানানো হবে':'লাইভ পরীক্ষা নির্ধারিত হলে ও চলার দিন জানানো হবে')+pushLbl()):''}
     </div>
@@ -3565,8 +3566,8 @@ function vDownloads(){
   sg.sort((a,b)=>a.u.localeCompare(b.u,undefined,{numeric:true}));
   const mine=Object.keys(S.exams||{}).length;
   return `<div class="screen">
-    <div class="topbar"><span style="width:44px"></span><h1>${isT()?'অ্যাপ আপডেট':'ডাউনলোড'}</h1><span style="width:44px"></span></div>
-    <section class="dl-card"><span class="dl-ic">${svg('download')}</span><div style="flex:1;min-width:0"><b>${UPD?`নতুন সংস্করণ ${verName(UPD.n)} এসেছে`:'এপের সর্বশেষ সংস্করণ'}</b><span class="muted">${APP_BUILD?`তোমার ফোনে আছে ${verName(APP_BUILD)}${UPD?'':' · '+(NTF_ST.updLatest?'এটিই সর্বশেষ ✓':'যাচাই হয়নি')}${QD_CUR&&QD_CUR.v>APP_BUILD?` · প্রশ্ন হালনাগাদ ${verName(QD_CUR.v)} ✓`:''}`:'নতুন সুবিধা পেতে মাঝে মাঝে আপডেট করো'}</span>${UPD&&!UPD.ota&&APP_BUILD&&UPD_WHY?`<span class="muted" style="display:block;font-size:.85em;margin-top:2px">ⓘ ${UPD_WHY}</span>`:''}${UPD&&UPD.ota?otaErrInfo():''}${APP_BUILD?`<button class="link" data-updcheck style="padding:0;margin-top:4px;text-align:left">${UPD_BUSY?'যাচাই হচ্ছে…':'↻ আপডেট আছে কি না দেখো'}</button>`:''}</div><a class="btn ${UPD?'upd-go':''}" ${UPD?updBtnAttr():`href="${APK_URL}" target="_blank" rel="noopener"`}>${UPD?(OTA_PCT>=0?`<span data-otapct>${bn(OTA_PCT)}%</span>`:(UPD.ota&&NTF_ST.otaErr&&NTF_ST.otaErr.n===UPD.n?'আবার চেষ্টা করো':'আপডেট করো')):'নামাও'}</a></section>
+    <div class="topbar"><span style="width:44px"></span><h1>${isT()?'অ্যাপ':'ডাউনলোড'}</h1><span style="width:44px"></span></div>
+    <section class="dl-card"><span class="dl-ic">${svg('download')}</span><div style="flex:1;min-width:0"><b>${updManual()?`নতুন সংস্করণ ${verName(UPD.n)} এসেছে`:'অংকবাড়ি অ্যাপ'}</b><span class="muted">${APP_BUILD?`সংস্করণ ${verName(APP_BUILD)}`:'অ্যান্ড্রয়েড ফোনে বসানোর ফাইল (APK)'}</span></div>${APP_BUILD&&!updManual()?'':`<a class="btn ${updManual()?'upd-go':''}" ${updBtnAttr()}>${updManual()?'আপডেট করো':'নামাও'}</a>`}</section>${otaAdmin()}
     ${isT()?'':`<section class="dl-card"><span class="dl-ic">${svg('report')}</span><div style="flex:1;min-width:0"><b>আমার ফলাফলের ফাইল</b><span class="muted">${mine?`${bn(mine)}টি পরীক্ষার নম্বর (Excel/CSV)`:'পরীক্ষা দিলে এখান থেকে নামানো যাবে'}</span></div><button class="btn ghost" data-mycsv ${mine?'':'disabled'}>নামাও</button></section>
     <h2 class="xa-h">স্টাডি ম্যাটেরিয়াল ${sg.length?`<small class="muted" style="font-size:14px">${bn(sg.length)}টি PDF</small>`:''}</h2>
     ${sg.length?pdfList(sg):`<div class="empty">পরীক্ষার সিলেবাস প্রকাশ হলে সেই অংশের PDF এখানে আসবে।</div>`}
@@ -6458,69 +6459,84 @@ function adminNotify(kind,m){
 function adminWatchAll(){ if(!CAN_EDIT||!DB) return; watchPays(); watchReports(); watchTv(); if(NTF&&NTF.native) scheduleExamNotifs(); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) scheduleExamNotifs(); });
 /* ===== অ্যাপ আপডেট: GitHub-এর সর্বশেষ রিলিজের সাথে মিলিয়ে দেখা (শুধু অ্যান্ড্রয়েড অ্যাপে; বিল্ড নম্বর CI দেয় build.js-এ) ===== */
-var APP_BUILD=+(window.SOHOG_BUILD||0), UPD=null, UPD_BUSY=false; var UPD_WHY='';
+var APP_BUILD=+(window.SOHOG_BUILD||0), UPD=null, UPD_BUSY=false;
 const verName=n=>`১.০.${bn(n)}`;
 /* OTA: ওয়েবসাইটে ota/latest.json থাকে {build,native,url}। নেটিভ আঙুলছাপ মিললে অ্যাপের ভেতরেই এক চাপে আপডেট, না মিললে APK */
 const otaOk=()=>!!(window.SohogOTA&&window.SohogOTA.ok&&window.SOHOG_NATIVE);
-const updWhy=o=>{ /* এক চাপে আপডেট না হলে কারণ (ডাউনলোড পাতায় দেখায়) */
-  if(!window.SohogOTA||!window.SOHOG_NATIVE) return 'তোমার এখনকার সংস্করণে এক চাপের আপডেট নেই — এই একবার APK বসাও, এরপর থেকে এক চাপে হবে';
-  if(!window.SohogOTA.ok) return 'এক চাপের আপডেট চালু হয়নি (প্লাগইন পাওয়া যায়নি) — APK বসাও';
-  if(!o||!o.url||!o.sum) return 'এক চাপের আপডেট-ফাইল পাওয়া যায়নি — APK দিয়ে আপডেট করো';
-  if(o.native!==window.SOHOG_NATIVE) return 'এবারের আপডেটে অ্যাপের ফোন-অংশ বদলেছে — এই একবার APK লাগবে';
-  return ''; };
+/* নিজে নিজে আসবে না, APK-ই লাগবে: শুধু তখনই ব্যানার (পুরোনো নেটিভ অংশের ফোন) */
+const updManual=()=>!!(UPD&&!UPD.ota&&(!otaOk()||(NTF_ST.updOta&&NTF_ST.updOta.native&&NTF_ST.updOta.native!==window.SOHOG_NATIVE)));
 const updFrom=(nRel,o)=>{ /* OTA মিললে সেটাই; না হলে শুধু প্রকাশিত APK রিলিজ */
-  UPD_WHY=updWhy(o); const top=Math.max(nRel,o?+o.build||0:0);
+  const top=Math.max(nRel,o?+o.build||0:0);
   if(qdSame(top)||qdWait(top,NTF_ST.updPub)) return null;   /* শুধু প্রশ্ন বদলেছে: নিজে থেকেই আসে (part_qd.js) */
-  if(o&&o.url&&o.sum&&o.native===window.SOHOG_NATIVE&&otaOk()&&o.build>APP_BUILD&&o.build>=nRel) return {n:o.build,ota:o.url,sum:o.sum};
+  if(o&&o.url&&o.sum&&o.native===window.SOHOG_NATIVE&&otaOk()&&o.build>APP_BUILD&&o.build>=nRel) return {n:o.build,ota:o.url,sum:o.sum,files:o.files||''};
   return nRel>APP_BUILD?{n:nRel,ota:null}:null; };
+/* নতুন সংস্করণ চুপচাপ নামিয়ে রাখা। ফাইল-তালিকা থাকলে শুধু বদলানো ফাইল নামে; পুরো বান্ডেল (~২৭ MB) শুধু ওয়াইফাইয়ে */
+var OTA_AT=0;
+async function otaAuto(){
+  const U=UPD,A=window.SohogOTA; if(!U||!U.ota||!otaOk()||A.busy||window.SOHOG_APPLYING||Date.now()-OTA_AT<10*60e3) return;
+  const nx=A.next(); if(nx&&nx.build>=U.n) return;
+  const f=A.fails(U.n); if(f.n>=3||(f.n&&Date.now()-f.at<6*36e5)) return;   /* চালু হতে না পারা সংস্করণ বারবার নয় */
+  const wifi=!!navigator.connection&&['wifi','ethernet'].includes(navigator.connection.type);
+  if(!U.files&&(!wifi||(NTF_ST.updPub&&Date.now()-NTF_ST.updPub<2*36e5))) return;
+  OTA_AT=Date.now();
+  try{ let files=null;
+    if(U.files) try{ const r=await fetch(U.files,{cache:'no-store'}); const x=r.ok?await r.json():null; if(x&&+x.build===U.n&&Array.isArray(x.files)&&x.files.length) files=x.files; }catch(e){}
+    if(!files&&!wifi) return;
+    await A.fetch({build:U.n,url:U.ota,sum:U.sum,files}); delete NTF_ST.otaErr; }
+  catch(e){ NTF_ST.otaErr={n:U.n,at:Date.now(),msg:String(e&&e.message||e).slice(0,300)}; }
+  ntfSave(); if(CAN_EDIT&&S.view==='downloads') softRender();
+}
+/* কেউ অ্যাপ অনেকক্ষণ রেখে ফিরে এলে, আর তখন কোনো কাজের মাঝে না থাকলে: লোগো-পর্দা দেখিয়ে নতুন সংস্করণ চালু (নতুন করে খোলার মতোই) */
+const OTA_IDLE=['home','play','routine','exams','report','notice','downloads','profile'];
+const otaIdle=()=>{ const a=document.activeElement; return !!S.user&&OTA_IDLE.includes(S.view)&&!S.xconfirm&&!S.qmCmt&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))&&!document.querySelector('dialog[open]'); };
+const bootCover=()=>{ const d=document.createElement('div'); d.id='bootSplash'; d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#FEFAED;display:flex;align-items:center;justify-content:center'; d.innerHTML='<img src="splash.jpg" alt="" style="width:min(100vw,100vh);height:min(100vw,100vh);object-fit:contain">'; document.body.appendChild(d); return d; };
+var HID_AT=0;
+async function otaResume(){
+  if(!HID_AT||Date.now()-HID_AT<10*60e3||!otaIdle()) return;
+  if(otaOk()){ const nx=window.SohogOTA.next(); if(!nx||nx.tries||nx.build<=APP_BUILD||nx.native!==window.SOHOG_NATIVE) return;
+    const c=bootCover(); if(!await window.SohogOTA.apply()) c.remove(); return; }
+  if(!APP_BUILD&&window.SOHOG_WEB) try{   /* ওয়েবসাইট: খোলা পাতাও নতুনটায় */
+    const r=await fetch(FILE_BASE+'ota/latest.json?t='+Date.now(),{cache:'no-store'}), o=r.ok?await r.json():null;
+    if(o&&+o.build>+window.SOHOG_WEB&&otaIdle()&&!document.hidden) location.reload(); }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) HID_AT=Date.now(); else otaResume(); });
 async function checkUpdate(force){
   if(!APP_BUILD||UPD_BUSY) return;
-  if(!force&&NTF_ST.updLatest&&Date.now()-(+NTF_ST.updAt||0)<15*60e3)   /* ১৫ মিনিট পরপর নতুন সংস্করণ খোঁজে (আগে ৩ ঘণ্টা ছিল — ঘনঘন রিলিজে আপডেট দেরিতে দেখাত) */{ UPD=updFrom(NTF_ST.updRel??NTF_ST.updLatest,NTF_ST.updOta); return; }
+  if(!force&&NTF_ST.updLatest&&Date.now()-(+NTF_ST.updAt||0)<15*60e3)   /* ১৫ মিনিট পরপর নতুন সংস্করণ খোঁজে (আগে ৩ ঘণ্টা ছিল — ঘনঘন রিলিজে আপডেট দেরিতে দেখাত) */{ UPD=updFrom(NTF_ST.updRel??NTF_ST.updLatest,NTF_ST.updOta); otaAuto(); return; }
   UPD_BUSY=true;
   try{
     const [rel,ota]=await Promise.allSettled([
       fetch('https://api.github.com/repos/shohoggonitacademy8159-afk/shohog-gonit-app/releases/latest',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()),
       fetch(FILE_BASE+'ota/latest.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject())]);
     const nRel=rel.status==='fulfilled'?(+(String(rel.value.tag_name||'').split('.').pop())||0):0;
-    const oWeb=ota.status==='fulfilled'&&ota.value&&+ota.value.build?{build:+ota.value.build,native:String(ota.value.native||''),url:String(ota.value.url||''),sum:String(ota.value.sha256||'')}:null;
+    const oWeb=ota.status==='fulfilled'&&ota.value&&+ota.value.build?{build:+ota.value.build,native:String(ota.value.native||''),url:String(ota.value.url||''),sum:String(ota.value.sha256||''),files:String(ota.value.files||'')}:null;
     /* রিলিজের সাথেই প্রকাশিত বান্ডেল (ota-b<নং>-n<আঙুলছাপ>-s<sha256>.zip) — APK ও আপডেট-ফাইল একই মুহূর্তে আসে, তাই এটাই আগে */
     const oRel=rel.status==='fulfilled'?(rel.value.assets||[]).map(x=>{ const mm=String(x.name||'').match(/^ota-b(\d+)-n([0-9a-f]+)-s([0-9a-f]{64})\.zip$/); return mm&&x.browser_download_url?{build:+mm[1],native:mm[2],url:String(x.browser_download_url),sum:mm[3]}:null; }).find(Boolean)||null:null;
-    const o=oRel&&(!oWeb||oRel.build>=oWeb.build)?oRel:oWeb;
+    const o=oRel&&(!oWeb||oRel.build>oWeb.build)?oRel:oWeb;
     if(nRel||o){
       NTF_ST.updPub=rel.status==='fulfilled'?Date.parse(rel.value.published_at)||0:0; await qdCheck(force||(NTF_ST.qdSite||{}).v<Math.max(nRel,o?o.build:0));
-      const was=!!UPD; UPD=updFrom(nRel,o); const n=UPD?UPD.n:Math.max(nRel,APP_BUILD);
+      const was=updManual(); UPD=updFrom(nRel,o); const n=UPD?UPD.n:Math.max(nRel,APP_BUILD);
       const pend=UPD&&!UPD.ota&&o&&o.native===window.SOHOG_NATIVE&&otaOk()&&o.build<nRel;
       NTF_ST.updAt=pend||qdWait(Math.max(nRel,o?o.build:0),NTF_ST.updPub)?Date.now()-15*60e3+5*60e3:Date.now(); NTF_ST.updLatest=n; NTF_ST.updRel=nRel; NTF_ST.updOta=o; ntfSave();
-      if(pend) UPD_WHY='এক চাপের আপডেট-ফাইল প্রস্তুত হচ্ছে — কয়েক মিনিট পর "আপডেট আছে কি না দেখো" চাপো, তখন APK ছাড়াই হবে';
-      if(UPD&&NTF_ST.updNotified!==n){ NTF_ST.updNotified=n; ntfSave();
-        if(NTF&&NTF.native&&!S.ntfOff) NTF.schedule([{id:ntfId('upd#'+n),title:'🆕 অ্যাপের নতুন সংস্করণ এসেছে',body:`সংস্করণ ${verName(n)} — ${UPD.ota?'এক চাপেই আপডেট হবে।':'চাপ দিয়ে এখনই আপডেট করো।'}`,extra:{go:'downloads'}}]); }
-      if(force&&!UPD) toast('তোমার অ্যাপ সর্বশেষ সংস্করণে আছে ✓');
-      if(was!==!!UPD||force) softRender(); }
+      if(updManual()&&NTF_ST.updNotified!==n){ NTF_ST.updNotified=n; ntfSave();
+        if(NTF&&NTF.native&&!S.ntfOff) NTF.schedule([{id:ntfId('upd#'+n),title:'🆕 অ্যাপের নতুন সংস্করণ এসেছে',body:`সংস্করণ ${verName(n)} — চাপ দিয়ে এখনই আপডেট করো।`,extra:{go:'downloads'}}]); }
+      if(force&&!UPD) toast('তোমার অ্যাপ সর্বশেষ সংস্করণে আছে ✓'); if(force) OTA_AT=0;
+      if(was!==updManual()||force) softRender(); otaAuto(); }
     else if(force) toast('এখন যাচাই করা গেল না, পরে আবার চেষ্টা করো');
   }catch(e){ if(force) toast('ইন্টারনেট সংযোগ নেই'); }
   UPD_BUSY=false;
 }
-var OTA_PCT=-1;
-async function otaApply(){
-  if(!UPD||!UPD.ota||OTA_PCT>=0) return;
-  OTA_PCT=0; NTF_ST.otaTry={n:UPD.n,at:Date.now()}; delete NTF_ST.otaErr; ntfSave(); softRender(); toast('আপডেট নামছে… অ্যাপ বন্ধ কোরো না');
-  try{ await window.SohogOTA.apply(UPD.ota,UPD.n,p=>{ OTA_PCT=Math.max(OTA_PCT,Math.min(99,Math.round(p))); document.querySelectorAll('[data-otapct]').forEach(e=>e.textContent=bn(OTA_PCT)+'%'); },UPD.sum); }
-  catch(e){ OTA_PCT=-1; delete NTF_ST.otaTry; NTF_ST.otaErr={n:UPD.n,at:Date.now(),msg:String(e&&e.message||e).slice(0,300)}; ntfSave(); softRender(); toast('আপডেট বসানো গেল না — কারণ ডাউনলোড পাতায় দেখো'); }
-}
-/* আগের চেষ্টার ফল: নতুন সংস্করণে চালু হলে সফল; আগেরটাতেই থাকলে (প্লাগইন ফিরিয়ে দিয়েছে) সেটা জানানো */
-function otaAfterStart(){
-  const tr=NTF_ST.otaTry; if(!tr||!APP_BUILD) return; delete NTF_ST.otaTry;
-  if(APP_BUILD>=tr.n){ delete NTF_ST.otaErr; setTimeout(()=>toast(`আপডেট হয়েছে ✓ এখন ${verName(APP_BUILD)}`),1500); }
-  else if(Date.now()-tr.at<20*60e3) NTF_ST.otaErr={n:tr.n,at:Date.now(),msg:'আপডেট নামানো হয়েছিল, কিন্তু চালু হওয়ার পর অ্যাপ আগের সংস্করণে ফিরে গেছে'};
-  ntfSave();
-}
+const updBtnAttr=()=>`href="${APK_URL}" target="_blank" rel="noopener"`;
+const updBanner=()=>updManual()?`<a class="upd-bar" ${updBtnAttr()}>${svg('download')}<span><b>নতুন সংস্করণ ${verName(UPD.n)} এসেছে</b><br>চাপ দিয়ে নামাও, তারপর ফাইল খুলে Install/Update করো</span></a>`:'';
+/* অ্যাডমিনের জন্য স্বয়ংক্রিয় আপডেটের অবস্থা (অন্যরা দেখে না) */
 const otaLogTail=()=>{ try{ return JSON.parse(localStorage.getItem('sohog-ota-log')||'[]').filter(x=>x.l!=='info'||/fail|error|mismatch|rollback|reset|invalid/i.test(x.m)).slice(-3).map(x=>x.m); }catch(e){ return []; } };
-const otaErrInfo=()=>{ const r=NTF_ST.otaErr; if(!r||!UPD||r.n!==UPD.n) return '';
-  return `<span class="muted" style="display:block;font-size:.85em;margin-top:2px;user-select:text;-webkit-user-select:text">ⓘ শেষ চেষ্টা ব্যর্থ: ${esc(r.msg)}${otaLogTail().map(m=>`<br><code style="font-size:.85em;word-break:break-all">${esc(m)}</code>`).join('')}</span><a class="link" href="${APK_URL}" target="_blank" rel="noopener" style="display:inline-block;margin-top:4px;font-size:.9em">অথবা APK নামিয়ে আপডেট করো</a>`;
+function otaAdmin(){
+  if(!CAN_EDIT||!APP_BUILD||!otaOk()) return '';
+  const A=window.SohogOTA, nx=A.next(), f=UPD?A.fails(UPD.n):null, bad=f&&f.n?f.msg:UPD&&NTF_ST.otaErr&&NTF_ST.otaErr.n===UPD.n?NTF_ST.otaErr.msg:'';
+  const st=UPD_BUSY?'যাচাই হচ্ছে…':A.busy?'নতুন সংস্করণ পেছনে নামছে…':nx&&nx.build>APP_BUILD?`${verName(nx.build)} নামানো আছে, অ্যাপ পরের বার খুললে চালু হবে`:UPD?`${verName(UPD.n)} এসেছে, নামার অপেক্ষায়`:'সব হালনাগাদ আছে ✓';
+  return `<section class="dl-card"><div style="flex:1;min-width:0"><b>স্বয়ংক্রিয় আপডেট (শুধু অ্যাডমিন দেখেন)</b><span class="muted">${st}${QD_CUR&&QD_CUR.v>APP_BUILD?` · প্রশ্ন ${verName(QD_CUR.v)} ✓`:''}</span>${bad?`<span class="muted" style="display:block;font-size:.85em;user-select:text;-webkit-user-select:text">ⓘ শেষ চেষ্টা ব্যর্থ: ${esc(bad)}${otaLogTail().map(m=>`<br><code style="font-size:.85em;word-break:break-all">${esc(m)}</code>`).join('')}</span>`:''}</div><button class="btn ghost" data-updcheck>এখনই দেখো</button></section>`;
 }
-const updBtnAttr=()=>UPD&&UPD.ota?'href="#" data-ota':`href="${APK_URL}" target="_blank" rel="noopener"`;
-const updBanner=()=>UPD?`<a class="upd-bar" ${updBtnAttr()}>${svg('download')}<span><b>নতুন সংস্করণ ${verName(UPD.n)} এসেছে</b><br>${UPD.ota?(OTA_PCT>=0?`আপডেট হচ্ছে… <span data-otapct>${bn(OTA_PCT)}%</span>`:'চাপ দিলেই আপডেট হয়ে যাবে — আলাদা করে নামাতে হবে না'):'চাপ দিয়ে নামাও, তারপর ফাইল খুলে Install/Update করো'}</span></a>`:'';
-otaAfterStart(); setTimeout(()=>checkUpdate(false),4000);
+setTimeout(()=>checkUpdate(false),4000);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) checkUpdate(false); });
 
 function acctSignedOut(){
@@ -7683,7 +7699,7 @@ function renderTabs(){
   const active = ['lclass','rclass'].includes(S.view)?(S.clsFrom==='exams'?'exams':S.clsFrom==='play'?'play':'home'):S.view==='course'?(S.courseFrom==='play'?'play':'home'):S.view==='chub'?(S.chubFrom==='play'?'play':'home'):S.view==='bnote'?'home':S.view==='free'?(S.freeFrom==='play'?'play':'home'):S.view;
   const live=!isT()&&myOffers().some(liveToday), nun=noticeUnread();
   tabs.style.gridTemplateColumns=isT()?`repeat(${TABS_T.length},minmax(0,1fr))`:'';
-  tabs.innerHTML=(isT()?TABS_T:TABS).map(([v,l,ic])=>`<button class="tab" data-tab="${v}" ${active===v?'aria-current="page"':''}><span class="tab-ic">${svg(ic)}${v==='exams'&&live?'<i class="tab-dot" aria-label="আজ লাইভ পরীক্ষা"></i>':''}${v==='downloads'&&UPD?'<i class="tab-dot" aria-label="অ্যাপের নতুন সংস্করণ"></i>':''}${v==='notice'&&nun?`<i class="tab-num" aria-label="${bn(nun)}টি নতুন নোটিশ">${nun>9?'৯+':bn(nun)}</i>`:''}</span>${l}</button>`).join('');
+  tabs.innerHTML=(isT()?TABS_T:TABS).map(([v,l,ic])=>`<button class="tab" data-tab="${v}" ${active===v?'aria-current="page"':''}><span class="tab-ic">${svg(ic)}${v==='exams'&&live?'<i class="tab-dot" aria-label="আজ লাইভ পরীক্ষা"></i>':''}${v==='downloads'&&updManual()?'<i class="tab-dot" aria-label="অ্যাপের নতুন সংস্করণ"></i>':''}${v==='notice'&&nun?`<i class="tab-num" aria-label="${bn(nun)}টি নতুন নোটিশ">${nun>9?'৯+':bn(nun)}</i>`:''}</span>${l}</button>`).join('');
 }
 function render(){
   const authed=true;
@@ -7752,7 +7768,6 @@ app.addEventListener('submit',e=>{
   }
 });
 app.addEventListener('click',e=>{
-  const ota=e.target.closest('[data-ota]'); if(ota){ e.preventDefault(); otaApply(); return; }
   { const t=e.target.closest('[data-leczoom]'); if(t){ const pg=t.closest('.lec-page'), k=pg?[...pg.parentNode.children].indexOf(pg):0; S.lecZoom=!S.lecZoom; render(); const el=document.querySelectorAll('.lec-page')[k]; if(el) el.scrollIntoView({block:'start'}); return; } }
   if(S.view==='yplan'){ const y=e.target.closest('[data-ypset]'); if(y) ypClick(y); }
   { const d=e.target.closest('[data-qmadmtog]'); if(d){ qmInit().admOpen=!d.parentNode.open; return; } }
@@ -8192,6 +8207,7 @@ tabs.addEventListener('click',e=>{
   if(t.dataset.tab==='quiz') startQuiz('daily'); else { if(t.dataset.tab==='qmo'){ qmInit().step='orders'; return go('qm'); } if(t.dataset.tab==='qm'){ S.qmBackHome=true; qmInit().step='pick'; } go(t.dataset.tab); }
 });
 render();
+if(window.SohogOTA) window.SohogOTA.ready();   /* পাতা ঠিকমতো আঁকা হয়েছে: নতুন সংস্করণ টিকে গেল (না ডাকলে আগেরটায় ফেরে) */
 })();
 </script>
 

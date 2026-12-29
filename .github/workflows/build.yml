@@ -131,8 +131,11 @@ jobs:
           echo "window.SOHOG_BUILD=$N;window.SOHOG_NATIVE='$FP';window.SOHOG_OTA=1;" > "$B/build.js"
           mkdir -p www/ota; (cd "$B" && zip -qr9 "$GITHUB_WORKSPACE/www/ota/b$N.zip" .)
           SUM=$(sha256sum "www/ota/b$N.zip" | cut -d' ' -f1)
-          printf '{"build":%s,"native":"%s","url":"https://shohoggonitacademy8159-afk.github.io/shohog-gonit-app/ota/b%s.zip","sha256":"%s"}\n' "$N" "$FP" "$N" "$SUM" > www/ota/latest.json
-          cat www/ota/latest.json; ls -la www/ota
+          BASE=https://shohoggonitacademy8159-afk.github.io/shohog-gonit-app/
+          node scripts/ota-manifest.js "$B" www/ota "$BASE" "$N"
+          printf '{"build":%s,"native":"%s","url":"%sota/b%s.zip","sha256":"%s","files":"%sota/m%s.json"}\n' "$N" "$FP" "$BASE" "$N" "$SUM" "$BASE" "$N" > www/ota/latest.json
+          echo "window.SOHOG_BUILD=0;window.SOHOG_WEB=$N;" > www/build.js
+          cat www/ota/latest.json; ls -la www/ota; du -sh www
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
