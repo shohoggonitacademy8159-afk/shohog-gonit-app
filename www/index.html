@@ -197,6 +197,10 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .tch-cta{display:flex;align-items:center;gap:14px;width:100%;padding:18px 16px;border-radius:20px;border:0;font:inherit;text-align:left;cursor:pointer;color:#fff;background:linear-gradient(135deg,#047857,#16a34a 55%,#22c55e);box-shadow:0 10px 24px rgba(22,163,74,.32)}
 .tch-cta b{display:block;font-size:16px;opacity:.95}.tch-cta strong{display:block;margin:4px 0;font-size:22px;font-weight:800;line-height:1.3;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.18)}
 .tch-cta small{display:block;font-size:13px;opacity:.95}.tch-pk{display:block;margin-top:8px;font-size:13.5px;line-height:1.5;background:rgba(0,0,0,.14);border-radius:12px;padding:6px 10px}.tch-pk b{font-weight:800}.tch-pr{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.tch-pr i{font-style:normal;font-size:12px;font-weight:700;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 10px;white-space:nowrap}.tch-cta-ic{font-size:34px;background:rgba(255,255,255,.2);border-radius:14px;padding:8px}.tch-cta .arrow{margin-left:auto;font-size:28px}
+.qh-bar{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border:2px solid #f59e0b;border-radius:16px;background:#fff7e0;color:#5b3200;font:inherit;cursor:pointer}.qh-bar>span:first-child{font-size:26px;line-height:1}.qh-bar>span:nth-child(2){flex:1;min-width:0}.qh-bar b{display:block;font-size:16.5px;line-height:1.35}.qh-bar small{display:block;font-size:13px;line-height:1.45;color:#7a4a0a}.qh-bar i{font-style:normal;font-size:14px;font-weight:700;background:#b45309;color:#fff;border-radius:999px;padding:6px 14px;white-space:nowrap}
+.qh-bar.sm{padding:8px 12px;border-width:1.5px}.qh-bar.sm>span:first-child{font-size:20px}.qh-bar.sm b{font-size:14.5px}
+.qh-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}.qh-steps li{display:flex;gap:12px}.qh-steps li>i{flex:0 0 34px;height:34px;border-radius:50%;background:#15803d;color:#fff;font-style:normal;font-weight:700;font-size:18px;display:grid;place-items:center}.qh-steps b{display:block;font-size:16.5px}.qh-steps p{margin:2px 0 0;font-size:15px;line-height:1.6}
+.qh-q{border:1px solid var(--line);border-radius:14px;background:var(--surface)}.qh-q summary{padding:13px 14px;font-size:16px;font-weight:700;line-height:1.4;cursor:pointer}.qh-q ol,.qh-q p{margin:0;padding:0 14px 14px;font-size:15px;line-height:1.65}.qh-q ol{padding-left:36px;list-style:bengali}.qh-q[open]{border-color:var(--accent)}
 .tch-guide{background:var(--card,#fff);border-radius:18px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .tch-guide h3{margin:0 0 8px;font-size:17px;color:#15803d}
 .tg-i{display:flex;gap:12px;padding:10px 0;border-top:1px dashed rgba(100,116,139,.3)}.tg-i:first-of-type{border-top:0}
@@ -2147,10 +2151,38 @@ function roleSet(v){ const ed=S.view==='role', nw=S.role!==v; S.role=v; S.homeTa
 function roleDone(save){ if(save){ const v=String(S.roleInst||'').replace(/\s+/g,' ').trim().slice(0,70); S.qmPref=Object.assign({},qmDef(),{inst:v}); if(S.qm) S.qm.d=null; }
   S.roleStep=''; persist(); window.scrollTo(0,0); if(S.view==='role') go(S.roleFrom||'home'); else render(); if(save&&(S.qmPref||{}).inst) toast('নাম সংরক্ষিত হয়েছে'); }
 
+/* প্রশ্ন তৈরির পুরো নিয়ম: হোম ও প্রশ্ন তৈরির প্রতিটি ধাপ থেকে খোলে; k দিলে ঐ প্রশ্নটি খোলা অবস্থায় আসে */
+const QH_STEPS=[['অধ্যায় বাছুন','"কাস্টম প্রশ্ন তৈরি" চাপুন। শ্রেণি ও বিষয় বেছে যে অধ্যায়ের প্রশ্ন চান, তাতে টিক দিন।'],
+  ['প্রশ্ন নিন','"ক্লাস টেস্ট", "অধ্যায় পরীক্ষা" বা "মডেল টেস্ট" চাপলে অ্যাপ নিজেই প্রশ্ন বেছে দেবে। নিজে বাছতে চাইলে "✍️ নিজে বাছাই" চাপুন।'],
+  ['নমুনা দেখে সাজান','প্রতিষ্ঠানের নাম লিখুন। লেখার সাইজ, কলাম বা ফন্ট বদলাতে "🎨 সাজসজ্জা বদলান" চাপুন।'],
+  ['তৈরি করে PDF নিন','নিচের নীল বোতাম চাপুন। ব্যালেন্সে টাকা থাকলে সঙ্গে সঙ্গে তৈরি হবে। তারপর "📄 প্রশ্নপত্র PDF" চেপে WhatsApp-এ পাঠান, ফোনে রাখুন বা প্রিন্ট করুন।']];
+const QH=[['size','লেখা ছোট বা বড় করব কীভাবে?',['নমুনার নিচে "🎨 সাজসজ্জা বদলান" চাপুন।','"লেখার সাইজ" ঘরে − চাপলে লেখা ছোট হবে, + চাপলে বড় হবে।','নমুনাতে সঙ্গে সঙ্গে দেখা যাবে।']],
+  ['where','তৈরি করা প্রশ্ন কোথায় থাকে?',['"কাস্টম প্রশ্ন তৈরি" পাতার উপরে "📁 আমার প্রশ্ন" চাপুন।','আগে তৈরি করা সব প্রশ্নপত্র সেখানে আছে। যতবার খুশি PDF নিন, আবার টাকা লাগবে না।','ফোন বদলালেও একই অ্যাকাউন্টে লগইন করলে সব ফিরে আসবে।']],
+  ['edit','তৈরি করার পরে সাইজ বা নাম বদলানো যায়?',['যায়। "📁 আমার প্রশ্ন" খুলুন।','ঐ প্রশ্নপত্রের "🎨 ডিজাইন" চেপে যা দরকার বদলান।','আবার "📄 প্রশ্নপত্র PDF" চাপুন। বাড়তি টাকা লাগবে না।']],
+  ['pdf','PDF ফোনে খুঁজে পাচ্ছি না',['PDF তৈরি হলে অ্যাপে শেয়ারের জানালা খোলে। সেখান থেকে WhatsApp, Drive বা ফাইল রাখার অ্যাপ বেছে নিন।','কিছু না বেছে জানালা বন্ধ করলে PDF ফোনে জমা হয় না।','এমন হলে "📁 আমার প্রশ্ন" থেকে আবার "📄 প্রশ্নপত্র PDF" চাপুন।']],
+  ['fit','প্রশ্ন এক পাতায় আঁটছে না',['"🎨 সাজসজ্জা বদলান" চাপুন।','"পাতায় ১ কলাম" বদলে "পাতায় ২ কলাম" দিন।','তবু না আঁটলে লেখার সাইজ একটু কমান।']],
+  ['swap','কোনো প্রশ্ন পছন্দ না হলে?',['নমুনার উপরে "🔀 অন্য প্রশ্ন দিন" চাপলে নতুন প্রশ্ন আসবে।','একটা একটা করে বদলাতে "✍️ প্রশ্ন বদলান" চাপুন।','তৈরি করার আগেই বদলে নিন।']],
+  ['name','প্রতিষ্ঠানের নাম, লোগো ও নাম-রোলের জায়গা',['প্রতিষ্ঠানের নাম "২ প্রশ্নপত্র" ধাপে একবার লিখলেই পরের সব প্রশ্নপত্রে বসবে।','নাম ও রোল লেখার জায়গা না চাইলে নামের নিচের টিকটি তুলে দিন।','লোগো দিতে "🎨 সাজসজ্জা বদলান" চাপুন।']],
+  ['ans','উত্তরপত্র ও OMR শিট কোথায় পাব?',['তৈরি করার আগে "উত্তরপত্র / সমাধানও তৈরি হবে" টিকটি রাখুন।','তৈরির পর "📁 আমার প্রশ্ন"-এ প্রশ্নপত্রের নিচে "✅ উত্তরপত্র PDF" পাবেন।','প্রশ্নপত্রে MCQ থাকলে "🟢 OMR শিট PDF" বোতামও থাকবে।']],
+  ['pay','টাকা দিয়েছি, কিন্তু ব্যালেন্স বা প্রশ্ন আসেনি',['টাকা পাঠানোর পর অ্যাপে নম্বর ও TrxID জমা দিতে হয়। জমা দিয়েছেন কি না দেখুন।','TrxID মিলিয়ে অনুমোদন দিলেই টাকা যোগ হবে, একটু অপেক্ষা করুন।','তবু না এলে নিচের বোতাম চেপে WhatsApp-এ জানান।']]];
+const qhBar=(k,t,sm)=>`<button type="button" class="qh-bar${k?' sm':''}" data-qh="${k||''}"><span aria-hidden="true">📖</span><span><b>${t||'প্রশ্ন তৈরি করার পুরো নিয়ম একবার দেখে নিন'}</b>${sm?`<small>${sm}</small>`:''}</span><i>দেখুন</i></button>`;
+const qhMain=()=>qhBar('','','কীভাবে বানাবেন, সাইজ বদলাবেন, তৈরি প্রশ্ন কোথায় পাবেন');
+document.addEventListener('toggle',e=>{ const d=e.target; if(d.classList&&d.classList.contains('qh-q')){ if(d.open) S.qhOpen=d.id.slice(3); else if(S.qhOpen===d.id.slice(3)) S.qhOpen=''; } },true);   /* পাতা আবার আঁকা হলেও খোলা প্রশ্নটি খোলা থাকে */
+function vQHelp(){ const inQm=S.qhFrom==='qm';
+  return `<div class="screen">
+    <div class="topbar"><button class="iconbtn" data-go="${inQm?'qm':'home'}" data-qhback aria-label="ফিরে যাও">${svg('back','width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"')}</button><h1>প্রশ্ন তৈরির নিয়ম</h1><span style="width:44px"></span></div>
+    <h2 class="m-sec">৪ ধাপে প্রশ্ন তৈরি</h2>
+    <ol class="qh-steps">${QH_STEPS.map(([h,p],i)=>`<li><i>${bn(i+1)}</i><div><b>${h}</b><p>${p}</p></div></li>`).join('')}</ol>
+    ${inQm?`<button class="btn" data-qhback>বুঝেছি, ফিরে যাই</button>`:`<button class="btn" data-go="qm">এখন প্রশ্ন তৈরি করুন</button>`}
+    <h2 class="m-sec">যেখানে অনেকে আটকে যান</h2>
+    ${QH.map(([k,q,a])=>`<details class="qh-q" id="qh-${k}" ${S.qhOpen===k?'open':''}><summary>${q}</summary><ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol></details>`).join('')}
+    ${waBtn(`আসসালামু আলাইকুম। অংকবাড়ি অ্যাপে প্রশ্ন তৈরি নিয়ে জানতে চাই। ${waWho()}`,'তবু বুঝতে সমস্যা? WhatsApp করুন')}
+  </div>`; }
 /* শিক্ষক অংশ: হোমের শিক্ষক ট্যাব ও এক্সপ্লোর → শিক্ষক — দুই জায়গায় একই */
 function teacherHome(){ return `<div class="tch-home">
     ${offBanner()}
     <button class="tch-cta" data-go="qm"><span class="tch-cta-ic" aria-hidden="true">📝</span><span><b>কাস্টম প্রশ্ন তৈরি</b><strong>এক ক্লিকে প্রশ্ন তৈরি করুন</strong><small>আপনার প্রতিষ্ঠানের নামে প্রশ্নপত্র PDF</small><span class="tch-pr"><i>MCQ ৳${tk(qmCfg().m)}</i><i>SQ ৳${tk(qmCfg().s)}</i><i>CQ ৳${tk(qmCfg().c)}</i><i>লেকচার শীট ৳${tk(lecbCfg().price)}</i></span></span><span class="arrow" aria-hidden="true">›</span></button>
+    ${qhMain()}
     <button class="tch-inst" data-roleinst><span aria-hidden="true">🏫</span><span>${(S.qmPref||{}).inst?`<b>${esc(S.qmPref.inst)}</b><small>সব প্রশ্নপত্রে এই নাম বসবে</small>`:'<b>কোচিং বা স্কুলের নাম যোগ করুন</b><small>একবার লিখলে সব প্রশ্নপত্রে বসবে</small>'}</span><i>${(S.qmPref||{}).inst?'বদলান':'যোগ করুন'}</i></button>
     <div class="hm-duo">${qbHomeCard(true)}${isT()?'':spHomeCard()}</div>
     <section class="tch-guide"><h3>কোন অপশন কীভাবে কাজ করে</h3><div class="tg-i"><span class="tg-ic" aria-hidden="true">📝</span><div><b>কাস্টম প্রশ্ন তৈরি</b><p>উপরের সবুজ বোতাম চাপুন, শ্রেণি, বিষয় ও অধ্যায় বেছে নিন। তারপর "ক্লাস টেস্ট", "অধ্যায় পরীক্ষা" বা "মডেল টেস্ট" চাপলেই অ্যাপ প্রশ্ন বেছে দেবে।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">📄</span><div><b>প্রশ্নপত্র</b><p>নমুনা দেখে নিন। পছন্দ না হলে "অন্য প্রশ্ন দিন" চাপুন। প্রতিষ্ঠানের নাম একবার দিলে সব প্রশ্নপত্রে বসবে; টিক দিলে নামটি জলছাপেও থাকবে। পরীক্ষার নাম, সময়, ফন্ট, কলাম, সেট ও লোগো বদলানো যায়।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">💳</span><div><b>পেমেন্ট ও PDF</b><p>দাম ব্যালেন্স থেকে কাটা হয়, সাবস্ক্রিপশন থাকলে ফ্রি। "তৈরি করুন" চাপলেই PDF চলে আসবে, সরাসরি প্রিন্ট করুন।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">✍️</span><div><b>নিজে বাছাই</b><p>একটা একটা করে প্রশ্ন দেখে নিতে চাইলে "নিজে বাছাই" চাপুন, ধরন বেছে পছন্দের প্রশ্নে টিক দিন। "এই পাতার সব" বা "এলোমেলো ১০টি" দিয়ে একসাথেও নেওয়া যায়।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">📚</span><div><b>লেকচার শীট</b><p>অধ্যায়ভিত্তিক লেকচার শীট বিনামূল্যে পড়ুন। "🏷️ নামে" চাপলে নিজের বা প্রতিষ্ঠানের নাম ও ঠিকানা লিখে সাদা-কালো PDF নিন, যার প্রতি পাতায় আপনার নাম থাকবে। প্রথম ২টি ফ্রি, এরপর প্রতিটি ৳১৫, সাবস্ক্রিপশনে নির্দিষ্ট সংখ্যক ফ্রি।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">💰</span><div><b>ব্যালেন্স</b><p>বিকাশ/নগদ ইত্যাদিতে টাকা পাঠিয়ে ট্রানজেকশন আইডি দিন। যাচাই হলে ব্যালেন্সে যোগ হবে; ৳৫০০ বা তার বেশি রিচার্জে বোনাস।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">⭐</span><div><b>সাবস্ক্রিপশন</b><p>মেয়াদ চলাকালে প্রতি ৩০ দিনে নির্দিষ্ট সংখ্যক প্রশ্ন আলাদা টাকা ছাড়াই, সাথে নিজের নামে লেকচার শীট। ১ মাস, ৩ মাস, ৬ মাস ও ১ বছরের প্যাকেজ আছে।</p></div></div><div class="tg-i"><span class="tg-ic" aria-hidden="true">📁</span><div><b>আমার প্রশ্ন</b><p>আগে তৈরি সব প্রশ্নপত্র এখানে থাকে। আবার ডাউনলোড করুন বা ডিজাইন বদলান, বাড়তি টাকা লাগবে না। "একই রকম আরেকটা" চাপলে একই ধাঁচের নতুন প্রশ্নপত্র হবে।</p></div></div></section>
@@ -3208,7 +3240,7 @@ function vProfile(){
     ${CAN_EDIT?`<div class="list">${item('data-go="admin"','pencil','c-violet','অ্যাডমিন প্যানেল','রুটিন, প্রশ্ন, ফলাফল ও রিপোর্ট')}</div>`:''}
     <div class="list">${item('data-go="role"','user','c-teal',`আমি ${S.role==='t'?'শিক্ষক':'শিক্ষার্থী'+(stuGroup()?' · '+esc(stuGroup().n):'')}`,S.role==='t'?'পরিবর্তন করতে চাপুন':'শ্রেণি বা পরিচয় পরিবর্তন করতে চাপুন')}${S.role==='t'?item('data-roleinst','book','c-blue',(S.qmPref||{}).inst?esc(S.qmPref.inst):'কোচিং বা স্কুলের নাম যোগ করুন','প্রশ্নপত্রের উপরে এই নাম বসে'):''}</div>
     <h3 class="m-sec">পেমেন্ট</h3>
-    <div class="list">${item('data-go="pay"','wallet','c-teal','পেমেন্ট ও অর্ডার হিস্ট্রি',nEn?`${bn(nEn)}টি প্যাকেজ`:'')}${isS()?'':item('data-go="qm" data-qmorders="1"','book','c-blue','আমার তৈরি প্রশ্ন',qmOrders().length?`${bn(qmOrders().length)}টি প্রশ্নপত্র`:'কাস্টম প্রশ্নপত্র তৈরি ও ডাউনলোড')}</div>
+    <div class="list">${item('data-go="pay"','wallet','c-teal','পেমেন্ট ও অর্ডার হিস্ট্রি',nEn?`${bn(nEn)}টি প্যাকেজ`:'')}${isS()?'':item('data-go="qm" data-qmorders="1"','book','c-blue','আমার তৈরি প্রশ্ন',qmOrders().length?`${bn(qmOrders().length)}টি প্রশ্নপত্র`:'কাস্টম প্রশ্নপত্র তৈরি ও ডাউনলোড')+item('data-qh=""','book','c-amber','প্রশ্ন তৈরি করার পুরো নিয়ম','সাইজ বদলানো, PDF নেওয়া, তৈরি প্রশ্ন খোঁজা')}</div>
     <h3 class="m-sec">${isT()?'অ্যাপ':'পড়াশোনা'}</h3>
     <div class="list">
       ${isT()?'':item('data-go="routine"','calendar','c-blue','পরীক্ষার রুটিন')+item('data-go="report"','chart','c-blue','আমার লার্নিং রিপোর্ট')}
@@ -5297,6 +5329,7 @@ function vQmAuto(m,chs){
     ${backTop('কাস্টম প্রশ্ন তৈরি','home')}
     <div class="qm-steps"><span class="on">১ বাছাই</span><span>২ প্রশ্নপত্র</span><span>৩ পেমেন্ট</span><span>৪ PDF</span></div>
     ${CAN_EDIT?`<p class="qs-admnote">👁 অ্যাডমিন: আপনার প্রশ্নপত্র সবসময় ফ্রী; ব্যালেন্স ও সাবস্ক্রিপশন শিক্ষার্থীরা এভাবেই দেখেন</p>`:''}
+    ${qhMain()}
     ${qmTiles(m)}
     ${m.lecOpen?qmLecture(m,chs):''}
     ${qmModeTabs(m)}
@@ -5500,6 +5533,7 @@ function vQm(){
     <p class="qm-cmt-top">💬 কোনো প্রশ্ন বা উত্তরে ভুল পেলে প্রশ্নের ডান পাশে নিচের <b>"মন্তব্য"</b> বোতামে লিখে জানান — আমরা যাচাই করে ঠিক করে দেব।</p>
     <div class="qm-steps"><span class="on">১ বাছাই</span><span>২ প্রশ্নপত্র</span><span>৩ পেমেন্ট</span><span>৪ PDF</span></div>
     ${CAN_EDIT?`<p class="qs-admnote">👁 অ্যাডমিন: আপনার প্রশ্নপত্র সবসময় ফ্রী; ব্যালেন্স ও সাবস্ক্রিপশন শিক্ষার্থীরা এভাবেই দেখেন</p>`:''}
+    ${qhMain()}
     ${qmTiles(m)}
     ${tfCard()}
     ${m.lecOpen?qmLecture(m,chs):''}
@@ -6006,6 +6040,7 @@ function vQmPaper(){
     <div class="qm-pvh"><b>নমুনা</b>${m.regen?'<button type="button" class="btn ghost" data-qmregen>🔀 অন্য প্রশ্ন দিন</button>':''}<button type="button" class="btn ghost" data-qmhand>✍️ প্রশ্ন বদলান</button></div>
     <div class="qm-pvw${tg.pv?' open':''}"><div class="qp-prev" data-qmo=""></div></div>
     <button type="button" class="qm-tog" data-qmtg="pv" aria-expanded="${!!tg.pv}">${tg.pv?'নমুনা ছোট করুন':'সব পাতা দেখুন'}<span aria-hidden="true">${tg.pv?'▴':'▾'}</span></button>
+    ${qhBar('size','লেখা ছোট-বড় করা ও সাজানোর নিয়ম')}
     <button type="button" class="qm-tog" data-qmtg="dz" aria-expanded="${!!tg.dz}">🎨 সাজসজ্জা বদলান <small>ফন্ট, কলাম, সেট, লোগো</small><span aria-hidden="true">${tg.dz?'▴':'▾'}</span></button>
     ${tg.dz?`<section class="qm-dz">${qmDesignForm(d,'','more')}</section>`:''}
     <h3 class="m-sec">বিল</h3>${qmBreak(calc)}
@@ -6111,6 +6146,7 @@ function vQmOrders(){
   const st=o=>qmPaid(o)?['st-done','প্রস্তুত']:o.status==='pending'?['st-sched','পেমেন্ট যাচাই হচ্ছে']:o.status==='rejected'?['st-miss','পেমেন্ট বাতিল']:['st-sched','পেমেন্ট বাকি'];
   return `<div class="screen qm">${backTop('আমার তৈরি প্রশ্ন','qm')}
     <button class="btn" data-qmstep="pick" style="width:100%">＋ নতুন প্রশ্নপত্র তৈরি করুন</button>
+    ${qhBar('edit','PDF নেওয়া ও পরে বদলানোর নিয়ম')}
     ${list.length?list.map(o=>{ const [cl,lb]=st(o); return `<article class="xa-card${o.id===m.cur?' qm-new':''}"><div class="xa-top"><span class="xa-date">${bnD(new Date(o.at)).split(',')[0]}</span><span class="xa-pill ${cl}">${lb}</span></div>
       <h3 class="xa-title" style="font-size:17px">${esc(o.title)}</h3>
       <div class="pay-rows"><span>শ্রেণি</span><b>${esc(o.cls)} ${esc(o.subj)}</b><span>প্রশ্ন</span><b>${['m','s','c'].filter(t=>o.count[t]).map(t=>`${QM_T[t][1]} ${bn(o.count[t])}`).join(' · ')}</b>
@@ -8026,7 +8062,7 @@ function renderTabs(){
 function render(){
   const authed=true;
   tabbar.hidden=!authed;
-  const V={role:vRole,lboard:vLboard,mc:vMc,vocab:vVocab,vbadm:vVbAdm,combo:vCombo,cbadm:vCbAdm,ccadm:vCcAdm,grant:vGrant,prim:vPrim,sp:vSp,spadm:vSpAdm,yplan:vYplan,lec:vLec,lecdl:vLecDl,stats:vStats,users:vUsers,tv:vTv,tvadm:vTvAdm,offers:vOffers,qm:vQm,qb:vQb,pc:vPc,lclass:()=>vClass('live'),rclass:()=>vClass('rec'),notice:vNotice,chub:vCHub,study:vStudy,buy:vBuy,free:vFree,downloads:vDownloads,pay:vPay,feedback:vFeedback,weekly:vWeekly,exams:vExams,xarchive:vXArchive,xresults:vXResults,xmerit:vXMerit,xwrong:vXWrong,xfav:vXFav,xsyl:vXSyl,xnotes:vXNotes,login:vLogin,otp:vOtp,home:vHome,course:vCourse,bnote:vBNote,routine:vRoutine,admin:vAdmin,adminLogin:vAdminLogin,exercise:vExercise,leader:vLeader,student:vStudent,exam:vExam,examResult:vExamResult,chapters:vChapters,chapter:vChapter,play:vPlay,quiz:vQuiz,report:vReport,profile:vProfile}[S.view]||vHome;
+  const V={role:vRole,lboard:vLboard,mc:vMc,vocab:vVocab,vbadm:vVbAdm,combo:vCombo,cbadm:vCbAdm,ccadm:vCcAdm,grant:vGrant,prim:vPrim,sp:vSp,spadm:vSpAdm,yplan:vYplan,lec:vLec,lecdl:vLecDl,stats:vStats,users:vUsers,tv:vTv,tvadm:vTvAdm,offers:vOffers,qhelp:vQHelp,qm:vQm,qb:vQb,pc:vPc,lclass:()=>vClass('live'),rclass:()=>vClass('rec'),notice:vNotice,chub:vCHub,study:vStudy,buy:vBuy,free:vFree,downloads:vDownloads,pay:vPay,feedback:vFeedback,weekly:vWeekly,exams:vExams,xarchive:vXArchive,xresults:vXResults,xmerit:vXMerit,xwrong:vXWrong,xfav:vXFav,xsyl:vXSyl,xnotes:vXNotes,login:vLogin,otp:vOtp,home:vHome,course:vCourse,bnote:vBNote,routine:vRoutine,admin:vAdmin,adminLogin:vAdminLogin,exercise:vExercise,leader:vLeader,student:vStudent,exam:vExam,examResult:vExamResult,chapters:vChapters,chapter:vChapter,play:vPlay,quiz:vQuiz,report:vReport,profile:vProfile}[S.view]||vHome;
   const fsv=authed&&(S.view==='qb'||S.view==='qm'); document.body.classList.toggle('fsv',fsv); if(fsv||(S.view==='mc'&&S.mcr&&!S.mcr.done)||(S.view==='vocab'&&S.vbr&&!S.vbr.done)) tabbar.hidden=true;
   const gate=needAuth(); if(gate){ tabbar.hidden=true; document.body.classList.remove('fsv'); app.innerHTML=vAuth(); return; }
   if(S.roleStep&&S.view&&S.view!=='home'&&S.view!=='role') S.roleStep='';
@@ -8118,6 +8154,8 @@ app.addEventListener('click',e=>{
   if(t.dataset.qmgo){ const m=qmInit(), k=t.dataset.qmgo; m.err=''; m.step='pick'; if(k==='lec'){ m.lecOpen=true; } S.qmBackHome=true; return go('qm'); }
   if(t.dataset.qmorders) qmInit().step='orders';
   if(t.dataset.go==='sp'&&S.view==='sp'&&S.spId){ S.spId=null; render(); window.scrollTo(0,0); return; }
+  if(t.dataset.qh!==undefined){ S.qhFrom=S.view; S.qhOpen=t.dataset.qh; S.qhY=window.scrollY; go('qhelp'); const e=S.qhOpen&&document.getElementById('qh-'+S.qhOpen); if(e) e.scrollIntoView({block:'center'}); return; }
+  if(t.hasAttribute('data-qhback')){ const y=S.qhY||0; go(S.qhFrom||'home'); window.scrollTo(0,y); return; }
   if(t.dataset.go==='qm'&&S.view!=='qm') S.qmBackHome=false;
   if(t.dataset.go==='qm'&&S.view==='qm'){ const m=qmInit(); m.step=m.step==='pay'?(m.pay&&(m.pay.id==='sub'||m.pay.id==='wallet')?'pick':'paper'):m.step==='paper'||m.step==='orders'||m.step==='sub'||m.step==='wallet'?'pick':m.step; if(m.pay&&(m.pay.id==='sub'||m.pay.id==='wallet')) m.pay=null; if(!t.dataset.qmorders){ if(m.step==='pick'&&S.qmBackHome){ S.qmBackHome=false; return go('home'); } return render(); } }
   if(t.hasAttribute('data-sphome')){ const V=spVisible().filter(p=>spPub()[p.id]), a=V.find(p=>S.sp&&S.sp[p.id]&&S.sp[p.id].start); S.spId=a?a.id:null; }
