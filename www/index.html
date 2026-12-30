@@ -227,9 +227,9 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .qm-adm summary{cursor:pointer}.cq-file{margin:12px 0}.cq-file .btn{display:flex;width:100%;align-items:center;justify-content:center;text-align:center;cursor:pointer;box-sizing:border-box}.cq-file .parse-res{margin-top:10px}.qm-adm textarea.area{width:100%;box-sizing:border-box;height:auto}.qm-adm textarea.area[rows="16"]{min-height:420px}.qm-adm code{font-size:12px}
 /* প্রশ্নপত্রের পাতা (PDF-এর জন্য, পর্দার বাইরে) */
 .qp-host{position:fixed;left:-10000px;top:0;width:794px;z-index:-1}
-.pdf-box{position:fixed;inset:0;z-index:60;background:rgba(8,20,45,.55);display:flex;align-items:center;justify-content:center;padding:20px}
-.pdf-box>div{background:#fff;color:#14213d;border-radius:18px;padding:20px;width:min(360px,100%);box-sizing:border-box;text-align:center;display:grid;gap:12px}
-.pdf-box b{font-size:18px}.pdf-box p{margin:0;font-size:14.5px;line-height:1.5}
+.pdfj-box{position:fixed;inset:0;z-index:60;background:rgba(8,20,45,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.pdfj-box>div{background:#fff;color:#14213d;border-radius:18px;padding:20px;width:min(360px,100%);box-sizing:border-box;text-align:center;display:grid;gap:12px}
+.pdfj-box b{font-size:18px}.pdfj-box p{margin:0;font-size:14.5px;line-height:1.5}
 .pdf-bar{height:10px;border-radius:9px;background:#e3e9f5;overflow:hidden}.pdf-bar i{display:block;height:100%;width:4%;background:#1f5fc4;border-radius:9px;transition:width .3s}
 .q-skill{align-self:flex-start;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
 .exi-mix{font-size:12.5px;color:var(--muted);margin-top:2px}
@@ -6219,7 +6219,7 @@ let PDFLIB=null;
    শেয়ারের জানালা খোলা থাকা বা বন্ধ করা আর "ব্যস্ত" ধরে রাখে না; শেষ তৈরি PDF মনে থাকে, আবার চাপলে সঙ্গে সঙ্গে আসে। */
 let PDFJ=null, PDF_LAST=null;
 const inTime=(p,ms,v)=>Promise.race([p,new Promise((r,no)=>setTimeout(()=>v===undefined?no(new Error('timeout')):r(v),ms))]);
-function pdfBox(t){ const el=document.createElement('div'); el.className='pdf-box'; el.setAttribute('role','alertdialog'); el.setAttribute('aria-label',t);
+function pdfBox(t){ const el=document.createElement('div'); el.className='pdfj-box'; el.setAttribute('role','alertdialog'); el.setAttribute('aria-label',t);
   el.innerHTML=`<div><b>${esc(t)}</b><div class="pdf-bar"><i></i></div><p class="pdf-st" role="status">প্রস্তুত হচ্ছে…</p><p class="muted">শেষ না হওয়া পর্যন্ত স্ক্রিন বন্ধ করবেন না, অন্য অ্যাপেও যাবেন না।</p><button type="button" class="btn ghost">বাতিল</button></div>`;
   document.body.appendChild(el); return el; }
 async function pdfJob(title,o,key,name,build,okMsg){
