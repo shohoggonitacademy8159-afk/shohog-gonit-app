@@ -5906,12 +5906,12 @@ function qmBreak(calc){
 const QM_FONTS={nikosh:['নিকস',"'Nikosh','Hind Siliguri',sans-serif"],kalpurush:['কালপুরুষ',"'Kalpurush','Hind Siliguri',sans-serif"],hind:['হিন্দ শিলিগুড়ি',"'Hind Siliguri','Noto Sans Bengali',sans-serif"]};
 const QM_FSMIN=10, QM_FSMAX=26;
 const QM_BT_RE=/\s*\[[^\[\]\n]*বো\.\s*'[০-৯]{2}[^\[\]\n]*\]/g;
-function qmDef(){ const p=S.qmPref||{}; return {font:QM_FONTS[p.font]?p.font:'nikosh',fs:Number.isInteger(+p.fs)&&+p.fs>=QM_FSMIN&&+p.fs<=QM_FSMAX?+p.fs:15,cols:[1,2,3].includes(+p.cols)?+p.cols:1,oc:[0,1,2,4].includes(+p.oc)?+p.oc:0,bt:+p.bt===0?0:1,sets:[1,2,3,4].includes(+p.sets)?+p.sets:1,lg:+p.lg===0?0:1,inst:p.inst||'',inst2:p.inst2||'',wm:p.wm||'',wmi:p.wmi===undefined?(p.wm?1:0):+p.wmi?1:0}; }
+function qmDef(){ const p=S.qmPref||{}; return {font:QM_FONTS[p.font]?p.font:'nikosh',fs:Number.isInteger(+p.fs)&&+p.fs>=QM_FSMIN&&+p.fs<=QM_FSMAX?+p.fs:15,cols:[1,2,3].includes(+p.cols)?+p.cols:1,oc:[0,1,2,4].includes(+p.oc)?+p.oc:0,bt:+p.bt===0?0:1,ni:+p.ni===0?0:1,sets:[1,2,3,4].includes(+p.sets)?+p.sets:1,lg:+p.lg===0?0:1,inst:p.inst||'',inst2:p.inst2||'',wm:p.wm||'',wmi:p.wmi===undefined?(p.wm?1:0):+p.wmi?1:0}; }
 /* জলছাপ: wmi টিক চালু থাকলে নিজের লেখা (wm), না থাকলে প্রতিষ্ঠানের নাম। আগের প্রশ্নপত্রে wmi নেই — সেগুলো আগের মতোই থাকে */
 const qmWm=d=>d.wmi?String(d.wm||d.inst||'').trim():'';
-const qmOD=o=>{ const x=o.d||{}, z=Object.assign(qmDef(),x); if(o.d&&x.wmi===undefined) z.wmi=x.wm?1:0; return z; };
+const qmOD=o=>{ const x=o.d||{}, z=Object.assign(qmDef(),x); if(o.d&&x.wmi===undefined) z.wmi=x.wm?1:0; if(o.d&&x.ni===undefined) z.ni=1; return z; };
 function qmD(oid){ if(oid){ const o=(S.qorders||{})[oid]; if(!o) return qmDef(); return o.d=qmOD(o); } const m=qmInit(); return m.d=m.d||qmDef(); }
-function qmSetD(oid,k,v){ const d=qmD(oid); d[k]=['fs','cols','oc','bt','sets','lg','wmi'].includes(k)?+v:k==='font'?v:String(v).slice(0,k==='wm'?30:k==='inst2'?90:70);
+function qmSetD(oid,k,v){ const d=qmD(oid); d[k]=['fs','cols','oc','bt','ni','sets','lg','wmi'].includes(k)?+v:k==='font'?v:String(v).slice(0,k==='wm'?30:k==='inst2'?90:70);
   S.qmPref=Object.assign({},d); persist(); }
 function qmDesignForm(d,oid,part){   /* part: 'inst' = নাম ও জলছাপ, 'more' = বাকি সাজসজ্জা, ফাঁকা = সব + নমুনা */
   const sel=(k,opts,al)=>`<select class="input qm-sel" data-qmd="${k}" data-qmo="${oid||''}"${al?` aria-label="${al}"`:''}>${opts.map(([v,l])=>`<option value="${v}" ${String(d[k])===String(v)?'selected':''}>${l}</option>`).join('')}</select>`;
@@ -5931,7 +5931,8 @@ function qmDesignForm(d,oid,part){   /* part: 'inst' = নাম ও জলছ�
   if(part==='more') return more;
   const inst=`<div class="qm-prof-h"><b>🏫 প্রতিষ্ঠানের নাম</b><small>একবার লিখলে পরের সব প্রশ্নপত্রে নিজে থেকে বসবে</small></div>
     <input class="input" data-qmd="inst" data-qmo="${oid||''}" maxlength="70" aria-label="প্রতিষ্ঠানের নাম" placeholder="প্রতিষ্ঠানের নাম লিখুন (ঐচ্ছিক)" value="${esc(d.inst)}">
-    <label class="chk"><input type="checkbox" data-qmwmi data-qmo="${oid||''}" ${d.wmi?'checked':''}> প্রতিষ্ঠানের নাম জলছাপে (ওয়াটারমার্ক) দিন</label>`;
+    <label class="chk"><input type="checkbox" data-qmwmi data-qmo="${oid||''}" ${d.wmi?'checked':''}> প্রতিষ্ঠানের নাম জলছাপে (ওয়াটারমার্ক) দিন</label>
+    <label class="chk"><input type="checkbox" data-qmni data-qmo="${oid||''}" ${d.ni?'checked':''}> প্রশ্নপত্রে নাম ও রোল লেখার জায়গা রাখুন</label>`;
   if(part==='inst') return inst;
   return `<section class="qm-dz"><h4>🎨 প্রশ্নপত্রের ডিজাইন</h4>
     ${inst}
@@ -6264,8 +6265,8 @@ function qmBlocks(o,answers,d){
   const lg=d.lg!==0&&S.qmLogo?S.qmLogo:'';
   const head=`<div class="qp-head${lg||o.setLbl?' qp-head-x':''}">${lg?`<img class="qp-logo" src="${lg}" alt="">`:''}${o.setLbl?`<div class="qp-set">সেট<b>${o.setLbl}</b></div>`:''}${d.inst?`<div class="qp-inst">${esc(d.inst)}</div>${d.inst2?`<div class="qp-inst2">${esc(d.inst2)}</div>`:''}`:`${d.inst2?`<div class="qp-inst2">${esc(d.inst2)}</div>`:''}`}<h1>${esc(o.title)}${answers?(EN?' — Answers':' — উত্তরপত্র'):''}</h1>
     ${EN?`<div class="qp-meta"><span>Class: ${esc(({'৩য় শ্রেণি':'Three','৪র্থ শ্রেণি':'Four','৫ম শ্রেণি':'Five','৬ষ্ঠ শ্রেণি':'Six','৭ম শ্রেণি':'Seven','৮ম শ্রেণি':'Eight','৯ম শ্রেণি':'Nine','১০ম শ্রেণি':'Ten','এসএসসি':'Ten (SSC)'})[String(o.cls).trim()]||String(o.cls))}</span><span>Subject: ${esc(String(o.subj).replace('ইংরেজি ২য় পত্র','English 2nd Paper').replace('ইংরেজি ১ম পত্র','English 1st Paper').replace(/^ইংরেজি$/,'English'))}</span>${answers?'':`<span>Time: ${o.time} minutes</span><span>Full Marks: ${o.marks}</span>`}</div>
-    ${answers?'':`<div class="qp-info"><span>Name: ……………………………</span><span>Roll: …………</span></div>`}`:`<div class="qp-meta"><span>শ্রেণি: ${esc(o.cls)}</span><span>বিষয়: ${esc(o.subj)}</span>${answers?'':`<span>সময়: ${bn(o.time)} মিনিট</span><span>পূর্ণমান: ${bn(o.marks)}</span>`}</div>
-    ${answers?'':`<div class="qp-info"><span>নাম: ……………………………</span><span>রোল: …………</span></div>`}`}</div>`;
+    ${answers||d.ni===0?'':`<div class="qp-info"><span>Name: ……………………………</span><span>Roll: …………</span></div>`}`:`<div class="qp-meta"><span>শ্রেণি: ${esc(o.cls)}</span><span>বিষয়: ${esc(o.subj)}</span>${answers?'':`<span>সময়: ${bn(o.time)} মিনিট</span><span>পূর্ণমান: ${bn(o.marks)}</span>`}</div>
+    ${answers||d.ni===0?'':`<div class="qp-info"><span>নাম: ……………………………</span><span>রোল: …………</span></div>`}`}</div>`;
   B.push(head);
   let no=0; const sec=(t,label,mk,flt)=>{ let L=by(t); if(flt) L=L.filter(flt); if(!L.length) return; no=0;
     if(EN&&t==='c'){ const ord=x=>{ const [,cid,ch]=x._k.split('|'), q=(COURSES[cid]||{}).qOrder||{}; return Math.round((q[ch]||99)*100)+(+ch||0)/100; }; L=L.slice().sort((a,b)=>ord(a)-ord(b));
@@ -8481,6 +8482,7 @@ app.addEventListener('change',e=>{
   if(t.dataset.qmf==='lvl'){ const m=qmInit(), v=t.value, g=QM_GRP.find(([n])=>QM_GKEY[n]===v); m.cid=g?(g[1].find(([k])=>qmAvail(k))||g[1][0])[0]:v; m.ch='1'; m.ex=''; m.page=0; m.q=''; return render(); }
   if(t.dataset.qmf==='cid'||t.dataset.qmf==='ch'){ const m=qmInit(); m[t.dataset.qmf]=t.value; if(t.dataset.qmf==='cid'){ m.ch='1'; cqClear(m); } m.ex=''; m.page=0; m.q=''; return render(); }
   if(t.dataset.qmf==='ex'){ const m=qmInit(); m.ex=t.value; m.page=0; return render(); }
+  if(t.hasAttribute&&t.hasAttribute('data-qmni')){ qmSetD(t.dataset.qmo||'','ni',t.checked?1:0); qmPreviewAll(); return; }
   if(t.hasAttribute&&t.hasAttribute('data-qmwmi')){ qmSetD(t.dataset.qmo||'','wmi',t.checked?1:0); qmPreviewAll(); if(t.checked&&!qmWm(qmD(t.dataset.qmo||''))) toast('উপরে প্রতিষ্ঠানের নাম লিখলে জলছাপ বসবে'); return; }
   if(t.dataset.qmf==='ans'){ qmInit().ans=t.checked; return; }
   if(t.dataset.qmautoch){ const A=qmAuto(qmInit()); A.chs[t.dataset.qmautoch]=t.checked; A.err=''; const bx=app.querySelector('.qm-auto-chs'), y=bx?bx.scrollTop:0; render(); const nb=app.querySelector('.qm-auto-chs'); if(nb) nb.scrollTop=y; return; }
