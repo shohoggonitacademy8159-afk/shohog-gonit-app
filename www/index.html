@@ -263,7 +263,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .qp-cols{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--qc,1),minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
 .qp-col{overflow:hidden;min-width:0}.qp-col:not(:first-child){border-left:1px solid #bbb;padding-left:14px}.qp-col:not(:last-child){padding-right:14px}
 .qp-foot{height:22px;text-align:center;font-size:11px;color:#666;border-top:1px solid #ccc;padding-top:4px;font-family:'Hind Siliguri',sans-serif}
-.qp-foot{position:relative}.qp-mark{position:absolute;right:0;top:4px;font-size:10px;color:#999;letter-spacing:.02em}
+.qp-foot{position:relative}
 .qp-page.qp-en .qp-q,.qp-page.qp-en .qp-ans,.qp-page.qp-en .qp-akey,.qp-page.qp-en .qp-sec,.qp-page.qp-en .qp-meta,.qp-page.qp-en .qp-info{font-family:'Times New Roman','Noto Serif','Liberation Serif',Georgia,var(--qff)}
 .qp-page.qp-en .qp-q{text-align:justify;hyphens:auto}
 .q-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.2em,1fr));margin:6px 0 8px;padding:1px 0 0 1px}.q-box span{border:1px solid currentColor;margin:-1px 0 0 -1px;padding:3px 6px;text-align:center;overflow-wrap:anywhere}
@@ -5204,7 +5204,7 @@ function qmOmrPages(host,o,d){
       </div>`:'';
     p.innerHTML=`<div class="omr">${head}${top}<div class="omr-body${first?'':' omr-full'}">${left}${tbl}</div>
       <div class="omr-bot"><div class="omr-box omr-sig"><span>কক্ষ পরিদর্শকের স্বাক্ষর</span></div><div class="omr-box omr-date"><span>তারিখ</span></div></div></div>
-      <div class="qp-foot">${esc(d.inst||'সহগ গণিত একাডেমি · অংকবাড়ি')} — OMR${N>PER?` · পৃষ্ঠা ${bn(st+1)}`:''}${d.inst?'<span class="qp-mark">অংকবাড়ি</span>':''}</div>`;
+      <div class="qp-foot">${d.inst?esc(d.inst)+' — ':''}OMR${N>PER?` · পৃষ্ঠা ${bn(st+1)}`:''}</div>`;
     host.appendChild(p); pages.push(p);
     /* বাকি জায়গা মেপে সারির উচ্চতা ও বৃত্তের মাপ: প্রশ্ন কম হলে বড়, বেশি হলে ছোট — সবসময় ফিট */
     const A=p.querySelector('.omr-ans'), th=(p.querySelector('.omr-th')||{}).offsetHeight||28, avail=A.clientHeight-th-6, colW=(A.clientWidth-(colsN-1)*8)/colsN;
@@ -5983,7 +5983,7 @@ function qmFillPreview(el){
   el.style.height=(pages.length*(H+gap)-gap)+'px';
 }
 function qmFoot(p,d,i,n,one,lbl){ const f=p.querySelector('.qp-foot');
-  f.innerHTML=`${esc(d.inst||'সহগ গণিত একাডেমি · অংকবাড়ি')} — ${lbl?`সেট ${lbl} · `:''}পৃষ্ঠা ${bn(i)}${one?'':'/'+bn(n)}${d.inst?'<span class="qp-mark">অংকবাড়ি</span>':''}`; }
+  f.innerHTML=`${d.inst?esc(d.inst)+' — ':''}${lbl?`সেট ${lbl} · `:''}পৃষ্ঠা ${bn(i)}${one?'':'/'+bn(n)}`; }
 const qmPreviewAll=()=>app.querySelectorAll('.qp-prev').forEach(qmFillPreview);
 function vQmPaper(){
   const m=qmInit(), calc=qmCalc(m.order), tg=m.tg=m.tg||{}, o=qmPrevOrder('')||{}, d=qmD('');
