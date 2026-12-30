@@ -240,6 +240,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .of-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.of-g>*{min-width:0}.of-g .input{width:100%;min-width:0;box-sizing:border-box}.of-g .field label{font-size:12.5px}
 .of-sw{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer}.of-sw input{width:22px;height:22px;accent-color:#16a34a}
 .of-sec{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.cc-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cc-h{display:flex;justify-content:space-between;align-items:center}.cc-row{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:3px}.cc-row small{color:var(--muted);font-size:13.5px}.cc-act{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}.cc-act .btn{padding:8px 4px;font-size:14px;min-height:42px}
 .of-sec h3{margin:0;font-size:17px}.of-help{margin:0;font-size:13px;color:var(--muted);line-height:1.6}
 .lecb-mode{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lecb-mode button{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 6px;font:inherit;font-size:13px;cursor:pointer;text-align:center;color:inherit}
 .lecb-mode button b{display:block;font-size:14px}.lecb-mode button[aria-pressed="true"]{border-color:#7c3aed;background:#f3e8ff;color:#4c1d95}
@@ -2169,12 +2170,12 @@ function hubCards(cid){
   return cbCard(cid)+(c.offer?card(cid):'')+(ek?card(ek):'')+(CLASS_BN[cid]?card(CLASS_BN[cid]):'')+(COURSES[cid+'g']&&COURSES[cid+'g'].offer?card(cid+'g'):'')+(FREE_BATCH[cid]?freeCard(cid):'');
 }
 function stuClassBody(g){
-  const parts=g.ids.map(id=>{ const c=COURSES[id];
+  const parts=(g.cc?[]:g.ids).map(id=>{ const c=COURSES[id];
     if(id==='p5') return `<button class="sqt t-green stu-p5" data-primary><span class="sqt-art">${art('kids')}</span><b>পঞ্চম শ্রেণি</b><span class="sqt-sub">গণিত, বিজ্ঞান ও ইংরেজি</span><span class="sqt-fee ${S.joined?'ok':'free'}">${S.joined?'✓ যুক্ত হয়েছ':'সম্পূর্ণ ফ্রী'}</span></button>`;
     if(HUB_CLASSES.includes(id)){ const h=hubCards(id); return (g.ids.length>1?`<h3 class="stu-sub">${esc(c.bsubj||c.subj||'')}</h3>`:'')+(h||`<div class="empty" style="padding:12px">${esc(c.name)} ${esc(c.bsubj||c.subj||'')}: কোর্স শীঘ্রই আসছে।</div>`); }
     return `${g.ids.length>1?`<h3 class="stu-sub">${esc(c.bsubj||c.subj||'')}</h3>`:''}<article class="pcard">${bundleOf(id).some(liveToday)?'<span class="live-badge"><i></i>লাইভ</span>':''}<button class="pc-img" data-course="${id}">${courseBanner(id,'sm')}</button><b class="pc-title">${esc(ptitle(c))}</b><button class="pc-more" data-course="${id}">বিস্তারিত দেখো</button></article>`; });
   return `<section class="stu-cls-page">
-    <div class="chub-list">${parts.join('')}</div></section>`;
+    <div class="chub-list">${parts.join('')}${ccCards(g.k)}</div></section>`;
 }
 function studentBlock(){ const g=stuGroup(); return g?stuClassBody(g):stuPicker(); }
 function studentHome(){
@@ -2611,7 +2612,7 @@ function cbCfg(){ const N=r=>{ const o={on:!r||r.on!==false}; CB_M.forEach(([,k]
   if(SYL_READY){ const c=N(SYL.combocfg); try{ localStorage.setItem('sohog-cbcfg',JSON.stringify(c)); }catch(e){} return c; }
   try{ return N(JSON.parse(localStorage.getItem('sohog-cbcfg')||'null')); }catch(e){ return N(null); } }
 const COMBO={}; ['c6','c7','c8'].forEach(k=>{ const c=COURSES[k]; COMBO['cb'+k[1]]={combo:1,cls:k,ids:[k,CLASS_EN[k],CLASS_BN[k],k+'g'],name:c.name,subj:'কম্বো',t:'purple',ptitle:`${c.name} কম্বো (গণিত, বিজ্ঞান, ইংরেজি, বাংলা)`,get offer(){ return {price:cbCfg().p1}; }}; });
-const crs=id=>COURSES[id]||COMBO[id];
+const crs=id=>COURSES[id]||COMBO[id]||(/^zz/.test(id)?CC_NONE:undefined);
 const cbOf=cid=>{ const k=pkgKey(cid); return Object.keys(COMBO).find(x=>COMBO[x].ids.includes(k))||''; };
 /* নতুন বিষয়ের প্যাকেজ (c?g): অন্তত একটি বিষয় চালু হলে তালিকায়; তিনটিই চালু না হওয়া পর্যন্ত "আলাদা নিলে মোট"-এ ধরা হয় না, যাতে ছাড় বাড়িয়ে না দেখায় */
 const cbIds=id=>COMBO[id].ids.filter(k=>COURSES[k].offer), cbCnt=(id,k)=>!isNs(k)||!nsWait(COMBO[id].cls).length;
@@ -2676,7 +2677,7 @@ function ypGroups(cid,ch,only){ const xs=exList(cid,ch).filter(x=>!only||only.in
   if(cur.length){ if(G.length) G[G.length-1].push(...cur); else return [[String(ch)]]; } return G; }
 function ypSt(cid){ const c=COURSES[cid]; if(YP_STR[cid]) return YP_STR[cid];
   if(c.cqGrp) return c.cqGrp.map(([a,b])=>Array.from({length:b-a+1},(_,i)=>a+i)); return [c.chapters.map((_,i)=>i+1)]; }
-function ypDays(cid){ if(cid==='c10'||cid==='c10h') return [[6,0,1,2,3,4],[6,0,1,2,3,4]]; if(cid==='h11'||cid==='h12') return [[6,1,3],[6,1,3]];
+function ypDays(cid){ if(CC_ID.test(cid)) return [ccDays(cid),ccDays(cid)]; if(cid==='c10'||cid==='c10h') return [[6,0,1,2,3,4],[6,0,1,2,3,4]]; if(cid==='h11'||cid==='h12') return [[6,1,3],[6,1,3]];
   const ns=/^c[678]([git])$/.exec(cid); if(ns){ const d={g:6,i:1,t:3}[ns[1]]; return [[d],[d]]; }
   const A=[[6,2],[6,1,3]],B=[[0,3],[0,2,4]],C=[[1,4],[1,4,6]]; return ({c9h:B,c6b:A,c7b:A,c8b:A,c6b1:C,c7b1:C,c8b1:C,c9b1:C,c9b:B,c9e1:A,c9e:C})[cid]||(/s$/.test(cid)?B:/e1$/.test(cid)?C:/e$/.test(cid)?B:A); }
 function ypDefCfg(cid,yr){ const n=new Date(), y=yr||n.getFullYear()+(n.getMonth()>=10?1:0), A=ypChs(cid), [wd,wr]=ypDays(cid), base={wd:wd.slice(),wr:wr.slice(),off:[]};
@@ -2739,7 +2740,7 @@ function ypFriOk(cid,fri){ const r=ypSrc(cid), c=r&&r.cfg; if(!c) return true; i
   if(!z) return !e||fri<=e; const s=[c.a2,c.aR].filter(ypOk).sort()[0]||''; return fri<=e||(fri>=s&&fri<=z); }
 
 /* ---------- অ্যাডমিন পাতা ---------- */
-const YP_GRP=[['৬ষ্ঠ শ্রেণি',/^c6/],['৭ম শ্রেণি',/^c7/],['৮ম শ্রেণি',/^c8/],['৫ম শ্রেণি',/^p5/],['নবম / নবম-দশম',/^c9/],['দশম (এসএসসি)',/^c10/],['একাদশ-দ্বাদশ',/^h1/]];
+const YP_GRP=[['৬ষ্ঠ শ্রেণি',/^c6/],['৭ম শ্রেণি',/^c7/],['৮ম শ্রেণি',/^c8/],['৫ম শ্রেণি',/^p5/],['নবম / নবম-দশম',/^c9/],['দশম (এসএসসি)',/^c10/],['একাদশ-দ্বাদশ',/^h1/],['নতুন শ্রেণি ও বিষয়',/^zz/]];
 const YP_ALL678=()=>OFFER_IDS().filter(k=>/^c[678]/.test(k));
 const ypDoc=cid=>{ const r=ypSrc(cid); return r&&r.type==='yplan'?r:null; };
 const ypClone=x=>JSON.parse(JSON.stringify(x));
@@ -4633,7 +4634,7 @@ function xaListHTML(){
 }
 const HUBV=['weekly','exams','xarchive','xresults','xmerit','xwrong','xfav','xsyl','xnotes','course','routine'];
 const hubCourse=()=>{ const ids=myOffers(); if(ids.includes(S.hubCourse)) return S.hubCourse;
-  return ids.find(pkgActive)||ids.find(k=>RSTATE==='ready'&&liveToday(k))||(ids.includes('c10')?'c10':ids[0]); };
+  return ids.find(pkgActive)||ids.find(k=>RSTATE==='ready'&&liveToday(k))||(ids.includes('c10')?'c10':ids[0]||OFFER_IDS()[0]); };
 const hubTop=(title)=>`<div class="topbar"><button class="iconbtn" data-go="${S.hubFrom||'exams'}" aria-label="ফিরে যাও">${svg('back','width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"')}</button><h1>${title}</h1><span style="width:44px"></span></div>`;
 function myFirst(cid){ return Object.entries(S.exams||{}).filter(([k,r])=>r&&r.total&&resOpen(k)&&(r.course||keyParts(k).course)===cid).sort((a,b)=>(b[1].at||0)-(a[1].at||0)); }
 function wrongList(cid){
@@ -4863,7 +4864,7 @@ function acctBlob(){ const o={}; ACCT_KEYS.forEach(k=>o[k]=S[k]||{}); o.joined=!
 function applyProf(p,merge){
   p=p&&typeof p==='object'?p:null; const ok=x=>x==='t'||x==='s'?x:'', q=Object.assign({},S.qmPref||{});
   S.role=merge?S.role||ok(p&&p.role):ok(p&&p.role);
-  { const c=p&&STU_CLASSES.some(g=>g.k===p.cls)?p.cls:''; S.stuCls=merge?S.stuCls||c:c; const pc=picOk(p&&p.pic); S.pic=merge?S.pic||pc:pc; }
+  { const c=p&&(STU_CLASSES.some(g=>g.k===p.cls)||/^k[a-z0-9]+$/.test(p.cls||''))?p.cls:''; S.stuCls=merge?S.stuCls||c:c; const pc=picOk(p&&p.pic); S.pic=merge?S.pic||pc:pc; }
   if(p){ ['inst','inst2','wm'].forEach(k=>{ if(!merge||!q[k]) q[k]=String(p[k]||'').slice(0,90); }); if(p.wmi!==undefined&&(!merge||q.wmi===undefined)) q.wmi=+p.wmi?1:0; S.qmPref=q; if(S.qm) S.qm.d=null; }
   if(S.role){ S.homeTab=S.role; S.exRole=S.role; }
 }
@@ -7117,7 +7118,7 @@ const nsQs=(cid,ch)=>isNs(cid)?nsRaw(cid,ch).map(r=>({n:'x:'+cid+ch+r.i,q:String
 function nsSyncB1(){ const c=COURSES.c6b1, b=COURSES.c6b, d=SYL.nschap_c6b1; c.chapters=(d&&Array.isArray(d.list)&&d.list.length?d.list.map(String):NS_BASE.c6b1).slice(); c.exam=b.exam; c.soon=!c.chapters.some((_,i)=>bankFor('c6b1',i+1).length>=NS_MIN);
   if(c.soon){ delete c.offer; delete c.pkg; delete b.bundle; } else { c.offer=BN_OFFER; c.pkg='c6b'; b.bundle=['c6b1']; }
   Object.assign(b,{bsubj:c.soon?'বাংলা ২য় পত্র':'বাংলা ১ম ও ২য় পত্র',ptitle:'৬ষ্ঠ শ্রেণি বাংলা '+(c.soon?'২য় পত্র':'(১ম ও ২য় পত্র)'),banner:{badge:'Class 6',main:'বাংলা',sub:c.soon?'২য় পত্র · সপ্তাহে ২ পরীক্ষা + রিভিশন':'১ম ও ২য় পত্র · প্রতি পত্রে সপ্তাহে ২ পরীক্ষা'}}); }
-function nsSync(){ nsSyncB1(); ['c6','c7','c8'].forEach(k=>{ const ids=NS_K.map(x=>k+x), g=COURSES[k+'g'];
+function nsSync(){ ccApply(); nsSyncB1(); ['c6','c7','c8'].forEach(k=>{ const ids=NS_K.map(x=>k+x), g=COURSES[k+'g'];
     ids.forEach(id=>{ const c=COURSES[id], d=SYL['nschap_'+id]; c.chapters=(d&&Array.isArray(d.list)&&d.list.length?d.list.map(x=>nsRen(id,x)):NS_BASE[id]||[]).slice(); c.unitWord='অধ্যায়'; c.exam=COURSES[k].exam;
       c.soon=!c.chapters.some((_,i)=>bankFor(id,i+1).length>=NS_MIN); c.qmOnly=c.chapters.length>0;   /* শিক্ষকের পাতায় অধ্যায় থাকলেই দেখায় */ });
     const L=ids.filter(id=>!COURSES[id].soon); ids.forEach(id=>{ if(L.length) COURSES[id].offer=NS_OFFER; else delete COURSES[id].offer; if(id!==k+'g') COURSES[id].pkg=k+'g'; });
@@ -7189,6 +7190,120 @@ function nsBulk(qf){ const p=qf.ns, by={}; if(p) p.qs.forEach(x=>by[x.ch]=(by[x.
     ${p?`<div class="parse-res ${p.errs.length?'bad':''}"><b>${bn(p.qs.length)}টি প্রশ্ন ঠিক আছে</b>${p.errs.length?` · ${bn(p.errs.length)}টিতে সমস্যা`:''}<ul>${Object.keys(by).map(k=>`<li>${bn(k)}. ${esc(p.chs[k]||COURSES[qf.course].chapters[k-1]||'অধ্যায় '+bn(k))}: ${bn(by[k])}টি</li>`).join('')}</ul>${p.errs.length?`<ul>${p.errs.slice(0,10).map(e=>`<li>⚠ ${esc(e)}</li>`).join('')}${p.errs.length>10?`<li>আরও ${bn(p.errs.length-10)}টি…</li>`:''}</ul>`:''}</div>${p.qs.length?`<button class="btn" data-nssave style="width:100%" ${qf.busy?'disabled':''}>${qf.busy?'যোগ হচ্ছে…':`${bn(p.qs.length)}টি প্রশ্ন যোগ কর`}</button>`:''}`:''}`; }
 function nsRead(txt){ const qf=qfInit(); qf.bulk=String(txt||'').replace(/\r/g,''); qf.nsMsg=''; qf.ns=nsParse(qf.bulk,COURSES[qf.course].chapters.length?+qf.ch:1,COURSES[qf.course].chapters); qf.err=qf.ns.n?'':'কোনো প্রশ্ন পাওয়া যায়নি। প্রতিটি প্রশ্নের শুরুতে নম্বর আছে কি না দেখুন।'; render(); }
 function nsClick(t){ if(t.hasAttribute('data-nsparse')){ nsRead(qfInit().bulk); return true; } if(t.hasAttribute('data-nssave')){ nsImport(); return true; } if(t.hasAttribute('data-nschsave')){ nsChapEdit(); return true; } return false; }
+
+/* ===== নতুন শ্রেণি, বিষয় ও কোর্স (অ্যাডমিন নিজে যোগ করেন) =====
+   • সংরক্ষণ: syllabus/ccfg {type:'ccfg', classes:[{k,n,sub,del}], courses:[{id,cls,subj,uw,mode:'ex'|'qm',pkg,title,price,pw,marks,mins,fri,on,del}]}
+     অধ্যায় nschap_<id>, MCQ nsq_<id>_<ch> (part_ns.js), সংক্ষিপ্ত/সৃজনশীল আগের মতো কাস্টম প্রশ্ন তৈরির পাতা থেকে।
+   • আইডি: শ্রেণি k…, বিষয় zz… — অ্যাপের নিজের আইডির সাথে মেলে না। মুছলেও তালিকায় del চিহ্ন থাকে, যাতে আগের পেমেন্ট/ফলাফল ভাঙে না।
+   • mode 'ex': কোনো অধ্যায়ে NS_MIN প্রশ্ন হলে শিক্ষার্থীর কোর্স; 'qm': শুধু শিক্ষকের প্রশ্ন তৈরিতে। নতুন শ্রেণি শিক্ষার্থীর তালিকায় আসে অন্তত একটি কোর্স চালু হলে */
+const CC_ID=/^zz[a-z0-9]+$/, CC_KEY='sohog-ccfg', CC_COL=['purple','rose','amber','sky','green'];
+/* চাবি, পুরো নাম, প্রশ্ন তৈরির তালিকায় নাম, শিক্ষার্থীর শ্রেণি */
+const CC_BASE=[['p5','৫ম শ্রেণি','৫ম শ্রেণি',['p5']],['c6','৬ষ্ঠ শ্রেণি','৬ষ্ঠ শ্রেণি',['c6']],['c7','৭ম শ্রেণি','৭ম শ্রেণি',['c7']],['c8','৮ম শ্রেণি','৮ম শ্রেণি',['c8']],['ssc','নবম-দশম শ্রেণি','এসএসসি',['c9','c10']],['h11','একাদশ শ্রেণি','এইচএসসি',['h11']],['h12','দ্বাদশ শ্রেণি','এইচএসসি',['h12']],['hsc','একাদশ-দ্বাদশ শ্রেণি','এইচএসসি',['h11','h12']],['adm','এডমিশন','এডমিশন',['adm']]];
+const CC_NONE={name:'কোর্স',subj:'',t:'purple',art:'book',chapters:[]};
+let CC={classes:[],courses:[]};
+const ccNorm=r=>({classes:(r&&Array.isArray(r.classes)?r.classes:[]).filter(x=>x&&/^k[a-z0-9]+$/.test(x.k)&&x.n),courses:(r&&Array.isArray(r.courses)?r.courses:[]).filter(x=>x&&CC_ID.test(x.id)&&x.cls&&x.subj)});
+const ccCache=()=>{ try{ return JSON.parse(localStorage.getItem(CC_KEY)||'null')||{}; }catch(e){ return {}; } };
+const ccCls=k=>{ const b=CC_BASE.find(x=>x[0]===k); if(b) return {k,n:b[1],g:b[2],stu:b[3],base:true}; const c=CC.classes.find(x=>x.k===k&&!x.del); return c?{k,n:c.n,g:c.n,stu:[k],sub:c.sub||''}:null; };
+const ccLiveCls=()=>CC_BASE.map(x=>ccCls(x[0])).concat(CC.classes.filter(x=>!x.del).map(x=>ccCls(x.k)));
+const ccGet=id=>CC.courses.find(x=>x.id===id), ccHead=x=>x.pkg&&ccGet(x.pkg)?x.pkg:x.id, ccOk=x=>!x.del&&!!ccCls(x.cls);
+const ccStuHas=(k,id)=>{ const x=ccGet(id), c=x&&ccOk(x)&&ccCls(x.cls); return !!(c&&c.stu.includes(k)); };
+function ccApply(){
+  const srv=SYL_READY&&Object.keys(SYL).length>0, old=ccCache(); CC=ccNorm(srv?SYL.ccfg:old); if(!srv&&!CC.courses.length&&!CC.classes.length&&!NS_IDS.some(x=>CC_ID.test(x))) return;
+  /* আগেরবার বসানো সব তুলে নতুন করে বসানো হয় */
+  for(let i=NS_IDS.length-1;i>=0;i--) if(CC_ID.test(NS_IDS[i])) NS_IDS.splice(i,1);
+  for(let i=QM_GRP.length-1;i>=0;i--){ const l=QM_GRP[i][1]; for(let j=l.length-1;j>=0;j--) if(CC_ID.test(l[j][0])) l.splice(j,1); if(QM_GRP[i].cc) QM_GRP.splice(i,1); }
+  for(let i=STU_CLASSES.length-1;i>=0;i--) if(STU_CLASSES[i].cc){ delete CLS_HAS[STU_CLASSES[i].k]; STU_CLASSES.splice(i,1); }
+  Object.keys(COURSES).filter(k=>CC_ID.test(k)).forEach(k=>{ const c=COURSES[k]; delete c.offer; delete c.pkg; delete c.bundle; c.soon=true; c.qmOnly=false; });
+  CC.courses.forEach((x,i)=>{ const k=ccCls(x.cls)||{n:'',g:'',stu:[]}, c=COURSES[x.id]=COURSES[x.id]||{exs:{},ic:'📘',art:'openbook'}, d=SYL['nschap_'+x.id];
+    Object.assign(c,{name:k.n,subj:String(x.subj),unitWord:x.uw||'অধ্যায়',t:CC_COL[i%CC_COL.length],exam:x.cls==='ssc'||x.cls==='hsc'?k.g:(k.base&&COURSES[k.stu[0]]&&COURSES[k.stu[0]].exam)||(k.n?k.n+'র':'')});
+    c.chapters=srv?(d&&Array.isArray(d.list)?d.list.map(String):[]):((old.ch||{})[x.id]||[]); if(!ccOk(x)){ c.soon=true; c.qmOnly=false; return; }
+    NS_IDS.push(x.id); const ready=srv?c.chapters.some((_,j)=>bankFor(x.id,j+1).length>=NS_MIN):(old.live||[]).includes(x.id);
+    c.soon=x.mode==='qm'||x.on===false||!ready; c.qmOnly=c.chapters.length>0&&x.on!==false;
+    let g=QM_GRP.find(y=>y[0]===k.g); if(!g){ g=[k.g,[]]; g.cc=true; QM_GRP.push(g); QM_GKEY[k.g]=x.cls; } g[1].push([x.id,c.subj]); });
+  /* কোর্স (প্যাকেজ): এক কোর্সে একাধিক বিষয় থাকতে পারে */
+  CC.courses.filter(x=>ccOk(x)&&x.mode!=='qm'&&ccHead(x)===x.id).forEach(h=>{ const M=CC.courses.filter(x=>ccOk(x)&&x.mode!=='qm'&&ccHead(x)===h.id), L=M.filter(x=>!COURSES[x.id].soon), H=COURSES[h.id]; if(!L.length) return;
+    const p=Math.max(0,Math.round(+h.price||0)), nm=L.map(x=>COURSES[x.id].subj), T=nm.length>1?nm.slice(0,-1).join(', ')+' ও '+nm[nm.length-1]:nm[0];
+    M.forEach(x=>{ COURSES[x.id].offer=Object.assign({price:p,perWeek:Math.min(6,Math.max(1,+x.pw||2)),daily:{marks:+x.marks||20,mins:+x.mins||15}},p?{}:{free:true},x.fri?{friday:{marks:50,mins:40}}:{}); if(x.id!==h.id) COURSES[x.id].pkg=h.id; });
+    if(M.length>1) H.bundle=M.filter(x=>x.id!==h.id).map(x=>x.id);
+    Object.assign(H,{bsubj:T,ptitle:h.title||`${H.name} ${T}`,sym:['📘','✏️','📖','💡','📝','🎯'],banner:{badge:H.name,main:h.title||T,sub:p?(L.length>1?`এক কোর্সে ${bn(L.length)} বিষয়`:`সপ্তাহে ${bn(H.offer.perWeek)} পরীক্ষা`):'সম্পূর্ণ ফ্রী'}}); });
+  CC.classes.filter(x=>!x.del).forEach(x=>{ const ids=CC.courses.filter(y=>y.cls===x.k&&COURSES[y.id].offer&&!COURSES[y.id].soon).map(y=>y.id); if(!ids.length) return; CLS_HAS[x.k]=id=>ccStuHas(x.k,id); STU_CLASSES.push({k:x.k,n:x.n,sub:x.sub||'নতুন',ids:[ids[0]],cc:true}); });
+  if(srv) try{ const ch={}; CC.courses.forEach(x=>{ if(!x.del) ch[x.id]=COURSES[x.id].chapters; }); if(CC.courses.length||CC.classes.length) localStorage.setItem(CC_KEY,JSON.stringify({classes:CC.classes,courses:CC.courses,ch,live:CC.courses.filter(x=>!COURSES[x.id].soon).map(x=>x.id)})); else localStorage.removeItem(CC_KEY); }catch(e){}
+}
+Object.keys(CLS_HAS).forEach(k=>{ const f=CLS_HAS[k]; CLS_HAS[k]=id=>CC_ID.test(id)?ccStuHas(k,id):f(id); });
+/* শিক্ষার্থীর শ্রেণির পাতায় নতুন কোর্সের কার্ড */
+const ccHeads=k=>CC.courses.filter(x=>ccOk(x)&&ccHead(x)===x.id&&ccStuHas(k,x.id)&&COURSES[x.id].offer&&bundleOf(x.id).some(y=>!COURSES[y].soon)).map(x=>x.id);
+const ccCards=k=>ccHeads(k).map(id=>`<article class="pcard">${bundleOf(id).some(liveToday)?'<span class="live-badge"><i></i>লাইভ</span>':''}<button class="pc-img" data-course="${id}" aria-label="${esc(ptitle(COURSES[id]))}">${courseBanner(id,'sm')}</button><b class="pc-title">${esc(ptitle(COURSES[id]))}</b><button class="pc-more" data-course="${id}">বিস্তারিত দেখো</button></article>`).join('');
+const ccDays=cid=>{ const x=ccGet(cid); return [[6],[6,2],[6,1,3],[6,0,2,4],[6,0,1,3,4],[6,0,1,2,3,4]][Math.min(6,Math.max(1,+(x&&x.pw)||2))-1]; };
+
+/* ---------- অ্যাডমিন পাতা ---------- */
+const ccF=()=>S.ccF, ccQn=id=>COURSES[id]?COURSES[id].chapters.reduce((n,_,i)=>n+bankFor(id,i+1).length+qmPool(id,i+1,'s').length+qmPool(id,i+1,'c').length,0):0;
+const ccNew=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,4);
+const ccSt=x=>x.on===false?'⏸ লুকানো':x.mode==='qm'?(COURSES[x.id].chapters.length?'✅ প্রশ্ন তৈরিতে আছে':'📝 অধ্যায় দিন'):COURSES[x.id].soon?`⏳ কোনো অধ্যায়ে ${bn(NS_MIN)}টি MCQ হলে চালু হবে`:'✅ শিক্ষার্থীদের কাছে চালু';
+function vCcAdm(){
+  if(!CAN_EDIT) return `<div class="screen">${backTop('নতুন শ্রেণি ও বিষয়','profile')}<div class="empty">শুধু অ্যাডমিন দেখতে পারেন।</div></div>`;
+  const f=ccF(), top=backTop('➕ শ্রেণি, বিষয় ও কোর্স','admin'); if(!SYL_READY) return `<div class="screen">${top}<div class="empty">তথ্য আনা হচ্ছে…</div></div>`;
+  if(f) return `<div class="screen">${top}${f.t==='cls'?ccClsForm(f):ccSubForm(f)}</div>`;
+  const rows=ccLiveCls().map(k=>[k,CC.courses.filter(x=>!x.del&&x.cls===k.k)]).filter(([k,l])=>!k.base||l.length);
+  return `<div class="screen">${top}
+    <section class="of-sec"><p class="of-help" style="font-size:14px">ধাপ ৩টি: ১) শ্রেণি না থাকলে আগে শ্রেণি যোগ করুন। ২) বিষয় ও অধ্যায় দিন, কোর্সের ফি ঠিক করুন। ৩) প্রশ্ন যোগ করুন, তাহলেই চালু হবে।</p>
+      <div class="cc-2"><button class="btn ghost" data-ccnew="cls">＋ নতুন শ্রেণি</button><button class="btn" data-ccnew="sub">＋ বিষয় / কোর্স</button></div></section>
+    ${rows.map(([k,l])=>`<section class="of-sec"><div class="cc-h"><h3>${esc(k.n)}</h3>${k.base?'':`<button class="link" data-ccedit="${k.k}">সম্পাদনা</button>`}</div>
+      ${l.map(x=>`<div class="cc-row"><b>${esc(x.subj)}</b><small>${ccSt(x)}</small><small>${bn(COURSES[x.id].chapters.length)}টি ${esc(x.uw||'অধ্যায়')} · ${bn(ccQn(x.id))}টি প্রশ্ন${x.mode==='qm'?'':ccHead(x)!==x.id?` · "${esc(ccGet(x.pkg).title||ccGet(x.pkg).subj)}" কোর্সের সাথে`:+x.price?` · মাসিক ৳${bn(+x.price)}`:' · ফ্রী'}</small>
+        <div class="cc-act"><button class="btn ghost" data-ccedit="${x.id}">সম্পাদনা</button><button class="btn" data-ccq="${x.id}">MCQ যোগ</button><button class="btn ghost" data-cccq="${x.id}" ${COURSES[x.id].qmOnly?'':'disabled'}>সৃজনশীল যোগ</button></div></div>`).join('')||`<p class="of-help">এখনো কোনো বিষয় নেই। <button class="link" data-ccnew="sub" data-cck="${k.k}">বিষয় যোগ করুন</button></p>`}</section>`).join('')||'<div class="empty">এখনো নতুন কিছু যোগ করেননি। উপরের বোতাম চাপুন।</div>'}
+    <p class="muted" style="margin:0;font-size:13.5px">অ্যাপে আগে থেকে থাকা শ্রেণি, বিষয় ও কোর্স এখানে দেখায় না; সেগুলো যেমন ছিল তেমনই চলবে।</p></div>`; }
+const ccErr=f=>`<div class="error" role="alert">${esc(f.err||'')}</div>`;
+const ccDel=f=>f.id?`<button class="link del" data-ccdel style="align-self:center">${f.arm?'নিশ্চিত মুছবেন? আবার চাপুন':'মুছে ফেলুন'}</button>`:'';
+function ccClsForm(f){ return `<section class="of-sec"><h3>${f.id?'শ্রেণি সম্পাদনা':'নতুন শ্রেণি'}</h3>
+  <div class="field"><label for="ccN">শ্রেণির নাম</label><input class="input" id="ccN" data-ccf="n" maxlength="40" placeholder="যেমন: ৪র্থ শ্রেণি" value="${esc(f.n)}"></div>
+  <div class="field"><label for="ccS">ছোট লেখা (ঐচ্ছিক)</label><input class="input" id="ccS" data-ccf="sub" maxlength="30" placeholder="যেমন: প্রাথমিক" value="${esc(f.sub)}"></div>
+  <p class="of-help">শিক্ষার্থীর শ্রেণির তালিকায় তখনই আসবে, যখন এই শ্রেণির অন্তত একটি কোর্স চালু হবে।</p>${ccErr(f)}
+  <button class="btn" data-ccsave ${f.busy?'disabled':''}>${f.busy?'সংরক্ষণ হচ্ছে…':'সংরক্ষণ করুন'}</button><button class="btn ghost" data-ccback>বাতিল</button>${ccDel(f)}</section>`; }
+function ccSubForm(f){ const heads=CC.courses.filter(x=>ccOk(x)&&x.mode!=='qm'&&x.cls===f.cls&&x.id!==f.id&&ccHead(x)===x.id), own=!f.pkg||!heads.some(x=>x.id===f.pkg), hasM=f.id&&CC.courses.some(x=>!x.del&&x.pkg===f.id), op=(v,l,on)=>`<option value="${v}" ${on?'selected':''}>${esc(l)}</option>`;
+  return `<section class="of-sec"><h3>${f.id?'বিষয় সম্পাদনা':'নতুন বিষয় / কোর্স'}</h3>
+  <div class="field"><label for="ccC">শ্রেণি</label><select class="input" id="ccC" data-ccf="cls">${ccLiveCls().map(k=>op(k.k,k.n,k.k===f.cls)).join('')}</select></div>
+  <div class="field"><label for="ccJ">বিষয়ের নাম</label><input class="input" id="ccJ" data-ccf="subj" maxlength="60" placeholder="যেমন: পদার্থবিজ্ঞান" value="${esc(f.subj)}"></div>
+  <div class="field"><label for="ccH">অধ্যায়ের নাম (প্রতি লাইনে একটি)</label><textarea class="input area" id="ccH" data-ccf="ch" rows="7" placeholder="ভৌত রাশি ও পরিমাপ&#10;গতি&#10;বল">${esc(f.ch)}</textarea></div>
+  <div class="field"><label for="ccU">অধ্যায়কে কী বলা হবে</label><select class="input" id="ccU" data-ccf="uw">${['অধ্যায়','পাঠ','পরিচ্ছেদ','টপিক'].map(u=>op(u,u,u===f.uw)).join('')}</select></div>
+  <div class="field"><label for="ccM">কোথায় দেখাবে</label><select class="input" id="ccM" data-ccf="mode">${op('ex','শিক্ষার্থীর পরীক্ষা কোর্স + প্রশ্ন তৈরি',f.mode!=='qm')}${op('qm','শুধু শিক্ষকের প্রশ্ন তৈরিতে',f.mode==='qm')}</select></div></section>
+  ${f.mode==='qm'?'':`<section class="of-sec"><h3>কোর্স</h3>
+  ${heads.length&&!hasM?`<div class="field"><label for="ccP">কোন কোর্সে থাকবে</label><select class="input" id="ccP" data-ccf="pkg">${op('','নতুন আলাদা কোর্স',own)}${heads.map(x=>op(x.id,`"${x.title||x.subj}" কোর্সের সাথে`,x.id===f.pkg)).join('')}</select></div>`:''}
+  ${own?`<div class="field"><label for="ccT">কোর্সের নাম (ঐচ্ছিক)</label><input class="input" id="ccT" data-ccf="title" maxlength="70" placeholder="ফাঁকা রাখলে শ্রেণি ও বিষয়ের নাম বসবে" value="${esc(f.title)}"></div>
+  <div class="field"><label for="ccF">মাসিক ফি (টাকা), ফ্রী হলে ০</label><input class="input" id="ccF" data-ccf="price" inputmode="numeric" maxlength="5" value="${esc(f.price)}"></div>`:'<p class="of-help">এই বিষয়ের জন্য আলাদা ফি লাগবে না; ঐ কোর্স নিলেই খুলবে।</p>'}
+  <div class="field"><label for="ccW">সপ্তাহে কয়টি পরীক্ষা</label><select class="input" id="ccW" data-ccf="pw">${[1,2,3,4,5,6].map(n=>op(n,bn(n)+'টি',+f.pw===n)).join('')}</select></div>
+  <div class="cc-2"><div class="field"><label for="ccMk">প্রতি পরীক্ষায় নম্বর</label><input class="input" id="ccMk" data-ccf="marks" inputmode="numeric" maxlength="3" value="${esc(f.marks)}"></div><div class="field"><label for="ccMn">সময় (মিনিট)</label><input class="input" id="ccMn" data-ccf="mins" inputmode="numeric" maxlength="3" value="${esc(f.mins)}"></div></div>
+  <label class="of-sw"><input type="checkbox" data-ccc="fri" ${f.fri?'checked':''}> প্রতি শুক্রবার ৫০ নম্বরের রিভিশন পরীক্ষা</label></section>`}
+  <section class="of-sec"><label class="of-sw"><input type="checkbox" data-ccc="on" ${f.on?'checked':''}> চালু (টিক তুলে দিলে সবার কাছ থেকে লুকানো থাকবে)</label>${ccErr(f)}
+  <button class="btn" data-ccsave ${f.busy?'disabled':''}>${f.busy?'সংরক্ষণ হচ্ছে…':'সংরক্ষণ করুন'}</button><button class="btn ghost" data-ccback>বাতিল</button>${ccDel(f)}</section>`; }
+function ccOpen(id,k){ const x=ccGet(id), c=CC.classes.find(y=>y.k===id);
+  S.ccF=id==='cls'?{t:'cls',id:'',n:'',sub:''}:c?{t:'cls',id,n:c.n,sub:c.sub||''}:x?Object.assign({t:'sub'},{id,cls:x.cls,subj:x.subj,uw:x.uw||'অধ্যায়',mode:x.mode||'ex',pkg:x.pkg||'',title:x.title||'',price:String(+x.price||0),pw:+x.pw||2,marks:String(x.marks||20),mins:String(x.mins||15),fri:!!x.fri,on:x.on!==false,ch:COURSES[id].chapters.join('\n')})
+    :{t:'sub',id:'',cls:k||(CC.classes.filter(y=>!y.del).slice(-1)[0]||{k:'ssc'}).k,subj:'',uw:'অধ্যায়',mode:'ex',pkg:'',title:'',price:'49',pw:2,marks:'20',mins:'15',fri:true,on:true,ch:''}; render(); window.scrollTo(0,0); }
+async function ccWrite(next){ const r={type:'ccfg',classes:next.classes,courses:next.courses,updatedAt:new Date().toISOString()}; await DB.collection('syllabus').doc('ccfg').set(r); SYL.ccfg=Object.assign({id:'ccfg'},r); nsSync(); }
+const ccCopy=()=>JSON.parse(JSON.stringify(ccNorm(SYL.ccfg)));
+async function ccSave(){ const f=ccF(); if(!f||f.busy||!CAN_EDIT||!SYL_READY) return; const bad=m=>{ f.err=m; f.busy=false; render(); }, N=ccCopy(), t=s=>String(s||'').trim().replace(/\s+/g,' '), num=(v,a,b)=>{ const s=en(String(v||'')).trim(); return /^\d{1,5}$/.test(s)&&+s>=a&&+s<=b?+s:null; }; f.err='';
+  if(f.t==='cls'){ const n=t(f.n); if(n.length<2) return bad('শ্রেণির নাম লিখুন'); if(ccLiveCls().some(k=>k.k!==f.id&&[k.n,k.g].some(z=>nsKey(z)===nsKey(n)))||STU_CLASSES.some(g=>g.k!==f.id&&nsKey(g.n)===nsKey(n))) return bad('এই নামে শ্রেণি আগে থেকেই আছে');
+    let c=N.classes.find(x=>x.k===f.id); if(!c){ c={k:ccNew('k')}; N.classes.push(c); } c.n=n; c.sub=t(f.sub); }
+  else { const s=t(f.subj), k=ccCls(f.cls), L=String(f.ch||'').split('\n').map(x=>x.replace(/^\s*[0-9০-৯]+\s*[.।)]\s*/,'').trim().slice(0,80)).filter(Boolean);
+    if(!k) return bad('শ্রেণি বেছে নিন'); if(s.length<2) return bad('বিষয়ের নাম লিখুন');
+    const g=QM_GRP.find(x=>x[0]===k.g); if((g&&g[1].some(x=>x[0]!==f.id&&nsKey(x[1])===nsKey(s)))||CC.courses.some(x=>!x.del&&x.id!==f.id&&x.cls===f.cls&&nsKey(x.subj)===nsKey(s))) return bad(`এই শ্রেণিতে "${s}" আগে থেকেই আছে`);
+    if(!L.length) return bad('অন্তত একটি অধ্যায়ের নাম লিখুন'); if(L.length>60) return bad('সর্বোচ্চ ৬০টি অধ্যায় দেওয়া যায়');
+    let c=N.courses.find(x=>x.id===f.id), mx=0; if(c) for(let i=1;i<=60;i++) if(bankAll(f.id,i).length||qmPool(f.id,i,'s').length||qmPool(f.id,i,'c').length) mx=i; if(L.length<mx) return bad(`${bn(mx)} নম্বর অধ্যায়ে প্রশ্ন আছে, তাই অন্তত ${bn(mx)}টি অধ্যায় রাখতে হবে`);
+    const mem=c?N.courses.filter(x=>!x.del&&x.pkg===c.id):[]; if(mem.length&&(f.mode==='qm'||!f.on||f.cls!==c.cls)) return bad('এই কোর্সে আরও বিষয় আছে। আগে সেগুলোকে আলাদা কোর্স করুন।');
+    const ex=f.mode!=='qm', hd=ex&&N.courses.find(x=>x.id===f.pkg&&!x.del&&x.cls===f.cls&&x.mode!=='qm'&&!x.pkg&&x.id!==f.id), p=ex&&!hd?num(f.price,0,10000):0, mk=ex?num(f.marks,5,100):20, mi=ex?num(f.mins,5,180):15;
+    if(p===null) return bad('ফি ০ থেকে ১০০০০ টাকার মধ্যে লিখুন'); if(mk===null) return bad('নম্বর ৫ থেকে ১০০-এর মধ্যে লিখুন'); if(mi===null) return bad('সময় ৫ থেকে ১৮০ মিনিটের মধ্যে লিখুন');
+    if(!c){ c={id:ccNew('zz')}; N.courses.push(c); } Object.assign(c,{cls:f.cls,subj:s,uw:f.uw,mode:ex?'ex':'qm',pkg:hd?hd.id:'',title:hd||!ex?'':t(f.title),price:p,pw:+f.pw||2,marks:mk,mins:mi,fri:!!f.fri,on:!!f.on}); f._id=c.id; f._L=L; }
+  f.busy=true; render(); try{ const fresh=f.t==='sub'&&!f.id; if(f._L){ const o=SYL['nschap_'+f._id]; if(!o||JSON.stringify(o.list)!==JSON.stringify(f._L)) await nsChapSave(f._id,f._L); } await ccWrite(N); if(f.t==='sub'&&COURSES[f._id].offer&&!COURSES[f._id].soon) await nsRoutine(f._id);
+    S.ccF=null; toast(fresh?'যোগ হয়েছে। এবার প্রশ্ন যোগ করুন।':'সংরক্ষণ হয়েছে'); render(); window.scrollTo(0,0); }catch(e){ bad(nsErr(e)); } }
+async function ccRemove(){ const f=ccF(); if(!f||!f.id||f.busy||!SYL_READY) return; const N=ccCopy(), bad=m=>{ f.err=m; f.arm=false; f.busy=false; render(); };
+  if(f.t==='cls'){ if(N.courses.some(x=>!x.del&&x.cls===f.id)) return bad('এই শ্রেণিতে বিষয় আছে। আগে বিষয়গুলো মুছুন।'); }
+  else { const n=ccQn(f.id); if(N.courses.some(x=>!x.del&&x.pkg===f.id)) return bad('এই কোর্সে আরও বিষয় আছে। আগে সেগুলো সরান।'); if(n) return bad(`এই বিষয়ে ${bn(n)}টি প্রশ্ন আছে, তাই মোছা যাবে না। "চালু" টিক তুলে দিলে লুকানো থাকবে।`); }
+  if(!f.arm){ f.arm=true; return render(); } const o=f.t==='cls'?N.classes.find(x=>x.k===f.id):N.courses.find(x=>x.id===f.id); if(o) o.del=true;
+  f.busy=true; render(); try{ await ccWrite(N); S.ccF=null; toast('মুছে ফেলা হয়েছে'); render(); }catch(e){ bad(nsErr(e)); } }
+function ccClick(t){ const D=t.dataset; if(D.go==='ccadm') S.ccF=null; if(!CAN_EDIT) return false;
+  if(D.ccnew){ ccOpen(D.ccnew,D.cck); return true; } if(D.ccedit){ ccOpen(D.ccedit); return true; } if(t.hasAttribute('data-ccback')){ S.ccF=null; render(); return true; }
+  if(t.hasAttribute('data-ccsave')){ ccSave(); return true; } if(t.hasAttribute('data-ccdel')){ ccRemove(); return true; }
+  if(D.ccq){ S.atab='qbank'; Object.assign(qfInit(),{mode:'bulk',ns:null,nsMsg:'',bulk:'',parsed:null,course:D.ccq,ch:1,ex:'',editRef:null,qp:1,editId:null,armed:'',showAll:false,err:''}); go('admin'); return true; }
+  if(D.cccq){ const m=qmInit(); Object.assign(m,{mode:'hand',cid:D.cccq,ch:'1',t:'c',ex:'',page:0,q:'',step:'pick',admOpen:true}); go('qm'); return true; } return false; }
+function ccInput(t,ch){ const f=ccF(), k=t.dataset&&t.dataset.ccf; if(!f) return false; if(t.dataset&&t.dataset.ccc){ if(ch){ f[t.dataset.ccc]=t.checked; } return true; } if(!k) return false; f[k]=t.value; f.arm=false; if(ch&&t.tagName==='SELECT'){ if(k==='cls') f.pkg=''; render(); } return true; }
 
 /* ===== সৃজনশীল / সংক্ষিপ্ত প্রশ্ন: ফাইল (Word, PDF, txt) থেকে আনা =====
    docread.js লেখা বের করে → cqParse প্রশ্ন আলাদা করে → cqCanon সাজিয়ে ঘরে বসায় (অ্যাডমিন দেখে ঠিক করেন) → qmAdminSave সংরক্ষণ করে।
@@ -7676,6 +7791,7 @@ function vAdmin(){
     <button class="st-open of-open" data-go="users">👥 রেজিস্ট্রেশন করা ব্যবহারকারীদের তালিকা <span aria-hidden="true">›</span></button>
     <button class="st-open of-open" data-go="tvadm">🏫 শিক্ষক যাচাই${(watchTv(),tvaPending())?` — ${bn(tvaPending())}টি অপেক্ষমাণ`:''} <span aria-hidden="true">›</span></button>
     <button class="st-open of-open" data-go="yplan">🗓️ বার্ষিক পরীক্ষা রুটিন — প্রতি শ্রেণি ও বিষয়ে, তারিখ বদল ও প্রকাশ <span aria-hidden="true">›</span></button>
+    <button class="st-open of-open" data-go="ccadm">➕ নতুন শ্রেণি, বিষয় ও কোর্স যোগ <span aria-hidden="true">›</span></button>
     <button class="st-open of-open" data-go="cbadm">🎁 কম্বো প্যাকেজ (৬ষ্ঠ–৮ম) — দাম ও চালু/বন্ধ <span aria-hidden="true">›</span></button>
     <button class="st-open of-open" data-go="vbadm">🔤 Vocabulary Test — চালু/বন্ধ ও ফ্রি/পেইড <span aria-hidden="true">›</span></button>
     <button class="st-open of-open sp-open" data-go="spadm">📅 পড়ার রুটিন প্রকাশ — এসএসসি, এইচএসসি ও শ্রেণিভিত্তিক <span aria-hidden="true">›</span></button>
@@ -7712,7 +7828,7 @@ function renderTabs(){
 function render(){
   const authed=true;
   tabbar.hidden=!authed;
-  const V={role:vRole,lboard:vLboard,mc:vMc,vocab:vVocab,vbadm:vVbAdm,combo:vCombo,cbadm:vCbAdm,sp:vSp,spadm:vSpAdm,yplan:vYplan,lec:vLec,lecdl:vLecDl,stats:vStats,users:vUsers,tv:vTv,tvadm:vTvAdm,offers:vOffers,qm:vQm,qb:vQb,pc:vPc,lclass:()=>vClass('live'),rclass:()=>vClass('rec'),notice:vNotice,chub:vCHub,study:vStudy,buy:vBuy,free:vFree,downloads:vDownloads,pay:vPay,feedback:vFeedback,weekly:vWeekly,exams:vExams,xarchive:vXArchive,xresults:vXResults,xmerit:vXMerit,xwrong:vXWrong,xfav:vXFav,xsyl:vXSyl,xnotes:vXNotes,login:vLogin,otp:vOtp,home:vHome,course:vCourse,bnote:vBNote,routine:vRoutine,admin:vAdmin,adminLogin:vAdminLogin,exercise:vExercise,leader:vLeader,student:vStudent,exam:vExam,examResult:vExamResult,chapters:vChapters,chapter:vChapter,play:vPlay,quiz:vQuiz,report:vReport,profile:vProfile}[S.view]||vHome;
+  const V={role:vRole,lboard:vLboard,mc:vMc,vocab:vVocab,vbadm:vVbAdm,combo:vCombo,cbadm:vCbAdm,ccadm:vCcAdm,sp:vSp,spadm:vSpAdm,yplan:vYplan,lec:vLec,lecdl:vLecDl,stats:vStats,users:vUsers,tv:vTv,tvadm:vTvAdm,offers:vOffers,qm:vQm,qb:vQb,pc:vPc,lclass:()=>vClass('live'),rclass:()=>vClass('rec'),notice:vNotice,chub:vCHub,study:vStudy,buy:vBuy,free:vFree,downloads:vDownloads,pay:vPay,feedback:vFeedback,weekly:vWeekly,exams:vExams,xarchive:vXArchive,xresults:vXResults,xmerit:vXMerit,xwrong:vXWrong,xfav:vXFav,xsyl:vXSyl,xnotes:vXNotes,login:vLogin,otp:vOtp,home:vHome,course:vCourse,bnote:vBNote,routine:vRoutine,admin:vAdmin,adminLogin:vAdminLogin,exercise:vExercise,leader:vLeader,student:vStudent,exam:vExam,examResult:vExamResult,chapters:vChapters,chapter:vChapter,play:vPlay,quiz:vQuiz,report:vReport,profile:vProfile}[S.view]||vHome;
   const fsv=authed&&(S.view==='qb'||S.view==='qm'); document.body.classList.toggle('fsv',fsv); if(fsv||(S.view==='mc'&&S.mcr&&!S.mcr.done)||(S.view==='vocab'&&S.vbr&&!S.vbr.done)) tabbar.hidden=true;
   const gate=needAuth(); if(gate){ tabbar.hidden=true; document.body.classList.remove('fsv'); app.innerHTML=vAuth(); return; }
   if(S.roleStep&&S.view&&S.view!=='home'&&S.view!=='role') S.roleStep='';
@@ -7780,7 +7896,7 @@ app.addEventListener('click',e=>{
   if(S.view==='yplan'){ const y=e.target.closest('[data-ypset]'); if(y) ypClick(y); }
   { const d=e.target.closest('[data-qmadmtog]'); if(d){ qmInit().admOpen=!d.parentNode.open; return; } }
   const t=e.target.closest('button'); if(!t) return;
-  if(ypClick(t)||vbClick(t)||cbClick(t)||nsClick(t)||lbClick(t)||picClick(t)) return;
+  if(ypClick(t)||vbClick(t)||cbClick(t)||ccClick(t)||nsClick(t)||lbClick(t)||picClick(t)) return;
   if(t.hasAttribute('data-rtmore')){ S.rtN=(S.rtN||30)+30; return render(); }
   if(t.dataset.aumode){ const au=S.au||(S.au={}); const id=document.getElementById('auId'); if(id) au.id=id.value; Object.assign(au,{mode:t.dataset.aumode,err:'',msg:t.dataset.aumode==='forgot'?'':au.msg}); return render(); }
   if(t.hasAttribute('data-aushow')){ const au=S.au||(S.au={}); ['auName','auId','auRec','auRoll'].forEach(k=>{ const x=document.getElementById(k); if(x) au[{auName:'name',auId:'id',auRec:'rec',auRoll:'roll'}[k]]=x.value; });
@@ -8145,6 +8261,7 @@ app.addEventListener('input',e=>{
     if(fs) fs.querySelectorAll('input').forEach(x=>{ x.disabled=true; x.closest('label').classList.add('locked'); });
     const n=Object.keys(S.examRun.ans).length, b=app.querySelector('[data-exsubmit]'), h=document.getElementById('exHint');
     if(b&&!S.exSubmitArmed) b.textContent=`খাতা জমা দাও (${n}/${S.examRun.total})`; if(h) h.textContent=S.examRun.total-n>0?`${S.examRun.total-n}টি প্রশ্নের উত্তর দেওয়া বাকি`:''; }
+  if(ccInput(t)) return;
   if(t.dataset.cfv){ const cf=cfInit(); cf.vals[t.dataset.cfv]=t.value; cf.dirty=true; }
   if(t.dataset.sfv){ const sf=sfInit(); sf.vals[t.dataset.sfv]=t.value; sf.dirty=true; }
   if(t.dataset.whenat){ const st=stFor(t.dataset.whenat); st.at=t.value; }
@@ -8159,6 +8276,7 @@ app.addEventListener('change',e=>{
   if(e.target&&e.target.dataset&&e.target.dataset.qmp==='amt'){ const m=qmInit(); if(m.pay) m.pay.amt=e.target.value; render(); return; }
   const t=e.target;
   if(t.dataset&&ypChange(t)) return;
+  if(ccInput(t,1)) return;
   if(t.hasAttribute&&t.hasAttribute('data-cbon')){ cbSave(t.checked); return; }
   if(t.dataset&&t.dataset.vbset){ vbSet(t.dataset.vbset,t.checked); return; }
   if((t.dataset.qmf==='lvl'||t.dataset.qmf==='cid')&&S.qm){ S.qm.auto=null; setTimeout(qmRemember,0); }
