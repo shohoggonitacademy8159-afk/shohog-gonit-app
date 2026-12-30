@@ -5192,7 +5192,7 @@ function qmOmrPages(host,o,d){
     const tbl=`<div class="omr-ans" style="grid-template-columns:repeat(${colsN},1fr)">${Array.from({length:colsN},(_,c)=>{ const rows=[];
       for(let r=0;r<per;r++){ const q=from+c*per+r; if(q>=from+cnt) break; rows.push(`<div class="omr-tr"><span class="omr-no">${bn(q+1)}</span><span class="omr-bb">${[...'কখগঘ'].map(x=>bub(x)).join('')}</span></div>`); }
       return `<div class="omr-tc"><div class="omr-th"><span>প্রশ্ন নম্বর</span><span>উত্তর</span></div>${rows.join('')}</div>`; }).join('')}</div>`;
-    const head=first?`<div class="omr-head">${lg?`<img class="qp-logo" src="${lg}" alt="">`:''}<div class="omr-inst">${esc(d.inst||'সহগ গণিত একাডেমি · অংকবাড়ি')}</div>${d.inst2?`<div class="omr-inst2">${esc(d.inst2)}</div>`:''}
+    const head=first?`<div class="omr-head">${lg?`<img class="qp-logo" src="${lg}" alt="">`:''}${d.inst?`<div class="omr-inst">${esc(d.inst)}</div>`:''}${d.inst2?`<div class="omr-inst2">${esc(d.inst2)}</div>`:''}
         <div class="omr-title">${esc(o.title)}</div><div class="omr-sub">বহুনির্বাচনি প্রশ্নের উত্তরপত্র (OMR) · শ্রেণি: ${esc(o.cls)} · বিষয়: ${esc(o.subj)} · মোট প্রশ্ন: ${bn(N)}</div></div>`:`<div class="omr-head"><div class="omr-title">${esc(o.title)} — OMR (চলমান)</div></div>`;
     const top=first?`<div class="omr-r1"><b class="omr-must">অবশ্যই কালো কালির বলপয়েন্ট কলম দিয়ে পূরণ করতে হবে।</b><div class="omr-box omr-score"><span>প্রাপ্ত নম্বর:</span></div></div>
       <div class="omr-fl"><span>নাম:</span><i></i></div>
@@ -5355,7 +5355,7 @@ function qmLecture(m,chs){
    tverify/{uid}: শিক্ষকের আবেদন (status: pending | ok | no) — অনুমোদন শুধু অ্যাডমিন দেন (Rules)।
    tvdev/{ফোনের হ্যাশ}: এক ফোনে একজন শিক্ষক (শুধু তৈরি করা যায়, বদলানো যায় না)।
    tfree/{uid_সপ্তাহ_বিষয়}: সপ্তাহের ফ্রী প্রশ্নপত্রের দাবি — Rules-এ একবারই তৈরি করা যায়, শুধু চলতি বছরে অনুমোদিত শিক্ষক পারেন।
-   সপ্তাহ: শুক্রবার থেকে বৃহস্পতিবার (বৃহস্পতিবারের সাপ্তাহিক পরীক্ষার জন্য)। প্রশ্নপত্রে অংকবাড়ি+ এর নাম ও অ্যাপের QR থাকে। */
+   সপ্তাহ: শুক্রবার থেকে বৃহস্পতিবার (বৃহস্পতিবারের সাপ্তাহিক পরীক্ষার জন্য)। */
 const TF_CIDS=['p5','p5s'], TF_MAX=30, TF_SUBJ={p5:'গণিত',p5s:'বিজ্ঞান'};
 let TV=null, TV_UID=null, TV_UNSUB=null;
 function tvWatch(){
@@ -5399,7 +5399,7 @@ function vTv(){
   if(!S.uid) return head+`<div class="tf-info"><b>সরকারি প্রাথমিক বিদ্যালয়ের শিক্ষকদের জন্য</b><p>প্রতি সপ্তাহে (শুক্রবার–বৃহস্পতিবার) ৫ম শ্রেণির গণিত ও বিজ্ঞানের ৩০ নম্বরের ১টি করে প্রশ্নপত্র ফ্রী।</p><p>আবেদন করতে আগে অ্যাকাউন্টে লগইন করুন।</p></div><button class="btn" data-go="login" style="width:100%">লগইন করুন</button></div>`;
   tvWatch(); if(TV===null) return head+`<div class="empty">তথ্য আনা হচ্ছে…</div></div>`;
   const st=TV.status, exp=st==='ok'&&+TV.yr!==tvYr();
-  const info=`<div class="tf-info"><b>যা পাবেন</b><p>প্রতি সপ্তাহে (শুক্রবার–বৃহস্পতিবার) ৫ম শ্রেণির <b>গণিত</b> ও <b>বিজ্ঞানের</b> ৩০ নম্বর পর্যন্ত ১টি করে প্রশ্নপত্র ফ্রী — বৃহস্পতিবারের সাপ্তাহিক পরীক্ষার জন্য। প্রশ্নপত্রে অংকবাড়ি+ এর নাম ও অ্যাপের QR কোড থাকবে। না নেওয়া সপ্তাহ পরের সপ্তাহে জমা থাকে না।</p>
+  const info=`<div class="tf-info"><b>যা পাবেন</b><p>প্রতি সপ্তাহে (শুক্রবার–বৃহস্পতিবার) ৫ম শ্রেণির <b>গণিত</b> ও <b>বিজ্ঞানের</b> ৩০ নম্বর পর্যন্ত ১টি করে প্রশ্নপত্র ফ্রী — বৃহস্পতিবারের সাপ্তাহিক পরীক্ষার জন্য। প্রশ্নপত্রে আপনার প্রতিষ্ঠানের নাম থাকবে। না নেওয়া সপ্তাহ পরের সপ্তাহে জমা থাকে না।</p>
     <b>যাচাই কীভাবে হয়</b><p>বিদ্যালয়ের EMIS কোড দেওয়া বাধ্যতামূলক। আবেদনের পর অ্যাডমিন আপনার দেওয়া নম্বরে ফোন করে তথ্য মিলিয়ে নেবেন। অনুমোদন এক শিক্ষাবর্ষ (জানুয়ারি–ডিসেম্বর) পর্যন্ত থাকে। এক ফোনে একজন শিক্ষকই আবেদন করতে পারবেন। কোনো কাগজপত্রের ছবি লাগবে না।</p></div>`;
   if(tvOk()) return head+`<div class="tf-card on"><span aria-hidden="true">✅</span><span><b>আপনি যাচাইকৃত শিক্ষক (${bn(TV.yr)})</b><small>${esc(TV.school||'')}${TV.upazila?', '+esc(TV.upazila):''}</small><small>এই সপ্তাহ: ${TF_CIDS.map(c=>`${TF_SUBJ[c]} ${tfUsed(c)?'✓ নেওয়া হয়েছে':'১টি বাকি'}`).join(' · ')}</small></span></div>${info}<button class="btn" data-go="qm" style="width:100%">প্রশ্নপত্র তৈরি করুন →</button></div>`;
   if(st==='pending') return head+`<div class="tf-card"><span aria-hidden="true">⏳</span><span><b>আবেদন জমা হয়েছে — যাচাই অপেক্ষমাণ</b><small>${esc(TV.school||'')} · ${esc(TV.phone||'')}</small><small>অ্যাডমিন শিগগির ফোন করে যাচাই করবেন।</small></span></div>${info}</div>`;
@@ -6231,7 +6231,7 @@ function qmBlocks(o,answers,d){
   const ocOf=os=>{ if(d.oc) return d.oc; const wide=os.some(h=>/class="(mx|stbl)/.test(h)), L=Math.max(0,...os.map(h=>[...plain(h)].length));
     if(d.cols===1) return wide?2:L<=14?4:2; if(d.cols===2) return wide?1:L<=6?4:L<=16?2:1; return !wide&&L<=9?2:1; };
   const lg=d.lg!==0&&S.qmLogo?S.qmLogo:'';
-  const head=`<div class="qp-head${lg||o.setLbl?' qp-head-x':''}">${lg?`<img class="qp-logo" src="${lg}" alt="">`:''}${o.setLbl?`<div class="qp-set">সেট<b>${o.setLbl}</b></div>`:''}${d.inst?`<div class="qp-inst">${esc(d.inst)}</div>${d.inst2?`<div class="qp-inst2">${esc(d.inst2)}</div>`:''}`:`<div class="qp-brand">সহগ গণিত একাডেমি · অংকবাড়ি</div>${d.inst2?`<div class="qp-inst2">${esc(d.inst2)}</div>`:''}`}<h1>${esc(o.title)}${answers?(EN?' — Answers':' — উত্তরপত্র'):''}</h1>${d.tf?`<div class="qp-tf"><img src="app-qr.png" alt=""><span><b>অংকবাড়ি+</b> অ্যাপে সরকারি প্রাথমিক শিক্ষকদের জন্য ফ্রী প্রশ্নপত্র · QR স্ক্যান করে অ্যাপটি নিন</span></div>`:''}
+  const head=`<div class="qp-head${lg||o.setLbl?' qp-head-x':''}">${lg?`<img class="qp-logo" src="${lg}" alt="">`:''}${o.setLbl?`<div class="qp-set">সেট<b>${o.setLbl}</b></div>`:''}${d.inst?`<div class="qp-inst">${esc(d.inst)}</div>${d.inst2?`<div class="qp-inst2">${esc(d.inst2)}</div>`:''}`:`${d.inst2?`<div class="qp-inst2">${esc(d.inst2)}</div>`:''}`}<h1>${esc(o.title)}${answers?(EN?' — Answers':' — উত্তরপত্র'):''}</h1>
     ${EN?`<div class="qp-meta"><span>Class: ${esc(({'৫ম শ্রেণি':'Five','৬ষ্ঠ শ্রেণি':'Six','৭ম শ্রেণি':'Seven','৮ম শ্রেণি':'Eight','৯ম শ্রেণি':'Nine','১০ম শ্রেণি':'Ten','এসএসসি':'Ten (SSC)'})[String(o.cls).trim()]||String(o.cls))}</span><span>Subject: ${esc(String(o.subj).replace('ইংরেজি ২য় পত্র','English 2nd Paper').replace('ইংরেজি ১ম পত্র','English 1st Paper'))}</span>${answers?'':`<span>Time: ${o.time} minutes</span><span>Full Marks: ${o.marks}</span>`}</div>
     ${answers?'':`<div class="qp-info"><span>Name: ……………………………</span><span>Roll: …………</span></div>`}`:`<div class="qp-meta"><span>শ্রেণি: ${esc(o.cls)}</span><span>বিষয়: ${esc(o.subj)}</span>${answers?'':`<span>সময়: ${bn(o.time)} মিনিট</span><span>পূর্ণমান: ${bn(o.marks)}</span>`}</div>
     ${answers?'':`<div class="qp-info"><span>নাম: ……………………………</span><span>রোল: …………</span></div>`}`}</div>`;
