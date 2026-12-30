@@ -227,6 +227,10 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .qm-adm summary{cursor:pointer}.cq-file{margin:12px 0}.cq-file .btn{display:flex;width:100%;align-items:center;justify-content:center;text-align:center;cursor:pointer;box-sizing:border-box}.cq-file .parse-res{margin-top:10px}.qm-adm textarea.area{width:100%;box-sizing:border-box;height:auto}.qm-adm textarea.area[rows="16"]{min-height:420px}.qm-adm code{font-size:12px}
 /* প্রশ্নপত্রের পাতা (PDF-এর জন্য, পর্দার বাইরে) */
 .qp-host{position:fixed;left:-10000px;top:0;width:794px;z-index:-1}
+.pdf-box{position:fixed;inset:0;z-index:60;background:rgba(8,20,45,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.pdf-box>div{background:#fff;color:#14213d;border-radius:18px;padding:20px;width:min(360px,100%);box-sizing:border-box;text-align:center;display:grid;gap:12px}
+.pdf-box b{font-size:18px}.pdf-box p{margin:0;font-size:14.5px;line-height:1.5}
+.pdf-bar{height:10px;border-radius:9px;background:#e3e9f5;overflow:hidden}.pdf-bar i{display:block;height:100%;width:4%;background:#1f5fc4;border-radius:9px;transition:width .3s}
 .q-skill{align-self:flex-start;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
 .exi-mix{font-size:12.5px;color:var(--muted);margin-top:2px}
 .off-ban{display:flex;flex-direction:column;gap:2px;margin:0 0 12px;padding:11px 14px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#b91c1c,#e11d48 55%,#f97316);box-shadow:0 8px 18px rgba(225,29,72,.25)}
@@ -5220,16 +5224,8 @@ function qmOmrPages(host,o,d){
 async function qmMakeOmr(id){
   const o=(S.qorders||{})[id]; if(!o) return;
   if(!o.items.some(k=>k[0]==='m')){ toast('এই প্রশ্নপত্রে বহুনির্বাচনি প্রশ্ন নেই'); return; }
-  if(!qmPaid(o)&&!(await qmVerify(o))){ toast('পেমেন্ট এখনো অনুমোদিত হয়নি'); softRender(); return; }
-  if(S.qmBusy) return; S.qmBusy=true; toast('OMR শিট তৈরি হচ্ছে…');
-  let host=null;
-  try{ const lib=await loadPdfLib(); host=document.createElement('div'); host.className='qp-host'; document.body.appendChild(host);
-    const d=qmOD(o), pages=qmOmrPages(host,o,d);
-    if(document.fonts&&document.fonts.ready) await document.fonts.ready;
-    const pdf=await lib.render(pages,(k,n)=>toast(`OMR তৈরি হচ্ছে… ${bn(k)}/${bn(n)} পৃষ্ঠা`));
-    await lib.save(pdf,`${o.title.replace(/[\\/:*?"<>|]+/g,' ').trim()||'prosnopotro'} - OMR.pdf`); toast(isNative()?'OMR শিট তৈরি হয়েছে — সংরক্ষণ বা শেয়ার করুন':'OMR শিট ডাউনলোড হয়েছে');
-  }catch(e){ toast('OMR শিট তৈরি করা যায়নি। আবার চেষ্টা করুন।'); }
-  finally{ if(host) host.remove(); S.qmBusy=false; }
+  const d=qmOD(o);
+  await pdfJob('OMR শিট তৈরি হচ্ছে',o,JSON.stringify(['omr',id,o.title,o.items,d]),`${o.title.replace(/[\\/:*?"<>|]+/g,' ').trim()||'prosnopotro'} - OMR.pdf`,async host=>qmOmrPages(host,o,d),isNative()?'OMR শিট তৈরি হয়েছে':'OMR শিট ডাউনলোড হয়েছে');
 }
 /* ===== প্রতিষ্ঠানের লোগো: ছোট করে এই ফোনেই সংরক্ষণ ===== */
 function qmLoadLogo(f){
@@ -6219,6 +6215,37 @@ async function qmAdminDel(n){
 
 /* ---------- PDF ---------- */
 let PDFLIB=null;
+/* PDF তৈরির সময় পর্দায় স্থায়ী অগ্রগতি (আগে ২ সেকেন্ডের বার্তা মিলিয়ে যেত, তাই ধীর ফোনে "আটকে গেছে" মনে হতো) + বাতিল বোতাম।
+   শেয়ারের জানালা খোলা থাকা বা বন্ধ করা আর "ব্যস্ত" ধরে রাখে না; শেষ তৈরি PDF মনে থাকে, আবার চাপলে সঙ্গে সঙ্গে আসে। */
+let PDFJ=null, PDF_LAST=null;
+const inTime=(p,ms,v)=>Promise.race([p,new Promise((r,no)=>setTimeout(()=>v===undefined?no(new Error('timeout')):r(v),ms))]);
+function pdfBox(t){ const el=document.createElement('div'); el.className='pdf-box'; el.setAttribute('role','alertdialog'); el.setAttribute('aria-label',t);
+  el.innerHTML=`<div><b>${esc(t)}</b><div class="pdf-bar"><i></i></div><p class="pdf-st" role="status">প্রস্তুত হচ্ছে…</p><p class="muted">শেষ না হওয়া পর্যন্ত স্ক্রিন বন্ধ করবেন না, অন্য অ্যাপেও যাবেন না।</p><button type="button" class="btn ghost">বাতিল</button></div>`;
+  document.body.appendChild(el); return el; }
+async function pdfJob(title,o,key,name,build,okMsg){
+  if(PDFJ){ toast('একটি PDF তৈরি হচ্ছে, শেষ হওয়া পর্যন্ত অপেক্ষা করুন'); return; }
+  const J=PDFJ={stop:false}, box=pdfBox(title), st=t=>{ box.querySelector('.pdf-st').textContent=t; }, end=()=>{ box.remove(); if(host){ host.remove(); host=null; } if(PDFJ===J){ PDFJ=null; S.qmBusy=false; } };
+  let host=null, lock=null, pdf=PDF_LAST&&PDF_LAST.key===key?PDF_LAST.pdf:null, lib=null; S.qmBusy=true;
+  box.querySelector('button').onclick=()=>{ J.stop=true; end(); toast('PDF তৈরি বাতিল হয়েছে'); };
+  try{
+    if(!qmPaid(o)){ st('পেমেন্ট যাচাই হচ্ছে…'); const ok=await inTime(qmVerify(o),15000,null); if(J.stop) return; if(!ok){ end(); toast(ok===null?'ইন্টারনেট ধীর। একটু পরে আবার চেষ্টা করুন।':'পেমেন্ট এখনো অনুমোদিত হয়নি'); softRender(); return; } }
+    try{ lib=await inTime(loadPdfLib(),30000); }catch(e){ PDFLIB=null; throw e; }
+    if(!pdf){
+      try{ if(navigator.wakeLock) lock=await inTime(navigator.wakeLock.request('screen'),1500,null); }catch(e){}
+      if(J.stop) return; host=document.createElement('div'); host.className='qp-host'; document.body.appendChild(host);
+      st('পাতা সাজানো হচ্ছে…'); await new Promise(r=>setTimeout(r,40));
+      const pages=await build(host); if(J.stop) return;
+      if(document.fonts&&document.fonts.ready) await inTime(document.fonts.ready,6000,0);
+      const n=pages.length, bar=box.querySelector('.pdf-bar i'); st(`১/${bn(n)} পৃষ্ঠা তৈরি হচ্ছে…`);
+      pdf=await lib.render(pages,k=>{ bar.style.width=Math.round(k/n*100)+'%'; st(k<n?`${bn(k+1)}/${bn(n)} পৃষ্ঠা তৈরি হচ্ছে…`:'ফাইল গোছানো হচ্ছে…'); },{stop:()=>J.stop,scale:(navigator.deviceMemory||4)<=2?2:3});
+      if(J.stop) return; PDF_LAST={key,pdf};
+    }
+  }catch(e){ if(!J.stop){ end(); toast('PDF তৈরি করা যায়নি। অন্য অ্যাপ বন্ধ করে আবার চেষ্টা করুন।'); } return; }
+  finally{ if(lock) try{ lock.release(); }catch(e){} if(J.stop&&host) host.remove(); }
+  end();
+  try{ await lib.save(pdf,name); toast(okMsg); }
+  catch(e){ const m=String(e&&e.message||e); if(/cancel/i.test(m)) toast('PDF তৈরি আছে। আবার চাপলে সঙ্গে সঙ্গে আসবে।'); else toast(/in progress/i.test(m)?'শেয়ারের জানালা আগে থেকেই খোলা। অ্যাপ একবার বন্ধ করে খুলুন।':'ফাইল সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।'); }
+}
 const loadPdfLib=()=>PDFLIB||(PDFLIB=new Promise((ok,no)=>{ if(window.SohogPDF) return ok(window.SohogPDF); const s=document.createElement('script'); s.src='pdfgen.js'; s.onload=()=>window.SohogPDF?ok(window.SohogPDF):no(); s.onerror=()=>{ PDFLIB=null; no(); }; document.head.appendChild(s); }));
 /* উত্তরপত্রে লম্বা সৃজনশীল সমাধান ছোট ছোট টুকরায় (ক/খ/গ, প্রতিটি চিত্র আলাদা, সর্বোচ্চ ৬ লাইন) — যেন কলাম/পাতা ধরে ভাগ হয়, পাতার নিচে কেটে না যায় */
 function qmAnsChunks(a){ const out=[]; let cur=[];
@@ -6280,23 +6307,13 @@ function qmBlocks(o,answers,d){
   return B;
 }
 async function qmMakePdf(id,answers){
-  const o=(S.qorders||{})[id]; if(!o) return;
-  if(!qmPaid(o)&&!(await qmVerify(o))){ toast('পেমেন্ট এখনো অনুমোদিত হয়নি'); softRender(); return; }
-  if(S.qmBusy) return; S.qmBusy=true; toast('PDF তৈরি হচ্ছে…');
-  let host=null;
-  try{
-    const lib=await loadPdfLib();
-    host=document.createElement('div'); host.className='qp-host'; document.body.appendChild(host);
-    const d=qmOD(o);
-    if(document.fonts&&document.fonts.load){ try{ await Promise.all([document.fonts.load(`${d.fs}px ${QM_FONTS[d.font][1]}`,'অআকখ১২'),document.fonts.load(`700 ${d.fs}px ${QM_FONTS[d.font][1]}`,'অআকখ')]); }catch(e){} }
+  const o=(S.qorders||{})[id]; if(!o) return; const d=qmOD(o);
+  const name=`${o.title.replace(/[\\/:*?"<>|]+/g,' ').trim()||'prosnopotro'}${answers?' - uttor':''}${d.sets>1?' - '+d.sets+' set':''}.pdf`;
+  await pdfJob(answers?'উত্তরপত্র PDF তৈরি হচ্ছে':'প্রশ্নপত্র PDF তৈরি হচ্ছে',o,JSON.stringify([id,!!answers,o.title,o.time,o.marks,o.items,o.perm||0,d]),name,async host=>{
+    if(document.fonts&&document.fonts.load){ try{ await inTime(Promise.all([document.fonts.load(`${d.fs}px ${QM_FONTS[d.font][1]}`,'অআকখ১২'),document.fonts.load(`700 ${d.fs}px ${QM_FONTS[d.font][1]}`,'অআকখ')]),6000,0); }catch(e){} }
     let pages=[];
-    for(let st=0;st<(d.sets||1);st++){ const os=qmSetOrder(o,st,d.sets); await qmPreImgs(os,answers,d); const P=qmLayout(host,os,answers,d,0); P.forEach((p,i)=>qmFoot(p,d,i+1,P.length,false,os.setLbl)); pages=pages.concat(P); }
-    if(document.fonts&&document.fonts.ready) await document.fonts.ready;
-    const pdf=await lib.render(pages,(k,n)=>toast(`PDF তৈরি হচ্ছে… ${bn(k)}/${bn(n)} পৃষ্ঠা`));
-    const name=`${o.title.replace(/[\\/:*?"<>|]+/g,' ').trim()||'prosnopotro'}${answers?' - uttor':''}${d.sets>1?' - '+d.sets+' set':''}.pdf`;
-    await lib.save(pdf,name); toast(isNative()?'PDF তৈরি হয়েছে — সংরক্ষণ বা শেয়ার করুন':'PDF ডাউনলোড হয়েছে');
-  }catch(e){ toast('PDF তৈরি করা যায়নি। আবার চেষ্টা করুন।'); }
-  finally{ if(host) host.remove(); S.qmBusy=false; }
+    for(let st=0;st<(d.sets||1);st++){ const os=qmSetOrder(o,st,d.sets); await inTime(qmPreImgs(os,answers,d),12000,0); const P=qmLayout(host,os,answers,d,0); P.forEach((p,i)=>qmFoot(p,d,i+1,P.length,false,os.setLbl)); pages=pages.concat(P); }
+    return pages; },isNative()?'PDF তৈরি হয়েছে':'PDF ডাউনলোড হয়েছে');
 }
 /* ===== লাইভ ক্লাস ও রেকর্ড ক্লাস: প্রতিটি শ্রেণির জন্য (syllabus সংগ্রহে type:'cls'; অ্যাডমিন লিংক দেন, শিক্ষার্থী দেখে) =====
    kind:'live' → at (শুরুর সময়), dur (মিনিট) · kind:'rec' → ch (অধ্যায়, ০ = সাধারণ) · lock:'paid' হলে শুধু প্যাকেজধারীরা লিংক পাবে */
@@ -6514,7 +6531,7 @@ async function otaAuto(){
 }
 /* কেউ অ্যাপ অনেকক্ষণ রেখে ফিরে এলে, আর তখন কোনো কাজের মাঝে না থাকলে: লোগো-পর্দা দেখিয়ে নতুন সংস্করণ চালু (নতুন করে খোলার মতোই) */
 const OTA_IDLE=['home','play','routine','exams','report','notice','downloads','profile'];
-const otaIdle=()=>{ const a=document.activeElement; return !!S.user&&OTA_IDLE.includes(S.view)&&!S.xconfirm&&!S.qmCmt&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))&&!document.querySelector('dialog[open]'); };
+const otaIdle=()=>{ const a=document.activeElement; return !!S.user&&OTA_IDLE.includes(S.view)&&!S.xconfirm&&!S.qmCmt&&!S.qmBusy&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))&&!document.querySelector('dialog[open]'); };
 const bootCover=()=>{ const d=document.createElement('div'); d.id='bootSplash'; d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#FEFAED;display:flex;align-items:center;justify-content:center'; d.innerHTML='<img src="splash.jpg" alt="" style="width:min(100vw,100vh);height:min(100vw,100vh);object-fit:contain">'; document.body.appendChild(d); return d; };
 var HID_AT=0;
 async function otaResume(){
