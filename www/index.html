@@ -5038,6 +5038,19 @@ const QM_T={m:['বহুনির্বাচনি (MCQ)','MCQ'],s:['সংক
 const QM_T_EN={m:QM_T.m,s:QM_T.s,c:['Grammar Task (passage)','Grammar Task']};   /* ইংরেজি: সৃজনশীলের জায়গায় passage-ভিত্তিক grammar task */
 const qmTL=(cid,t,i)=>isPr(cid)&&t!=='m'?PR_T[t]:(QM_EN(cid)?QM_T_EN:QM_T)[t][i];
 const QM_MARK={m:1,s:2,c:10};
+/* সময়: ৬০ মিনিট বা বেশি হলে ঘণ্টা-মিনিটে (৭০ → ১ ঘণ্টা ১০ মিনিট) */
+const qmTm=(v,e)=>{ const n=Math.max(0,Math.round(+v||0)), h=Math.floor(n/60), k=n%60; return e?[h?`${h} hour${h>1?'s':''}`:'',k||!h?`${k} minutes`:''].filter(Boolean).join(' '):[h?`${bn(h)} ঘণ্টা`:'',k||!h?`${bn(k)} মিনিট`:''].filter(Boolean).join(' '); };
+/* গণিতের সৃজনশীল অংশের বিভাগ (বোর্ডের কাঠামো): [নাম, অধ্যায়] */
+const QM_DV=(()=>{ const g=[['বীজগণিত',[1,2,3,4,5,11,12,13]],['জ্যামিতি',[6,7,8,14,15]],['ত্রিকোণমিতি ও পরিমিতি',[9,10,16]],['পরিসংখ্যান',[17]]], h=[['বীজগণিত',[1,2,5,6,7,9,10]],['জ্যামিতি ও ভেক্টর',[3,4,11,12,13]],['ত্রিকোণমিতি ও সম্ভাবনা',[8,14]]],
+  k=(a,b,c,d)=>[['পাটিগণিত',a],['বীজগণিত',b],['জ্যামিতি',c],['তথ্য ও উপাত্ত',d]];
+  return {c6:k([1,2,3],[4,5],[6,7],[8]),c7:k([1,2,3],[4,5,6,7],[8,9,10],[11]),c8:k([1,2,3],[4,5,6,7],[8,9,10],[11]),c9:g,c10:g,c9h:h,c10h:h}; })();
+const qmDvOf=k=>{ const [,cid,ch]=String(k).split('|'), G=QM_DV[cid]; return G?G.findIndex(x=>x[1].includes(+ch)):-1; };
+const qmHasDv=ks=>{ const c=(ks||[]).filter(k=>k[0]==='c'); return c.length>1&&c.every(k=>qmDvOf(k)>=0); };
+/* পুরো মডেল পরীক্ষা: কয়টি প্রশ্ন থাকবে ও কয়টির উত্তর দিতে হবে */
+const QM_FULL=(()=>{ const g={m:30,s:15,c:8,sa:10,ca:5,t:180}, h={m:25,s:8,c:8,sa:5,ca:4,t:180}; return {c9:g,c10:g,c9h:h,c10h:h}; })();
+const qmAns=(m,c)=>{ const f=(v,n)=>{ const x=Math.round(+en(String(v||''))||0); return x>0&&x<n?x:0; }, on=!!QM_DV[m.cid]; return {ca:on?f(m.ca,c.c):0,sa:on?f(m.sa,c.s):0}; };   /* 0 = সবগুলোর উত্তর */
+const qmAutoMk=(m,calc)=>{ const a=qmAns(m,calc.c); return calc.marks-(a.ca?(calc.c.c-a.ca)*QM_MARK.c:0)-(a.sa?(calc.c.s-a.sa)*QM_MARK.s:0); };
+const qmAutoTm=(m,calc)=>{ const a=qmAns(m,calc.c); return Math.max(10,calc.c.m+(a.sa||calc.c.s)*3+(a.ca||calc.c.c)*25); };
 const QM_MARK_EN={m:1,s:1,c:5};   /* ইংরেজি: Grammar task (১০টি ফাঁকা × ০.৫) = ৫ */
 const qmIsEn=o=>!!(o&&o.items&&o.items.length&&o.items.every(k=>QM_EN(String(k).split('|')[1])));
 const qmMk=(k,t)=>{ if(t==='c'&&QM_TK(String(k).split('|')[1])){ const it=qmItem(k); return (it&&+it.mv)||QM_MARK.c; } if(t==='s'&&isPr(String(k).split('|')[1])&&qmItem(k).k==='শূন্যস্থান') return 1; if(!QM_EN(String(k).split('|')[1])) return QM_MARK[t]; if(t==='c'){ const it=qmItem(k); return (it&&+it.mv)||QM_MARK_EN.c; } return QM_MARK_EN[t]; };   /* ইংরেজি task-এর নিজস্ব মান (mv) */
@@ -5288,9 +5301,10 @@ function qmPresets(m,chs){
   const has=t=>use.some(c=>qmPool(m.cid,c,t).length), h={m:!en&&has('m'),s:!en&&has('s'),c:has('c')}, av={}; ['m','s','c'].forEach(t=>av[t]=sel.length?qmAutoPool(m,t,true).reduce((a,l)=>a+l.length,0):999);
   const L=en?[['class','ক্লাস টেস্ট',0,0,3],['chap','অধ্যায় পরীক্ষা',0,0,5],['model','মডেল টেস্ট',0,0,Math.max(8,sel.length)]]
     :[['class','ক্লাস টেস্ট',h.m?20:0,h.m?0:10,h.m||h.s?0:3],['chap','অধ্যায় পরীক্ষা',15,h.c?5:10,h.s?2:3],['model','মডেল টেস্ট',30,h.c?10:20,h.s?5:7]];
+  const FL=QM_FULL[m.cid]; if(FL&&h.m&&h.s&&h.c) L.push(['full','ফুল মডেল পরীক্ষা (বিভাগসহ)',FL.m,FL.s,FL.c]);
   const cu=h.c?Math.max(...use.map(c=>qmUnit(`c|${m.cid}|${c}|x`,cfg))):0;
   return L.map(([k,l,a,b,c])=>{ const n={m:h.m?Math.min(a,av.m):0,s:h.s?Math.min(b,av.s):0,c:h.c?Math.min(c,av.c):0};
-    return {k,l,n,tot:n.m+n.s+n.c,mk:en||QM_TK(m.cid)?0:n.m+n.s*2+n.c*10,pr:n.m*cfg.m+n.s*cfg.s+n.c*cu}; });
+    return {k,l,n,tot:n.m+n.s+n.c,mk:en||QM_TK(m.cid)?0:k==='full'?n.m+Math.min(n.s,FL.sa)*2+Math.min(n.c,FL.ca)*10:n.m+n.s*2+n.c*10,pr:n.m*cfg.m+n.s*cfg.s+n.c*cu}; });
 }
 /* নিজের ইচ্ছেমতো সংখ্যা: MCQ, সংক্ষিপ্ত ও সৃজনশীলের আলাদা ঘর (এই বিষয়ে যে ধরনের প্রশ্ন আছে শুধু সেগুলো), নিচে মোট সংখ্যা, নম্বর ও দাম */
 const QM_AN_ST={m:5,f:1,s:1,c:1}, qmAnV=v=>{ const n=Math.round(+en(String(v||'0'))); return isFinite(n)&&n>0?Math.min(n,200):0; };
@@ -5340,19 +5354,25 @@ function vQmAuto(m,chs){
 }
 /* আগের অটো বাছাই সরিয়ে নতুন বসায় (নিজে টিক দেওয়া প্রশ্ন থাকে) */
 function qmAutoDrop(m){ (m.autoK||[]).forEach(k=>delete m.sel[k]); m.order=m.order.filter(k=>m.sel[k]); m.autoK=[]; }
-function qmAutoGen(pre){
+function qmAutoGen(pre,again){
   const m=qmInit(), A=qmAuto(m), chs=(COURSES[m.cid]||{}).chapters||[]; A.err='';
   const on=Object.keys(A.chs).filter(c=>A.chs[c]&&!chHid(m.cid,c));
+  const FL=pre==='full'&&QM_FULL[m.cid]; if(FL&&!on.length) chs.forEach((_,j)=>{ if(!chHid(m.cid,j+1)&&['m','s','c'].some(t=>qmPool(m.cid,j+1,t).length)){ A.chs[j+1]=1; on.push(String(j+1)); } });
   if(!on.length){ A.err='আগে উপর থেকে অন্তত একটি অধ্যায় বাছাই করুন'; toast(A.err); return render(); }
   qmAutoDrop(m);
+  if(!again&&m.fullA){ if(String(m.time)===m.fullA) m.time=''; m.ca=m.sa=''; m.fullA=''; if(m.d) m.d.dv=qmDef().dv; }
+  if(FL){ m.ca=String(FL.ca); m.sa=String(FL.sa); if(!String(m.time||'').trim()) m.time=String(FL.t); m.fullA=String(FL.t); (m.d=m.d||qmDef()).dv=1; }
   if(pre){ const p=qmPresets(m,chs).find(x=>x.k===pre); if(!p) return; A.n={m:String(p.n.m),f:String(p.n.f||0),s:String(p.n.s),c:String(p.n.c)};
-    const en=QM_EN(m.cid), nm=en?{class:'Class Test',chap:'Chapter Test',model:'Model Test'}[pre]:p.l; if(!String(m.title||'').trim()||m.title===m.titleA) m.title=m.titleA=(nm+(on.length===1&&!en&&pre!=='model'?' — '+(chs[on[0]-1]||''):'')).slice(0,80); }
+    const en=QM_EN(m.cid), nm=en?{class:'Class Test',chap:'Chapter Test',model:'Model Test'}[pre]:pre==='full'?'মডেল টেস্ট':p.l; if(!String(m.title||'').trim()||m.title===m.titleA) m.title=m.titleA=(nm+(on.length===1&&!en&&pre!=='model'&&pre!=='full'?' — '+(chs[on[0]-1]||''):'')).slice(0,80); }
   const TY=qmAnTypes(m), want={}; ['m','f','s','c'].forEach(t=>{ want[t]=TY.includes(t)?qmAnV(A.n[t]):0; });
   if(!want.m&&!want.f&&!want.s&&!want.c){ A.err='কমপক্ষে একটি ধরনের প্রশ্নের সংখ্যা লিখুন'; toast(A.err); return render(); }
   const got={m:0,f:0,s:0,c:0}, short=[];
   ['m','f','s','c'].forEach(t=>{ if(!want[t]) return;
     const L=qmAutoPool(m,t).map(l=>l.map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])).filter(l=>l.length);
     L.sort(()=>Math.random()-.5);
+    if(t==='c'&&QM_DV[m.cid]){   /* সৃজনশীল: প্রতিটি বিভাগ থেকে পালা করে, যেন কোনো বিভাগ বাদ না পড়ে */
+      const G=QM_DV[m.cid].map((_,i)=>L.filter(l=>qmDvOf(l[0])===i));
+      for(let go=1;go&&got[t]<want[t];){ go=0; for(const g of G){ if(got[t]>=want[t]) break; const l=g.find(x=>x.length); if(!l) continue; g.push(g.splice(g.indexOf(l),1)[0]); const k=l.shift(); go=1; if(!m.sel[k]){ m.sel[k]=1; m.order.push(k); m.autoK.push(k); got[t]++; } } } }
     while(got[t]<want[t]&&L.some(l=>l.length)) for(const l of L){ if(got[t]>=want[t]) break; const k=l.shift(); if(k&&!m.sel[k]){ m.sel[k]=1; m.order.push(k); m.autoK.push(k); got[t]++; } }
     if(got[t]<want[t]) short.push(`${qmTL(m.cid,t,1)} ${bn(got[t])}/${bn(want[t])}`); });
   const tot=got.m+got.f+got.s+got.c;
@@ -5370,7 +5390,7 @@ function qmAgain(id){
     if(c){ take[c[1].k]=1; out.push(c[1].k); } });
   if(!out.length){ toast('এই প্রশ্নপত্রের অধ্যায়ে প্রশ্ন পাওয়া যায়নি'); return; }
   m.sel=take; m.order=out; m.autoK=out.slice(); m.regen=id; m.cid=qmCid(o.cid&&COURSES[o.cid]?o.cid:out[0].split('|')[1]); m.auto=null; m.ex=''; m.ch=out[0].split('|')[2];
-  m.title=o.title||''; m.titleA=''; m.cls=o.cls&&o.cls!==qmLbl(m.cid).cls?o.cls:''; m.time=o.time?String(o.time):''; m.marks=''; m.ans=!!o.ans; const d=qmOD(o); delete d.tf; m.d=d;
+  m.title=o.title||''; m.titleA=''; m.cls=o.cls&&o.cls!==qmLbl(m.cid).cls?o.cls:''; m.time=o.time?String(o.time):''; m.marks=''; m.ca=o.ca||''; m.sa=o.sa||''; m.fullA=''; m.ans=!!o.ans; const d=qmOD(o); delete d.tf; m.d=d;
   m.err=''; m.step='paper'; window.scrollTo(0,0); render(); toast('একই ধাঁচের নতুন প্রশ্ন বসানো হয়েছে');
 }
 /* ---------- বাছাই পাতা ---------- */
@@ -5940,13 +5960,13 @@ function qmBreak(calc){
 const QM_FONTS={nikosh:['নিকস',"'Nikosh','Hind Siliguri',sans-serif"],kalpurush:['কালপুরুষ',"'Kalpurush','Hind Siliguri',sans-serif"],hind:['হিন্দ শিলিগুড়ি',"'Hind Siliguri','Noto Sans Bengali',sans-serif"]};
 const QM_FSMIN=10, QM_FSMAX=26;
 const QM_BT_RE=/\s*\[[^\[\]\n]*বো\.\s*'[০-৯]{2}[^\[\]\n]*\]/g;
-function qmDef(){ const p=S.qmPref||{}; return {font:QM_FONTS[p.font]?p.font:'nikosh',fs:Number.isInteger(+p.fs)&&+p.fs>=QM_FSMIN&&+p.fs<=QM_FSMAX?+p.fs:15,cols:[1,2,3].includes(+p.cols)?+p.cols:1,oc:[0,1,2,4].includes(+p.oc)?+p.oc:0,bt:+p.bt===0?0:1,ni:+p.ni===0?0:1,sets:[1,2,3,4].includes(+p.sets)?+p.sets:1,lg:+p.lg===0?0:1,inst:p.inst||'',inst2:p.inst2||'',wm:p.wm||'',wmi:p.wmi===undefined?(p.wm?1:0):+p.wmi?1:0}; }
+function qmDef(){ const p=S.qmPref||{}; return {font:QM_FONTS[p.font]?p.font:'nikosh',fs:Number.isInteger(+p.fs)&&+p.fs>=QM_FSMIN&&+p.fs<=QM_FSMAX?+p.fs:15,cols:[1,2,3].includes(+p.cols)?+p.cols:1,oc:[0,1,2,4].includes(+p.oc)?+p.oc:0,bt:+p.bt===0?0:1,ni:+p.ni===0?0:1,dv:+p.dv===1?1:0,sets:[1,2,3,4].includes(+p.sets)?+p.sets:1,lg:+p.lg===0?0:1,inst:p.inst||'',inst2:p.inst2||'',wm:p.wm||'',wmi:p.wmi===undefined?(p.wm?1:0):+p.wmi?1:0}; }
 /* জলছাপ: wmi টিক চালু থাকলে নিজের লেখা (wm), না থাকলে প্রতিষ্ঠানের নাম। আগের প্রশ্নপত্রে wmi নেই — সেগুলো আগের মতোই থাকে */
 const qmWm=d=>d.wmi?String(d.wm||d.inst||'').trim():'';
-const qmOD=o=>{ const x=o.d||{}, z=Object.assign(qmDef(),x); if(o.d&&x.wmi===undefined) z.wmi=x.wm?1:0; if(o.d&&x.ni===undefined) z.ni=1; return z; };
+const qmOD=o=>{ const x=o.d||{}, z=Object.assign(qmDef(),x); if(o.d&&x.wmi===undefined) z.wmi=x.wm?1:0; if(o.d&&x.ni===undefined) z.ni=1; if(o.d&&x.dv===undefined) z.dv=0; return z; };
 function qmD(oid){ if(oid){ const o=(S.qorders||{})[oid]; if(!o) return qmDef(); return o.d=qmOD(o); } const m=qmInit(); return m.d=m.d||qmDef(); }
-function qmSetD(oid,k,v){ const d=qmD(oid); d[k]=['fs','cols','oc','bt','ni','sets','lg','wmi'].includes(k)?+v:k==='font'?v:String(v).slice(0,k==='wm'?30:k==='inst2'?90:70);
-  S.qmPref=Object.assign({},d); persist(); }
+function qmSetD(oid,k,v){ const d=qmD(oid); d[k]=['fs','cols','oc','bt','ni','dv','sets','lg','wmi'].includes(k)?+v:k==='font'?v:String(v).slice(0,k==='wm'?30:k==='inst2'?90:70);
+  S.qmPref=Object.assign({},d,k==='dv'?{}:{dv:(S.qmPref||{}).dv?1:0}); persist(); }
 function qmDesignForm(d,oid,part){   /* part: 'inst' = নাম ও জলছাপ, 'more' = বাকি সাজসজ্জা, ফাঁকা = সব + নমুনা */
   const sel=(k,opts,al)=>`<select class="input qm-sel" data-qmd="${k}" data-qmo="${oid||''}"${al?` aria-label="${al}"`:''}>${opts.map(([v,l])=>`<option value="${v}" ${String(d[k])===String(v)?'selected':''}>${l}</option>`).join('')}</select>`;
   const seg=(k,opts)=>`<div class="qm-seg" role="group">${opts.map(([v,l])=>`<button type="button" aria-pressed="${String(d[k])===String(v)}" data-qmdset="${k}:${v}" data-qmo="${oid||''}">${l}</button>`).join('')}</div>`;
@@ -5966,7 +5986,8 @@ function qmDesignForm(d,oid,part){   /* part: 'inst' = নাম ও জলছ�
   const inst=`<div class="qm-prof-h"><b>🏫 প্রতিষ্ঠানের নাম</b><small>একবার লিখলে পরের সব প্রশ্নপত্রে নিজে থেকে বসবে</small></div>
     <input class="input" data-qmd="inst" data-qmo="${oid||''}" maxlength="70" aria-label="প্রতিষ্ঠানের নাম" placeholder="প্রতিষ্ঠানের নাম লিখুন (ঐচ্ছিক)" value="${esc(d.inst)}">
     <label class="chk"><input type="checkbox" data-qmwmi data-qmo="${oid||''}" ${d.wmi?'checked':''}> প্রতিষ্ঠানের নাম জলছাপে (ওয়াটারমার্ক) দিন</label>
-    <label class="chk"><input type="checkbox" data-qmni data-qmo="${oid||''}" ${d.ni?'checked':''}> প্রশ্নপত্রে নাম ও রোল লেখার জায়গা রাখুন</label>`;
+    <label class="chk"><input type="checkbox" data-qmni data-qmo="${oid||''}" ${d.ni?'checked':''}> প্রশ্নপত্রে নাম ও রোল লেখার জায়গা রাখুন</label>${qmHasDv(oid?((S.qorders||{})[oid]||{}).items:qmInit().order)?`
+    <label class="chk"><input type="checkbox" data-qmdv data-qmo="${oid||''}" ${d.dv?'checked':''}> সৃজনশীল প্রশ্ন বিভাগে ভাগ করুন (ক-বিভাগ, খ-বিভাগ…)</label>`:''}`;
   if(part==='inst') return inst;
   return `<section class="qm-dz"><h4>🎨 প্রশ্নপত্রের ডিজাইন</h4>
     ${inst}
@@ -5978,7 +5999,7 @@ function qmTitleOf(m){ const t=String(m.title||'').trim().slice(0,80); if(t) ret
 function qmPrevOrder(oid){
   if(oid) return (S.qorders||{})[oid];
   const m=qmInit(), calc=qmCalc(m.order), c=COURSES[m.cid]||{};
-  return {...qmLbl(m.cid),title:qmTitleOf(m),...(String(m.cls||'').trim()?{cls:String(m.cls).trim().slice(0,40)}:{}),time:Math.round(+en(String(m.time))||Math.max(10,calc.c.m+calc.c.s*3+calc.c.c*25)),marks:Math.round(+en(String(m.marks))||calc.marks),items:m.order.slice(0,300),d:m.d};
+  return {...qmLbl(m.cid),title:qmTitleOf(m),...(String(m.cls||'').trim()?{cls:String(m.cls).trim().slice(0,40)}:{}),time:Math.round(+en(String(m.time))||qmAutoTm(m,calc)),marks:Math.round(+en(String(m.marks))||qmAutoMk(m,calc)),...qmAns(m,calc.c),items:m.order.slice(0,300),d:m.d};
 }
 /* পাতা সাজানো: শিরোনাম পুরো প্রস্থে, বাকি ব্লক কলাম ধরে ভরে; জায়গা না হলে পরের কলাম/পাতা */
 function qmLayout(host,o,answers,d,maxPages){
@@ -6020,23 +6041,26 @@ function qmFillPreview(el){
 function qmFoot(p,d,i,n,one,lbl){ const f=p.querySelector('.qp-foot');
   f.innerHTML=`${d.inst?esc(d.inst)+' — ':''}${lbl?`সেট ${lbl} · `:''}পৃষ্ঠা ${bn(i)}${one?'':'/'+bn(n)}`; }
 const qmPreviewAll=()=>app.querySelectorAll('.qp-prev').forEach(qmFillPreview);
+const qmSumT=o=>`${o.cls||''} ${o.subj||''} · ${qmTm(o.time)} · পূর্ণমান ${bn(o.marks||0)}`;
 function vQmPaper(){
   const m=qmInit(), calc=qmCalc(m.order), tg=m.tg=m.tg||{}, o=qmPrevOrder('')||{}, d=qmD('');
-  const autoTime=Math.max(10,calc.c.m*1+calc.c.s*3+calc.c.c*25);
+  const autoTime=qmAutoTm(m,calc);
   const lab=m.tfBusy?'যাচাই হচ্ছে…':calc.tf?'🎁 ফ্রী তৈরি করুন':CAN_EDIT||!calc.pay?'তৈরি করুন ও PDF':`পেমেন্ট করুন · ৳${bn(calc.pay)}`;
   const how=calc.tf?'শিক্ষকদের সাপ্তাহিক ফ্রী':CAN_EDIT?'অ্যাডমিন — ফ্রী':calc.useBal?'ব্যালেন্স থেকে কাটা হবে':calc.pay?'ব্যালেন্স যথেষ্ট নয়':calc.subOn?'সাবস্ক্রিপশনে':'ফ্রী';
   return `<div class="screen qm">${backTop('প্রশ্নপত্র','qm')}
     <div class="qm-steps"><span class="done">১ বাছাই</span><span class="on">২ প্রশ্নপত্র</span><span>৩ পেমেন্ট</span><span>৪ PDF</span></div>
-    <section class="qm-sum"><div><b>${esc(o.title||'')}</b><small>${esc(o.cls||'')} ${esc(o.subj||'')} · ${bn(o.time||0)} মিনিট · পূর্ণমান ${bn(o.marks||0)}</small></div>
+    <section class="qm-sum"><div><b>${esc(o.title||'')}</b><small>${esc(qmSumT(o))}</small></div>
       <button type="button" class="link" data-qmtg="info" aria-expanded="${!!tg.info}">✏️ ${tg.info?'বন্ধ করুন':'বদলান'}</button></section>
     ${tg.info?`    <input class="input" id="qmTi" data-qmf="title" maxlength="80" aria-label="পরীক্ষার নাম" placeholder="পরীক্ষার নাম লিখুন" value="${esc(m.title||'')}">
     <input class="input" id="qmCl" data-qmf="cls" maxlength="40" aria-label="শ্রেণি" placeholder="শ্রেণি লিখুন" value="${esc(m.cls||'')}">
     <div class="nb-row"><input class="input" id="qmTm" data-qmf="time" inputmode="numeric" maxlength="3" aria-label="সময় (মিনিট)" placeholder="সময় লিখুন (মিনিট)" value="${esc(m.time)}" style="flex:1">
       <input class="input" id="qmMk" data-qmf="marks" inputmode="numeric" maxlength="4" aria-label="পূর্ণমান" placeholder="পূর্ণমান লিখুন" value="${esc(m.marks)}" style="flex:1"></div>
-    <p class="muted" style="margin:-2px 0 0;font-size:12px">পরীক্ষার নাম ফাঁকা রাখলে "${esc(qmTitleOf({cid:m.cid}))}", শ্রেণি ফাঁকা রাখলে "${esc(qmLbl(m.cid).cls)}", সময় ${bn(autoTime)} মিনিট ও পূর্ণমান ${bn(calc.marks)} (MCQ ১, সংক্ষিপ্ত ২, সৃজনশীল ১০ নম্বর করে) বসবে।</p>
+    <p class="muted" style="margin:-2px 0 0;font-size:12px">পরীক্ষার নাম ফাঁকা রাখলে "${esc(qmTitleOf({cid:m.cid}))}", শ্রেণি ফাঁকা রাখলে "${esc(qmLbl(m.cid).cls)}", সময় ${qmTm(autoTime)} ও পূর্ণমান ${bn(qmAutoMk(m,calc))} (MCQ ১, সংক্ষিপ্ত ২, সৃজনশীল ১০ নম্বর করে) বসবে। সময় মিনিটে লিখুন, প্রশ্নপত্রে ঘণ্টা-মিনিটে আসবে (৭০ লিখলে ১ ঘণ্টা ১০ মিনিট)।</p>
 `:''}
     <section class="qm-dz">${qmDesignForm(d,'','inst')}
-      <label class="chk"><input type="checkbox" data-qmf="ans" ${m.ans?'checked':''}> উত্তরপত্র / সমাধানও তৈরি হবে</label></section>
+      <label class="chk"><input type="checkbox" data-qmf="ans" ${m.ans?'checked':''}> উত্তরপত্র / সমাধানও তৈরি হবে</label>
+      ${QM_DV[m.cid]&&(calc.c.c>1||calc.c.s>1)?`<div class="qm-lab">কয়টি প্রশ্নের উত্তর দিতে হবে? <small class="muted">(ফাঁকা রাখলে সবগুলো)</small></div>
+      <div class="nb-row">${[['ca','c','সৃজনশীল'],['sa','s','সংক্ষিপ্ত']].filter(x=>calc.c[x[1]]>1).map(([k,t,l])=>`<label class="qm-dl" style="flex:1"><span class="qm-lab">${l}: ${bn(calc.c[t])}টির মধ্যে</span><input class="input" style="min-height:46px" id="qmA_${k}" data-qmf="${k}" inputmode="numeric" maxlength="2" placeholder="সবগুলো" value="${esc(m[k]?bn(en(String(m[k]))):'')}"></label>`).join('')}</div>`:''}</section>
     <div class="qm-pvh"><b>নমুনা</b>${m.regen?'<button type="button" class="btn ghost" data-qmregen>🔀 অন্য প্রশ্ন দিন</button>':''}<button type="button" class="btn ghost" data-qmhand>✍️ প্রশ্ন বদলান</button></div>
     <div class="qm-pvw${tg.pv?' open':''}"><div class="qp-prev" data-qmo=""></div></div>
     <button type="button" class="qm-tog" data-qmtg="pv" aria-expanded="${!!tg.pv}">${tg.pv?'নমুনা ছোট করুন':'সব পাতা দেখুন'}<span aria-hidden="true">${tg.pv?'▴':'▾'}</span></button>
@@ -6055,7 +6079,7 @@ async function qmCreateOrder(){
   const m=qmInit(), calc=qmCalc(m.order); if(!calc.n||m.tfBusy) return;
   let wk='';
   if(calc.tf){   /* সপ্তাহের ফ্রী প্রশ্নপত্রের দাবি সার্ভারে — একই সপ্তাহে একই বিষয়ে দ্বিতীয়বার Rules মানবে না */
-    const mk=Math.round(+en(String(m.marks))||calc.marks); if(mk>TF_MAX){ m.err=`ফ্রী প্রশ্নপত্রের পূর্ণমান ${bn(TF_MAX)}-এর বেশি দেওয়া যাবে না।`; return render(); }
+    const mk=Math.max(calc.marks,Math.round(+en(String(m.marks))||0)); if(mk>TF_MAX){ m.err=`ফ্রী প্রশ্নপত্রের পূর্ণমান ${bn(TF_MAX)}-এর বেশি দেওয়া যাবে না।`; return render(); }
     wk=tfWeek(); m.tfBusy=true; m.err=''; render();
     try{ await DB.collection('tfree').doc(`${S.uid}_${wk}_${calc.tf}`).set({uid:S.uid,wk,cid:calc.tf,at:new Date().toISOString()}); }
     catch(e){ m.tfBusy=false;
@@ -6065,14 +6089,14 @@ async function qmCreateOrder(){
     m.tfBusy=false; }
   const id='q'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), c=COURSES[m.cid]||{};
   const o={id,at:new Date().toISOString(),title:qmTitleOf(m),cid:m.cid,...qmLbl(m.cid),...(String(m.cls||'').trim()?{cls:String(m.cls).trim().slice(0,40)}:{}),
-    time:Math.round(+en(String(m.time))||Math.max(10,calc.c.m+calc.c.s*3+calc.c.c*25)),marks:Math.round(+en(String(m.marks))||calc.marks),ans:!!m.ans,
+    time:Math.round(+en(String(m.time))||qmAutoTm(m,calc)),marks:Math.round(+en(String(m.marks))||qmAutoMk(m,calc)),...qmAns(m,calc.c),ans:!!m.ans,
     items:m.order.slice(0,300),d:Object.assign({},qmD(''),calc.tf?{tf:1}:{}),...(calc.tf?{tf:calc.tf,tfwk:wk}:{}),count:calc.c,net:calc.net,amount:calc.pay,...(calc.subOn?{sub:true}:{}),...(calc.useBal?{bal:calc.net}:{}),free:CAN_EDIT||calc.pay===0,status:CAN_EDIT||calc.pay===0?'paid':'draft'};
   if(calc.tf){ S.tfUsed=S.tfUsed||{}; S.tfUsed[wk+'|'+calc.tf]=id; }
   if(calc.useBal){ S.qwlog=S.qwlog||{}; S.qwlog['w'+id]={at:o.at,amt:calc.net,oid:id,t:o.title}; }
   if(calc.subOn){ S.qwlog=S.qwlog||{}; S.qwlog['u'+id]={at:o.at,amt:0,um:calc.covMS,uc:calc.covC,oid:id,t:o.title}; }
   if(calc.xMS||calc.xC){ S.qwlog=S.qwlog||{}; S.qwlog['x'+id]={at:o.at,amt:0,xm:calc.xMS,xc:calc.xC,oid:id,t:o.title}; }
   S.qorders=S.qorders||{}; S.qorders[id]=o; persist();
-  m.sel={}; m.order=[]; m.title=''; m.cls=''; m.time=''; m.marks=''; m.cur=id;
+  m.sel={}; m.order=[]; m.title=''; m.cls=''; m.time=''; m.marks=''; m.ca=''; m.sa=''; m.fullA=''; m.cur=id;
   m.autoK=[]; m.regen=''; m.titleA=''; qmRemember();
   if(o.free){ m.step='orders'; window.scrollTo(0,0); setTimeout(()=>qmMakePdf(id,false),80); }   /* তৈরি হলেই সরাসরি প্রশ্নপত্রের PDF */
   else { m.step='pay'; m.pay=null; }
@@ -6150,7 +6174,7 @@ function vQmOrders(){
     ${list.length?list.map(o=>{ const [cl,lb]=st(o); return `<article class="xa-card${o.id===m.cur?' qm-new':''}"><div class="xa-top"><span class="xa-date">${bnD(new Date(o.at)).split(',')[0]}</span><span class="xa-pill ${cl}">${lb}</span></div>
       <h3 class="xa-title" style="font-size:17px">${esc(o.title)}</h3>
       <div class="pay-rows"><span>শ্রেণি</span><b>${esc(o.cls)} ${esc(o.subj)}</b><span>প্রশ্ন</span><b>${['m','s','c'].filter(t=>o.count[t]).map(t=>`${QM_T[t][1]} ${bn(o.count[t])}`).join(' · ')}</b>
-        <span>সময় · পূর্ণমান</span><b>${bn(o.time)} মিনিট · ${bn(o.marks)}</b><span>মূল্য</span><b>${o.bal?'৳'+tk(o.bal)+' (ব্যালেন্স থেকে)':o.sub?'সাবস্ক্রিপশন':o.free?'ফ্রী':'৳'+bn(o.amount)}</b></div>
+        <span>সময় · পূর্ণমান</span><b>${qmTm(o.time)} · ${bn(o.marks)}</b><span>মূল্য</span><b>${o.bal?'৳'+tk(o.bal)+' (ব্যালেন্স থেকে)':o.sub?'সাবস্ক্রিপশন':o.free?'ফ্রী':'৳'+bn(o.amount)}</b></div>
       <div class="xa-act">${qmPaid(o)
         ?`<button class="btn" data-qmpdf="${o.id}">📄 প্রশ্নপত্র PDF</button>${o.ans?`<button class="btn outline" data-qmpdfa="${o.id}">✅ উত্তরপত্র PDF</button>`:''}${o.items.some(k=>k[0]==='m')?`<button class="btn outline" data-qmomr="${o.id}">🟢 OMR শিট PDF</button>`:''}<button class="btn ghost" data-qmdz="${o.id}" aria-expanded="${S.qmDzOpen===o.id}">🎨 ডিজাইন</button><button class="btn ghost" data-qmagain="${o.id}">🔁 একই রকম আরেকটা</button>`
         :o.status==='pending'?`<button class="btn outline" data-qmcheck="${o.id}">অবস্থা দেখুন</button>`
@@ -6300,8 +6324,8 @@ function qmBlocks(o,answers,d){
     if(d.cols===1) return wide?2:L<=14?4:2; if(d.cols===2) return wide?1:L<=6?4:L<=16?2:1; return !wide&&L<=9?2:1; };
   const lg=d.lg!==0&&S.qmLogo?S.qmLogo:'';
   const head=`<div class="qp-head${lg||o.setLbl?' qp-head-x':''}">${lg?`<img class="qp-logo" src="${lg}" alt="">`:''}${o.setLbl?`<div class="qp-set">সেট<b>${o.setLbl}</b></div>`:''}${d.inst?`<div class="qp-inst">${esc(d.inst)}</div>${d.inst2?`<div class="qp-inst2">${esc(d.inst2)}</div>`:''}`:`${d.inst2?`<div class="qp-inst2">${esc(d.inst2)}</div>`:''}`}<h1>${esc(o.title)}${answers?(EN?' — Answers':' — উত্তরপত্র'):''}</h1>
-    ${EN?`<div class="qp-meta"><span>Class: ${esc(({'৩য় শ্রেণি':'Three','৪র্থ শ্রেণি':'Four','৫ম শ্রেণি':'Five','৬ষ্ঠ শ্রেণি':'Six','৭ম শ্রেণি':'Seven','৮ম শ্রেণি':'Eight','৯ম শ্রেণি':'Nine','১০ম শ্রেণি':'Ten','এসএসসি':'Ten (SSC)'})[String(o.cls).trim()]||String(o.cls))}</span><span>Subject: ${esc(String(o.subj).replace('ইংরেজি ২য় পত্র','English 2nd Paper').replace('ইংরেজি ১ম পত্র','English 1st Paper').replace(/^ইংরেজি$/,'English'))}</span>${answers?'':`<span>Time: ${o.time} minutes</span><span>Full Marks: ${o.marks}</span>`}</div>
-    ${answers||d.ni===0?'':`<div class="qp-info"><span>Name: ……………………………</span><span>Roll: …………</span></div>`}`:`<div class="qp-meta"><span>শ্রেণি: ${esc(o.cls)}</span><span>বিষয়: ${esc(o.subj)}</span>${answers?'':`<span>সময়: ${bn(o.time)} মিনিট</span><span>পূর্ণমান: ${bn(o.marks)}</span>`}</div>
+    ${EN?`<div class="qp-meta"><span>Class: ${esc(({'৩য় শ্রেণি':'Three','৪র্থ শ্রেণি':'Four','৫ম শ্রেণি':'Five','৬ষ্ঠ শ্রেণি':'Six','৭ম শ্রেণি':'Seven','৮ম শ্রেণি':'Eight','৯ম শ্রেণি':'Nine','১০ম শ্রেণি':'Ten','এসএসসি':'Ten (SSC)'})[String(o.cls).trim()]||String(o.cls))}</span><span>Subject: ${esc(String(o.subj).replace('ইংরেজি ২য় পত্র','English 2nd Paper').replace('ইংরেজি ১ম পত্র','English 1st Paper').replace(/^ইংরেজি$/,'English'))}</span>${answers?'':`<span>Time: ${qmTm(o.time,1)}</span><span>Full Marks: ${o.marks}</span>`}</div>
+    ${answers||d.ni===0?'':`<div class="qp-info"><span>Name: ……………………………</span><span>Roll: …………</span></div>`}`:`<div class="qp-meta"><span>শ্রেণি: ${esc(o.cls)}</span><span>বিষয়: ${esc(o.subj)}</span>${answers?'':`<span>সময়: ${qmTm(o.time)}</span><span>পূর্ণমান: ${bn(o.marks)}</span>`}</div>
     ${answers||d.ni===0?'':`<div class="qp-info"><span>নাম: ……………………………</span><span>রোল: …………</span></div>`}`}</div>`;
   B.push(head);
   let no=0; const sec=(t,label,mk,flt)=>{ let L=by(t); if(flt) L=L.filter(flt); if(!L.length) return; no=0;
@@ -6319,13 +6343,18 @@ function qmBlocks(o,answers,d){
         if(answers&&x.a) qmAnsChunks(x.a).forEach((c,k)=>B.push(`<div class="qp-ans qp-ac${k?' qp-ac-n':''}">${mq(c)}</div>`)); });
       return; }
     const GR=!EN&&t==='c'&&L.every(x=>(COURSES[x._k.split('|')[1]]||{}).cqGrp)?COURSES[L[0]._k.split('|')[1]].cqGrp:null;   /* বাংলা ১ম পত্র: গদ্য/কবিতা (সৃজনশীল), উপন্যাস/নাটক (বর্ণনামূলক) বিভাগ */
+    const DV=!EN&&!GR&&t==='c'&&d.dv===1&&L.every(x=>qmDvOf(x._k)>=0), an=EN||answers?0:t==='c'?(+o.ca>0&&+o.ca<L.length?+o.ca:0):t==='s'?(+o.sa>0&&+o.sa<L.length?+o.sa:0):0;
     const gi=x=>{ const ch=+x._k.split('|')[2]; return GR.findIndex(g=>ch>=g[0]&&ch<=g[1]); };
     if(GR){ L=L.slice().sort((a,b)=>gi(a)-gi(b)); let cg=-2, ct='';
       const H=x=>{ const g=gi(x); if(g===cg) return; cg=g; const G=GR[g]||[0,0,'',''], tp=G[3]||label; let h='';
         if(tp!==ct){ ct=tp; const T=L.filter(y=>(GR[gi(y)]||[])[3]===G[3]); h=`<h2 class="qp-sec">${tp} <small>(${answers?'উত্তর':`${bn(T.length)}টি প্রশ্ন · প্রতিটি ${bn(mk)} নম্বর`})</small></h2>`; }
         const sb=G[2]?`<h3 class="qp-sec qp-sub">${G[2]}</h3>`:''; B.push(h&&sb?`<div class="qp-sec qp-sw">${h}${sb}</div>`:h||sb); };
       L.forEach(x=>{ x._H=H; }); }
-    else B.push(EN?`<h2 class="qp-sec">${label} <small>(${answers?'Answers':`${mk} × ${L.length} = ${mk*L.length}`})</small></h2>`:`<h2 class="qp-sec">${label} <small>(${answers?'উত্তর':t==='c'&&L.every(x=>QM_TK(x._k.split('|')[1]))?`${bn(L.length)}টি প্রশ্ন · ${bn(L.reduce((z,x)=>z+(+x.mv||QM_MARK.c),0))} নম্বর`:`প্রতিটি ${bn(mk)} নম্বর`})</small></h2>`);
+    else if(DV){ const N=[...new Set(L.map(x=>qmDvOf(x._k)))].sort((a,b)=>a-b), ix=x=>qmDvOf(x._k), all=an>=N.length&&N.length>1; let cg=-1; L=L.slice().sort((a,b)=>ix(a)-ix(b));
+      const h=`<h2 class="qp-sec">${label} <small>(${answers?'উত্তর':`প্রতিটি ${bn(mk)} নম্বর${an?all?` · প্রতি বিভাগ থেকে কমপক্ষে ১টি করে মোট ${bn(an)}টির উত্তর দাও`:` · যেকোনো ${bn(an)}টির উত্তর দাও`:''}`})</small></h2>`;
+      const H=x=>{ const g=ix(x); if(g===cg) return; const f=cg<0; cg=g; const sb=`<h3 class="qp-sec qp-sub">${'কখগঘ'[N.indexOf(g)]}-বিভাগ: ${QM_DV[x._k.split('|')[1]][g][0]}</h3>`; B.push(f?`<div class="qp-sec qp-sw">${h}${sb}</div>`:sb); };
+      L.forEach(x=>{ x._H=H; }); }
+    else B.push(EN?`<h2 class="qp-sec">${label} <small>(${answers?'Answers':`${mk} × ${L.length} = ${mk*L.length}`})</small></h2>`:`<h2 class="qp-sec">${label} <small>(${answers?'উত্তর':t==='c'&&L.every(x=>QM_TK(x._k.split('|')[1]))?`${bn(L.length)}টি প্রশ্ন · ${bn(L.reduce((z,x)=>z+(+x.mv||QM_MARK.c),0))} নম্বর`:`প্রতিটি ${bn(mk)} নম্বর${an?` · যেকোনো ${bn(an)}টির উত্তর দাও`:''}`})</small></h2>`);
     if(answers&&t==='m'){ B.push(`<div class="qp-akey">${L.map((x,i)=>`<span><b>${nb(no+i+1)}.</b> ${LB[PM[x._k]?PM[x._k].indexOf(x.a):x.a]||'—'}</span>`).join('')}</div>`);
       L.forEach((x,i)=>{ if(x.e) B.push(`<div class="qp-q"><b>${nb(no+i+1)}.</b> ${mq(AS(x.e))}</div>`); }); no+=L.length; return; }
     L.forEach(x=>{ no++; if(x._H) x._H(x);
@@ -8204,7 +8233,7 @@ app.addEventListener('click',e=>{
   if(t.dataset.qmpre){ qmAutoGen(t.dataset.qmpre); return; }
   if(t.dataset.qmanst){ const [k,d]=t.dataset.qmanst.split('|'), A=qmAuto(qmInit()), v=qmAnV(A.n[k]), st=QM_AN_ST[k]; A.n[k]=String(Math.max(0,Math.min(200,+d>0?(Math.floor(v/st)+1)*st:(Math.ceil(v/st)-1)*st))); A.err=''; const y=window.scrollY; render(); window.scrollTo(0,y); const nb=app.querySelector(`[data-qmanst="${k}|${d}"]`); if(nb&&!nb.disabled) nb.focus({preventScroll:true}); return; }
   if(t.dataset.qmtg){ const m=qmInit(); m.tg=m.tg||{}; m.tg[t.dataset.qmtg]=!m.tg[t.dataset.qmtg]; const y=window.scrollY; render(); window.scrollTo(0,y); return; }
-  if(t.hasAttribute('data-qmregen')){ const m=qmInit(); if(m.regen==='auto') qmAutoGen(); else if(m.regen){ const kp={title:m.title,cls:m.cls,time:m.time,marks:m.marks,ans:m.ans,d:m.d}; qmAgain(m.regen); Object.assign(m,kp); render(); } return; }
+  if(t.hasAttribute('data-qmregen')){ const m=qmInit(); if(m.regen==='auto') qmAutoGen('',1); else if(m.regen){ const kp={title:m.title,cls:m.cls,time:m.time,marks:m.marks,ca:m.ca,sa:m.sa,ans:m.ans,d:m.d}; qmAgain(m.regen); Object.assign(m,kp); render(); } return; }
   if(t.hasAttribute('data-qmhand')){ const m=qmInit(), k=m.order[0]; m.mode='hand'; m.step='pick'; if(k){ const p=k.split('|'); m.t=p[0]; m.cid=p[1]; m.ch=p[2]; m.ex=''; m.q=''; m.page=0; } window.scrollTo(0,0); return render(); }
   if(t.dataset.qmagain){ qmAgain(t.dataset.qmagain); return; }
   if(t.hasAttribute('data-qmautoall')){ const m=qmInit(), A=qmAuto(m), n=((COURSES[m.cid]||{}).chapters||[]).length, all=n&&Array.from({length:n},(_,j)=>A.chs[j+1]||chHid(m.cid,j+1)).every(Boolean); A.chs={}; if(!all) for(let j=1;j<=n;j++) if(!chHid(m.cid,j)) A.chs[j]=true; return render(); }
@@ -8479,7 +8508,7 @@ app.addEventListener('input',e=>{
   if(t.dataset.qmp){ const m=qmInit(); if(m.pay) m.pay[t.dataset.qmp]=t.value; }
   if(t.dataset.lecb&&S.lecbF){ S.lecbF[t.dataset.lecb]=t.value; }
   if(t.dataset.qmd){ qmSetD(t.dataset.qmo||'',t.dataset.qmd,t.value); if(t.dataset.qmd==='wm'&&t.value.trim()){ qmSetD(t.dataset.qmo||'','wmi',1); app.querySelectorAll('[data-qmwmi]').forEach(x=>{ if(x.dataset.qmo===(t.dataset.qmo||'')) x.checked=true; }); } clearTimeout(S.qmPT); S.qmPT=setTimeout(qmPreviewAll,300); }
-  if(['title','cls','time','marks'].includes(t.dataset.qmf)){ clearTimeout(S.qmPT); S.qmPT=setTimeout(qmPreviewAll,400); }
+  if(['title','cls','time','marks','ca','sa'].includes(t.dataset.qmf)){ clearTimeout(S.qmPT); S.qmPT=setTimeout(()=>{ qmPreviewAll(); const e=document.querySelector('.qm-sum small'), o=S.view==='qm'&&S.qm&&S.qm.step==='paper'&&qmPrevOrder(''); if(e&&o) e.textContent=qmSumT(o); },400); }
   if(t.dataset.clf){ cfInitC()[t.dataset.clf]=t.value; }
   if(t.dataset.payf&&S.buy){ S.buy[t.dataset.payf]=t.value; }
   if(t.dataset.pcf&&t.type!=='checkbox'){ pcInit()[t.dataset.pcf]=t.value; }
@@ -8520,6 +8549,7 @@ app.addEventListener('change',e=>{
   if(t.dataset.qmf==='lvl'){ const m=qmInit(), v=t.value, g=QM_GRP.find(([n])=>QM_GKEY[n]===v); m.cid=g?(g[1].find(([k])=>qmAvail(k))||g[1][0])[0]:v; m.ch='1'; m.ex=''; m.page=0; m.q=''; return render(); }
   if(t.dataset.qmf==='cid'||t.dataset.qmf==='ch'){ const m=qmInit(); m[t.dataset.qmf]=t.value; if(t.dataset.qmf==='cid'){ m.ch='1'; cqClear(m); } m.ex=''; m.page=0; m.q=''; return render(); }
   if(t.dataset.qmf==='ex'){ const m=qmInit(); m.ex=t.value; m.page=0; return render(); }
+  if(t.hasAttribute&&t.hasAttribute('data-qmdv')){ qmSetD(t.dataset.qmo||'','dv',t.checked?1:0); qmPreviewAll(); return; }
   if(t.hasAttribute&&t.hasAttribute('data-qmni')){ qmSetD(t.dataset.qmo||'','ni',t.checked?1:0); qmPreviewAll(); return; }
   if(t.hasAttribute&&t.hasAttribute('data-qmwmi')){ qmSetD(t.dataset.qmo||'','wmi',t.checked?1:0); qmPreviewAll(); if(t.checked&&!qmWm(qmD(t.dataset.qmo||''))) toast('উপরে প্রতিষ্ঠানের নাম লিখলে জলছাপ বসবে'); return; }
   if(t.dataset.qmf==='ans'){ qmInit().ans=t.checked; return; }
