@@ -3657,7 +3657,7 @@ function softRender(){
   if(a&&app.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){ pendingRender=true; return; }
   render();
 }
-let ADMIN_USER=null;
+let ADMIN_USER=null, FB_ADM=false, adminLive=()=>{};
 setTimeout(function(){
   const timer=setTimeout(()=>{ if(RSTATE==='loading'){ RSTATE='error'; softRender(); } },15000);
   try{
@@ -3672,22 +3672,25 @@ setTimeout(function(){
       CAN_EDIT=adm===true||(adm===null&&!!S.adminEmail&&S.adminEmail===u.email);
       if(CAN_EDIT){
         if(S.adminEmail!==u.email){ S.adminEmail=u.email; persist(); }
-        adminWatchAll();
+        adminLive(); adminWatchAll();
         if(S.view==='adminLogin'){ go('admin'); toast('অ্যাডমিন হিসেবে লগইন হয়েছে'); return; }
         softRender(); return;
       }
       if(S.view==='adminLogin'&&!AUTHBUSY){ S.adminDenied=true; S.signing=false; DB.signOut(); render(); return; }
       acctSignedIn(u);
     });
-    DB.collection('routines').orderBy('date').onSnapshot(snap=>{
-      clearTimeout(timer);
-      ROUT=snap.docs.map(d=>Object.assign({id:d.id},d.data()));
-      RSTATE='ready'; softRender(); sendPendingResults(); watchResults(true); sendPendingReports(); refreshPays(); scheduleExamNotifs();
-    },()=>{ clearTimeout(timer); RSTATE='error'; softRender(); });
-    DB.collection('syllabus').onSnapshot(snap=>{
-      const m={}; snap.docs.forEach(d=>{ m[d.id]=Object.assign({id:d.id},d.data()); }); SYL=m; SYL_READY=true; nsSync(); scheduleExamNotifs();
-      if(S.sf&&!S.sf.dirty) S.sf.vals=null; if(S.cf&&!S.cf.dirty) S.cf.vals=null; softRender();
-    },()=>{});
+    let first=true;
+    const gotR=l=>{ clearTimeout(timer); ROUT=l; RSTATE='ready'; if(first){ first=false; sendPendingResults(); sendPendingReports(); refreshPays(); } scheduleExamNotifs(); };
+    const gotS=m=>{ SYL=m; SYL_READY=true; nsSync(); scheduleExamNotifs(); if(S.sf&&!S.sf.dirty) S.sf.vals=null; if(S.cf&&!S.cf.dirty) S.cf.vals=null; };
+    window.addEventListener('online',()=>setTimeout(()=>{ if(!first){ sendPendingResults(); sendPendingReports(); refreshPays(); } },3000));
+    const bad=()=>{ clearTimeout(timer); if(RSTATE!=='ready'){ RSTATE='error'; softRender(); } };
+    /* সবার জন্য: জমা তথ্য + শুধু বদলানো অংশ (sync.js)। অ্যাডমিনের ফোনে আগের মতো সরাসরি পুরোটা, যেন লেখার সঙ্গে সঙ্গে দেখা যায় */
+    const stopSync=DB.sync((l,m)=>{ if(FB_ADM) return; gotR(l); gotS(m); softRender(); },()=>{ if(!FB_ADM) bad(); });
+    adminLive=()=>{ if(FB_ADM) return; FB_ADM=true; stopSync();
+      DB.collection('routines').orderBy('date').onSnapshot(sn=>{ gotR(sn.docs.map(d=>Object.assign({id:d.id},d.data()))); softRender(); },bad);
+      DB.checkAdmin().then(on=>on===true&&DB.docGet('syllabus','_ver')).then(d=>{ if(d!==false&&d!==undefined) DB.verSeen(d); }).catch(()=>{});
+      DB.collection('syllabus').onSnapshot(sn=>{ const m={}; sn.docs.forEach(d=>{ if(d.id!=='_ver') m[d.id]=Object.assign({id:d.id},d.data()); else DB.verSeen(d.data()); }); gotS(m); softRender(); },()=>{}); };
+    if(CAN_EDIT) adminLive();
   }catch(e){ clearTimeout(timer); RSTATE='off'; softRender(); }
 },0);
 function vAdminLogin(){
@@ -4359,7 +4362,6 @@ function examAction(e){
   if(!pool.length) return `<span class="muted" style="font-size:13.5px">এই অধ্যায়ের প্রশ্ন এখনো যোগ হয়নি।</span>`;
   if(needPay(e)) return `<div class="pay-lock"><span>🔒 এই পরীক্ষা দিতে প্যাকেজ নিতে হবে। স্টাডি ম্যাটেরিয়াল সবার জন্য খোলা।</span><button class="btn" data-buy="${pkgKey(e.course)}">প্যাকেজ নাও · ৳${bn(COURSES[e.course].offer.price)}/মাস</button>${cbHint(e.course)}</div>`;
   const n=Math.min(e.marks,pool.length);
-  const nRes=leaderRows(k).length;
   return `<button class="btn" data-exstart="${k}">${e.date===today?'লাইভ পরীক্ষা দাও':'পরীক্ষা দাও (দেরিতে)'} · ${isEnx(e.course)?`প্রায় ${e.marks} নম্বর`:`${n}টি প্রশ্ন`} · ${e.mins} মিনিট</button>`;
 }
 function findExam(k){ return OFFER_IDS().flatMap(id=>examsFor(id).concat(freeExams(id))).find(e=>examKey(e)===k); }
@@ -4782,7 +4784,7 @@ function vXMerit(){
   return `<div class="screen">${hubTop('মেধাতালিকা')}
     <p class="muted" style="margin:0;font-size:14px">প্রতিটি পরীক্ষার মেধাতালিকা প্রথমবার দেওয়া নম্বরের ভিত্তিতে। পরীক্ষা বেছে নাও।</p>
     ${list.length?`<div class="list">${list.map(e=>{ const k=examKey(e), n=leaderRows(k).length, me=S.exams[k];
-      return `<button class="item" data-leader="${k}"><span class="num">${svg('medal')}</span><span class="t">${esc(kindName(e))}<br><span class="s">${longD(parseD(e.date))} · ${bn(n)} জন${me?` · তোমার নম্বর ${me.score}/${me.total}`:''}</span></span></button>`; }).join('')}</div>`
+      return `<button class="item" data-leader="${k}"><span class="num">${svg('medal')}</span><span class="t">${esc(kindName(e))}<br><span class="s">${longD(parseD(e.date))}${n?` · ${bn(n)} জন`:''}${me?` · তোমার নম্বর ${me.score}/${me.total}`:''}</span></span></button>`; }).join('')}</div>`
       :`<div class="empty">এখনো কোনো পরীক্ষা হয়নি।</div>`}
   </div>`;
 }
@@ -4860,7 +4862,7 @@ function rankRows(rows){
 function vLeader(){
   const k=S.leaderKey, {course:cid,date}=keyParts(k);
   if(!resOpen(k)) return `<div class="screen">${backTop('মেধাতালিকা',S.leaderFrom||'routine')}<div class="empty">এই পরীক্ষার মেধাতালিকা প্রকাশ হবে ${resWhen(k)}।</div></div>`;
-  const e=findExam(k)||{course:cid,date,kind:parseD(date).getDay()===5?'friday':'daily'};
+  const e=findExam(k)||{course:cid,date,kind:parseD(date).getDay()===5?'friday':'daily'}; resExam(k);
   const {on,late}=rankRows(leaderRows(k)), me=[...on,...late].find(r=>r.device===S.dev);
   const row=(r,rk)=>`<div class="lb-row ${r.device===S.dev?'me':''}"><span class="lb-rank ${rk&&rk<=3?'top'+rk:''}">${rk||'-'}</span>
     <span class="lb-name">${esc(r.name)}${r.device===S.dev?' (তুমি)':''}${r.roll?`<small>রোল ${esc(r.roll)}</small>`:''}</span><b class="lb-score">${r.score}/${r.total}</b></div>`;
@@ -4869,12 +4871,20 @@ function vLeader(){
     <div class="lb-head"><b>${esc(kindName(e))} · ${fmtD(parseD(date))}</b><span>${COURSES[cid]?COURSES[cid].name+' '+(COURSES[cid].subj||''):''}</span>
       ${me?`<span class="lb-me">${me.late?`তুমি দেরিতে দিয়েছ: ${me.score}/${me.total}`:`তোমার অবস্থান: ${me._rank} / ${on.length}`}</span>`:''}</div>
     ${RES_OK===false?`<div class="empty">মেধাতালিকা এখন দেখা যাচ্ছে না। একটু পরে আবার চেষ্টা করো।</div>`
-      :!on.length&&!late.length?`<div class="empty">এখনো কেউ পরীক্ষা দেয়নি।</div>`
+      :!on.length&&!late.length?`<div class="empty">${RES_BUSY||(CAN_EDIT&&RES_OK===null)?'মেধাতালিকা আসছে…':'এখনো কেউ পরীক্ষা দেয়নি।'}</div>`
       :`${on.length?`<div class="lb">${on.map(r=>row(r,r._rank)).join('')}</div>`:''}
         ${late.length?`<h2 style="margin:4px 0 0;font-size:16px">দেরিতে দেওয়া (মেধাক্রমে নেই)</h2><div class="lb">${late.map(r=>row(r,0)).join('')}</div>`:''}`}
-    <p class="muted" style="margin:0;font-size:13px">সমান নম্বর হলে আগে জমা দেওয়া শিক্ষার্থী উপরে থাকে। তালিকা নিজে থেকে হালনাগাদ হয়।</p>
+    <p class="muted" style="margin:0;font-size:13px">সমান নম্বর হলে আগে জমা দেওয়া শিক্ষার্থী উপরে থাকে। তালিকা কয়েক মিনিট পরপর হালনাগাদ হয়।</p>
   </div>`;
 }
+/* ফলাফল অ্যাপ খুললেই পড়া হয় না; মেধাতালিকা/লিডার বোর্ড খুললে শুধু সেই পরীক্ষা বা কোর্সেরটা। অ্যাডমিনের ফলাফল পাতায় সব (watchResults) */
+let RES_AT={}, RES_BUSY=0;
+function resNeed(id,field,op,val,ttl){ if(!DB) return; if(CAN_EDIT) return watchResults(true); const n=Date.now(); if(RES_AT[id]&&n<RES_AT[id]) return;
+  RES_AT[id]=n+ttl*6e4; RES_BUSY++; const mine=r=>op==='in'?val.includes(r[field]):r[field]===val;
+  DB.collection('results').where(field,op,val).get().then(sn=>{ const m={}; Object.values(RES).forEach(r=>{ if(!mine(r)) m[r.id]=r; }); sn.docs.forEach(d=>{ m[d.id]=Object.assign({id:d.id},d.data()); }); RES=m; RES_OK=true; if(sn.fromCache) RES_AT[id]=Date.now()+2e4; },
+    ()=>{ if(!Object.keys(RES).length) RES_OK=false; RES_AT[id]=Date.now()+2e4; }).finally(()=>{ RES_BUSY--; if(['leader','lboard'].includes(S.view)) softRender(); }); }
+const resExam=k=>resNeed('k:'+k,'examKey','==',k,5);
+const resCourses=ids=>{ const l=[...new Set(ids)].sort(); for(let i=0;i<l.length;i+=30){ const c=l.slice(i,i+30); resNeed('c:'+c,'course','in',c,30); } };
 function watchResults(on){
   if(on&&DB&&!resUnsub){
     resUnsub=DB.collection('results').where('kind','!=','mc').onSnapshot(snap=>{ const m={}; snap.docs.forEach(d=>{ m[d.id]=Object.assign({id:d.id},d.data()); }); RES=m; RES_OK=true; softRender(); },()=>{ RES={}; RES_OK=false; resUnsub=null; softRender(); });
@@ -4886,7 +4896,7 @@ function sendResult(k){
   const {course,date}=keyParts(k);
   DB.collection('results').doc(`${k}_${S.dev}`).set({course,date,kind:r.kind||(parseD(date).getDay()===5?'friday':'daily'),examKey:k,
     name:S.student.name,roll:S.student.roll||'',score:r.score,total:r.total,late:!!r.late,at:new Date(r.at).toISOString(),device:S.dev})
-    .then(()=>{ r.sent=true; r.sendErr=false; persist(); softRender(); },e=>{ if(e&&e.code==='permission_denied'){ r.sendErr=true; persist(); softRender(); } });
+    .then(()=>{ r.sent=true; r.sendErr=false; RES_AT={}; persist(); softRender(); },e=>{ if(e&&e.code==='permission_denied'){ r.sendErr=true; persist(); softRender(); } });
 }
 function sendPendingResults(){ mcSend(); Object.keys(S.exams||{}).forEach(sendResult); }
 
@@ -6800,6 +6810,7 @@ function vStudent(){
 }
 
 function resultsPanel(){
+  if(CAN_EDIT) watchResults(true);
   const lim_=isoD(addD(new Date(),7)), all=OFFER_IDS().flatMap(id=>examsFor(id).concat(freeExams(id))).filter(e=>e.date<=lim_), keys=new Set(all.map(examKey));
   Object.values(RES).forEach(r=>{ if(r.examKey&&r.kind!=='vocab'&&!keys.has(r.examKey)){ keys.add(r.examKey); all.push({key:r.examKey,course:r.course,date:r.date,kind:r.kind,title:'বিশেষ পরীক্ষা',marks:r.total}); } });
   const list=all.sort((a,b)=>a.date<b.date?1:-1);
@@ -7658,7 +7669,7 @@ function mcSend(){ if(!DB||!S.student||!S.student.name||CAN_EDIT||!S.mc) return;
     const ok=()=>{ sn[d]=1; const old=mcDate(-14); Object.keys(sn).forEach(k=>{ if(k<old) delete sn[k]; }); MCL.at=0; persist(); softRender(); };
     DB.collection('results').doc(`mc${x.l}_${d}_${S.dev}`).set({course:'mc'+x.l,date:d,kind:'mc',examKey:`mc${x.l}_${d}`,name:String(S.student.name).slice(0,60),roll:String(S.student.roll||'').slice(0,20),score:mcPts(x),total:100,late:false,at:new Date().toISOString(),device:S.dev})
       .then(ok,e=>{ delete MC_SENT[d]; if(e&&e.code==='permission_denied') ok(); }); } }
-function mcLoad(l){ if(!DB||MCL.busy||(MCL.k===l&&Date.now()-MCL.at<60000)) return; if(MCL.k!==l) MCL.rows=[]; MCL.k=l; MCL.busy=true; MCL.at=Date.now();
+function mcLoad(l){ if(!DB||MCL.busy||(MCL.k===l&&Date.now()-MCL.at<600000)) return; if(MCL.k!==l) MCL.rows=[]; MCL.k=l; MCL.busy=true; MCL.at=Date.now();
   const sat=weekStartOf(new Date()), t=todayISO(), ks=[]; for(let i=0;i<7;i++){ const d=isoD(addD(sat,i)); if(d<=t) ks.push(`mc${l}_${d}`); }
   DB.collection('results').where('examKey','in',ks).get().then(s=>{ MCL.busy=false; MCL.err=!!s.fromCache; if(MCL.k===l) MCL.rows=s.docs.map(d=>d.data()); if(S.view==='lboard') softRender(); },()=>{ MCL.busy=false; MCL.err=true; if(S.view==='lboard') softRender(); }); }
 /* একজনের (একটি ফোন) সব নম্বর যোগ; সমান হলে শতকরা বেশি, তারপর আগে জমা */
@@ -7670,11 +7681,11 @@ const lbHomeCard=()=>`<button class="lb-card" data-lb="c" data-lbc="all"><i aria
 function vLboard(){
   const vb=vbOn()&&!!vbCls(), T=[['c','সব কোর্স'],['m','১ মিনিট'],...(vb?[['v','Vocabulary']]:[])], t=T.some(x=>x[0]===S.lbT)?S.lbT:'c', P={c:['w','m','a'],m:['d','w'],v:['w','a']}[t], p=P.includes(S.lbP)?S.lbP:{c:'m',m:'d',v:'w'}[t], from=lbFrom(p);
   const ids=myOffers(), cid=ids.includes(S.lbC)?S.lbC:'all'; let rows=[], sub='', det, note='', head='';
-  if(t==='c'){ const set=new Set(cid==='all'?ids:[cid]); rows=Object.values(RES).filter(r=>set.has(r.course)&&!r.late&&r.date>=from&&['daily','friday','special','free'].includes(r.kind)&&resOpen(r.examKey));
+  if(t==='c'){ const set=new Set(cid==='all'?ids:[cid]); resCourses(ids); rows=Object.values(RES).filter(r=>set.has(r.course)&&!r.late&&r.date>=from&&['daily','friday','special','free'].includes(r.kind)&&resOpen(r.examKey));
     head=classTabs(ids,cid,'data-lbc','মোট'); sub=cid==='all'?(myCls()?stuGroup().n+' · সব কোর্স মিলিয়ে':'সব কোর্স মিলিয়ে'):`${COURSES[cid].name} · ${COURSES[cid].subj||''}`; det=x=>`${bn(x.n)}টি পরীক্ষা · গড় ${bn(Math.round(x.sc/x.tot*100))}%`; note='লাইভ পরীক্ষার প্রথমবারের নম্বর যোগ হয়। আজকের পরীক্ষার নম্বর ফল প্রকাশের পরে আসে।'; }
   else if(t==='m'){ const l=mcLv(); mcSend(); if(l) mcLoad(l); rows=MCL.k===l?MCL.rows.filter(r=>r.date>=from):[]; sub='ডেইলি ১ মিনিট চ্যালেঞ্জ · '+mcName(l); det=x=>p==='d'?`${bn(mcOk(x.sc))}/${bn(MC_N)} সঠিক`:`${bn(x.n)} দিন`; note='প্রতিটি সঠিক উত্তরে ২০ নম্বর, যত দ্রুত শেষ করবে তত বোনাস (সর্বোচ্চ ২০)। দিনের প্রথমবারের ফলই গোনা হয়।'; }
-  else { const c=vbCls(), wk=vbWeek().key; vbSend(); rows=Object.values(RES).filter(r=>r.kind==='vocab'&&r.course==='vb'+c&&(p==='a'||r.date===wk)); sub='Vocabulary Test · '+VB_C.find(x=>x[0]===c)[1]; det=x=>p==='w'?'সাপ্তাহিক পরীক্ষা':`${bn(x.n)}টি সাপ্তাহিক পরীক্ষা`; note='প্রতি সপ্তাহের ২৫ নম্বরের পরীক্ষার প্রথমবারের নম্বর।'; }
-  const L=lbAgg(rows), me=L.find(x=>x.dev===S.dev), pt=t==='m', load=t==='m'&&MCL.busy&&!L.length, bad=t==='m'?MCL.err:RES_OK===false;
+  else { const c=vbCls(), wk=vbWeek().key; vbSend(); resNeed('v:'+c,'course','==','vb'+c,30); rows=Object.values(RES).filter(r=>r.kind==='vocab'&&r.course==='vb'+c&&(p==='a'||r.date===wk)); sub='Vocabulary Test · '+VB_C.find(x=>x[0]===c)[1]; det=x=>p==='w'?'সাপ্তাহিক পরীক্ষা':`${bn(x.n)}টি সাপ্তাহিক পরীক্ষা`; note='প্রতি সপ্তাহের ২৫ নম্বরের পরীক্ষার প্রথমবারের নম্বর।'; }
+  const L=lbAgg(rows), me=L.find(x=>x.dev===S.dev), pt=t==='m', load=(t==='m'?MCL.busy:RES_BUSY>0||(CAN_EDIT&&RES_OK===null))&&!L.length, bad=t==='m'?MCL.err:RES_OK===false;
   const row=x=>`<div class="lb-row ${x===me?'me':''}"><span class="lb-rank ${x.rk<=3?'top'+x.rk:''}">${bn(x.rk)}</span><span class="lb-name">${esc(x.name||'')}${x===me?' (তুমি)':''}<small>${det(x)}</small></span><b class="lb-score">${bn(x.sc)}${pt?'':'/'+bn(x.tot)}</b></div>`;
   return `<div class="screen">${backTop('🏆 লিডার বোর্ড',S.lbFrom||'home')}
     <div class="seg" role="tablist" style="grid-template-columns:repeat(${T.length},minmax(0,1fr))">${T.map(([k,n])=>`<button class="seg-btn" role="tab" aria-selected="${k===t}" data-lbt="${k}">${n}</button>`).join('')}</div>
