@@ -1700,7 +1700,7 @@ function mxHTML0(s){ return supHTML(frHTML(statTable(mxSemi(texConv(logBase(s)))
   return `<span class="mx ${o==='['?'mx-m':'mx-d'}${w}" role="math" aria-label="${o==='['?'ম্যাট্রিক্স':'নির্ণায়ক'}"><span class="mx-g" style="grid-template-columns:repeat(${n},auto)">${rows.flat().map(x=>`<span>${x}</span>`).join('')}</span></span>`; }); }
 /* প্রশ্নের লেখায় চিত্র: [[চিত্র:qimg/নাম.png]] (অ্যাপের qimg/ ফোল্ডারের ছবি; PDF-এও আসে) */
 const mq=s=>{ const F=[]; s=String(s==null?'':s).replace(/\[\[চিত্র:([\w.\/-]+\.(?:png|jpg|svg))\]\]/g,(x,p)=>(F.push(p),`\u0001${'abcdefghij'[F.length-1]||'z'}\u0001`));
-  return mxHTML(esc(s)).replace(/(\d)\u0307/g,'<span class="rdot">$1</span>').replace(/([A-Z]{1,2}|[a-z0-9])\u20D7/g,'<span class="vec">$1</span>').replace(/\u0001([a-z])\u0001/g,(x,k)=>{ const p=F['abcdefghij'.indexOf(k)]; return p&&!/\.\./.test(p)?`<img class="q-fig${/_tree\.png$/.test(p)?' q-fig-w':''}" src="${esc(qImg(p))}" alt="চিত্র">`:''; }); };
+  return mxHTML(esc(s)).replace(/(\d)\u0307/g,'<span class="rdot">$1</span>').replace(/([A-Z]{1,2}|[a-z0-9])\u20D7/g,'<span class="vec">$1</span>').replace(/\u0001([a-z])\u0001/g,(x,k)=>{ const p=F['abcdefghij'.indexOf(k)]; return p&&!/\.\./.test(p)?`<img class="q-fig${/_(?:tree|w)\.png$/.test(p)?' q-fig-w':''}" src="${esc(qImg(p))}" alt="চিত্র">`:''; }); };
 
 /* ইংরেজি বিষয়ের লেখা: গণিতের রূপান্তর (ভগ্নাংশ, ঘাত, সারণি, ম্যাট্রিক্স) ছাড়া — শুধু লাইন ভাঙা ও চিত্র */
 const mqBase=mq;
