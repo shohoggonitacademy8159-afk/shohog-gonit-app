@@ -1277,6 +1277,8 @@ body.qzon{overflow:hidden}body.qzon .toast{bottom:calc(96px + env(safe-area-inse
 @media(min-width:960px){.qz{grid-template-columns:350px minmax(0,1fr)}.qz-side{overflow:auto;border-right:1.5px solid var(--line);padding:0 18px 24px}.qz-side .qz-c{padding:15px 0}.qz-side .qz-c+.qz-c{border-top:1px solid var(--line)}.qz-sh{align-items:center}.qz-sh>div{border-radius:20px}}
 .qm-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;padding:8px 2px 7px;min-height:78px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
 .qm-tile-ic{font-size:20px;line-height:1.2}.qm-tile b{font-size:11.5px;line-height:1.25;font-weight:700}.qm-tile small{font-size:10.5px;line-height:1.25;color:var(--muted)}.qm-tile small.ok{color:#15803d;font-weight:700}
+.qm-tile.bal{justify-content:space-between;border-color:#15803d;padding:7px 4px 5px}.qm-tile.bal b{font-size:12.5px}.qm-tile.bal strong{font-size:18px;line-height:1.15;color:#15803d;white-space:nowrap}.qm-tile.bal i{width:100%;font-style:normal;font-size:11.5px;font-weight:700;line-height:1.2;padding:5px 1px 3px;border-radius:9px;background:#15803d;color:#fff;white-space:nowrap}
+@media(max-width:350px){.qm-tile.bal i{font-size:10px;letter-spacing:-.2px}.qm-tile.bal strong{font-size:16px}}
 .qm-tile.on,.qm-tile[aria-expanded="true"]{border-color:var(--accent);background:rgba(37,99,235,.07)}
 .qm-auto-ch{display:flex;flex-direction:column;gap:4px}.qm-auto-ch .qm-auto-ex{margin-left:28px;width:auto;max-width:calc(100% - 28px);padding:6px 10px;font-size:13px}
 .qs-admnote{margin:0;padding:8px 12px;border-radius:12px;background:#eef2ff;color:#3730a3;font-size:13px}
@@ -5896,7 +5898,7 @@ function qmTiles(m){
   const t=(ic,lab,sm,attr,on)=>`<button class="qm-tile${on?' on':''}" ${attr}><span class="qm-tile-ic" aria-hidden="true">${ic}</span><b>${lab}</b>${sm}</button>`;
   return `<div class="qm-tiles">
     ${t('📁','আমার প্রশ্ন',`<small>${bn(qmOrders().length)}টি</small>`,'data-qmstep="orders"')}
-    ${t('💰','ব্যালেন্স',`<small class="ok">৳${tk(qwBal())}</small>`,'data-qmstep="wallet"')}
+    <button class="qm-tile bal" data-qmstep="wallet" aria-label="ব্যালেন্স ৳${tk(qwBal())}, রিচার্জ করুন"><b>ব্যালেন্স</b><strong>৳${tk(qwBal())}</strong><i>রিচার্জ করুন</i></button>
     ${t('⭐','সাবস্ক্রিপশন',sub,'data-qmstep="sub"',qsOn())}
     ${t('📚','লেকচার শীট',`<small>${bn(lecN)}টি</small>`,`data-qmlectog aria-expanded="${!!m.lecOpen}"`,m.lecOpen)}
   </div>${grCard()}`;
