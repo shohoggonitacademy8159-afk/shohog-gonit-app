@@ -3226,7 +3226,7 @@ function vQuiz(){
     <div class="progress" aria-hidden="true"><i style="width:${Math.round(Q.i/set.qs.length*100)}%"></i></div>
     <div class="q-card">
       <div class="q-head"><span>প্রশ্ন ${Q.i+1} / ${set.qs.length}${item.lv?' · '+item.lv:''}</span><span>সঠিক: ${Q.score}</span></div>
-      <p class="q-text" style="margin:0">${mxHTML(item.q)}</p>
+      <p class="q-text" style="margin:0">${mxHTML(exQ(item.q))}</p>
       <div style="display:flex;flex-direction:column;gap:10px" role="group" aria-label="উত্তর বেছে নিন">
         ${item.o.map((o,k)=>{let cls='';if(answered){if(k===item.a)cls='right';else if(k===Q.pick)cls='wrong';}
           return `<button class="opt ${cls}" data-opt="${k}" ${answered?'disabled':''}><span class="k">${'কখগঘ'[k]}</span><span>${mxHTML(o)}</span></button>`}).join('')}
@@ -4563,6 +4563,8 @@ function examInfo(run){
     ${(()=>{ const c={}; let mp=0; run.qs.forEach(r=>{ const q=bankQ(run.course,r); if(!q) return; c[q.lv]=(c[q.lv]||0)+1; if(q.mp) mp++; }); return `<div class="exi-mix">${Object.keys(QLV_SKILL).filter(l=>c[l]).map(l=>`${QLV_SKILL[l]} ${bn(c[l])}টি`).join(' · ')}${mp?` · এর মধ্যে বহুপদী সমাপ্তিসূচক ${bn(mp)}টি`:''}</div>`; })()}
   </section>`;
 }
+/* পরীক্ষা/অনুশীলন চলার সময় প্রশ্নের পাশে বোর্ডের নাম-সাল, মডেল টেস্ট বা (বোর্ড বই) চিহ্ন দেখাবে না */
+const exQ=t=>qmNoTag(t).replace(QM_BK_RE,'');
 function vExam(){
   const run=S.examRun;
   if(!run) return vRoutine();
@@ -4574,7 +4576,7 @@ function vExam(){
     </div>
     ${examInfo(run)}
     ${isEnx(run.course)?run.qs.map((ref,i)=>{ const t=enxQ(run.course,ref); if(!t) return ''; return `<section class="eq enx" lang="en"><div class="enx-no-h">${i+1}. <small>${bn(t.m)} নম্বর</small></div>${enxTaskHTML(t,i,run.ans[i],false)}</section>`; }).join(''):''}
-    ${isEnx(run.course)?'':run.qs.map((ref,i)=>{const q=bankQ(run.course,ref); if(!q) return ''; return `<fieldset class="eq"><legend>${i+1}. ${mq(q.q)}</legend>
+    ${isEnx(run.course)?'':run.qs.map((ref,i)=>{const q=bankQ(run.course,ref); if(!q) return ''; return `<fieldset class="eq"><legend>${i+1}. ${mq(exQ(q.q))}</legend>
       ${q.o.map((o,k)=>`<label class="eopt ${run.ans[i]!==undefined?'locked':''}"><input type="radio" name="eq${i}" value="${k}" data-eq="${i}" ${run.ans[i]===k?'checked':''} ${run.ans[i]!==undefined?'disabled':''}><span class="k">${'কখগঘ'[k]}</span><span>${mq(o)}</span></label>`).join('')}
     </fieldset>`;}).join('')}
     <div class="error" role="status" id="exHint">${!isEnx(run.course)&&run.total-answered>0?`${run.total-answered}টি প্রশ্নের উত্তর দেওয়া বাকি`:''}</div>
