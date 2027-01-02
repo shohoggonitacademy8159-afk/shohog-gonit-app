@@ -6371,7 +6371,7 @@ function qmBlocks(o,answers,d){
   const bt=v=>d.bt===0?String(v||'').replace(QM_BT_RE,''):v;   /* বোর্ড প্রশ্নের [ম. বো. '২৫] ধরনের চিহ্ন বাদ দেওয়ার অপশন */
   const plain=h=>String(h).replace(/<[^>]+>/g,'').replace(/&[a-z#0-9]+;/gi,'x').trim();
   const ocOf=os=>{ if(d.oc) return d.oc; const wide=os.some(h=>/class="(mx|stbl)/.test(h)), L=Math.max(0,...os.map(h=>[...plain(h)].length));
-    if(d.cols===1) return wide?2:L<=14?4:2; if(d.cols===2) return wide?1:L<=6?4:L<=16?2:1; return !wide&&L<=9?2:1; };
+    if(d.cols===1) return wide?2:L<=14?4:2; if(d.cols===2) return wide?1:L<=6&&!os.some(h=>/[0-9০-৯]{6}/.test(plain(h)))?4:L<=16?2:1; return !wide&&L<=9?2:1; };
   const lg=d.lg!==0&&S.qmLogo?S.qmLogo:'';
   const head=`<div class="qp-head${lg||o.setLbl?' qp-head-x':''}">${lg?`<img class="qp-logo" src="${lg}" alt="">`:''}${o.setLbl?`<div class="qp-set">সেট<b>${o.setLbl}</b></div>`:''}${d.inst?`<div class="qp-inst">${esc(d.inst)}</div>${d.inst2?`<div class="qp-inst2">${esc(d.inst2)}</div>`:''}`:`${d.inst2?`<div class="qp-inst2">${esc(d.inst2)}</div>`:''}`}<h1>${esc(o.title)}${answers?(EN?' — Answers':' — উত্তরপত্র'):''}</h1>
     ${EN?`<div class="qp-meta"><span>Class: ${esc(({'৩য় শ্রেণি':'Three','৪র্থ শ্রেণি':'Four','৫ম শ্রেণি':'Five','৬ষ্ঠ শ্রেণি':'Six','৭ম শ্রেণি':'Seven','৮ম শ্রেণি':'Eight','৯ম শ্রেণি':'Nine','১০ম শ্রেণি':'Ten','এসএসসি':'Ten (SSC)'})[String(o.cls).trim()]||String(o.cls))}</span><span>Subject: ${esc(String(o.subj).replace('ইংরেজি ২য় পত্র','English 2nd Paper').replace('ইংরেজি ১ম পত্র','English 1st Paper').replace(/^ইংরেজি$/,'English'))}</span>${answers?'':`<span>Time: ${qmTm(o.time,1)}</span><span>Full Marks: ${o.marks}</span>`}</div>
