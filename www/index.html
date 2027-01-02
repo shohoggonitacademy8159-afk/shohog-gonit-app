@@ -1254,6 +1254,8 @@ a.item.mitem{text-decoration:none;color:inherit}
 /* প্রশ্নপত্র ধাপ: বাম পাশে সাজসজ্জা, ডান পাশে স্ক্রল করা যায় এমন পুরো প্রশ্নপত্র */
 .qz{position:fixed;inset:0;z-index:6;padding:env(safe-area-inset-top,0px) 0 0;display:grid;grid-template:auto minmax(0,1fr) auto/68px minmax(0,1fr);background:var(--surface);color:var(--fg)}
 .qz *{box-sizing:border-box}.qz .topbar{grid-column:1/-1;gap:2px;padding:2px 8px;border-bottom:1.5px solid var(--line);justify-content:flex-start}.qz .topbar h1{flex:1;min-width:0;text-align:left;font-size:21px;padding-top:3px}.qz .topbar .link{min-height:44px;padding:4px 8px 0;font-size:16px;font-weight:700}
+.qz-tb{display:flex;gap:6px;margin-left:auto}.qz-tb button{min-height:44px;padding:4px 10px 0;border:1.5px solid var(--accent);border-radius:11px;background:transparent;color:var(--accent);font:inherit;font-size:15.5px;font-weight:700;line-height:1.2;white-space:nowrap;cursor:pointer}
+@media(max-width:429px){.qz .topbar:has(.qz-tb) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.qz-tb{flex:1;margin:0}.qz-tb button{flex:1 1 auto;padding-inline:6px}}@media(max-width:339px){.qz-tb button{font-size:14px;padding-inline:4px}}
 .qz-rail{overflow-y:auto;border-right:1.5px solid var(--line);padding:4px;display:flex;flex-direction:column;gap:1px;scrollbar-width:none}.qz-rail::-webkit-scrollbar{display:none}
 .qz-rail button{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;min-height:56px;width:100%;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:14.5px;line-height:1.25;padding:5px 0 1px;cursor:pointer}.qz-rail svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.qz-rail [aria-expanded=true]{background:var(--accent);color:var(--accent-ink)}
 .qz-rail .qz-rule{color:#8a4b00;background:#fff3d1}
@@ -2184,7 +2186,7 @@ const QH=[['size','লেখা ছোট বা বড় করব কীভ�
   ['edit','তৈরি করার পরে সাইজ বা নাম বদলানো যায়?',['যায়। "📁 আমার প্রশ্ন" খুলুন।','ঐ প্রশ্নপত্রের "🎨 সাজ বদলান" চেপে যা দরকার বদলান।','আবার "📄 প্রশ্নপত্র PDF" চাপুন। বাড়তি টাকা লাগবে না।']],
   ['pdf','PDF ফোনে খুঁজে পাচ্ছি না',['PDF তৈরি হলে অ্যাপে শেয়ারের জানালা খোলে। সেখান থেকে WhatsApp, Drive বা ফাইল রাখার অ্যাপ বেছে নিন।','কিছু না বেছে জানালা বন্ধ করলে PDF ফোনে জমা হয় না।','এমন হলে "📁 আমার প্রশ্ন" থেকে আবার "📄 প্রশ্নপত্র PDF" চাপুন।']],
   ['fit','প্রশ্ন এক পাতায় আঁটছে না',['"২ প্রশ্নপত্র" ধাপে বাম পাশের "কলাম" চাপুন।','"পাতায় কয় কলাম" থেকে ২ বেছে নিন।','তবু না আঁটলে লেখার সাইজ একটু কমান।']],
-  ['swap','কোনো প্রশ্ন পছন্দ না হলে?',['প্রশ্নপত্রের উপরে "✍️ প্রশ্ন বদলান" চাপুন।','যে প্রশ্নটি বদলাবেন তার নিচে "অন্যটা দিন" চাপুন। সব একসাথে বদলাতে "🔀 সবগুলো বদলে অন্য প্রশ্ন দিন" চাপুন।','তৈরি করার আগেই বদলে নিন।']],
+  ['swap','কোনো প্রশ্ন পছন্দ না হলে?',['প্রশ্নপত্রের উপরে "প্রশ্ন বদলান" চাপুন।','যে প্রশ্নটি বদলাবেন তার নিচে "অন্যটা দিন" চাপুন। সব একসাথে বদলাতে "🔀 সবগুলো বদলে অন্য প্রশ্ন দিন" চাপুন।','আরও প্রশ্ন নিতে উপরের "＋ আরও প্রশ্ন যোগ করুন" চাপুন। তৈরি করার আগেই বদলে নিন।']],
   ['name','প্রতিষ্ঠানের নাম, লোগো ও নাম-রোলের জায়গা',['প্রতিষ্ঠানের নাম "২ প্রশ্নপত্র" ধাপে একবার লিখলেই পরের সব প্রশ্নপত্রে বসবে।','নাম ও রোল লেখার জায়গা না চাইলে বাম পাশের "নাম" চেপে টিকটি তুলে দিন।','লোগো দিতে বাম পাশের "লোগো" চাপুন।']],
   ['ans','উত্তরপত্র ও OMR শিট কোথায় পাব?',['তৈরি করার আগে "উত্তরপত্র / সমাধানও তৈরি হবে" টিকটি রাখুন।','তৈরির পর "📁 আমার প্রশ্ন"-এ প্রশ্নপত্রের নিচে "✅ উত্তরপত্র PDF" পাবেন।','প্রশ্নপত্রে MCQ থাকলে "🟢 OMR শিট PDF" বোতামও থাকবে।']],
   ['pay','টাকা দিয়েছি, কিন্তু ব্যালেন্স বা প্রশ্ন আসেনি',['টাকা পাঠানোর পর অ্যাপে নম্বর ও TrxID জমা দিতে হয়। জমা দিয়েছেন কি না দেখুন।','TrxID মিলিয়ে অনুমোদন দিলেই টাকা যোগ হবে, একটু অপেক্ষা করুন।','তবু না এলে নিচের বোতাম চেপে WhatsApp-এ জানান।']]];
@@ -6028,7 +6030,7 @@ function qzPanel(k,d,oid){
 }
 /* প্রশ্ন বদলান: বাছাই করা প্রতিটি প্রশ্ন, একই অধ্যায় ও ধরনের অন্যটা দিয়ে বদল */
 function qzSwapSheet(m){ const no={m:0,s:0,c:0};
-  return `<h2>প্রশ্ন বদলান</h2>${m.regen?'<button type="button" class="btn ghost" data-qmregen>🔀 সবগুলো বদলে অন্য প্রশ্ন দিন</button>':''}<button type="button" class="btn ghost" data-qmhand>＋ আরও প্রশ্ন যোগ বা নিজে বাছাই</button>
+  return `<h2>প্রশ্ন বদলান</h2>${m.regen?'<button type="button" class="btn ghost" data-qmregen>🔀 সবগুলো বদলে অন্য প্রশ্ন দিন</button>':''}
     <div>${['m','s','c'].flatMap(t=>m.order.filter(k=>k[0]===t)).map(k=>{ const x=qmItem(k), t=k[0], f=QM_EN(k.split('|')[1])?mqEn:mqBase; no[t]++; return x.missing?'':`<div class="qz-sw"><div><b>${QM_T[t][1]} ${bn(no[t])}.</b> ${f(String(x.q||x.stem||''))}</div><p><button type="button" class="link" data-qzsw="${esc(k)}">অন্যটা দিন</button><button type="button" class="link danger" data-qzrm="${esc(k)}">বাদ দিন</button></p></div>`; }).join('')}</div>`; }
 function qzSwap(k){ const m=qmInit(), [t,cid,ch]=k.split('|'), old=qmItem(k), i=m.order.indexOf(k); if(i<0) return false;
   const P=qmPool(cid,ch,t).filter(x=>(x.k||'')===(old.k||'')).map(x=>[(old.lv&&x.lv!==old.lv?1:0)+Math.random()*.9,qmKey(t,cid,ch,x.n)]).filter(x=>!m.sel[x[1]]&&!(m.swp||{})[x[1]]).sort((a,b)=>a[0]-b[0]);
@@ -6106,7 +6108,7 @@ function vQmPaper(oid){   /* oid = আগে তৈরি করা প্রশ
   const how=oid?'':calc.tf?'শিক্ষকদের সাপ্তাহিক ফ্রী':CAN_EDIT?'অ্যাডমিন — ফ্রী':calc.useBal?'ব্যালেন্স থেকে কাটা হবে':calc.pay?'ব্যালেন্স যথেষ্ট নয়':calc.subOn?'সাবস্ক্রিপশনে':'ফ্রী';
   const sets=d.sets>1?d.sets:0, st=Math.min(QZ.set,Math.max(0,sets-1)), full=!!QZ.z, nm=k=>oid&&k==='ans'?'আরো':QZ_I[k][0];
   const vw=full?Math.round(Math.min(834,Math.max(320,innerWidth-22))*QZ.z):0;
-  return `<div class="qz${full?' full':''}">${backTop(oid?'সাজ বদলান':'প্রশ্নপত্র','qm').replace('<span style="width:44px"></span>',oid?'':'<button type="button" class="link" data-qz="swap">✍️ প্রশ্ন বদলান</button>')}
+  return `<div class="qz${full?' full':''}">${backTop(oid?'সাজ বদলান':'প্রশ্নপত্র','qm').replace('<span style="width:44px"></span>',oid?'':'<span class="qz-tb"><button type="button" data-qmhand>＋ আরও প্রশ্ন যোগ করুন</button><button type="button" data-qz="swap">প্রশ্ন বদলান</button></span>')}
     ${wide?`<aside class="qz-side" aria-label="সাজসজ্জা">${qhBar('size','সাজানোর নিয়ম').replace('qh-bar sm"','qh-bar sm" style="margin-top:14px"')}${ks.map(k=>`<div class="qz-c">${qzPanel(k,d,oid)}</div>`).join('')}</aside>`
       :`<nav class="qz-rail" aria-label="সাজসজ্জা">${ks.map(k=>`<button type="button" data-qz="${k}" aria-expanded="${QZ.p===k}"><svg viewBox="0 0 24 24" aria-hidden="true">${QZ_I[k][1]}</svg>${nm(k)}</button>`).join('')}<button type="button" class="qz-rule" data-qh="size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>নিয়ম</button></nav>`}
     <div class="qz-st${sets?' sets':''}"><div class="qz-v" id="qzView" tabindex="0" aria-label="প্রশ্নপত্রের সব পাতা"><div class="qp-prev" data-qmo="${oid||''}" data-qms="${st}"${vw?` style="width:${vw}px"`:''}></div></div>
