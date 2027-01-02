@@ -1692,7 +1692,8 @@ function nbGlue(h){ if(h.indexOf('class="frc"')<0&&h.indexOf('class="sp"')<0) re
     for(;;){ const t=h.slice(e).match(NB_POST); if(t) e+=t[0].length; if(h.startsWith('<sup class="sp"',e)){ const z=nbEnd(h,e); if(z>0){ e=z; continue; } } break; }
     out+=h.slice(p,k)+'<span class="nbk">'+h.slice(k,e)+'</span>'; p=e; NB_AT.lastIndex=e; }
   return out+h.slice(p); }
-function mxHTML(s){ return nbGlue(mxHTML0(s)); }
+/* মিশ্র ভগ্নাংশ: পূর্ণ অংশ ও ভগ্নাংশ একসাথে থাকে, লাইনের শেষে ভাঙে না */
+function mxHTML(s){ return nbGlue(mxHTML0(s)).replace(/(^|[^0-9০-৯.,\/])([0-9০-৯]{1,3}) <span class="nbk">(?=<span class="frc"[^>]*><span>[0-9০-৯]+<\/span><span>[0-9০-৯]+<\/span>)/g,'$1<span class="nbk">$2\u2009'); }
 function mxHTML0(s){ return supHTML(frHTML(statTable(mxSemi(texConv(logBase(s)))))).replace(/\n/g,'<br>').replace(MX_DET,'|$1|').replace(MX_RE,(m,o,body,c)=>{ if(o==='['?c!==']':c!=='|') return m;
   const rows=body.match(new RegExp(MX_R,'g')).map(r=>r.trim().slice(1,-1).split(',').map(x=>x.trim())), n=rows[0].length;
   if(rows.some(r=>r.length!==n)||(o==='|'&&(rows.length<2||n<2))||(rows.length<2&&n<2)) return m;
